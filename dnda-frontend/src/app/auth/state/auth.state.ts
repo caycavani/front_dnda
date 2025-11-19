@@ -1,0 +1,1 @@
+import { signal } from '@angular/core';export const authState=signal<{loading:boolean;error?:string;user?:any}>({loading:false});
