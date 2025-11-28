@@ -1,1 +1,0 @@
-export interface Correspondencia{ id:string; tipo:string; asunto:string; descripcion:string; estado:'pendiente'|'enTramite'|'cerrado'; }
