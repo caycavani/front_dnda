@@ -1,15 +1,12 @@
 import { Component } from '@angular/core';
-import { Footer } from '../../Shared/footer/footer';
-import { Header } from '../../Shared/header/header';
-import { NavBar } from '../../Shared/nav-bar/nav-bar';
 
 
 @Component({
   selector: 'app-country',
+  standalone: true,
   imports: [],
   templateUrl: './country.html',
-  styleUrl: './country.css',
-  standalone:true
+  styleUrl: './country.css', 
 })
 export class Country {
 
