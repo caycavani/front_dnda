@@ -7,11 +7,11 @@ export const routes: Routes = [
   { path: '', component: Login },
  
   {
-    path: '',
+    path: 'WorkSpace',
     component: WorkSpace,
     children: [      
       { path: 'Admin', loadChildren: () => import('./Pages/Admin/AdminRoutes').then(m => m.AdminRoutes) },
-      { path: 'Corre', loadChildren: () => import('./Pages/Correspondence/CorrespondenceRoutes').then(m => m.CorrespondenceRoutes) }
+      { path: 'Correspondence', loadChildren: () => import('./Pages/Correspondence/CorrespondenceRoutes').then(m => m.CorrespondenceRoutes) }
     ]
   },
 
