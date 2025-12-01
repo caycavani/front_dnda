@@ -1,15 +1,15 @@
-import { Routes } from "@angular/router";
-import { Country } from "./country/country"; 
-import { Departament } from "./departament/departament";
-import { Municipality } from "./municipality/municipality";
-  
+import { Routes } from '@angular/router';
+import { Country } from './country/country';
+import { Departament } from './departament/departament';
+import { Municipality } from './municipality/municipality';
+
 export const AdminRoutes: Routes = [
   {
     path: '',
     children: [
-      { path: 'municipality', component: Municipality },
+      { path: 'country', component: Country },
       { path: 'departament', component: Departament },
-      { path: 'country', component: Country }
+      { path: 'municipality', component: Municipality }
     ]
   }
 ];

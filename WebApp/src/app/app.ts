@@ -9,5 +9,5 @@ import { RouterOutlet } from '@angular/router';
   standalone: true,
 })
 export class App {
-  protected readonly title = signal('WebApp');
+  protected readonly title = signal('Correspondencia DNDA');
 }
