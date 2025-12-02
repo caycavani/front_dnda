@@ -7,7 +7,7 @@ export const routes: Routes = [
   { path: '', component: Login },
  
   {
-    path: 'WorkSpace', component: WorkSpace,
+    path: 'DNDA', component: WorkSpace,
     children: [      
       { path: 'Admin', loadChildren: () => import('./Pages/Admin/AdminRoutes').then(m => m.AdminRoutes) },
       { path: 'Correspondence', loadChildren: () => import('./Pages/Correspondence/CorrespondenceRoutes').then(m => m.CorrespondenceRoutes) }
