@@ -1,0 +1,19 @@
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+ 
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+ 
+.content-wrapper {
+  flex: 1;
+}
+ 
+.main-footer {
+  margin-top: auto;
+}

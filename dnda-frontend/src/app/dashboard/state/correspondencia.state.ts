@@ -1,1 +1,0 @@
-import { signal } from '@angular/core';import { Correspondencia } from '../model/correspondencia.model';export const correspondencia = signal<Correspondencia[]>([]);export const correspondenciaLoading = signal<boolean>(false);export const setCorrespondencia = (items: Correspondencia[]) => correspondencia.set(items);

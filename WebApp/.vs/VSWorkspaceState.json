@@ -1,0 +1,13 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\src",
+    "\\src\\app",
+    "\\src\\app\\Pages",
+    "\\src\\app\\Pages\\Admin",
+    "\\src\\app\\Pages\\Shared",
+    "\\src\\app\\Pages\\Shared\\work-space"
+  ],
+  "SelectedNode": "\\src\\app\\Pages\\Shared\\work-space\\work-space.ts",
+  "PreviewInSolutionExplorer": false
+}
