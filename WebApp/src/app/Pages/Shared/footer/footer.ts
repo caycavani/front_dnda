@@ -1,12 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-footer',
   imports: [],
   standalone: true,
   templateUrl: './footer.html',
-  styleUrl: './footer.css'
+  styleUrl: './footer.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Footer {
-
-}
+export class Footer {}

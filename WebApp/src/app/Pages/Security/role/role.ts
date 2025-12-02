@@ -1,12 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-role',
-  standalone:true,
+  standalone: true,
   imports: [],
   templateUrl: './role.html',
-  styleUrl: './role.css',
+  styleUrl: './role.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Role {
-
-}
+export class Role {}

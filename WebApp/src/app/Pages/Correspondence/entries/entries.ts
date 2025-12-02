@@ -1,12 +1,11 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-entries',
   standalone: true,
   imports: [],
   templateUrl: './entries.html',
-  styleUrl: './entries.css' 
+  styleUrl: './entries.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Entries {
-
-}
+export class Entries {}
