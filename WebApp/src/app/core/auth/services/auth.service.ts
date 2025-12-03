@@ -1,8 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
-import { JwtPayload, LoginResponse, User } from '../models/user.model';
+import { Authority, JwtPayload, LoginResponse, User } from '../models/user.model';
 import { Router } from '@angular/router';
 
 @Injectable({
@@ -21,12 +21,24 @@ export class AuthService {
   // Disco: Para persistencia entre recargas
   private readonly TOKEN_KEY = 'auth_token';
 
+  public userPermissions = signal<string[]>([]);
+
+  constructor() {
+    this.restoreSessionFromStorage();
+  }
+
   login(username: string, password: string): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(this.loginUrl, { username, password },{responseType: 'text' as 'json'}).pipe(
-      tap((token: string) => {
-        this.handleLoginSuccess(token);
-      })
-    );
+    return this.http
+      .post<LoginResponse>(
+        this.loginUrl,
+        { username, password },
+        { responseType: 'text' as 'json' }
+      )
+      .pipe(
+        tap((token: string) => {
+          this.handleLoginSuccess(token);
+        })
+      );
   }
 
   private handleLoginSuccess(token: string): void {
@@ -37,7 +49,7 @@ export class AuthService {
     const user: User = {
       id: payload.UserId,
       username: payload.unique_name,
-      authorities: payload.authorities.map((a) => a.authority),
+      authorities: payload.authorities.map((a: Authority) => a.authority),
     };
 
     this.currentUserSubject.next(user);
@@ -73,7 +85,7 @@ export class AuthService {
           const user: User = {
             id: payload.UserId,
             username: payload.unique_name,
-            authorities: payload.authorities.map((a) => a.authority),
+            authorities: payload.authorities.map((a: Authority) => a.authority),
           };
 
           this.currentUserSubject.next(user);
@@ -88,10 +100,20 @@ export class AuthService {
 
   logout(): void {
     this.currentUserSubject.next(null);
+    this.userPermissions.set([]);
 
     this.clearStorage();
 
     this.router.navigate(['/DNDA/login']);
+  }
+
+  private isTokenExpired(token: string): boolean {
+    try {
+      const payload = this.decodeJwtToken(token);
+      return Date.now() >= payload.exp * 1000;
+    } catch {
+      return true;
+    }
   }
 
   private clearStorage(): void {
@@ -107,7 +129,10 @@ export class AuthService {
   }
 
   hasAuthority(authority: string): boolean {
-    const user = this.currentUserSubject.value;
-    return user ? user.authorities.includes(authority) : false;
+    return this.userPermissions().includes(authority);
+  }
+
+  hasAnyAuthority(authorities: string[]): boolean {
+    return authorities.some((a) => this.userPermissions().includes(a));
   }
 }
