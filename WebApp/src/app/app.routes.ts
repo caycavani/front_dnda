@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Login } from './Pages/Auth/login/login';
 import { WorkSpace } from './Pages/Shared/work-space/work-space';
+import { authGuard } from './core/auth/guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', component: Login },
@@ -8,6 +9,7 @@ export const routes: Routes = [
   {
     path: 'DNDA',
     component: WorkSpace,
+    canActivate: [authGuard],
     children: [
       {
         path: 'Admin',

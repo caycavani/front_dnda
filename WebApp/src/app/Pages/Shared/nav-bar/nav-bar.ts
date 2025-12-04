@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../../../core/auth/services/auth.service';
+import { MENU_CONFIG } from '../../../core/menu/config/menu.config';
 
 @Component({
   selector: 'app-nav-bar',
@@ -9,4 +11,13 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   styleUrl: './nav-bar.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class NavBar {}
+export class NavBar {
+  auth = inject(AuthService);
+
+  menu = computed(() =>
+    MENU_CONFIG.map((item) => ({
+      ...item,
+      children: item.children?.filter((child) => this.auth.hasAnyAuthority(child.required ?? [])),
+    })).filter((item) => item.children && item.children.length > 0)
+  );
+}

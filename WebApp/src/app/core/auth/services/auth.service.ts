@@ -53,6 +53,7 @@ export class AuthService {
     };
 
     this.currentUserSubject.next(user);
+    this.userPermissions.set(user.authorities);
   }
 
   private decodeJwtToken(token: string): JwtPayload {
@@ -89,6 +90,7 @@ export class AuthService {
           };
 
           this.currentUserSubject.next(user);
+          this.userPermissions.set(user.authorities);
         } else {
           this.clearStorage();
         }
