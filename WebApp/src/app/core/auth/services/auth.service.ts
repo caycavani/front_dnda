@@ -1,32 +1,31 @@
-import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
-import { environment } from '../../../../environments/environment';
-import { Authority, JwtPayload, LoginResponse, User } from '../models/user.model';
 import { Router } from '@angular/router';
+import { environment } from '../../../../environments/environment';
 
-@Injectable({
-  providedIn: 'root',
-})
+import { JwtPayload, User, LoginResponse, Authority } from '../models/user.model';
+import { TokenService } from './token.service';
+
+@Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
   private router = inject(Router);
+  private tokenService = inject(TokenService);
+
   private mainUrl = `${environment.apiBaseUrl}`;
   private loginUrl = this.mainUrl + `/auth/login`;
 
-  // RAM: Estado en memoria (reactivo)
   private currentUserSubject = new BehaviorSubject<User | null>(null);
   public currentUser$ = this.currentUserSubject.asObservable();
-
-  // Disco: Para persistencia entre recargas
-  private readonly TOKEN_KEY = 'auth_token';
 
   public userPermissions = signal<string[]>([]);
 
   constructor() {
-    this.restoreSessionFromStorage();
+    this.restoreSession();
   }
 
+  // LOGIN ---------------------------------
   login(username: string, password: string): Observable<LoginResponse> {
     return this.http
       .post<LoginResponse>(
@@ -34,102 +33,67 @@ export class AuthService {
         { username, password },
         { responseType: 'text' as 'json' }
       )
-      .pipe(
-        tap((token: string) => {
-          this.handleLoginSuccess(token);
-        })
-      );
+      .pipe(tap((token: string) => this.handleLoginSuccess(token)));
   }
 
   private handleLoginSuccess(token: string): void {
-    localStorage.setItem(this.TOKEN_KEY, token);
+    this.tokenService.setToken(token);
 
-    const payload = this.decodeJwtToken(token);
-
-    const user: User = {
-      id: payload.UserId,
-      username: payload.unique_name,
-      authorities: payload.authorities.map((a: Authority) => a.authority),
-    };
+    const payload = this.tokenService.decodePayload(token);
+    const user = this.mapPayloadToUser(payload);
 
     this.currentUserSubject.next(user);
     this.userPermissions.set(user.authorities);
   }
 
-  private decodeJwtToken(token: string): JwtPayload {
-    try {
-      const base64Url = token.split('.')[1];
-      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-      const jsonPayload = decodeURIComponent(
-        atob(base64)
-          .split('')
-          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
-          .join('')
-      );
-
-      return JSON.parse(jsonPayload) as JwtPayload;
-    } catch (error) {
-      console.error('Error decodificando token JWT:', error);
-      throw new Error('Token JWT inválido');
-    }
+  // MAPEO DE JWT A USER --------------------
+  private mapPayloadToUser(payload: JwtPayload): User {
+    return {
+      id: payload.UserId,
+      username: payload.unique_name,
+      authorities: payload.authorities.map((a: Authority) => a.authority),
+    };
   }
 
-  private restoreSessionFromStorage(): void {
-    const token = localStorage.getItem(this.TOKEN_KEY);
+  // RESTAURAR SESIÓN ----------------------
+  private restoreSession(): void {
+    const token = this.tokenService.getToken();
+    if (!token) return;
 
-    if (token) {
-      try {
-        const payload = this.decodeJwtToken(token);
-        const now = Math.floor(Date.now() / 1000); // Tiempo actual en segundos
-
-        if (payload.exp > now) {
-          const user: User = {
-            id: payload.UserId,
-            username: payload.unique_name,
-            authorities: payload.authorities.map((a: Authority) => a.authority),
-          };
-
-          this.currentUserSubject.next(user);
-          this.userPermissions.set(user.authorities);
-        } else {
-          this.clearStorage();
-        }
-      } catch {
-        this.clearStorage();
-      }
+    if (this.tokenService.isExpired(token)) {
+      this.logout();
+      return;
     }
+
+    const payload = this.tokenService.decodePayload(token);
+    const user = this.mapPayloadToUser(payload);
+
+    this.currentUserSubject.next(user);
+    this.userPermissions.set(user.authorities);
   }
 
+  // LOGOUT --------------------------------
   logout(): void {
+    this.tokenService.clearToken();
     this.currentUserSubject.next(null);
     this.userPermissions.set([]);
-
-    this.clearStorage();
-
-    this.router.navigate(['/DNDA/login']);
+    this.router.navigate(['/login']);
   }
 
-  private isTokenExpired(token: string): boolean {
-    try {
-      const payload = this.decodeJwtToken(token);
-      return Date.now() >= payload.exp * 1000;
-    } catch {
-      return true;
-    }
-  }
-
-  private clearStorage(): void {
-    localStorage.removeItem(this.TOKEN_KEY);
-  }
-
-  getToken(): string | null {
-    return localStorage.getItem(this.TOKEN_KEY);
-  }
-
+  // GUARD LOGIC ---------------------------
   isAuthenticated(): boolean {
+    const token = this.tokenService.getToken();
+    if (!token) return false;
+
+    if (this.tokenService.isExpired(token)) {
+      this.logout();
+      return false;
+    }
+
     return this.currentUserSubject.value !== null;
   }
 
+  // PERMISOS ------------------------------
   hasAuthority(authority: string): boolean {
     return this.userPermissions().includes(authority);
   }

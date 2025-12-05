@@ -2,10 +2,13 @@ import { Routes } from '@angular/router';
 import { Login } from './Pages/Auth/login/login';
 import { WorkSpace } from './Pages/Shared/work-space/work-space';
 import { authGuard } from './core/auth/guards/auth.guard';
+import { NotFound } from './Pages/not-found/not-found';
+import { Register } from './Pages/Auth/register/register';
 
 export const routes: Routes = [
-  { path: '', component: Login },
-
+  { path: '', redirectTo: 'login', pathMatch: 'full' },
+  { path: 'login', component: Login },
+  { path: 'register', component: Register },
   {
     path: 'DNDA',
     component: WorkSpace,
@@ -27,6 +30,5 @@ export const routes: Routes = [
     ],
   },
 
-  // Cualquier ruta no existente
-  // { path: '**', redirectTo: '' }
+  { path: '**', component: NotFound },
 ];

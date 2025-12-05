@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/auth/services/auth.service';
 import { AUTH_VALIDATION_MESSAGES } from './constants/auth-validation-messages.const';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, CommonModule],
+  imports: [ReactiveFormsModule, CommonModule,RouterModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
   standalone: true,
@@ -26,7 +26,7 @@ export class Login implements OnInit {
 
   ngOnInit(): void {
     if (this.authService.isAuthenticated()) {
-      this.router.navigate(['/dashboard']);
+      this.router.navigate(['/dnda/dashboard']);
     }
   }
 
@@ -34,13 +34,6 @@ export class Login implements OnInit {
     userName: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(20)]],
     password: ['', [Validators.required, Validators.minLength(6), Validators.maxLength(20)]],
   });
-
-  get userNameControl() {
-    return this.loginForm.get('userName');
-  }
-  get passwordControl() {
-    return this.loginForm.get('password');
-  }
 
   submit(): void {
     if (this.loginForm.invalid) {
@@ -72,6 +65,8 @@ export class Login implements OnInit {
       message = 'Usuario o contraseña incorrectos';
     } else if (err.status === 0) {
       message = 'No se puede conectar al servidor';
+    } else if (err.status === 423) {
+      message = err.error;
     } else if (err.status >= 500) {
       message = 'Error interno del servidor. Intente más tarde.';
     }

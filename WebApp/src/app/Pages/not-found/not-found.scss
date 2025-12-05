@@ -1,0 +1,35 @@
+.nf-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  padding: 20px;
+}
+
+.nf-box {
+  max-width: 500px;
+}
+
+.nf-code {
+  font-size: 90px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #dd4b39;
+}
+
+.nf-title {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 15px;
+}
+
+.nf-text {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.nf-actions .btn {
+  margin: 5px;
+}
