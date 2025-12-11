@@ -9,7 +9,7 @@ import { provideAnimations } from '@angular/platform-browser/animations';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideAnimations(),
-    provideToastr({ timeOut: 8000, preventDuplicates: false, positionClass: 'toast-top-right' }),
+    provideToastr({ timeOut: 3000, preventDuplicates: false, positionClass: 'toast-top-right' }),
     provideRouter(routes),
     provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
     provideZonelessChangeDetection(),
