@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { AuthService } from '../../../core/auth/services/auth.service';
 
 @Component({
   selector: 'app-header',
@@ -8,4 +9,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   styleUrl: './header.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Header {}
+export class Header {
+  authService = inject(AuthService);
+
+  logout() {
+    this.authService.logout();
+  }
+}

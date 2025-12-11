@@ -14,82 +14,27 @@
       </div>
     </div>
 
-
-    <!-- search form -->
-    <!--<form action="#" method="get" class="sidebar-form">
-      <div class="input-group">
-        <input type="text" name="q" class="form-control" placeholder="Search..." />
-        <span class="input-group-btn">
-          <button type='submit' name='search' id='search-btn' class="btn btn-flat"><i class="fa fa-search"></i></button>
-        </span>
-      </div>
-    </form>-->
-    <!-- /.search form -->
-    <!-- sidebar menu: : style can be found in sidebar.less -->
+    <!-- MENU DINÁMICO -->
     <ul class="sidebar-menu">
-      <li class="header">Menu Navegacion</li>
+      <li class="header">Menu Navegación</li>
 
-      <li class="treeview">
-        <a href="#">
-          <i class="fa fa-dashboard"></i> <span>Seguridad</span> <i class="fa fa-angle-left pull-right"></i>
-        </a>
-        <ul class="treeview-menu">
-          <li><a routerLink="/DNDA/Secure/permision">  Listado Permisos</a></li>
-          <li><a routerLink="/DNDA/Secure/module"> Gestion Modulos</a></li>
-          <li><a routerLink="/DNDA/Secure/role"> Gestion Roles</a></li>
-          <li><a routerLink="/DNDA/Secure/user"> Gestion Usuarios</a></li>
-        </ul>
-      </li>
-
-      <li class="treeview">
-        <a href="#">
-          <i class="fa fa-dashboard"></i> <span>Administracion</span> <i class="fa fa-angle-left pull-right"></i>
-        </a>
-        <ul class="treeview-menu">
-          <li><a routerLink="/DNDA/Admin/country"> Gestion Paises</a></li>
-          <li><a routerLink="/DNDA/Admin/xx"> Gestion Nacionalidades</a></li>
-          <li><a routerLink="/DNDA/Admin/departament"> Gestion Departamentos</a></li>
-          <li><a routerLink="/DNDA/Admin/municipality"> Gestion Municipios</a></li>
-          <li><a href="index2.html"> Gestion Dependencias</a></li>
-          <li><a href="index2.html"> Gestion Festivos</a></li>
-        </ul>
-      </li>
-
-      <li class="treeview">
-        <a href="#">
-          <i class="fa fa-share"></i> <span>Correspondencia</span>
+      @for (mod of menu(); track mod.label) {
+      <li class="treeview" [class.active]="isModuleOpen(mod)">
+        <a (click)="toggle(mod)" class="menu-link">
+          <i class="{{ mod.icon }}"></i>
+          <span>{{ mod.label }}</span>
           <i class="fa fa-angle-left pull-right"></i>
         </a>
+
         <ul class="treeview-menu">
-          <li><a routerLink="/DNDA/Correspondence/entries"> Entradas</a></li>
-          <li><a> Salidas</a></li>
-          <li><a routerLink="/DNDA/Correspondence/mybox"> Mi Buzon</a></li>
-          <li><a href="#"> Buzon Area</a></li>
+          @for (child of mod.children; track child.label) {
+          <li [class.active]="isChildActive(child.route)">
+            <a [routerLink]="child.route"><i class="{{ child.icon }}"></i>{{ child.label }}</a>
+          </li>
+          }
         </ul>
       </li>
-
-      <li class="treeview">
-        <a href="#">
-          <i class="fa fa-dashboard"></i> <span>Reportes</span> <i class="fa fa-angle-left pull-right"></i>
-        </a>
-        <ul class="treeview-menu">
-          <li><a href="index2.html"> Por Dependencia</a></li>
-          <li><a href="index2.html"> Por Usuario</a></li>
-          <li><a href="index2.html"> Entradas</a></li>
-          <li><a href="index2.html"> Salidas </a></li>
-        </ul>
-      </li>
-
-      <li class="treeview">
-        <a href="#">
-          <i class="fa fa-dashboard"></i> <span>Reportes Graficos</span> <i class="fa fa-angle-left pull-right"></i>
-        </a>
-        <ul class="treeview-menu">
-          <li><a href="index2.html"> Por Dependencia</a></li>
-          <li><a href="index2.html"> Por Usuario</a></li>
-        </ul>
-      </li>
-
+      }
     </ul>
   </section>
   <!-- /.sidebar -->

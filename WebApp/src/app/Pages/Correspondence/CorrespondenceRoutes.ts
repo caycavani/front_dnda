@@ -1,13 +1,15 @@
 import { Routes } from '@angular/router';
 import { Entries } from './entries/entries';
 import { MyBox } from './my-box/my-box';
+import { permissionGuard } from '../../core/auth/guards/permission.guard';
+import { PERMISSIONS } from '../../core/constants/permissions';
 
 export const CorrespondenceRoutes: Routes = [
   {
     path: '',
     children: [
-      { path: 'entries', component: Entries },
-      { path: 'mybox', component: MyBox }
+      { path: 'entries', component: Entries,canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.ENTRIES_FIND_ALL])], },
+      { path: 'mybox', component: MyBox,canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.MYBOX_FIND_ALL])], }
     ]
   }
 ];

@@ -1,0 +1,188 @@
+<!-- ===========================
+           VARIABLES CENTRALES
+      ============================ -->
+@let f = form; @let firstName = 'firstName'; @let secondName = 'secondName'; @let lastName =
+'lastName'; @let secondLastName = 'secondLastName'; @let username = 'username'; @let password =
+'password'; @let confirmPassword = 'confirmPassword'; @let email = 'email'; @let countryId =
+'countryId'; @let dependencyId = 'dependencyId';
+
+<body class="register-page">
+  <div class="register-box">
+    <div class="register-box-body">
+      <p class="login-box-msg">Crea tu cuenta</p>
+
+      <form [formGroup]="f" (ngSubmit)="submit()">
+        <!-- FIRST NAME -->
+        <div class="form-group has-feedback">
+          <input
+            formControlName="{{ firstName }}"
+            class="form-control"
+            placeholder="Primer nombre *"
+          />
+          <span class="glyphicon glyphicon-user form-control-feedback"></span>
+
+          @if (shouldShowError(firstName)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(firstName) }}
+          </div>
+          }
+        </div>
+
+        <!-- SECOND NAME -->
+        <div class="form-group has-feedback">
+          <input
+            formControlName="{{ secondName }}"
+            class="form-control"
+            placeholder="Segundo nombre"
+          />
+          <span class="glyphicon glyphicon-user form-control-feedback"></span>
+
+          @if (shouldShowError(secondName)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(secondName) }}
+          </div>
+          }
+        </div>
+
+        <!-- LAST NAME -->
+        <div class="form-group has-feedback">
+          <input
+            formControlName="{{ lastName }}"
+            class="form-control"
+            placeholder="Primer apellido *"
+          />
+          <span class="glyphicon glyphicon-user form-control-feedback"></span>
+
+          @if (shouldShowError(lastName)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(lastName) }}
+          </div>
+          }
+        </div>
+
+        <!-- SECOND LAST NAME -->
+        <div class="form-group has-feedback">
+          <input
+            formControlName="{{ secondLastName }}"
+            class="form-control"
+            placeholder="Segundo apellido"
+          />
+          <span class="glyphicon glyphicon-user form-control-feedback"></span>
+
+          @if (shouldShowError(secondLastName)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(secondLastName) }}
+          </div>
+          }
+        </div>
+
+        <!-- USERNAME -->
+        <div class="form-group has-feedback">
+          <input formControlName="{{ username }}" class="form-control" placeholder="Usuario *" />
+          <span class="glyphicon glyphicon-user form-control-feedback"></span>
+
+          @if (shouldShowError(username)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(username) }}
+          </div>
+          }
+        </div>
+
+        <!-- PASSWORD -->
+        <div class="form-group has-feedback">
+          <input
+            type="password"
+            formControlName="{{ password }}"
+            class="form-control"
+            placeholder="Clave *"
+          />
+          <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+
+          @if (shouldShowError(password)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(password) }}
+          </div>
+          }
+        </div>
+
+        <!-- CONFIRM PASSWORD -->
+        <div class="form-group has-feedback">
+          <input
+            type="password"
+            formControlName="{{ confirmPassword }}"
+            class="form-control"
+            placeholder="Vuelva a escribir la contraseña *"
+          />
+          <span class="glyphicon glyphicon-log-in form-control-feedback"></span>
+
+          @if (shouldShowError(confirmPassword)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(confirmPassword) }}
+          </div>
+          }
+        </div>
+
+        @if (f.hasError('passwordsMismatch') && f.get(confirmPassword)?.touched) {
+        <div class="text-danger">Las contraseñas no coinciden</div>
+        }
+
+        <!-- EMAIL -->
+        <div class="form-group has-feedback">
+          <input
+            type="email"
+            formControlName="{{ email }}"
+            class="form-control"
+            placeholder="Correo *"
+          />
+          <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
+
+          @if (shouldShowError(email)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(email) }}
+          </div>
+          }
+        </div>
+
+        <!-- COUNTRY -->
+        <div class="form-group">
+          <select class="form-control" formControlName="{{ countryId }}">
+            <option value="">Seleccionar país *</option>
+            @for (c of countries; track c.countryId) {
+            <option [value]="c.countryId">{{ c.name }}</option>
+            }
+          </select>
+
+          @if (shouldShowError(countryId)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(countryId) }}
+          </div>
+          }
+        </div>
+
+        <!-- DEPENDENCY -->
+        <div class="form-group">
+          <select class="form-control" formControlName="{{ dependencyId }}">
+            <option value="">Seleccionar dependencia *</option>
+            @for (d of dependencies; track d.dependencyId) {
+            <option [value]="d.dependencyId">{{ d.name }}</option>
+            }
+          </select>
+
+          @if (shouldShowError(dependencyId)) {
+          <div class="invalid-feedback d-block text-danger">
+            {{ getValidationMessage(dependencyId) }}
+          </div>
+          }
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Registrar</button>
+        <button class="btn btn-default btn-block" (click)="goBack()">Regresar</button>
+
+        <div class="mt-3 text-danger">{{ errorMessage }}</div>
+        <div class="mt-3 text-success">{{ successMessage }}</div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../bootstrap/js/bootstrap.min.js"></script>
+</body>
