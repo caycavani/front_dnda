@@ -1,42 +1,84 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
-# Compiled output
+# ==========================================================
+#   COMPILACIÓN Y TEMPORALES
+# ==========================================================
 /dist
+/build
 /tmp
 /out-tsc
 /bazel-out
+/.angular/cache
+/.cache
+.npm
+.npmrc
 
-# Node
-/node_modules
-npm-debug.log
-yarn-error.log
+# ==========================================================
+#   DEPENDENCIAS
+# ==========================================================
+/node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
 
-# IDEs and editors
+# ==========================================================
+#   LOGS
+# ==========================================================
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# ==========================================================
+#   EDITORES / IDEs
+# ==========================================================
 .idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
-
-# Visual Studio Code
+*.iml
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
-.history/*
+*.sublime-workspace
+*.sublime-project
+.vs/
 
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-
-# System files
+# ==========================================================
+#   SISTEMA OPERATIVO
+# ==========================================================
 .DS_Store
 Thumbs.db
+ehthumbs.db
+Icon?
+desktop.ini
+
+# ==========================================================
+#   TESTING Y REPORTES
+# ==========================================================
+coverage/
+test-results/
+reports/
+junit.xml
+testem.log
+
+# ==========================================================
+#   SASS / CSS CACHE
+# ==========================================================
+.sass-cache/
+*.css.map
+*.scssc
+
+# ==========================================================
+#   TIPOS Y COMPILADOS
+# ==========================================================
+*.tsbuildinfo
+typings/
+*.d.ts
+
+# ==========================================================
+#   PRODUCCIÓN / SECRETOS
+# ==========================================================
+.env
+.env.*          # .env.local, .env.dev, .env.prod, etc.
+*.key
+*.pem
+.secret
