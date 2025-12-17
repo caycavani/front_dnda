@@ -13,7 +13,7 @@ export class AuthService {
   private router = inject(Router);
   private tokenService = inject(TokenService);
 
-  private mainUrl = `${environment.apiBaseUrl}`;
+  private mainUrl = `${environment.api.auth}`;
   private loginUrl = this.mainUrl + `/auth/login`;
 
   private currentUserSubject = new BehaviorSubject<User | null>(null);
@@ -25,14 +25,9 @@ export class AuthService {
     this.restoreSession();
   }
 
-  // LOGIN ---------------------------------
-  login(username: string, password: string): Observable<LoginResponse> {
+  login(username: string, password: string): Observable<string> {
     return this.http
-      .post<LoginResponse>(
-        this.loginUrl,
-        { username, password },
-        { responseType: 'text' as 'json' }
-      )
+      .post(this.loginUrl, { username, password }, { responseType: 'text' })
       .pipe(tap((token: string) => this.handleLoginSuccess(token)));
   }
 
@@ -46,7 +41,6 @@ export class AuthService {
     this.userPermissions.set(user.authorities);
   }
 
-  // MAPEO DE JWT A USER --------------------
   private mapPayloadToUser(payload: JwtPayload): User {
     return {
       id: payload.UserId,
@@ -55,7 +49,6 @@ export class AuthService {
     };
   }
 
-  // RESTAURAR SESIÓN ----------------------
   private restoreSession(): void {
     const token = this.tokenService.getToken();
     if (!token) return;
@@ -72,7 +65,6 @@ export class AuthService {
     this.userPermissions.set(user.authorities);
   }
 
-  // LOGOUT --------------------------------
   logout(): void {
     this.tokenService.clearToken();
     this.currentUserSubject.next(null);
@@ -80,7 +72,6 @@ export class AuthService {
     this.router.navigate(['/login']);
   }
 
-  // GUARD LOGIC ---------------------------
   isAuthenticated(): boolean {
     const token = this.tokenService.getToken();
     if (!token) return false;
@@ -93,7 +84,6 @@ export class AuthService {
     return this.currentUserSubject.value !== null;
   }
 
-  // PERMISOS ------------------------------
   hasAuthority(authority: string): boolean {
     return this.userPermissions().includes(authority);
   }

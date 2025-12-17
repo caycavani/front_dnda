@@ -13,6 +13,7 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   { path: 'forgot-password', component: ForgotPassword },
   { path: 'reset-password', component: ResetPassword },
+  { path: 'not-found', component: ResetPassword },
   {
     path: 'DNDA',
     component: WorkSpace,
@@ -34,5 +35,5 @@ export const routes: Routes = [
     ],
   },
 
-  { path: '**', component: NotFound },
+  { path: '**', redirectTo: 'not-found' },
 ];

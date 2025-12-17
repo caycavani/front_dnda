@@ -22,15 +22,18 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^21.0.3",
+    "@angular/animations": "^21.0.5",
+    "@angular/cdk": "^21.0.3",
     "@angular/common": "^20.2.0",
     "@angular/compiler": "^20.2.0",
     "@angular/core": "^20.2.0",
     "@angular/forms": "^20.2.0",
+    "@angular/material": "^21.0.3",
     "@angular/platform-browser": "^20.2.0",
     "@angular/router": "^20.2.0",
     "ngx-toastr": "^19.1.0",
     "rxjs": "~7.8.0",
+    "sweetalert2": "^11.26.4",
     "tslib": "^2.3.0"
   },
   "devDependencies": {
@@ -44,6 +47,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "sass": "^1.96.0",
     "typescript": "~5.9.2"
   }
 }

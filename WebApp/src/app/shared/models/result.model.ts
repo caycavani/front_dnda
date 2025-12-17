@@ -1,7 +1,18 @@
 export interface ResultModel<T> {
-  hasError: boolean;
-  messages?: string;
-  statusCode: number;
-  exceptionMessage?: string;
-  data?: T;
+  HasError: boolean;
+  Messages?: string;
+  StatusCode: number;
+  ExceptionMessage?: string;
+  Data?: T;
+}
+
+export interface PaginatedApiResult<T> {
+  content: T[];
+  pageNumber: number;
+  pageSize: number;
+  totalElements: number;
+  totalPages: number;
+  first: boolean;
+  last: boolean;
+  empty: boolean;
 }

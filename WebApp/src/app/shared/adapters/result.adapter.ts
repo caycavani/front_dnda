@@ -2,26 +2,26 @@ import { ResultModel } from '../models/result.model';
 
 export class ResultAdapter {
   static unwrap<T>(result: ResultModel<T>): T {
-    if (result.hasError || !result.data) {
+    if (result.HasError || !result.Data) {
       throw {
-        status: result.statusCode,
-        message: result.messages,
-        exception: result.exceptionMessage,
+        status: result.StatusCode,
+        message: result.Messages,
+        exception: result.ExceptionMessage,
       };
     }
 
-    return result.data;
+    return result.Data;
   }
 
   static unwrapList<T>(result: ResultModel<T[]>): T[] {
-    if (result.hasError) {
+    if (result.HasError) {
       throw {
-        status: result.statusCode,
-        message: result.messages,
-        exception: result.exceptionMessage,
+        status: result.StatusCode,
+        message: result.Messages,
+        exception: result.ExceptionMessage,
       };
     }
 
-    return result.data ?? [];
+    return result.Data ?? [];
   }
 }

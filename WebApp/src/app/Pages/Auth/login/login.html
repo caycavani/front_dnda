@@ -13,13 +13,14 @@
             class="form-control"
             placeholder="Usuario *"
             formControlName="userName"
-            [class.is-invalid]="shouldShowError('userName')"
+            [class.is-invalid]="validation.shouldShowError(loginForm, 'userName')"
           />
+
           <span class="glyphicon glyphicon-user form-control-feedback"></span>
 
-          @if (shouldShowError('userName')) {
+          @if (validation.shouldShowError(loginForm, 'userName')) {
           <div class="invalid-feedback d-block text-danger">
-            {{ getValidationMessage('userName') }}
+            {{ validation.getValidationMessage(loginForm, 'userName', validationMessages) }}
           </div>
           }
         </div>
@@ -30,13 +31,13 @@
             class="form-control"
             placeholder="Contraseña *"
             formControlName="password"
-            [class.is-invalid]="shouldShowError('password')"
+            [class.is-invalid]="validation.shouldShowError(loginForm,'password')"
           />
           <span class="glyphicon glyphicon-lock form-control-feedback"></span>
 
-          @if (shouldShowError('password')) {
+          @if (validation.shouldShowError(loginForm,'password')) {
           <div class="invalid-feedback d-block text-danger">
-            {{ getValidationMessage('password') }}
+            {{ validation.getValidationMessage(loginForm,'password',validationMessages) }}
           </div>
           }
         </div>

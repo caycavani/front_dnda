@@ -1,11 +1,130 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, OnInit, signal } from '@angular/core';
+import { UserService } from './services/user.service';
+import { UserModel, UserUpsertRequest } from './models/user.model';
+import { MatPaginatorModule, MatPaginatorIntl } from '@angular/material/paginator';
+import { CustomPaginator } from '../../Shared/paginator/custom-paginator';
+import { BasePaginatedComponent } from '../../Shared/pagination/base-paginated.component';
+import { UserFilterField } from './constants/user.constants';
+import { Observable } from 'rxjs';
+import { UserCreateModalComponent } from './components/user-create/user-create-modal.component';
+import { MatDialogModule } from '@angular/material/dialog';
+import { Dialog, DialogModule } from '@angular/cdk/dialog';
+import { UserRolesModalComponent } from './components/user-roles/user-roles-modal.component';
 
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [],
+  imports: [MatPaginatorModule, MatDialogModule, DialogModule],
   templateUrl: './user.html',
   styleUrl: './user.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [{ provide: MatPaginatorIntl, useFactory: CustomPaginator }],
 })
-export class User {}
+export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
+  private userService = inject(UserService);
+  private dialog = inject(Dialog);
+
+  queryMap: Record<UserFilterField, (value: string) => Observable<UserModel | UserModel[]>> = {
+    id: (v) => this.userService.getById(Number(v)),
+    username: (v) => this.userService.getById(Number(v)),
+    email: (v) => this.userService.getById(Number(v)),
+    fullname: (v) => this.userService.getById(Number(v)),
+    status: (v) => this.userService.getById(Number(v)),
+  };
+
+  setFilterFieldEvent(event: Event) {
+    const value = (event.target as HTMLSelectElement).value;
+    this.filters.setField(value as UserFilterField);
+  }
+
+  override load(page: number, size: number) {
+    const f = this.filters.filterField();
+    const v = this.filters.filterValue();
+
+    if (!f || !v) {
+      this.userService.getAll(page, size).subscribe((resp) => {
+        this.data.set([...resp.content]);
+        this.pagination.updateFromServer(resp.totalElements);
+      });
+      return;
+    }
+
+    const queryFn = this.queryMap[f as UserFilterField];
+
+    queryFn(v).subscribe((resp: UserModel | UserModel[]) => {
+      const list = Array.isArray(resp) ? resp : [resp];
+      this.data.set([...list]);
+      this.pagination.updateFromServer(list.length);
+    });
+  }
+
+  onDelete(id: number) {
+    if (!confirm('¿Seguro que deseas eliminar este usuario?')) return;
+
+    this.userService.delete(id).subscribe({
+      next: () => {
+        const updated = this.data().map((u) => (u.id === id ? { ...u, status: 'Inactive' } : u));
+
+        this.data.set([...updated]);
+        alert('Usuario inactivado correctamente');
+      },
+
+      error: (err) => {
+        const msg = err?.error || 'Ocurrió un error inesperado.';
+        alert(msg);
+      },
+    });
+  }
+
+  openCreateModal() {
+    const dialogRef = this.dialog.open<UserModel | null>(UserCreateModalComponent);
+
+    dialogRef.closed.subscribe((created) => {
+      if (!created) return;
+
+      alert('Usuario creado correctamente');
+
+      this.pagination.updateTotal(this.pagination.total() + 1);
+
+      if (this.pagination.page() !== 0) {
+        this.pagination.page.set(0);
+        return this.load(0, this.pagination.size());
+      }
+
+      this.data.set([created, ...this.data()].slice(0, this.pagination.size()));
+    });
+  }
+
+  onManageRoles(user: UserModel) {
+    const dialogRef = this.dialog.open<UserModel | null>(UserRolesModalComponent);
+
+    dialogRef.closed.subscribe((created) => {
+      if (!created) return;
+
+      alert('Usuario creado correctamente');
+
+      this.pagination.updateTotal(this.pagination.total() + 1);
+
+      if (this.pagination.page() !== 0) {
+        this.pagination.page.set(0);
+        return this.load(0, this.pagination.size());
+      }
+
+      this.data.set([created, ...this.data()].slice(0, this.pagination.size()));
+    });
+  }
+
+  openEditModal(user: UserModel) {
+    const dialogRef = this.dialog.open<UserModel | null>(UserCreateModalComponent, {
+      data: user,
+    });
+
+    dialogRef.closed.subscribe((updated) => {
+      if (!updated) return;
+
+      alert('Usuario actualizado correctamente');
+
+      this.data.set(this.data().map((u) => (u.id === updated.id ? updated : u)));
+    });
+  }
+}

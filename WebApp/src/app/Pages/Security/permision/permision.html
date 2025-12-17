@@ -1,1 +1,63 @@
-<p>permision works!</p>
+<div class="container-title">
+  <h1 class="page-title">Administración de Permisos</h1>
+</div>
+
+<div class="user-admin-container">
+  <div class="toolbar">
+    <div class="toolbar-item search-box">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar..."
+        (input)="filters.setValue($event.target.value)"
+      />
+      <span class="search-icon" (click)="onSearch()">🔍</span>
+    </div>
+
+    <div class="toolbar-item search-filter">
+      <select class="filter-select" (change)="setFilterFieldEvent($event)">
+        <option value="">Buscar por...</option>
+        <option value="id">ID</option>
+        <option value="fullname">Permiso</option>
+        <option value="username">Metodo HTTP</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th><input type="checkbox" /></th>
+          <th>ID</th>
+          <th>Modulo</th>
+          <th>Permiso Nombre</th>
+          <th>Path</th>
+          <th>Method</th>
+          <th>Permitido para todos</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (p of data(); track p.id) {
+        <tr>
+          <td><input type="checkbox" /></td>
+          <td>{{ p.id }}</td>
+          <td>{{ p.module }}</td>
+          <td>{{ p.permissionName }}</td>
+          <td>{{ p.path }}</td>
+          <td>{{ p.httpMethod }}</td>
+          <td>{{ p.permitAll }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <mat-paginator
+      [length]="total()"
+      [pageSize]="pagination.size()"
+      [pageIndex]="pagination.page()"
+      [pageSizeOptions]="[5, 10, 20, 50]"
+      (page)="onPageChange($event)"
+    ></mat-paginator>
+  </div>
+</div>

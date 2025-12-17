@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
-  selector: 'app-user',
+  selector: 'app-role-permission',
   imports: [],
-  templateUrl: './user.html',
-  styleUrl: './user.scss',
+  templateUrl: './role-permission.html',
+  styleUrl: './role-permission.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class User {
+export class RolePermission {
 
 }

@@ -1,4 +1,8 @@
 export const environment = {
   production: true,
-  apiBaseUrl: 'https://api.dnda.com/api/v1'
+
+  api: {
+    auth: 'https://localhost:44385/api/auth/v1',
+    correspondenceManager: 'https://localhost:44387/api/v1',
+  }
 };

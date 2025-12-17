@@ -5,13 +5,14 @@ import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/
 import { authInterceptor } from './core/auth/interceptors/auth.interceptor';
 import { provideToastr } from 'ngx-toastr';
 import { provideAnimations } from '@angular/platform-browser/animations';
+import { errorInterceptor } from './core/auth/interceptors/error.interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideAnimations(),
     provideToastr({ timeOut: 3000, preventDuplicates: false, positionClass: 'toast-top-right' }),
     provideRouter(routes),
-    provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
+    provideHttpClient(withFetch(), withInterceptors([authInterceptor,errorInterceptor])),
     provideZonelessChangeDetection(),
   ],
 };

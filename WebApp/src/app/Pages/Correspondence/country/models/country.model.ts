@@ -1,4 +1,4 @@
-export interface Country {
+export interface CountryModel {
   countryId: number;
   name: string;
   isoCode: string;

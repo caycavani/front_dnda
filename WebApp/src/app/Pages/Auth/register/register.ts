@@ -5,11 +5,11 @@ import { RouterModule } from '@angular/router';
 import { REGISTER_VALIDATION_MESSAGES } from './constants/register-validation-messages.const';
 import { CountryService } from '../../Correspondence/country/services/country.service';
 import { DependencyService } from '../../Correspondence/dependency/services/dependency.service';
-import { UserService } from '../user/services/user.service';
-import { UserUpsertRequest } from '../user/models/user.model';
-import { Dependency } from '../../Correspondence/dependency/models/dependency.model';
-import { Country } from '../../Correspondence/country/models/country.model';
+import { UserService } from '../../Security/user/services/user.service';
+import { UserUpsertRequest } from '../../Security/user/models/user.model';
 import { passwordsMatchValidator } from './validators/passwords-match.validator';
+import { DependencyModel } from '../../Correspondence/dependency/models/dependency.model';
+import { CountryModel } from '../../Correspondence/country/models/country.model';
 
 @Component({
   selector: 'app-register',
@@ -30,8 +30,8 @@ export class Register implements OnInit {
 
   validationMessages = REGISTER_VALIDATION_MESSAGES;
 
-  countries: Country[] = [];
-  dependencies: Dependency[] = [];
+  countries: CountryModel[] = [];
+  dependencies: DependencyModel[] = [];
   errorMessage = '';
   successMessage = '';
 
@@ -41,7 +41,7 @@ export class Register implements OnInit {
       secondName: ['', [Validators.minLength(20), Validators.maxLength(100)]],
       lastName: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(100)]],
       secondLastName: ['', [Validators.minLength(20), Validators.maxLength(100)]],
-      username: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(100)]],
+      userName: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(100)]],
       password: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(50)]],
       confirmPassword: ['', Validators.required],
       email: [
@@ -72,13 +72,13 @@ export class Register implements OnInit {
 
   loadCountries() {
     this.countryService.getAll().subscribe({
-      next: (resp: Country[]) => (this.countries = resp),
+      next: (resp: CountryModel[]) => (this.countries = resp),
     });
   }
 
   loadDependencies() {
     this.dependencyService.getAll().subscribe({
-      next: (resp: Dependency[]) => (this.dependencies = resp),
+      next: (resp: DependencyModel[]) => (this.dependencies = resp),
     });
   }
 
@@ -89,7 +89,7 @@ export class Register implements OnInit {
       return;
     }
 
-    const payload = this.form.getRawValue() as UserUpsertRequest;
+    const payload = this.form.getRawValue() as any;
 
     this.usersService.add(payload).subscribe({
       next: () => this.setSuccess('Usuario creado correctamente'),

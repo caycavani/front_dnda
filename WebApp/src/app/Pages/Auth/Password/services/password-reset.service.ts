@@ -9,7 +9,7 @@ import { delay, Observable, of } from 'rxjs';
 export class PasswordResetService {
   private http = inject(HttpClient);
 
-  private mainUrl = `${environment.apiBaseUrl}`;
+  private mainUrl = `${environment.api.auth}`;
   private passwordUrl = this.mainUrl + `/auth`;
 
   requestReset(email: string) {
