@@ -73,8 +73,8 @@ export const MENU_CONFIG: MenuItem[] = [
     children: [
       {
         label: 'Entradas',
-        route: '/DNDA/Correspondence/entries',
-        required: [PERMISSIONS.CORRESPONDENCE.ENTRIES_FIND_ALL],
+        route: '/DNDA/Correspondence/radication',
+        required: [PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL],
         icon: 'fa fa-circle-o',
       },
       {
