@@ -20,7 +20,7 @@ export interface UserUpsertRequest {
   lastName: string;
   secondLastName?: string | null;
   username: string;
-  password: string;
+  password?: string;
   email: string;
   countryId?: number | null;
   dependencyId?: number | null;

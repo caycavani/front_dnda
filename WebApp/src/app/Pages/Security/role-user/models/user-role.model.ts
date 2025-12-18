@@ -10,5 +10,5 @@ export interface UserRoleModel {
 export interface UserRoleUpsertDto {
   UserId: number;
   RolId: number;
-  State: boolean;
+  State?: boolean;
 }

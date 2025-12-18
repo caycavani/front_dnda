@@ -1,4 +1,4 @@
-import { Component, inject, ChangeDetectionStrategy, OnInit } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy, OnInit, signal, Signal } from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UserModel, UserUpsertRequest } from '../../models/user.model';
@@ -11,9 +11,9 @@ import { CountryService } from '../../../../Correspondence/country/services/coun
 import { CountryModel } from '../../../../Correspondence/country/models/country.model';
 import { ValidationService } from '../../../../../shared/validators/validation.service';
 import { AUTH_VALIDATION_MESSAGES } from '../../../../Auth/login/constants/auth-validation-messages.const';
-import { UserRoleService } from '../user-roles/services/user-role.service';
-import { UserRoleUpsertDto } from '../user-roles/models/user-role.model';
+import { UserRoleUpsertDto } from '../../../role-user/models/user-role.model';
 import { map, of, switchMap, tap } from 'rxjs';
+import { UserRoleService } from '../../../role-user/services/role-permission.service';
 @Component({
   selector: 'app-user-create-modal',
   standalone: true,
@@ -32,9 +32,9 @@ export class UserCreateModalComponent implements OnInit {
   private countryService = inject(CountryService);
   public validation = inject(ValidationService);
   user = inject(DIALOG_DATA) as UserModel | null;
-  dependencies: DependencyModel[] = [];
-  roles: RoleModel[] = [];
-  countries: CountryModel[] = [];
+  dependencies = signal<DependencyModel[]>([]);
+  roles = signal<RoleModel[]>([]);
+  countries = signal<CountryModel[]>([]);
   validationMessages = AUTH_VALIDATION_MESSAGES;
   isSubmitting = false;
 
@@ -55,9 +55,9 @@ export class UserCreateModalComponent implements OnInit {
     this.loadData();
   }
   loadData() {
-    this.dependencyService.getAll().subscribe((d) => (this.dependencies = d));
-    this.countryService.getAll().subscribe((c) => (this.countries = c));
-    this.roleService.getAll().subscribe((r) => (this.roles = r.content));
+    this.dependencyService.getAll().subscribe((d) => (this.dependencies.set(d)));
+    this.countryService.getAll().subscribe((c) => (this.countries.set(c)));
+    this.roleService.getAll().subscribe((r) => (this.roles.set(r.content)));
   }
   cancel() {
     this.dialogRef.close(null);

@@ -96,21 +96,13 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
   }
 
   onManageRoles(user: UserModel) {
-    const dialogRef = this.dialog.open<UserModel | null>(UserRolesModalComponent);
+    const dialogRef = this.dialog.open(UserRolesModalComponent, {
+      data: user,
+    });
 
-    dialogRef.closed.subscribe((created) => {
-      if (!created) return;
-
-      alert('Usuario creado correctamente');
-
-      this.pagination.updateTotal(this.pagination.total() + 1);
-
-      if (this.pagination.page() !== 0) {
-        this.pagination.page.set(0);
-        return this.load(0, this.pagination.size());
-      }
-
-      this.data.set([created, ...this.data()].slice(0, this.pagination.size()));
+    dialogRef.closed.subscribe((updated) => {
+      if (!updated) return;
+      this.load(this.pagination.page(), this.pagination.size());
     });
   }
 

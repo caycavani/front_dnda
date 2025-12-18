@@ -1,10 +1,11 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { map } from 'rxjs';
-import { environment } from '../../../../../../../environments/environment';
-import { PaginatedApiResult, ResultModel } from '../../../../../../shared/models/result.model';
-import { ResultAdapter } from '../../../../../../shared/adapters/result.adapter';
+import { environment } from '../../../../../environments/environment';
 import { UserRoleModel, UserRoleUpsertDto } from '../models/user-role.model';
+import { PaginatedApiResult, ResultModel } from '../../../../shared/models/result.model';
+import { ResultAdapter } from '../../../../shared/adapters/result.adapter';
+
 
 @Injectable({
   providedIn: 'root',
@@ -25,7 +26,9 @@ export class UserRoleService {
   }
 
   getById(id: number) {
-    return this.http.get<ResultModel<any>>(`${this.userRoleUrl}/${id}`).pipe(map(ResultAdapter.unwrap));
+    return this.http
+      .get<ResultModel<any>>(`${this.userRoleUrl}/${id}`)
+      .pipe(map(ResultAdapter.unwrap));
   }
 
   add(userRole: UserRoleUpsertDto) {
