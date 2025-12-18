@@ -8,7 +8,7 @@ export const CorrespondenceRoutes: Routes = [
   {
     path: '',
     children: [
-      { path: 'entries', component: Entries,canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.ENTRIES_FIND_ALL])], },
+      { path: 'radication', component: Entries,canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.ENTRIES_FIND_ALL])], },
       { path: 'mybox', component: MyBox,canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.MYBOX_FIND_ALL])], }
     ]
   }

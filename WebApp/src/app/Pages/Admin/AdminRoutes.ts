@@ -12,17 +12,17 @@ export const AdminRoutes: Routes = [
       {
         path: 'country',
         component: Country,
-        canActivate: [permissionGuard([PERMISSIONS.ADMIN.COUNTRY_FIND_ALL])],
+        // canActivate: [permissionGuard([PERMISSIONS.ADMIN.COUNTRY_FIND_ALL])],
       },
       {
         path: 'departament',
         component: Departament,
-        canActivate: [permissionGuard([PERMISSIONS.ADMIN.DEPARTAMENT_FIND_ALL])],
+        // canActivate: [permissionGuard([PERMISSIONS.ADMIN.DEPARTAMENT_FIND_ALL])],
       },
       {
         path: 'municipality',
         component: Municipality,
-        canActivate: [permissionGuard([PERMISSIONS.ADMIN.MUNICIPALITY_FIND_ALL])],
+        // canActivate: [permissionGuard([PERMISSIONS.ADMIN.MUNICIPALITY_FIND_ALL])],
       },
     ],
   },
