@@ -1,21 +1,21 @@
 <div class="container-title">
-  <h1 class="page-title">Administración de Usuarios</h1>
+  <h1 class="page-title">Radicacion de Documentos</h1>
 </div>
 <div class="toolbar-item create-button">
-  <button class="btn-create"> <!--(click)="openCreateModal()" > -->Crear Usuario ➕</button>
+  <!-- <button class="btn-create" (click)="openCreateModal()" > Crear Radicado ➕</button> -->
 </div>
 <div class="user-admin-container">
   <div class="toolbar">
     <div class="toolbar-item search-box">
       <input type="text"
              class="search-input"
-             placeholder="Buscar..."/>
-             <!--(input)="filters.setValue($event.target.value)" />-->
+             placeholder="Buscar..." />
+      <!--(input)="filters.setValue($event.target.value)" />-->
       <span class="search-icon"> <!--(click)="onSearch()">-->🔍</span>
     </div>
 
     <div class="toolbar-item search-filter">
-      <select class="filter-select" >
+      <select class="filter-select">
         <option value="">Buscar por...</option>
         <option value="id">ID</option>
         <option value="fullname">Nombre completo</option>
@@ -26,8 +26,9 @@
     </div>
 
     <div class="toolbar-item export-excel-button">
-      <button class="btn-excel"> <!--(click)="openCreateModal()">-->
-        Exportar <img class="icon-excel" src="assets/dist/icons/excel-icon.png" alt="" />
+      <button class="btn-excel">
+        <!--(click)="openCreateModal()">-->
+        Exportar <img class="icon-excel" src="./assets/dist/icons/excel-icon.png" alt="" />
       </button>
     </div>
   </div>
@@ -37,45 +38,38 @@
       <thead>
         <tr>
           <th>ID</th>
-          <th>Nombre Completo</th>
-          <th>Usuario</th>
-          <th>Email</th>
-          <th>País</th>
-          <th>Dependencia</th>
-          <th>Rol</th>
+          <th>Tipo</th>
+          <th>Remitente</th>
+          <th>Destino</th>
+          <th>Tipo Proceso</th>
+          <th>Codigo</th>
           <th>Estado</th>
-          <th>Acciones</th>
+          <th>Estado en Dias </th>
+
         </tr>
       </thead>
 
       <tbody>
-        <!--@for (u of data(); track u.id) {
+        @for (item of correspondenceData(); track item.CorrespondenceId) {
         <tr>
-          <td>{{ u.id }}</td>
-          <td>
-            {{ u.fullName + ' ' + u.lastName + ' ' + u.secondLastName }}
-          </td>
-          <td>{{ u.userName }}</td>
-          <td>{{ u.email }}</td>
-          <td>{{ u.country.name }}</td>
-          <td>{{ u.dependency.name }}</td>
-          <td>{{ u.role?.Name || 'Sin rol' }}</td>
-          <td>
-            <span class="status-badge"
-                  [class.status-active]="u.status === 'Active'"
-                  [class.status-warning]="u.status === 'Inactive'"
-                  [class.status-danger]="u.status === 'Blocked'">
-              {{ u.status }}
-            </span>
-          </td>
+          <td>{{ item.CorrespondenceId }}</td>
+          <td>{{ item.CorrespondenceTypeName }}</td>
+          <td>{{ item.RemitterName }}</td>
+          <td>{{ item.DestinationDependencyName }}</td>
+          <td>{{ item.ProcessTypeName }}</td>
+          <td>{{ item.RadicationCode }}</td>
+          <td>{{ item.StateName }}</td>
+          <td>{{ item.StateInDays }}</td>
 
-          <td class="action-buttons">
+
+          <!--<td class="action-buttons">
             <button class="btn-edit" (click)="openEditModal(u)">✏️</button>
             <button class="btn-delete" (click)="onDelete(u.id)">🗑️</button>
             <button class="btn-delete" (click)="onManageRoles(u)">⚙️</button>
-          </td>
+          </td>-->
+
         </tr>
-        }-->
+        }
       </tbody>
     </table>
     <!--<mat-paginator [length]="total()"
