@@ -13,6 +13,8 @@ import { ValidationService } from '../../../../../shared/validators/validation.s
 import { AUTH_VALIDATION_MESSAGES } from '../../../../Auth/login/constants/auth-validation-messages.const';
 import { PermissionService } from '../../../permision/services/permission.service';
 import { PermissionGroup, PermissionModel } from '../../../permision/models/permission.model';
+import { RoleModel } from '../../models/role.model';
+import { RoleService } from '../../services/role.service';
 @Component({
   selector: 'app-user-create-modal',
   standalone: true,
@@ -25,6 +27,7 @@ export class RoleCreateModalComponent implements OnInit {
   private dialogRef = inject(DialogRef);
   private fb = inject(FormBuilder);
   private permissionService = inject(PermissionService);
+  private roleService = inject(RoleService);
   public validation = inject(ValidationService);
 
   form = this.fb.group({
@@ -36,6 +39,7 @@ export class RoleCreateModalComponent implements OnInit {
   validationMessages = AUTH_VALIDATION_MESSAGES;
   isSubmitting = false;
 
+  roles = signal<RoleModel[]>([]);
   permissions = signal<PermissionModel[]>([]);
   selectedPermissionIds = signal<Set<number>>(new Set());
 
@@ -61,7 +65,12 @@ export class RoleCreateModalComponent implements OnInit {
   });
 
   ngOnInit(): void {
+    this.laodRoles();
     this.loadPermissionsOnce();
+  }
+
+  laodRoles() {
+    this.roleService.getAll().subscribe((r) => this.roles.set(r.content));
   }
 
   loadPermissionsOnce() {
@@ -85,6 +94,36 @@ export class RoleCreateModalComponent implements OnInit {
   selectAllPermissions() {
     const allIds = this.permissions().map((p) => p.id);
     this.selectedPermissionIds.set(new Set(allIds));
+  }
+
+  onBaseRoleChange(event: Event) {
+    const select = event.target as HTMLSelectElement;
+    const roleId = select.value;
+
+    if (!roleId) {
+      this.clearAllPermissions();
+      return;
+    }
+
+    const role = this.roles().find((r) => r.Id === +roleId);
+    if (!role) return;
+
+    // const ids = role.permissions.map((p) => p.id);
+    // this.selectedPermissionIds.set(new Set(ids));
+  }
+
+  isModuleFullySelected(group: PermissionGroup): boolean {
+    return group.permissions.every((p) => this.selectedPermissionIds().has(p.id));
+  }
+
+  toggleModulePermissions(group: PermissionGroup, checked: boolean) {
+    const next = new Set(this.selectedPermissionIds());
+
+    group.permissions.forEach((p) => {
+      checked ? next.add(p.id) : next.delete(p.id);
+    });
+
+    this.selectedPermissionIds.set(next);
   }
 
   clearAllPermissions() {

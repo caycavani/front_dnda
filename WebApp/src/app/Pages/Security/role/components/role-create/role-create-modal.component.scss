@@ -118,3 +118,108 @@
   color: #6b7280;
   line-height: 1.3;
 }
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.form-select {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid #dcdcdc;
+}
+
+.info-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #f4f8ff;
+  border: 1px solid #d6e4ff;
+  padding: 0.75rem;
+  border-radius: 6px;
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: #2b4ea1;
+}
+
+.permissions-title {
+  margin: 1.5rem 0 1rem;
+}
+
+.permissions-box {
+  border: 1px solid #e1e1e1;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.permission-actions {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.module-box {
+  border-top: 1px solid #eee;
+}
+
+.module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+.module-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.module-title {
+  font-weight: 600;
+}
+
+.chevron {
+  cursor: pointer;
+}
+
+.permissions-list {
+  padding-left: 1.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.permission-row {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  cursor: pointer;
+}
+
+.permission-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.permission-name {
+  font-weight: 500;
+}
+
+.permission-desc {
+  font-size: 0.8rem;
+  color: #666;
+}
