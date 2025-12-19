@@ -51,7 +51,7 @@ export class Login implements OnInit {
     this.authService.login(userName!, password!).subscribe({
       next: (response) => {
         this.isLoading.set(false);
-        this.router.navigate(['/DNDA/Correspondence']);
+        this.router.navigate(['/DNDA/Dashboard']);
       },
       error: (err) => {
         this.isLoading.set(false);
