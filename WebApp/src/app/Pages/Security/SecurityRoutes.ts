@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
 import { Permision } from './permision/permision';
 import { Role } from './role/role';
-import { Module } from './module/module';
 import { User } from './user/user';
 import { permissionGuard } from '../../core/auth/guards/permission.guard';
 import { PERMISSIONS } from '../../core/constants/permissions';
+import { Module } from './module/module';
 
 export const SecurityRoutes: Routes = [
   {
