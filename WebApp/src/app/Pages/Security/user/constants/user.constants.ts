@@ -7,3 +7,4 @@ export const userFilterConfig = {
 } as const;
 
 export type UserFilterField = keyof typeof userFilterConfig;
+

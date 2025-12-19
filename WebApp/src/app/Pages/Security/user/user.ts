@@ -7,8 +7,7 @@ import { BasePaginatedComponent } from '../../Shared/pagination/base-paginated.c
 import { UserFilterField } from './constants/user.constants';
 import { Observable } from 'rxjs';
 import { UserCreateModalComponent } from './components/user-create/user-create-modal.component';
-import { MatDialogModule } from '@angular/material/dialog';
-import { Dialog, DialogModule } from '@angular/cdk/dialog';
+import { Dialog } from '@angular/cdk/dialog';
 import { UserRolesModalComponent } from './components/user-roles/user-roles-modal.component';
 import { UserRolesModalResult } from './components/user-roles/models/user-role.model';
 import { DependencyRefDto } from '../../Correspondence/dependency/models/dependency.model';
@@ -18,7 +17,7 @@ import { UserEditModalComponent } from './components/user-edit/user-edit-modal.c
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [MatPaginatorModule, MatDialogModule, DialogModule],
+  imports: [MatPaginatorModule],
   templateUrl: './user.html',
   styleUrl: './user.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
