@@ -21,8 +21,8 @@
   flex-direction: column;
 }
 .permissions-title {
-  margin-top: 15px;
   font-weight: 600;
+  margin: 0;
 }
 
 .permissions-box {
@@ -31,7 +31,7 @@
   overflow: hidden;
   background: #fff;
   margin-bottom: 2%;
-  max-height: 400px;
+  max-height: 250px;
   overflow-y: auto;
 }
 .permission-actions {
@@ -120,7 +120,7 @@
 }
 
 .form-group {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
 }
 
 .form-label {
@@ -142,7 +142,7 @@
   gap: 0.5rem;
   background: #f4f8ff;
   border: 1px solid #d6e4ff;
-  padding: 0.75rem;
+  padding: 0.15rem;
   border-radius: 6px;
   margin-top: 0.75rem;
   font-size: 0.9rem;
@@ -150,7 +150,7 @@
 }
 
 .permissions-title {
-  margin: 1.5rem 0 1rem;
+  margin: 0;
 }
 
 .permissions-box {
