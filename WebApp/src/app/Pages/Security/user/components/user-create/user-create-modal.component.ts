@@ -104,6 +104,7 @@ export class UserCreateModalComponent implements OnInit {
     const userRole: UserRoleUpsertDto = { UserId: userId, RolId: Number(roleId), State: true };
     return this.userRoleSerivce.add(userRole);
   }
+
   private buildUserRequest(): UserUpsertRequest {
     const v = this.form.getRawValue();
     return {

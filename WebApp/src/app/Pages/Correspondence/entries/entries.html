@@ -1,1 +1,81 @@
-<p>entries works!</p>
+<div class="container-title">
+  <h1 class="page-title">Radicacion de Documentos</h1>
+</div>
+<div class="toolbar-item create-button">
+  <!-- <button class="btn-create" (click)="openCreateModal()" > Crear Radicado ➕</button> -->
+</div>
+<div class="user-admin-container">
+  <div class="toolbar">
+    <div class="toolbar-item search-box">
+      <input type="text"
+             class="search-input"
+             placeholder="Buscar..." />
+      <!--(input)="filters.setValue($event.target.value)" />-->
+      <span class="search-icon"> <!--(click)="onSearch()">-->🔍</span>
+    </div>
+
+    <div class="toolbar-item search-filter">
+      <select class="filter-select">
+        <option value="">Buscar por...</option>
+        <option value="id">ID</option>
+        <option value="fullname">Nombre completo</option>
+        <option value="username">Usuario</option>
+        <option value="email">Email</option>
+        <option value="status">Estado</option>
+      </select>
+    </div>
+
+    <div class="toolbar-item export-excel-button">
+      <button class="btn-excel">
+        <!--(click)="openCreateModal()">-->
+        Exportar <img class="icon-excel" src="./assets/dist/icons/excel-icon.png" alt="" />
+      </button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Remitente</th>
+          <th>Destino</th>
+          <th>Tipo Proceso</th>
+          <th>Codigo</th>
+          <th>Estado</th>
+          <th>Estado en Dias </th>
+
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of correspondenceData(); track item.CorrespondenceId) {
+        <tr>
+          <td>{{ item.CorrespondenceId }}</td>
+          <td>{{ item.CorrespondenceTypeName }}</td>
+          <td>{{ item.RemitterName }}</td>
+          <td>{{ item.DestinationDependencyName }}</td>
+          <td>{{ item.ProcessTypeName }}</td>
+          <td>{{ item.RadicationCode }}</td>
+          <td>{{ item.StateName }}</td>
+          <td>{{ item.StateInDays }}</td>
+
+
+          <!--<td class="action-buttons">
+            <button class="btn-edit" (click)="openEditModal(u)">✏️</button>
+            <button class="btn-delete" (click)="onDelete(u.id)">🗑️</button>
+            <button class="btn-delete" (click)="onManageRoles(u)">⚙️</button>
+          </td>-->
+
+        </tr>
+        }
+      </tbody>
+    </table>
+    <!--<mat-paginator [length]="total()"
+                   [pageSize]="pagination.size()"
+                   [pageIndex]="pagination.page()"
+                   [pageSizeOptions]="[5, 10, 20, 50]"
+                   (page)="onPageChange($event)"></mat-paginator>-->
+  </div>
+</div>

@@ -74,7 +74,7 @@ export const MENU_CONFIG: MenuItem[] = [
       {
         label: 'Entradas',
         route: '/DNDA/Correspondence/radication',
-        required: [PERMISSIONS.CORRESPONDENCE.ENTRIES_FIND_ALL],
+        required: [PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL],
         icon: 'fa fa-circle-o',
       },
       {
