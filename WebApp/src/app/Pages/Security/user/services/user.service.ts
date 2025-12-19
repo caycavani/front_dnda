@@ -43,7 +43,7 @@ export class UserService {
   update(dependency: UserUpsertRequest, id: number) {
     return this.http
       .put<ResultModel<string>>(`${this.userUrl}/${id}`, dependency)
-      .pipe(map(ResultAdapter.unwrap), map(UserAdapter.fromApi));
+      .pipe(map(ResultAdapter.unwrap));
   }
 
   delete(id: number) {

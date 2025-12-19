@@ -1,14 +1,4 @@
-export interface UserRoleModel {
-  id: number;
-  IdUser: string;
-  User: string;
-  IdRol: string;
-  Role: string;
-  State: boolean;
-}
-
-export interface UserRoleUpsertDto {
-  UserId: number;
-  RolId: number;
-  State: boolean;
+export interface UserRolesModalResult {
+  dependency: { id: number; name: string } | null;
+  role: { id: number; name: string } | null;
 }

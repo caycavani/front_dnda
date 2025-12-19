@@ -2,26 +2,25 @@
   <h1 class="page-title">Radicacion de Documentos</h1>
 </div>
 <div class="toolbar-item create-button">
-  <!-- <button class="btn-create" (click)="openCreateModal()" > Crear Radicado ➕</button> -->
+  <button class="btn-create" (click)="openCreateModal()">Crear correspondencia ➕</button>
 </div>
 <div class="user-admin-container">
   <div class="toolbar">
     <div class="toolbar-item search-box">
-      <input type="text"
-             class="search-input"
-             placeholder="Buscar..." />
-      <!--(input)="filters.setValue($event.target.value)" />-->
-      <span class="search-icon"> <!--(click)="onSearch()">-->🔍</span>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Buscar..."
+        (input)="filters.setValue($event.target.value)"
+      />
+      <span class="search-icon" (click)="onSearch()">🔍</span>
     </div>
 
     <div class="toolbar-item search-filter">
-      <select class="filter-select">
+      <select class="filter-select" (change)="setFilterFieldEvent($event)">
         <option value="">Buscar por...</option>
         <option value="id">ID</option>
-        <option value="fullname">Nombre completo</option>
-        <option value="username">Usuario</option>
-        <option value="email">Email</option>
-        <option value="status">Estado</option>
+        <option value="code">Codigo</option>
       </select>
     </div>
 
@@ -44,8 +43,7 @@
           <th>Tipo Proceso</th>
           <th>Codigo</th>
           <th>Estado</th>
-          <th>Estado en Dias </th>
-
+          <th>Estado en Dias</th>
         </tr>
       </thead>
 
@@ -61,13 +59,11 @@
           <td>{{ item.StateName }}</td>
           <td>{{ item.StateInDays }}</td>
 
-
           <!--<td class="action-buttons">
             <button class="btn-edit" (click)="openEditModal(u)">✏️</button>
             <button class="btn-delete" (click)="onDelete(u.id)">🗑️</button>
             <button class="btn-delete" (click)="onManageRoles(u)">⚙️</button>
           </td>-->
-
         </tr>
         }
       </tbody>

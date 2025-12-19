@@ -10,7 +10,7 @@ export interface UserModel {
   userName: string;
   email: string;
   country: CountryRefDto;
-  dependency: DependencyRefDto;
+  dependency: DependencyRefDto | null;
   role: RoleRefDto | null;
   status: string;
 }
@@ -20,7 +20,7 @@ export interface UserUpsertRequest {
   lastName: string;
   secondLastName?: string | null;
   username: string;
-  password: string;
+  password?: string;
   email: string;
   countryId?: number | null;
   dependencyId?: number | null;
