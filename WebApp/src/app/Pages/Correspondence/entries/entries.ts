@@ -7,6 +7,9 @@ import { UserService } from '../../Security/user/services/user.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { CorrespondenceService } from './services/correspondence.service';
 import { CorrespondenceModel } from '../models/correspondence.moodel';
+import { FiltersStore } from '../../Shared/filters/filters.store';
+import { CorrespondenceFilterField } from './constants/correspondence.constants';
+import { Observable } from 'rxjs';
 //import { CorrespondenceCreate } from './components/correspondence-create/correspondence-create';
 
 @Component({
@@ -18,70 +21,42 @@ import { CorrespondenceModel } from '../models/correspondence.moodel';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Entries implements OnInit {
-   
-  
   private correspondenceService = inject(CorrespondenceService);
   private dialog = inject(Dialog);
- correspondenceData = signal<CorrespondenceModel[]>([]);
+  protected filters = inject(FiltersStore<CorrespondenceFilterField>);
+  correspondenceData = signal<CorrespondenceModel[]>([]);
 
-ngOnInit() {
-  this.correspondenceService.getAll().subscribe((d) => (this.correspondenceData.set(d)));
+  queryMap: Record<CorrespondenceFilterField, (value: string) => Observable<CorrespondenceModel>> =
+    {
+      id: (v) => this.correspondenceService.getById(Number(v)),
+      code: (v) => this.correspondenceService.getById(Number(v)),
+    };
+
+  ngOnInit() {
+    this.correspondenceService.getAll().subscribe((d) => this.correspondenceData.set(d));
+  }
+
+  setFilterFieldEvent(event: Event) {
+    const value = (event.target as HTMLSelectElement).value;
+    this.filters.setField(value as UserFilterField);
+  }
+
+  onSearch() {
+    const value = this.filters.filterValue();
+    const field: CorrespondenceFilterField | '' = this.filters.filterField();
+    if (!value || field === '') {
+      this.correspondenceService.getAll().subscribe((data) => {
+        this.correspondenceData.set(data);
+      });
+      return;
+    }
+
+    const searchFn = this.queryMap[field];
+    console.log(searchFn);
+
+    searchFn(value).subscribe({
+      next: (result) => this.correspondenceData.set([result]),
+      error: () => this.correspondenceData.set([]),
+    });
+  }
 }
-
- 
-  //queryMap: Record<UserFilterField, (value: string) => Observable<UserModel | UserModel[]>> = {
-  //  id: (v) => this.userService.getById(Number(v)),
-  //  username: (v) => this.userService.getById(Number(v)),
-  //  email: (v) => this.userService.getById(Number(v)),
-  //  fullname: (v) => this.userService.getById(Number(v)),
-  //  status: (v) => this.userService.getById(Number(v)),
-  //};
-
-  //setFilterFieldEvent(event: Event) {
-  //  const value = (event.target as HTMLSelectElement).value;
-  //  this.filters.setField(value as UserFilterField);
-  //}
-  
-  //onDelete(id: number) {
-  //  if (!confirm('¿Seguro que deseas eliminar este usuario?')) return;
-
-  //  this.userService.delete(id).subscribe({
-  //    next: () => {
-  //      const updated = this.data().map((u) => (u.id === id ? { ...u, status: 'Inactive' } : u));
-
-  //      this.data.set([...updated]);
-  //      alert('Usuario inactivado correctamente');
-  //    },
-
-  //    error: (err) => {
-  //      const msg = err?.error || 'Ocurrió un error inesperado.';
-  //      alert(msg);
-  //    },
-  //  });
-  //}
-
-  // openCreateModal() {
-  //   const dialogRef = this.dialog.open<CorrespondenceModel>(CorrespondenceCreate);
-
-  //   dialogRef.closed.subscribe((created) => {
-  //     if (!created) return;
-
-  //     alert('Radicado creado correctamente');
-  
-  //     this.correspondenceData.update(list => [
-  //     created,
-  //     ...list
-  //   ]);
-
-
-  //   });
-  // }
-
-
-
-   
-
-
-
-   }
-
