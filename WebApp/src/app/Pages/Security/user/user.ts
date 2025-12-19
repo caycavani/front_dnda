@@ -13,6 +13,7 @@ import { UserRolesModalComponent } from './components/user-roles/user-roles-moda
 import { UserRolesModalResult } from './components/user-roles/models/user-role.model';
 import { DependencyRefDto } from '../../Correspondence/dependency/models/dependency.model';
 import { RoleRefDto } from '../role/models/role.model';
+import { UserEditModalComponent } from './components/user-edit/user-edit-modal.component';
 
 @Component({
   selector: 'app-user',
@@ -98,19 +99,10 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
     });
   }
 
-  private mapDependency(ref: { id: number; name: string }): DependencyRefDto {
-    return { id: ref.id, name: ref.name };
-  }
-
-  private mapRole(ref: { id: number; name: string }): RoleRefDto {
-    return { Id: ref.id, Name: ref.name };
-  }
-
   onManageRoles(user: UserModel) {
     this.dialog
       .open<UserRolesModalResult>(UserRolesModalComponent, { data: user })
       .closed.subscribe((result) => {
-
         if (!result) {
           console.warn('El modal se cerró sin cambios');
           return;
@@ -125,6 +117,7 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
               dependency: result.dependency ? this.mapDependency(result.dependency) : u.dependency,
               role: result.role ? this.mapRole(result.role) : u.role,
             };
+            alert('Usuario actualizado correctamente');
 
             console.log('Usuario actualizado:', updatedUser);
             return updatedUser;
@@ -134,16 +127,22 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
   }
 
   openEditModal(user: UserModel) {
-    const dialogRef = this.dialog.open<UserModel | null>(UserCreateModalComponent, {
-      data: user,
-    });
+    this.dialog
+      .open<UserModel>(UserEditModalComponent, { data: user })
+      .closed.subscribe((updated) => {
+        if (!updated) return;
 
-    dialogRef.closed.subscribe((updated) => {
-      if (!updated) return;
+        alert('Usuario actualizado correctamente');
 
-      alert('Usuario actualizado correctamente');
+        this.data.set(this.data().map((u) => (u.id === updated.id ? updated : u)));
+      });
+  }
 
-      this.data.set(this.data().map((u) => (u.id === updated.id ? updated : u)));
-    });
+  private mapDependency(ref: { id: number; name: string }): DependencyRefDto {
+    return { id: ref.id, name: ref.name };
+  }
+
+  private mapRole(ref: { id: number; name: string }): RoleRefDto {
+    return { Id: ref.id, Name: ref.name };
   }
 }
