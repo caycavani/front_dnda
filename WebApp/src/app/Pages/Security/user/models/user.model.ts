@@ -10,7 +10,7 @@ export interface UserModel {
   userName: string;
   email: string;
   country: CountryRefDto;
-  dependency: DependencyRefDto;
+  dependency: DependencyRefDto | null;
   role: RoleRefDto | null;
   status: string;
 }

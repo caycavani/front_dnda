@@ -10,6 +10,9 @@ import { UserCreateModalComponent } from './components/user-create/user-create-m
 import { MatDialogModule } from '@angular/material/dialog';
 import { Dialog, DialogModule } from '@angular/cdk/dialog';
 import { UserRolesModalComponent } from './components/user-roles/user-roles-modal.component';
+import { UserRolesModalResult } from './components/user-roles/models/user-role.model';
+import { DependencyRefDto } from '../../Correspondence/dependency/models/dependency.model';
+import { RoleRefDto } from '../role/models/role.model';
 
 @Component({
   selector: 'app-user',
@@ -95,15 +98,39 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
     });
   }
 
-  onManageRoles(user: UserModel) {
-    const dialogRef = this.dialog.open(UserRolesModalComponent, {
-      data: user,
-    });
+  private mapDependency(ref: { id: number; name: string }): DependencyRefDto {
+    return { id: ref.id, name: ref.name };
+  }
 
-    dialogRef.closed.subscribe((updated) => {
-      if (!updated) return;
-      this.load(this.pagination.page(), this.pagination.size());
-    });
+  private mapRole(ref: { id: number; name: string }): RoleRefDto {
+    return { Id: ref.id, Name: ref.name };
+  }
+
+  onManageRoles(user: UserModel) {
+    this.dialog
+      .open<UserRolesModalResult>(UserRolesModalComponent, { data: user })
+      .closed.subscribe((result) => {
+
+        if (!result) {
+          console.warn('El modal se cerró sin cambios');
+          return;
+        }
+
+        this.data.set(
+          this.data().map((u) => {
+            if (u.id !== user.id) return u;
+
+            const updatedUser = {
+              ...u,
+              dependency: result.dependency ? this.mapDependency(result.dependency) : u.dependency,
+              role: result.role ? this.mapRole(result.role) : u.role,
+            };
+
+            console.log('Usuario actualizado:', updatedUser);
+            return updatedUser;
+          })
+        );
+      });
   }
 
   openEditModal(user: UserModel) {

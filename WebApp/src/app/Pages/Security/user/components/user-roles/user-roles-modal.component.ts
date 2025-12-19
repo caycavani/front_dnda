@@ -19,6 +19,7 @@ import { UserService } from '../../services/user.service';
 import { UserModel, UserUpsertRequest } from '../../models/user.model';
 import { UserRoleService } from '../../../role-user/services/role-permission.service';
 import { UserRoleUpsertDto } from '../../../role-user/models/user-role.model';
+import { UserRolesModalResult } from './models/user-role.model';
 
 @Component({
   selector: 'app-user-roles-modal',
@@ -52,22 +53,6 @@ export class UserRolesModalComponent {
 
   ngOnInit(): void {
     this.loadInitialData();
-  }
-
-  save(): void {
-    if (this.isSubmitting || !this.hasSomethingToSave()) return;
-
-    this.isSubmitting = true;
-
-    this.executeSaveOperations()
-      .pipe(finalize(() => (this.isSubmitting = false)))
-      .subscribe({
-        next: () => this.dialogRef.close(true),
-        error: (err) => {
-          console.error(err);
-          this.dialogRef.close(false);
-        },
-      });
   }
 
   cancel(): void {
@@ -166,5 +151,50 @@ export class UserRolesModalComponent {
       dependencyId: dependencyId ?? this.user.dependency?.id ?? null,
       status: this.mapStatus(this.user.status),
     };
+  }
+
+  private buildResult(): UserRolesModalResult | null {
+    const { dependenciaId, roleId } = this.form.value;
+
+    const dependency = dependenciaId
+      ? this.dependencies().find((d) => d.dependencyId === Number(dependenciaId))
+      : undefined;
+
+    const role = roleId ? this.roles().find((r) => r.Id === Number(roleId)) : undefined;
+
+    const dependencyResult =
+      dependency && dependency.dependencyId != null
+        ? { id: dependency.dependencyId, name: dependency.name }
+        : null;
+
+    const roleResult = role && role.Id != null ? { id: role.Id, name: role.Name } : null;
+
+    if (!dependencyResult && !roleResult && this.selectedPermissions.length === 0) {
+      return null;
+    }
+
+    return {
+      dependency: dependencyResult,
+      role: roleResult,
+    };
+  }
+
+  save(): void {
+    if (this.isSubmitting || !this.hasSomethingToSave()) return;
+
+    this.isSubmitting = true;
+
+    this.executeSaveOperations()
+      .pipe(finalize(() => (this.isSubmitting = false)))
+      .subscribe({
+        next: () => {
+          const result = this.buildResult();
+          this.dialogRef.close(result);
+        },
+        error: (err) => {
+          console.error(err);
+          this.dialogRef.close(null);
+        },
+      });
   }
 }
