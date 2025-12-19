@@ -10,6 +10,7 @@ import { CorrespondenceModel } from '../models/correspondence.moodel';
 import { FiltersStore } from '../../Shared/filters/filters.store';
 import { CorrespondenceFilterField } from './constants/correspondence.constants';
 import { Observable } from 'rxjs';
+import { CorrespondenceCreate } from './components/correspondence-create/correspondence-create';
 //import { CorrespondenceCreate } from './components/correspondence-create/correspondence-create';
 
 @Component({
@@ -57,6 +58,18 @@ export class Entries implements OnInit {
     searchFn(value).subscribe({
       next: (result) => this.correspondenceData.set([result]),
       error: () => this.correspondenceData.set([]),
+    });
+  }
+
+  openCreateModal() {
+    const dialogRef = this.dialog.open<CorrespondenceModel>(CorrespondenceCreate);
+
+    dialogRef.closed.subscribe((created) => {
+      if (!created) return;
+
+      alert('Correspondencia creada correctamente');
+
+      this.correspondenceData.set([created, ...this.correspondenceData()]);
     });
   }
 }
