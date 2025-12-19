@@ -7,14 +7,17 @@ import { BasePaginatedComponent } from '../../Shared/pagination/base-paginated.c
 import { UserFilterField } from './constants/user.constants';
 import { Observable } from 'rxjs';
 import { UserCreateModalComponent } from './components/user-create/user-create-modal.component';
-import { MatDialogModule } from '@angular/material/dialog';
-import { Dialog, DialogModule } from '@angular/cdk/dialog';
+import { Dialog } from '@angular/cdk/dialog';
 import { UserRolesModalComponent } from './components/user-roles/user-roles-modal.component';
+import { UserRolesModalResult } from './components/user-roles/models/user-role.model';
+import { DependencyRefDto } from '../../Correspondence/dependency/models/dependency.model';
+import { RoleRefDto } from '../role/models/role.model';
+import { UserEditModalComponent } from './components/user-edit/user-edit-modal.component';
 
 @Component({
   selector: 'app-user',
   standalone: true,
-  imports: [MatPaginatorModule, MatDialogModule, DialogModule],
+  imports: [MatPaginatorModule],
   templateUrl: './user.html',
   styleUrl: './user.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -96,35 +99,49 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
   }
 
   onManageRoles(user: UserModel) {
-    const dialogRef = this.dialog.open<UserModel | null>(UserRolesModalComponent);
+    this.dialog
+      .open<UserRolesModalResult>(UserRolesModalComponent, { data: user })
+      .closed.subscribe((result) => {
+        if (!result) {
+          console.warn('El modal se cerró sin cambios');
+          return;
+        }
 
-    dialogRef.closed.subscribe((created) => {
-      if (!created) return;
+        this.data.set(
+          this.data().map((u) => {
+            if (u.id !== user.id) return u;
 
-      alert('Usuario creado correctamente');
+            const updatedUser = {
+              ...u,
+              dependency: result.dependency ? this.mapDependency(result.dependency) : u.dependency,
+              role: result.role ? this.mapRole(result.role) : u.role,
+            };
+            alert('Usuario actualizado correctamente');
 
-      this.pagination.updateTotal(this.pagination.total() + 1);
-
-      if (this.pagination.page() !== 0) {
-        this.pagination.page.set(0);
-        return this.load(0, this.pagination.size());
-      }
-
-      this.data.set([created, ...this.data()].slice(0, this.pagination.size()));
-    });
+            console.log('Usuario actualizado:', updatedUser);
+            return updatedUser;
+          })
+        );
+      });
   }
 
   openEditModal(user: UserModel) {
-    const dialogRef = this.dialog.open<UserModel | null>(UserCreateModalComponent, {
-      data: user,
-    });
+    this.dialog
+      .open<UserModel>(UserEditModalComponent, { data: user })
+      .closed.subscribe((updated) => {
+        if (!updated) return;
 
-    dialogRef.closed.subscribe((updated) => {
-      if (!updated) return;
+        alert('Usuario actualizado correctamente');
 
-      alert('Usuario actualizado correctamente');
+        this.data.set(this.data().map((u) => (u.id === updated.id ? updated : u)));
+      });
+  }
 
-      this.data.set(this.data().map((u) => (u.id === updated.id ? updated : u)));
-    });
+  private mapDependency(ref: { id: number; name: string }): DependencyRefDto {
+    return { id: ref.id, name: ref.name };
+  }
+
+  private mapRole(ref: { id: number; name: string }): RoleRefDto {
+    return { Id: ref.id, Name: ref.name };
   }
 }

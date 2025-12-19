@@ -60,7 +60,7 @@
           <td>{{ u.userName }}</td>
           <td>{{ u.email }}</td>
           <td>{{ u.country.name }}</td>
-          <td>{{ u.dependency.name }}</td>
+          <td>{{ u.dependency?.name || "Sin dependencia" }}</td>
           <td>{{ u.role?.Name || 'Sin rol' }}</td>
           <td>
             <span

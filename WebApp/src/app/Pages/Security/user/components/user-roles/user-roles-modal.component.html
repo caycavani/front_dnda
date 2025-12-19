@@ -7,7 +7,7 @@
       <label for="dependencia">Dependencia</label>
       <select id="dependencia" formControlName="dependenciaId">
         <option value="">Seleccione dependencia...</option>
-        @for (d of dependencies; track d.dependencyId) {
+        @for (d of dependencies(); track d.dependencyId) {
         <option [value]="d.dependencyId">
           {{ d.name }}
         </option>
@@ -20,7 +20,7 @@
       <label for="rol">Rol</label>
       <select id="rol" formControlName="roleId">
         <option value="">Seleccione rol...</option>
-        @for (r of roles; track r.Id) {
+        @for (r of roles(); track r.Id) {
         <option [value]="r.Id">
           {{ r.Name }}
         </option>

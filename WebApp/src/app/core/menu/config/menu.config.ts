@@ -14,7 +14,7 @@ export const MENU_CONFIG: MenuItem[] = [
         icon: 'fa fa-circle-o',
       },
       {
-        label: 'Gestión Módulos',
+        label: 'Listar Módulos',
         route: '/DNDA/Secure/module',
         required: [PERMISSIONS.SECURITY.MODULE_FIND_ALL],
         icon: 'fa fa-circle-o',

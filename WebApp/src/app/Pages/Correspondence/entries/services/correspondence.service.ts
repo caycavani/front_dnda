@@ -22,13 +22,17 @@ export class CorrespondenceService {
       .get<CorrespondenceModel[]>(`${this.correspondenceUrl}/CorrespondenceList`)      
   }
 
-  // getById(id: number) {
-  //   return this.http.post<ResultModel<any>>(`${this.correspondenceUrl}/${id}`).pipe(map(ResultAdapter.unwrap));
-  // }
+  getById(id: number) {
+    const finalURL = `${this.correspondenceUrl}/GetCorrespondenceByCorrespondenceId`;
+
+    return this.http.post<ResultModel<CorrespondenceModel>>(finalURL,id)
+    .pipe(map(ResultAdapter.unwrap));
+  }
 
   add(correspondenceModel: CorrespondenceModel) {
+    const finalURL = `${this.correspondenceUrl}/GetCorrespondenceByCorrespondenceId`;
     return this.http
-      .post<ResultModel<CorrespondenceModel>>(`${this.correspondenceUrl}`, correspondenceModel)
+      .post<ResultModel<CorrespondenceModel>>(finalURL, correspondenceModel)
       .pipe(map(ResultAdapter.unwrap));
   }
 

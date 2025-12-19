@@ -6,6 +6,7 @@ import { ResultAdapter } from '../../../../shared/adapters/result.adapter';
 import { map } from 'rxjs';
 import { PaginatedAdapter } from '../../../../shared/adapters/PaginatedAdapter';
 import { RoleModel } from '../models/role.model';
+import { RoleAdapter } from '../adapter/role.adapter';
 
 @Injectable({
   providedIn: 'root',
@@ -15,7 +16,7 @@ export class RoleService {
 
   private mainUrl = `${environment.api.auth}`;
   private roleUrl = this.mainUrl + `/roles`;
-  
+
   getAll(page?: number, size?: number) {
     let params = new HttpParams();
 
@@ -23,12 +24,15 @@ export class RoleService {
     if (size !== undefined) params = params.set('size', size);
 
     return this.http
-      .get<any>(this.roleUrl, { params })
-      .pipe(map((apiResp) => PaginatedAdapter.mapResult<RoleModel>(apiResp, (r) => r)));
+      .get<PaginatedApiResult<RoleModel>>(this.roleUrl, { params })
+      .pipe(map((apiResp) => PaginatedAdapter.mapResult(apiResp, RoleAdapter.fromApi)));
   }
 
   getById(id: number) {
-    return this.http.get<ResultModel<any>>(`${this.roleUrl}/${id}`).pipe(map(ResultAdapter.unwrap));
+    return this.http.get<ResultModel<RoleModel>>(`${this.roleUrl}/${id}`).pipe(
+      map((resp) => ResultAdapter.unwrap(resp)),
+      map((dto) => RoleAdapter.fromApi(dto))
+    );
   }
 
   add(role: RoleModel) {

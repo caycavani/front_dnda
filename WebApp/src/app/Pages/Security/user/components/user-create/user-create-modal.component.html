@@ -99,7 +99,7 @@ countryId = 'countryId'; @let dependencyId = 'dependencyId'; @let roleId = 'role
           [class.is-invalid]="validation.shouldShowError(f, countryId)"
         >
           <option value="">Seleccione país...</option>
-          @for (c of countries; track c.countryId) {
+          @for (c of countries(); track c.countryId) {
           <option [value]="c.countryId">{{ c.name }}</option>
           }
         </select>
@@ -116,7 +116,7 @@ countryId = 'countryId'; @let dependencyId = 'dependencyId'; @let roleId = 'role
           [class.is-invalid]="validation.shouldShowError(f, dependencyId)"
         >
           <option value="">Seleccione dependencia...</option>
-          @for (d of dependencies; track d.dependencyId) {
+          @for (d of dependencies(); track d.dependencyId) {
           <option [value]="d.dependencyId">{{ d.name }}</option>
           }
         </select>
@@ -129,7 +129,7 @@ countryId = 'countryId'; @let dependencyId = 'dependencyId'; @let roleId = 'role
       <div class="form-group">
         <select class="form-control" [formControlName]="roleId">
           <option value="">Seleccione rol...</option>
-          @for (r of roles; track r.Id) {
+          @for (r of roles(); track r.Id) {
           <option [value]="r.Id">{{ r.Name }}</option>
           }
         </select>

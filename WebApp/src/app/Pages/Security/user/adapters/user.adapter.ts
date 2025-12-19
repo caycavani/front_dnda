@@ -16,10 +16,12 @@ export class UserAdapter {
         name: api.Country.Name,
       },
 
-      dependency: {
-        id: api.Dependency.Id,
-        name: api.Dependency.Name,
-      },
+      dependency: api.Dependency
+        ? {
+            id: api.Dependency.Id,
+            name: api.Dependency.Name,
+          }
+        : null,
 
       role: api.Role
         ? {
