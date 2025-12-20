@@ -14,6 +14,7 @@ import { AUTH_VALIDATION_MESSAGES } from '../../../../Auth/login/constants/auth-
 import { UserRoleUpsertDto } from '../../../role-user/models/user-role.model';
 import { map, of, switchMap, tap } from 'rxjs';
 import { UserRoleService } from '../../../role-user/services/role-permission.service';
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-user-create-modal',
   standalone: true,
@@ -31,6 +32,8 @@ export class UserCreateModalComponent implements OnInit {
   private roleService = inject(RoleService);
   private countryService = inject(CountryService);
   public validation = inject(ValidationService);
+  private toastr = inject(ToastrService);
+
   user = inject(DIALOG_DATA) as UserModel | null;
   dependencies = signal<DependencyModel[]>([]);
   roles = signal<RoleModel[]>([]);
@@ -55,9 +58,9 @@ export class UserCreateModalComponent implements OnInit {
     this.loadData();
   }
   loadData() {
-    this.dependencyService.getAll().subscribe((d) => (this.dependencies.set(d)));
-    this.countryService.getAll().subscribe((c) => (this.countries.set(c)));
-    this.roleService.getAll().subscribe((r) => (this.roles.set(r.content)));
+    this.dependencyService.getAll().subscribe((d) => this.dependencies.set(d));
+    this.countryService.getAll().subscribe((c) => this.countries.set(c));
+    this.roleService.getAll().subscribe((r) => this.roles.set(r.content));
   }
   cancel() {
     this.dialogRef.close(null);

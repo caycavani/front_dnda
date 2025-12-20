@@ -8,6 +8,7 @@ import { UserFilterField } from '../user/constants/user.constants';
 import { RoleService } from './services/role.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { RoleCreateModalComponent } from './components/role-create/role-create-modal.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-role',
@@ -20,6 +21,7 @@ import { RoleCreateModalComponent } from './components/role-create/role-create-m
 export class Role extends BasePaginatedComponent<RoleModel, RoleFilterField> {
   private roleService = inject(RoleService);
   private dialog = inject(Dialog);
+  private toastr = inject(ToastrService);
 
   queryMap: Record<RoleFilterField, (value: string) => Observable<RoleModel | RoleModel[]>> = {
     id: (v) => this.roleService.getById(Number(v)),

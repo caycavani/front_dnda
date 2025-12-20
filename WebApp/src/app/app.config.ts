@@ -10,7 +10,7 @@ import { errorInterceptor } from './core/auth/interceptors/error.interceptor';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideAnimations(),
-    provideToastr({ timeOut: 3000, preventDuplicates: false, positionClass: 'toast-top-right' }),
+    provideToastr({ timeOut: 4000, preventDuplicates: false, positionClass: 'toast-top-right' }),
     provideRouter(routes),
     provideHttpClient(withFetch(), withInterceptors([authInterceptor,errorInterceptor])),
     provideZonelessChangeDetection(),

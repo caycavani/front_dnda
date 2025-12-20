@@ -58,8 +58,15 @@
           <td>{{ item.ProcessTypeName }}</td>
           <td>{{ item.RadicationCode }}</td>
           <td>{{ item.StateName }}</td>
-          <td>{{ item.StateInDays }}</td>
-
+          <td>
+            <span
+              class="state-badge"
+              [ngClass]="getStateClass(item.StateInDays)"
+              [title]="getStatePercentage(item.StateInDays) + '% consumido'"
+            >
+              {{ item.StateInDays }}
+            </span>
+          </td>
           <td class="action-buttons">
             <button class="btn-edit" title="Editar" (click)="openEditModal(item)">✏️</button>
             <button class="btn-edit" title="Traslado">🔁</button>

@@ -13,6 +13,7 @@ import { UserRolesModalResult } from './components/user-roles/models/user-role.m
 import { DependencyRefDto } from '../../Correspondence/dependency/models/dependency.model';
 import { RoleRefDto } from '../role/models/role.model';
 import { UserEditModalComponent } from './components/user-edit/user-edit-modal.component';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-user',
@@ -26,6 +27,7 @@ import { UserEditModalComponent } from './components/user-edit/user-edit-modal.c
 export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
   private userService = inject(UserService);
   private dialog = inject(Dialog);
+  private toastr = inject(ToastrService);
 
   queryMap: Record<UserFilterField, (value: string) => Observable<UserModel | UserModel[]>> = {
     id: (v) => this.userService.getById(Number(v)),
@@ -69,12 +71,13 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
         const updated = this.data().map((u) => (u.id === id ? { ...u, status: 'Inactive' } : u));
 
         this.data.set([...updated]);
-        alert('Usuario inactivado correctamente');
+        this.toastr.success('Usuario inactivado correctamente', 'Éxito');
       },
 
       error: (err) => {
         const msg = err?.error || 'Ocurrió un error inesperado.';
-        alert(msg);
+        this.toastr.error('Ocurrió un error. Intenta nuevamente.', 'Error');
+        console.log(msg);
       },
     });
   }
@@ -85,7 +88,7 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
     dialogRef.closed.subscribe((created) => {
       if (!created) return;
 
-      alert('Usuario creado correctamente');
+      this.toastr.success('Usuario creado correctamente', 'Éxito');
 
       this.pagination.updateTotal(this.pagination.total() + 1);
 
@@ -103,7 +106,7 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
       .open<UserRolesModalResult>(UserRolesModalComponent, { data: user })
       .closed.subscribe((result) => {
         if (!result) {
-          console.warn('El modal se cerró sin cambios');
+          this.toastr.warning('El modal se cerró sin cambios', 'Información');
           return;
         }
 
@@ -116,7 +119,7 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
               dependency: result.dependency ? this.mapDependency(result.dependency) : u.dependency,
               role: result.role ? this.mapRole(result.role) : u.role,
             };
-            alert('Usuario actualizado correctamente');
+            this.toastr.success('Usuario actualizado correctamente', 'Éxito');
 
             console.log('Usuario actualizado:', updatedUser);
             return updatedUser;
@@ -131,7 +134,7 @@ export class User extends BasePaginatedComponent<UserModel, UserFilterField> {
       .closed.subscribe((updated) => {
         if (!updated) return;
 
-        alert('Usuario actualizado correctamente');
+        this.toastr.success('Usuario actualizado correctamente', 'Éxito');
 
         this.data.set(this.data().map((u) => (u.id === updated.id ? updated : u)));
       });

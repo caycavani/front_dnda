@@ -187,10 +187,12 @@ hasExtensionDays = 'hasExtensionDays'; @let extensionDays = 'extensionDays'; @le
     </div>
 
     <div class="modal-actions">
-      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancelar</button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="isSubmitting">Cancelar</button>
 
-      <button type="button" class="btn btn-primary" (click)="onSubmit()">
+      <button type="button" class="btn btn-primary" (click)="onSubmit()" [disabled]="isSubmitting">
+        @if (!isSubmitting) {
         {{ mode === 'create' ? 'Crear' : 'Actualizar' }}
+        } @else { Procesando... }
       </button>
     </div>
   </form>

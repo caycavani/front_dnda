@@ -1,0 +1,14 @@
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+app-header,
+app-footer {
+  flex: 0 0 auto;
+}
+
+.content-wrapper {
+  flex: 1;
+}

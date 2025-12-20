@@ -3,8 +3,21 @@
 {
   "extends": "./tsconfig.json",
   "compilerOptions": {
-    "outDir": "./out-tsc/app",
-    "types": []
+    "baseUrl": "src",
+    "paths": {
+      "app/*": ["app/*"],
+
+      "core/*": ["app/core/*"],
+      "shared/*": ["app/shared/*"],
+
+      "pages/*": ["app/Pages/*"],
+      "pages-shared/*": ["app/Pages/Shared/*"],
+
+      "auth/*": ["app/Pages/Auth/*"],
+      "correspondence/*": ["app/Pages/Correspondence/*"],
+      "security/*": ["app/Pages/Security/*"],
+      "admin/*": ["app/Pages/Admin/*"]
+    }
   },
   "include": [
     "src/**/*.ts"

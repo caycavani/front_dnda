@@ -9,10 +9,12 @@ import { DependencyService } from '../../../dependency/services/dependency.servi
 import { DependencyModel } from '../../../dependency/models/dependency.model';
 import { ProcesTypeService } from '../../../procesType/services/procesType.service';
 import { ProceTypeModel } from '../../../procesType/models/procesType.model';
-import { forkJoin } from 'rxjs';
+import { forkJoin, Observable } from 'rxjs';
 import { CorrespondenceService } from '../../services/correspondence.service';
 import { CorrespondenceModel } from '../../models/correspondence.moodel';
 import { CorrespondenceDialogData, DialogMode } from '../../constants/correspondence-dialog-data';
+import { CorrespondenceDialogResult } from '../../constants/correspondence-dialog-result.model';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-correspondence-create',
@@ -22,7 +24,7 @@ import { CorrespondenceDialogData, DialogMode } from '../../constants/correspond
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CorrespondenceCreate implements OnInit {
-  private dialogRef = inject(DialogRef<CorrespondenceModel | string>);
+  private dialogRef = inject(DialogRef<CorrespondenceDialogResult>);
   private data = inject<CorrespondenceDialogData>(DIALOG_DATA);
   private fb = inject(FormBuilder);
   public validation = inject(ValidationService);
@@ -30,7 +32,7 @@ export class CorrespondenceCreate implements OnInit {
   private dependencyService = inject(DependencyService);
   private procesTypeService = inject(ProcesTypeService);
   private correspondeceService = inject(CorrespondenceService);
-
+  isSubmitting = false;
   validationMessages = CORRESPONDENCE_VALIDATION_MESSAGES;
 
   customers = signal<CustomerModel[]>([]);
@@ -179,30 +181,32 @@ export class CorrespondenceCreate implements OnInit {
 
     return formData;
   }
+
+  private withId(formData: FormData): FormData {
+    const id = this.data.correspondence!.CorrespondenceId;
+    formData.append('CorrespondenceId', String(id));
+    return formData;
+  }
+
   onSubmit(): void {
-    if (this.form.invalid) {
+    if (this.form.invalid || this.isSubmitting) {
       this.form.markAllAsTouched();
       return;
     }
 
+    this.isSubmitting = true;
+
     const formData = this.buildFormData();
 
-    if (this.mode === 'create') {
-      this.correspondeceService.add(formData).subscribe({
-        next: (created) => this.dialogRef.close(created),
-        error: (err) => console.error(err),
-      });
-    } else {
-      const id = this.data.correspondence!.CorrespondenceId;
+    const request$: Observable<CorrespondenceModel | string> =
+      this.mode === 'create'
+        ? this.correspondeceService.add(formData)
+        : this.correspondeceService.update(this.withId(formData));
 
-      formData.append('CorrespondenceId', String(id));
-      this.correspondeceService.update(formData).subscribe({
-        next: (updated) => this.dialogRef.close(updated),
-        error: (err) => {
-          alert('Error: ' + err.error);
-          console.error(err);
-        },
-      });
-    }
+    request$.subscribe({
+      next: (result: CorrespondenceModel | string) => this.dialogRef.close({ data: result }),
+      error: (err: HttpErrorResponse) => this.dialogRef.close({ error: err }),
+      complete: () => (this.isSubmitting = false),
+    });
   }
 }

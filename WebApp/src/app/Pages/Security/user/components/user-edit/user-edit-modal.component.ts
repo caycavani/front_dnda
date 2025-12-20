@@ -3,17 +3,12 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UserModel, UserUpsertRequest } from '../../models/user.model';
 import { UserService } from '../../services/user.service';
-import { DependencyService } from '../../../../Correspondence/dependency/services/dependency.service';
-import { RoleService } from '../../../role/services/role.service';
-import { DependencyModel } from '../../../../Correspondence/dependency/models/dependency.model';
-import { RoleModel } from '../../../role/models/role.model';
 import { CountryService } from '../../../../Correspondence/country/services/country.service';
 import { CountryModel } from '../../../../Correspondence/country/models/country.model';
 import { ValidationService } from '../../../../../shared/validators/validation.service';
 import { AUTH_VALIDATION_MESSAGES } from '../../../../Auth/login/constants/auth-validation-messages.const';
-import { UserRoleUpsertDto } from '../../../role-user/models/user-role.model';
-import { map, of, switchMap, tap } from 'rxjs';
-import { UserRoleService } from '../../../role-user/services/role-permission.service';
+
+import { ToastrService } from 'ngx-toastr';
 @Component({
   selector: 'app-user-create-modal',
   standalone: true,
@@ -26,11 +21,12 @@ export class UserEditModalComponent implements OnInit {
   private dialogRef = inject(DialogRef<UserModel | null>);
   private fb = inject(FormBuilder);
   private userService = inject(UserService);
-  private userRoleSerivce = inject(UserRoleService);
   private countryService = inject(CountryService);
   public validation = inject(ValidationService);
   private user = inject<UserModel>(DIALOG_DATA);
+  private toastr = inject(ToastrService);
   countries = signal<CountryModel[]>([]);
+
   validationMessages = AUTH_VALIDATION_MESSAGES;
   isSubmitting = false;
 
@@ -109,7 +105,7 @@ export class UserEditModalComponent implements OnInit {
 
   private saveUser() {
     const userRequest = this.buildUserRequest();
-    return this.userService.update(userRequest,this.user.id);
+    return this.userService.update(userRequest, this.user.id);
   }
 
   private mapStatusToModel(status: string | null): string {
@@ -160,7 +156,7 @@ export class UserEditModalComponent implements OnInit {
   }
 
   private handleError(err: unknown) {
-    alert('Error al editar el usuario');
+    this.toastr.error('Ocurrió un error. Intenta nuevamente.', 'Error');
     console.error(err);
   }
 }

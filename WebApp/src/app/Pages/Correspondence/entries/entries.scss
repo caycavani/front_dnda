@@ -238,7 +238,32 @@ body {
     }
   }
 
-    .btn-delete:hover {
-      background: color.adjust($red, $lightness: 35%);
-    }
+  .btn-delete:hover {
+    background: color.adjust($red, $lightness: 35%);
+  }
+}
+
+.state-badge {
+  cursor: pointer;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #fff;
+  display: inline-block;
+  min-width: 60px;
+  text-align: center;
+}
+
+.state-green {
+  background-color: #2ecc71;
+}
+
+.state-yellow {
+  background-color: #f1c40f;
+  color: #333;
+}
+
+.state-red {
+  background-color: #e74c3c;
 }

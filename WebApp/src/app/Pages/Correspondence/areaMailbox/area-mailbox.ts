@@ -62,7 +62,9 @@ export class AreaMailbox implements OnInit {
 
     if (!total || total === 0) return 0;
 
-    return Math.min((used / total) * 100, 100);
+    const percentage = Math.min((used / total) * 100, 100);
+
+    return Number(percentage.toFixed(2));
   }
 
   getStateClass(stateInDays: string): string {

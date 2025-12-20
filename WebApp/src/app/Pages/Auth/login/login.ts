@@ -5,10 +5,11 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/auth/services/auth.service';
 import { AUTH_VALIDATION_MESSAGES } from './constants/auth-validation-messages.const';
 import { ValidationService } from '../../../shared/validators/validation.service';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-login',
-  imports: [ReactiveFormsModule, CommonModule,RouterModule],
+  imports: [ReactiveFormsModule, CommonModule, RouterModule],
   templateUrl: './login.html',
   styleUrl: './login.scss',
   standalone: true,
@@ -19,10 +20,11 @@ export class Login implements OnInit {
   private authService = inject(AuthService);
   private router = inject(Router);
   public validation = inject(ValidationService);
+  showPassword = false;
+  private toastr = inject(ToastrService);
 
   // Signals
   isLoading = signal(false);
-  serverErrorMessage = signal('');
 
   validationMessages = AUTH_VALIDATION_MESSAGES;
 
@@ -30,6 +32,10 @@ export class Login implements OnInit {
     if (this.authService.isAuthenticated()) {
       this.router.navigate(['/dnda/dashboard']);
     }
+  }
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
   }
 
   loginForm = this.formBuilder.group({
@@ -44,7 +50,6 @@ export class Login implements OnInit {
     }
 
     this.isLoading.set(true);
-    this.serverErrorMessage.set('');
 
     const { userName, password } = this.loginForm.value;
 
@@ -69,7 +74,11 @@ export class Login implements OnInit {
       message = err.error;
     }
 
-    this.serverErrorMessage.set(message);
+    this.toastr.error(
+      'No fue posible iniciar sesión. Verifica tus credenciales e intenta nuevamente.',
+      'Error'
+    );
+
     console.error('Login error', err);
   }
 }

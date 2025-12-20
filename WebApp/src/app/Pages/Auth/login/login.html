@@ -1,66 +1,60 @@
+@let f = loginForm; @let userForm = 'userName'; @let passwordForm = 'password';
 <body class="login-page">
-  <div class="login-box">
-    <div class="login-logo">
-      <a href="../../index2.html">Sistema de correspondencia <b> </b> </a>
-    </div>
-    <!-- /.login-logo -->
-    <div class="login-box-body">
-      <p class="login-box-msg">Inicia sesión para iniciar en el sistema</p>
-      <form [formGroup]="loginForm" (ngSubmit)="submit()" autocomplete="off">
-        <div class="form-group has-feedback">
-          <input
-            type="text"
-            class="form-control"
-            placeholder="Usuario *"
-            formControlName="userName"
-            [class.is-invalid]="validation.shouldShowError(loginForm, 'userName')"
-          />
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="login-visual">
+        <img src="assets/svg/LogoColorDNDA.svg" alt="DNDA" class="visual-logo" />
+      </div>
 
-          <span class="glyphicon glyphicon-user form-control-feedback"></span>
+      <div class="login-content">
+        <h2 class="login-title">Ingresa con tu cuenta</h2>
 
-          @if (validation.shouldShowError(loginForm, 'userName')) {
-          <div class="invalid-feedback d-block text-danger">
-            {{ validation.getValidationMessage(loginForm, 'userName', validationMessages) }}
+        <form [formGroup]="f" (ngSubmit)="submit()" autocomplete="off" class="login-form">
+          <div class="form-group">
+            <div class="input-group">
+              <i class="fa fa-user input-icon-left"></i>
+              <input
+                type="text"
+                [formControlName]="userForm"
+                placeholder="Nombre de usuario"
+                [class.invalid]="validation.shouldShowError(f, userForm)"
+              />
+            </div>
+            <div class="error-slot" [class.visible]="validation.shouldShowError(f, userForm)">
+              {{ validation.getValidationMessage(f, userForm, validationMessages) }}
+            </div>
           </div>
-          }
-        </div>
 
-        <div class="form-group has-feedback">
-          <input
-            type="password"
-            class="form-control"
-            placeholder="Contraseña *"
-            formControlName="password"
-            [class.is-invalid]="validation.shouldShowError(loginForm,'password')"
-          />
-          <span class="glyphicon glyphicon-lock form-control-feedback"></span>
-
-          @if (validation.shouldShowError(loginForm,'password')) {
-          <div class="invalid-feedback d-block text-danger">
-            {{ validation.getValidationMessage(loginForm,'password',validationMessages) }}
+          <div class="form-group">
+            <div class="input-group">
+              <i class="fa fa-lock input-icon-left"></i>
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                [formControlName]="passwordForm"
+                placeholder="Contraseña"
+                [class.invalid]="validation.shouldShowError(f, passwordForm)"
+              />
+              <button type="button" class="toggle-password" (click)="togglePassword()">
+                <i class="fa" [ngClass]="showPassword ? 'fa-eye' : 'fa-eye-slash'"></i>
+              </button>
+            </div>
+            <div class="error-slot" [class.visible]="validation.shouldShowError(f, passwordForm)">
+              {{ validation.getValidationMessage(f, passwordForm, validationMessages) }}
+            </div>
           </div>
-          }
-        </div>
 
-        <button type="submit" class="btn btn-primary" [disabled]="loginForm.invalid || isLoading()">
-          @if (!isLoading()) {
-          <span>Iniciar Sesión</span>
-          } @else {
-          <span><i class="fa fa-spinner fa-spin"></i> Cargando...</span>
-          }
-        </button>
+          <button type="submit" class="btn-login" [disabled]="f.invalid || isLoading()">
+            @if (!isLoading()) { Ingresar } @else {
+            <i class="bi bi-arrow-repeat spin"></i> Cargando... }
+          </button>
 
-        @if (serverErrorMessage()) {
-        <div class="alert alert-danger btn-Error">
-          {{ serverErrorMessage() }}
-        </div>
-        }
-      </form>
-
-      <a routerLink="/forgot-password">Olvide mi Contraseña</a><br />
-      <a routerLink="/register" class="text-center">Crear una nueva cuenta</a>
-      <br />
-      <a href="register.html" class="text-center">Desbloquear cuenta</a>
+          <div class="login-links">
+            <a routerLink="/forgot-password">Recuperar contraseña</a>
+            <span>|</span>
+            <a routerLink="/unlock-account">Registrar</a>
+          </div>
+        </form>
+      </div>
     </div>
   </div>
 </body>
