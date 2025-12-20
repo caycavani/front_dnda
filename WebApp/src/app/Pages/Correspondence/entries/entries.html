@@ -13,7 +13,7 @@
         placeholder="Buscar..."
         (input)="filters.setValue($event.target.value)"
       />
-      <span class="search-icon" (click)="onSearch()">🔍</span>
+      <span class="search-icon" title="Buscar" (click)="onSearch()">🔍</span>
     </div>
 
     <div class="toolbar-item search-filter">
@@ -27,7 +27,7 @@
     <div class="toolbar-item export-excel-button">
       <button class="btn-excel">
         <!--(click)="openCreateModal()">-->
-        Exportar <img class="icon-excel" src="./assets/dist/icons/excel-icon.png" alt="" />
+        Exportar <img class="icon-excel" src="./assets/svg/excel.svg" alt="" />
       </button>
     </div>
   </div>
@@ -44,6 +44,7 @@
           <th>Codigo</th>
           <th>Estado</th>
           <th>Estado en Dias</th>
+          <th>Acciones</th>
         </tr>
       </thead>
 
@@ -59,11 +60,11 @@
           <td>{{ item.StateName }}</td>
           <td>{{ item.StateInDays }}</td>
 
-          <!--<td class="action-buttons">
-            <button class="btn-edit" (click)="openEditModal(u)">✏️</button>
-            <button class="btn-delete" (click)="onDelete(u.id)">🗑️</button>
-            <button class="btn-delete" (click)="onManageRoles(u)">⚙️</button>
-          </td>-->
+          <td class="action-buttons">
+            <button class="btn-edit" title="Editar" (click)="openEditModal(item)">✏️</button>
+            <button class="btn-edit" title="Traslado">🔁</button>
+            <button class="btn-edit" title="Ver docuemnto">📄</button>
+          </td>
         </tr>
         }
       </tbody>

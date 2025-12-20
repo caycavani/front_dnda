@@ -1,17 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
-import { UserCreateModalComponent } from '../../Security/user/components/user-create/user-create-modal.component';
-import { UserRolesModalComponent } from '../../Security/user/components/user-roles/user-roles-modal.component';
 import { UserFilterField } from '../../Security/user/constants/user.constants';
-import { UserModel } from '../../Security/user/models/user.model';
-import { UserService } from '../../Security/user/services/user.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { CorrespondenceService } from './services/correspondence.service';
-import { CorrespondenceModel } from '../models/correspondence.moodel';
+import { CorrespondenceModel } from './models/correspondence.moodel';
 import { FiltersStore } from '../../Shared/filters/filters.store';
 import { CorrespondenceFilterField } from './constants/correspondence.constants';
 import { Observable } from 'rxjs';
 import { CorrespondenceCreate } from './components/correspondence-create/correspondence-create';
-//import { CorrespondenceCreate } from './components/correspondence-create/correspondence-create';
 
 @Component({
   selector: 'app-entries',
@@ -61,15 +56,39 @@ export class Entries implements OnInit {
     });
   }
 
+  private reloadData(): void {
+    this.correspondenceService.getAll().subscribe({
+      next: (data) => this.correspondenceData.set(data),
+      error: () => this.correspondenceData.set([]),
+    });
+  }
+
   openCreateModal() {
-    const dialogRef = this.dialog.open<CorrespondenceModel>(CorrespondenceCreate);
+    const dialogRef = this.dialog.open<CorrespondenceModel>(CorrespondenceCreate, {
+      data: {
+        mode: 'create',
+      },
+    });
 
     dialogRef.closed.subscribe((created) => {
       if (!created) return;
+      alert("Entrada creada con radicado:" + created.RadicationCode);
+      this.reloadData();
+    });
+  }
 
-      alert('Correspondencia creada correctamente');
+  openEditModal(data: CorrespondenceModel) {
+    const dialogRef = this.dialog.open<CorrespondenceModel>(CorrespondenceCreate, {
+      data: {
+        mode: 'edit',
+        correspondence: data,
+      },
+    });
 
-      this.correspondenceData.set([created, ...this.correspondenceData()]);
+    dialogRef.closed.subscribe((updated) => {
+      if (!updated) return;
+      alert("Entrada actualizada correctamente:");
+      this.reloadData();
     });
   }
 }

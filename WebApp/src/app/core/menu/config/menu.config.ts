@@ -78,9 +78,9 @@ export const MENU_CONFIG: MenuItem[] = [
         icon: 'fa fa-circle-o',
       },
       {
-        label: 'Mi Buzón',
-        route: '/DNDA/Correspondence/mybox',
-        required: [PERMISSIONS.CORRESPONDENCE.MYBOX_FIND_ALL],
+        label: 'Buzón de área',
+        route: '/DNDA/Correspondence/area-mail-box',
+        required: [PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL],
         icon: 'fa fa-circle-o',
       },
     ],

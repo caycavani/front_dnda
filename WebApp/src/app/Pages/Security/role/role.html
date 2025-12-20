@@ -13,7 +13,7 @@
         placeholder="Buscar..."
         (input)="filters.setValue($event.target.value)"
       />
-      <span class="search-icon" (click)="onSearch()">🔍</span>
+      <span class="search-icon" title="Buscar" (click)="onSearch()">🔍</span>
     </div>
 
     <div class="toolbar-item search-filter">
@@ -26,7 +26,7 @@
 
     <div class="toolbar-item export-excel-button">
       <button class="btn-excel" (click)="openCreateModal()">
-        Exportar <img class="icon-excel" src="assets/dist/icons/excel-icon.png" alt="" />
+        Exportar <img class="icon-excel" src="./assets/svg/excel.svg" alt="" />
       </button>
     </div>
   </div>
@@ -59,8 +59,8 @@
             </span>
           </td>
           <td class="action-buttons">
-            <button class="btn-edit" (click)="openEditModal(r)">✏️</button>
-            <button class="btn-delete" (click)="onDelete(r.Id)">🗑️</button>
+            <button class="btn-edit" title="Editar rol" (click)="openEditModal(r)">✏️</button>
+            <button class="btn-delete" title="Desactivar rol" (click)="onDelete(r.Id)">🗑️</button>
           </td>
         </tr>
         }

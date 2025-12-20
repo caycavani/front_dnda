@@ -1,11 +1,7 @@
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../../../environments/environment';
-import { PaginatedApiResult, ResultModel } from '../../../../shared/models/result.model';
-import { ResultAdapter } from '../../../../shared/adapters/result.adapter';
-import { map } from 'rxjs';
-import { PaginatedAdapter } from '../../../../shared/adapters/PaginatedAdapter';
-import { CorrespondenceReportModel } from '../../../Correspondence/models/correspondenceReport.model';
+import { CorrespondenceReportModel } from '../../../Correspondence/entries/models/correspondenceReport.model';
 
 @Injectable({
   providedIn: 'root',

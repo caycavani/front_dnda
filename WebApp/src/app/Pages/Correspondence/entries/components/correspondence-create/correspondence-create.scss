@@ -1,0 +1,73 @@
+.modal-container {
+  min-height: 420px;
+  width: 550px;
+  max-width: 80dvw;
+  padding: 20px;
+  margin: auto;
+  background-color: white;
+  border-radius: 15px;
+  margin-top: 10px;
+}
+
+.modal-title {
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-control {
+  height: 40px;
+  font-size: 14px;
+}
+
+.invalid-feedback {
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.error-slot {
+  min-height: 1.25rem;
+  margin-top: 0.25rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #dc3545;
+  visibility: hidden;
+}
+
+.error-slot.visible {
+  visibility: visible;
+}
+
+.error-slot {
+  transition: visibility 0s, opacity 0.15s ease-in;
+  opacity: 0;
+}
+
+.error-slot.visible {
+  opacity: 1;
+}
