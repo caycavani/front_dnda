@@ -6,30 +6,33 @@
 </div>
 <div class="user-admin-container">
   <div class="toolbar">
-    <div class="toolbar-item search-box">
-      <input
-        type="text"
-        class="search-input"
-        placeholder="Buscar..."
-        (input)="filters.setValue($event.target.value)"
-      />
-      <span class="search-icon" title="Buscar" (click)="onSearch()">🔍</span>
+    <div class="toolbar-left">
+      <div class="toolbar-item search-box">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Buscar..."
+          (input)="filters.setValue($event.target.value)"
+        />
+        <span class="search-icon" title="Buscar" (click)="onSearch()">🔍</span>
+      </div>
+
+      <div class="toolbar-item search-filter">
+        <select class="filter-select" (change)="setFilterFieldEvent($event)">
+          <option value="">Buscar por...</option>
+          <option value="id">ID</option>
+          <option value="fullname">Nombre completo</option>
+          <option value="username">Usuario</option>
+          <option value="email">Email</option>
+          <option value="status">Estado</option>
+        </select>
+      </div>
     </div>
 
-    <div class="toolbar-item search-filter">
-      <select class="filter-select" (change)="setFilterFieldEvent($event)">
-        <option value="">Buscar por...</option>
-        <option value="id">ID</option>
-        <option value="fullname">Nombre completo</option>
-        <option value="username">Usuario</option>
-        <option value="email">Email</option>
-        <option value="status">Estado</option>
-      </select>
-    </div>
-
-    <div class="toolbar-item export-excel-button">
+    <div class="toolbar-right">
       <button class="btn-excel" (click)="openCreateModal()">
-        Exportar <img class="icon-excel" src="./assets/svg/excel.svg" alt="" />
+        Exportar
+        <img class="icon-excel" src="./assets/svg/excel.svg" alt="Excel" />
       </button>
     </div>
   </div>
@@ -60,7 +63,7 @@
           <td>{{ u.userName }}</td>
           <td>{{ u.email }}</td>
           <td>{{ u.country.name }}</td>
-          <td>{{ u.dependency?.name || "Sin dependencia" }}</td>
+          <td>{{ u.dependency?.name || 'Sin dependencia' }}</td>
           <td>{{ u.role?.Name || 'Sin rol' }}</td>
           <td>
             <span
@@ -74,9 +77,15 @@
           </td>
 
           <td class="action-buttons">
-            <button class="btn-edit" title="Editar campos del usuario" (click)="openEditModal(u)">✏️</button>
-            <button class="btn-delete" title="Desactivar usuario" (click)="onDelete(u.id)">🗑️</button>
-            <button class="btn-delete" title="Editar campos especiales" (click)="onManageRoles(u)">⚙️</button>
+            <button class="btn-edit" title="Editar campos del usuario" (click)="openEditModal(u)">
+              ✏️
+            </button>
+            <button class="btn-delete" title="Desactivar usuario" (click)="onDelete(u.id)">
+              🗑️
+            </button>
+            <button class="btn-delete" title="Editar campos especiales" (click)="onManageRoles(u)">
+              ⚙️
+            </button>
           </td>
         </tr>
         }

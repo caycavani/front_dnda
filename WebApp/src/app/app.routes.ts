@@ -19,7 +19,7 @@ export const routes: Routes = [
   {
     path: 'DNDA',
     component: WorkSpace,
-    canActivate: [authGuard],
+    // canActivate: [authGuard],
     children: [
       {
         path: '',

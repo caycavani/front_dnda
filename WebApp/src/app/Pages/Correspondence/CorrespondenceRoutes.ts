@@ -7,10 +7,18 @@ import { AreaMailbox } from './areaMailbox/area-mailbox';
 
 export const CorrespondenceRoutes: Routes = [
   {
-    path: '', 
+    path: '',
     children: [
-      { path: 'radication', component: Entries,canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL])], },
-      { path: 'area-mail-box', component: AreaMailbox,canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL])], }
-    ]
-  }
+      {
+        path: 'radication',
+        component: Entries,
+        // canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL])],
+      },
+      {
+        path: 'area-mail-box',
+        component: AreaMailbox,
+        // canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL])],
+      },
+    ],
+  },
 ];

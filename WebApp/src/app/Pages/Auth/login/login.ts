@@ -29,9 +29,9 @@ export class Login implements OnInit {
   validationMessages = AUTH_VALIDATION_MESSAGES;
 
   ngOnInit(): void {
-    if (this.authService.isAuthenticated()) {
-      this.router.navigate(['/dnda/dashboard']);
-    }
+    // if (this.authService.isAuthenticated()) {
+    //   this.router.navigate(['/DNDA/Dashboard']);
+    // }
   }
 
   togglePassword(): void {
