@@ -59,7 +59,7 @@ export class CorrespondenceCreate implements OnInit {
 
     observations: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(50)]],
 
-    hasExtensionDays: ['', Validators.required],
+    hasExtensionDays: ['0'],
 
     extensionDays: [{ value: '', disabled: true }],
 
@@ -157,9 +157,7 @@ export class CorrespondenceCreate implements OnInit {
 
   private appendExtensionFields(formData: FormData, value: any): void {
     const hasExtension = value.hasExtensionDays === '1';
-
     formData.append('HasExtensionDays', String(hasExtension));
-
     if (hasExtension && value.extensionDays) {
       formData.append('ExtensionDays', value.extensionDays.toString());
     }

@@ -131,7 +131,7 @@ hasExtensionDays = 'hasExtensionDays'; @let extensionDays = 'extensionDays'; @le
           {{ validation.getValidationMessage(f, observations, validationMessages) }}
         </div>
       </div>
-
+      @if(mode != 'create'){
       <div class="form-group">
         <select
           class="form-control"
@@ -161,6 +161,7 @@ hasExtensionDays = 'hasExtensionDays'; @let extensionDays = 'extensionDays'; @le
           {{ validation.getValidationMessage(f, extensionDays, validationMessages) }}
         </div>
       </div>
+      }
 
       <div class="form-group">
         <select
@@ -187,7 +188,9 @@ hasExtensionDays = 'hasExtensionDays'; @let extensionDays = 'extensionDays'; @le
     </div>
 
     <div class="modal-actions">
-      <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="isSubmitting">Cancelar</button>
+      <button type="button" class="btn btn-secondary" (click)="cancel()" [disabled]="isSubmitting">
+        Cancelar
+      </button>
 
       <button type="button" class="btn btn-primary" (click)="onSubmit()" [disabled]="isSubmitting">
         @if (!isSubmitting) {
