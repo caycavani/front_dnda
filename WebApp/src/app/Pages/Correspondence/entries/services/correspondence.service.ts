@@ -20,6 +20,14 @@ export class CorrespondenceService {
     return this.http.get<CorrespondenceModel[]>(`${this.correspondenceUrl}/CorrespondenceList`);
   }
 
+  getByStatus(id: number) {
+    const finalURL = `${this.correspondenceUrl}/GetReportFilters`;
+
+    return this.http
+      .post<ResultModel<CorrespondenceModel[]>>(finalURL, id)
+      .pipe(map(ResultAdapter.unwrap));
+  }
+
   getById(id: number) {
     const finalURL = `${this.correspondenceUrl}/GetCorrespondenceByCorrespondenceId`;
 

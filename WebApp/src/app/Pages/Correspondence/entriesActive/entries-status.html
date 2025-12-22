@@ -1,0 +1,85 @@
+<div class="container-title">
+  <h1 class="page-title">{{ pageTitle }}</h1>
+</div>
+<!-- <div class="toolbar-item create-button">
+  <button class="btn-create" (click)="openCreateModal()">Crear correspondencia ➕</button>
+</div> -->
+<div class="user-admin-container">
+  <div class="toolbar">
+    <div class="toolbar-left">
+      <div class="toolbar-item search-box">
+        <input
+          type="text"
+          class="search-input"
+          placeholder="Buscar..."
+          (input)="filters.setValue($event.target.value)"
+        />
+        <span class="search-icon" title="Buscar" (click)="onSearch()">🔍</span>
+      </div>
+
+      <div class="toolbar-item search-filter">
+        <select class="filter-select" (change)="setFilterFieldEvent($event)">
+          <option value="">Buscar por...</option>
+          <option value="id">ID</option>
+          <option value="code">Codigo</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="toolbar-right">
+      <button class="btn-excel">
+        Exportar
+        <img class="icon-excel" src="./assets/svg/excel.svg" alt="Excel" />
+      </button>
+    </div>
+  </div>
+
+  <div class="table-container">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Remitente</th>
+          <th>Destino</th>
+          <th>Tipo Proceso</th>
+          <th>Codigo</th>
+          <th>Estado</th>
+          <th>Estado en Dias</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of correspondenceData(); track item.CorrespondenceId) {
+        <tr>
+          <td>{{ item.CorrespondenceId }}</td>
+          <td>{{ item.CorrespondenceTypeName }}</td>
+          <td>{{ item.RemitterName }}</td>
+          <td>{{ item.DestinationDependencyName }}</td>
+          <td>{{ item.ProcessTypeName }}</td>
+          <td>{{ item.RadicationCode }}</td>
+          <td>{{ item.StateName }}</td>
+          <td>
+            <span
+              class="state-badge"
+              [ngClass]="getStateClass(item.StateInDays)"
+              [title]="getStatePercentage(item.StateInDays) + '% consumido'"
+            >
+              {{ item.StateInDays }}
+            </span>
+          </td>
+          <td class="action-buttons">
+            <button class="btn-edit" title="Ver docuemnto">📄</button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <!--<mat-paginator [length]="total()"
+                   [pageSize]="pagination.size()"
+                   [pageIndex]="pagination.page()"
+                   [pageSizeOptions]="[5, 10, 20, 50]"
+                   (page)="onPageChange($event)"></mat-paginator>-->
+  </div>
+</div>

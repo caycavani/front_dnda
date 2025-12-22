@@ -6,6 +6,7 @@ import { Register } from './Pages/Auth/register/register';
 import { ForgotPassword } from './Pages/Auth/Password/forgot-password/forgot-password';
 import { ResetPassword } from './Pages/Auth/Password/reset-password/reset-password';
 import { Dashboard } from './Pages/Shared/dashboard/dashboard';
+import { EntriesStatus } from './Pages/Correspondence/entriesActive/entries-status';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -14,7 +15,6 @@ export const routes: Routes = [
   { path: 'forgot-password', component: ForgotPassword },
   { path: 'reset-password', component: ResetPassword },
   { path: 'not-found', component: NotFound },
-
   {
     path: 'DNDA',
     component: WorkSpace,
