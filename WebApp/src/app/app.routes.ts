@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { Login } from './Pages/Auth/login/login';
 import { WorkSpace } from './Pages/Shared/work-space/work-space';
-import { authGuard } from './core/auth/guards/auth.guard';
 import { NotFound } from './Pages/not-found/not-found';
 import { Register } from './Pages/Auth/register/register';
 import { ForgotPassword } from './Pages/Auth/Password/forgot-password/forgot-password';
@@ -14,7 +13,7 @@ export const routes: Routes = [
   { path: 'register', component: Register },
   { path: 'forgot-password', component: ForgotPassword },
   { path: 'reset-password', component: ResetPassword },
-  { path: 'not-found', component: ResetPassword },
+  { path: 'not-found', component: NotFound },
 
   {
     path: 'DNDA',
