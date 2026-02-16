@@ -1,20 +1,22 @@
-import { Injectable } from '@angular/core';
-import { JwtPayload } from '../models/user.model';
+import { inject, Injectable } from '@angular/core';
+import { JwtPayload } from './jwt-payload.model';
+import { STORAGE } from 'app/core/tokens/storage.token';
 
 @Injectable({ providedIn: 'root' })
-export class TokenService {
+export class TokenStorage {
+  private storage = inject(STORAGE);
   private readonly TOKEN_KEY = 'auth_token';
 
   setToken(token: string): void {
-    localStorage.setItem(this.TOKEN_KEY, token);
+    this.storage.set(this.TOKEN_KEY, token);
   }
 
   getToken(): string | null {
-    return localStorage.getItem(this.TOKEN_KEY);
+    return this.storage.get(this.TOKEN_KEY);
   }
 
   clearToken(): void {
-    localStorage.removeItem(this.TOKEN_KEY);
+    this.storage.remove(this.TOKEN_KEY);
   }
 
   decodePayload(token: string): JwtPayload {
@@ -25,10 +27,10 @@ export class TokenService {
       atob(base64)
         .split('')
         .map((c) => `%${('00' + c.charCodeAt(0).toString(16)).slice(-2)}`)
-        .join('')
+        .join(''),
     );
 
-    return JSON.parse(jsonPayload) as JwtPayload;
+    return JSON.parse(jsonPayload);
   }
 
   isExpired(token: string): boolean {

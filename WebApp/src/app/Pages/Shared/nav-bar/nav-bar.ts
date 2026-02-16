@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '../../../core/auth/services/auth.service';
 import { MENU_CONFIG } from '../../../core/menu/config/menu.config';
 import { MenuItem } from '../../../core/menu/models/menu.model';
 
