@@ -3,7 +3,7 @@ import { Country } from './country/country';
 import { Departament } from './departament/departament';
 import { Municipality } from './municipality/municipality';
 import { permissionGuard } from '../../core/auth/guards/permission.guard';
-import { PERMISSIONS } from '../../core/constants/permissions';
+import { PERMISSIONS } from '../../core/auth/domain/authorization/permission-catalog';
 
 export const AdminRoutes: Routes = [
   {
@@ -12,17 +12,29 @@ export const AdminRoutes: Routes = [
       {
         path: 'country',
         component: Country,
-        // canActivate: [permissionGuard([PERMISSIONS.ADMIN.COUNTRY_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.ADMIN.VIEW_COUNTRIES],
+          menu: { label: 'Países', icon: 'fa fa-flag' },
+        },
       },
       {
         path: 'departament',
         component: Departament,
-        // canActivate: [permissionGuard([PERMISSIONS.ADMIN.DEPARTAMENT_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.ADMIN.VIEW_DEPARTMENTS],
+          menu: { label: 'Departamentos', icon: 'fa fa-map' },
+        },
       },
       {
         path: 'municipality',
         component: Municipality,
-        // canActivate: [permissionGuard([PERMISSIONS.ADMIN.MUNICIPALITY_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.ADMIN.VIEW_MUNICIPALITIES],
+          menu: { label: 'Municipios', icon: 'fa fa-building' },
+        },
       },
     ],
   },

@@ -1,8 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { AuthService } from '../../../core/auth/services/auth.service';
-import { MENU_CONFIG } from '../../../core/menu/config/menu.config';
-import { MenuItem } from '../../../core/menu/models/menu.model';
+import { NavigationService } from 'app/shell/navigation/navigation.service';
+import { NavigationItem } from 'app/shell/navigation/navigation.model';
 
 @Component({
   selector: 'app-nav-bar',
@@ -13,18 +12,13 @@ import { MenuItem } from '../../../core/menu/models/menu.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavBar {
-  auth = inject(AuthService);
-  private router = inject(Router);
+  navigation = inject(NavigationService);
   openModules = signal<Record<string, boolean>>({});
+  private router = inject(Router);
 
-  menu = computed(() =>
-    MENU_CONFIG.map((item) => ({
-      ...item,
-      children: item.children?.filter((child) => this.auth.hasAnyAuthority(child.required ?? [])),
-    })).filter((item) => item.children && item.children.length > 0)
-  );
+  menu = this.navigation.menu;
 
-  toggle(module: MenuItem) {
+  toggle(module: NavigationItem) {
     this.openModules.update((state) => {
       const newState: Record<string, boolean> = {};
 
@@ -38,7 +32,7 @@ export class NavBar {
     });
   }
 
-  isModuleOpen(mod: MenuItem): boolean {
+  isModuleOpen(mod: NavigationItem): boolean {
     return this.openModules()[mod.label] === true;
   }
 

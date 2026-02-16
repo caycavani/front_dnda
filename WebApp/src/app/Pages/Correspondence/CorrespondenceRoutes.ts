@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { Entries } from './entries/entries';
 import { MyBox } from './my-box/my-box';
 import { permissionGuard } from '../../core/auth/guards/permission.guard';
-import { PERMISSIONS } from '../../core/constants/permissions';
+import { PERMISSIONS } from '../../core/auth/domain/authorization/permission-catalog';
 import { AreaMailbox } from './areaMailbox/area-mailbox';
 import { EntriesStatus } from './entriesActive/entries-status';
 
@@ -13,17 +13,28 @@ export const CorrespondenceRoutes: Routes = [
       {
         path: 'radication',
         component: Entries,
-        // canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.CORRESPONDENCE.VIEW],
+          menu: { label: 'Radicación', icon: 'fa fa-file-alt' },
+        },
       },
       {
         path: 'area-mail-box',
         component: AreaMailbox,
-        // canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.CORRESPONDENCE.VIEW_MYBOX],
+          menu: { label: 'Buzón', icon: 'fa fa-inbox' },
+        },
       },
       {
         path: 'entries/:status',
         component: EntriesStatus,
-        // canActivate: [permissionGuard([PERMISSIONS.CORRESPONDENCE.CORRESPONDENCE_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.CORRESPONDENCE.VIEW],
+        },
       },
     ],
   },

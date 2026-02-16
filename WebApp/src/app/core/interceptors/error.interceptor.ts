@@ -2,33 +2,32 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
-import { AuthService } from '../services/auth.service';
+import { SessionService } from '../auth/session/session.service';
+import { LoggerService } from '../logger/logger.service';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
-  const authService = inject(AuthService);
+  const session = inject(SessionService);
+  const logger = inject(LoggerService);
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
-
-      if (error.status === 0) {
-        alert('No se puede conectar al servidor');
-      }
+      logger.error('HTTP error', {
+        status: error.status,
+        url: req.url,
+        message: error.message,
+      });
 
       if (error.status === 401 && !req.url.includes('/login')) {
-        authService.logout();
+        session.clear();
         router.navigate(['/login']);
       }
 
       if (error.status === 403) {
-        router.navigate(['/not-found']);
-      }
-
-      if (error.status >= 500) {
-        alert('Error interno del servidor');
+        router.navigate(['/unauthorized']);
       }
 
       return throwError(() => error);
-    })
+    }),
   );
 };

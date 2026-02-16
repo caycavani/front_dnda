@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@ang
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { AuthService } from '../../../core/auth/services/auth.service';
 import { AUTH_VALIDATION_MESSAGES } from './constants/auth-validation-messages.const';
 import { ValidationService } from '../../../shared/validators/validation.service';
 import { ToastrService } from 'ngx-toastr';
+import { AuthFacade } from 'app/core/auth/application/auth.facade';
 
 @Component({
   selector: 'app-login',
@@ -17,13 +17,12 @@ import { ToastrService } from 'ngx-toastr';
 })
 export class Login implements OnInit {
   private formBuilder = inject(FormBuilder);
-  private authService = inject(AuthService);
+  private authService = inject(AuthFacade);
   private router = inject(Router);
   public validation = inject(ValidationService);
   showPassword = false;
   private toastr = inject(ToastrService);
 
-  // Signals
   isLoading = signal(false);
 
   validationMessages = AUTH_VALIDATION_MESSAGES;

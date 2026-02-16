@@ -1,5 +1,3 @@
-export type LoginResponse = string;
-
 export interface Authority {
   authority: string;
 }
@@ -13,10 +11,4 @@ export interface JwtPayload {
   exp: number;
   iss: string;
   aud: string;
-}
-
-export interface User {
-  id: string;
-  username: string;
-  authorities: string[];
 }

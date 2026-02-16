@@ -3,7 +3,7 @@ import { Permision } from './permision/permision';
 import { Role } from './role/role';
 import { User } from './user/user';
 import { permissionGuard } from '../../core/auth/guards/permission.guard';
-import { PERMISSIONS } from '../../core/constants/permissions';
+import { PERMISSIONS } from '../../core/auth/domain/authorization/permission-catalog';
 import { Module } from './module/module';
 
 export const SecurityRoutes: Routes = [
@@ -13,22 +13,38 @@ export const SecurityRoutes: Routes = [
       {
         path: 'permision',
         component: Permision,
-        // canActivate: [permissionGuard([PERMISSIONS.SECURITY.PERMISSION_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.SECURITY.VIEW_PERMISSIONS],
+          menu: { label: 'Permisos', icon: 'fa fa-key' },
+        },
       },
       {
         path: 'module',
         component: Module,
-        // canActivate: [permissionGuard([PERMISSIONS.SECURITY.MODULE_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.SECURITY.VIEW_MODULES],
+          menu: { label: 'Módulos', icon: 'fa fa-cubes' },
+        },
       },
       {
         path: 'role',
         component: Role,
-        // canActivate: [permissionGuard([PERMISSIONS.SECURITY.ROLE_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.SECURITY.VIEW_ROLES],
+          menu: { label: 'Roles', icon: 'fa fa-users-cog' },
+        },
       },
       {
         path: 'user',
         component: User,
-        // canActivate: [permissionGuard([PERMISSIONS.SECURITY.USER_FIND_ALL])],
+        canActivate: [permissionGuard],
+        data: {
+          permissions: [PERMISSIONS.SECURITY.VIEW_USERS],
+          menu: { label: 'Usuarios', icon: 'fa fa-user' },
+        },
       },
     ],
   },
