@@ -1,0 +1,12 @@
+import { inject, Injectable } from '@angular/core';
+import { CountryRepository } from '../../domain/repositories/country.repository';
+import { Country } from '../../domain/entities/country';
+
+@Injectable()
+export class GetCountriesUseCase {
+  private repo = inject(CountryRepository);
+
+  execute(): Promise<Country[]> {
+    return this.repo.getAll();
+  }
+}
