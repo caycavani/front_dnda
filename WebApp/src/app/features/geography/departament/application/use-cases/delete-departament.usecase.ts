@@ -1,0 +1,11 @@
+import { inject, Injectable } from "@angular/core";
+import { DepartamentRepository } from "../../domain/repositories/departament-repository";
+
+@Injectable()
+export class DeleteDepartamentUseCase {
+  private repo = inject(DepartamentRepository);
+
+  execute(id: number): Promise<void> {
+    return this.repo.delete(id);
+  }
+}

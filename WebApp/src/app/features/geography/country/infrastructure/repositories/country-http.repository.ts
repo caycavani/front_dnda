@@ -11,7 +11,7 @@ import { CountryMapper } from "../mappers/country.mapper";
 export class CountryHttpRepository implements CountryRepository {
 
   private http = inject(HttpClientService);
-  private url = `${environment.api.correspondenceManager}/Countries`;
+  private url = `${environment.api.correspondenceManager}/countries`;
 
   async getAll(): Promise<Country[]> {
     const response = await firstValueFrom(

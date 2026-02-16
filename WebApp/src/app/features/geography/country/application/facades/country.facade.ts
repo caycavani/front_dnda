@@ -1,5 +1,4 @@
 import { Injectable, inject } from '@angular/core';
-import { CountryListViewModel } from '../view-models/country-list.viewmodel';
 import { Country } from '../../domain/entities/country';
 import { GetCountriesUseCase } from '../use-cases/get-countries.usecase';
 import { GetCountryByIdUseCase } from '../use-cases/get-country-by-id.usecase';
