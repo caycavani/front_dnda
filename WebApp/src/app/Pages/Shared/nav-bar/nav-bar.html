@@ -5,7 +5,12 @@
 
     <div class="user-panel">
       <div class="pull-left image">
-        <img  [routerLink]="['/DNDA/Dashboard']" src="/assets/dist/img/user2-160x160.jpg" class="img-circle" alt="User Image" />
+        <img
+          [routerLink]="['/DNDA/Dashboard']"
+          src="/assets/dist/img/user2-160x160.jpg"
+          class="img-circle"
+          alt="User Image"
+        />
       </div>
       <div class="pull-left info">
         <p>Jorge Pertuz</p>
@@ -24,28 +29,47 @@
           <i class="fa fa-angle-left pull-right"></i>
         </a>
         <ul class="treeview-menu">
-          <li><a href="../forms/general.html"><i class="fa fa-circle-o"></i> Gestion Dependencias</a></li>
-          <li><a href="../forms/advanced.html"><i class="fa fa-circle-o"></i> Gestion Tipos de Proceso</a></li> 
+          <li>
+            <a href="../forms/general.html"><i class="fa fa-circle-o"></i> Gestion Dependencias</a>
+          </li>
+          <li>
+            <a href="../forms/advanced.html"
+              ><i class="fa fa-circle-o"></i> Gestion Tipos de Proceso</a
+            >
+          </li>
         </ul>
       </li>
-
 
       @for (mod of menu(); track mod.label) {
-      <li class="treeview" [class.active]="isModuleOpen(mod)">
-        <a (click)="toggle(mod)" class="menu-link">
-          <i class="{{ mod.icon }}"></i>
-          <span>{{ mod.label }}</span>
-          <i class="fa fa-angle-left pull-right"></i>
-        </a>
+        @if (mod.children?.length) {
+          <li class="treeview" [class.active]="isModuleOpen(mod)">
+            <a (click)="toggle(mod)" class="menu-link">
+              <i class="{{ mod.icon }}"></i>
+              <span>{{ mod.label }}</span>
+              <i class="fa fa-angle-left pull-right"></i>
+            </a>
 
-        <ul class="treeview-menu">
-          @for (child of mod.children; track child.label) {
-          <li [class.active]="isChildActive(child.route)">
-            <a [routerLink]="child.route"><i class="{{ child.icon }}"></i>{{ child.label }}</a>
+            <ul class="treeview-menu">
+              @for (child of mod.children; track child.label) {
+                <li [class.active]="isChildActive(child.route)">
+                  <a [routerLink]="child.route">
+                    <i class="{{ child.icon }}"></i>
+                    {{ child.label }}
+                  </a>
+                </li>
+              }
+            </ul>
           </li>
-          }
-        </ul>
-      </li>
+        }
+
+        @else {
+          <li [class.active]="isChildActive(mod.route)">
+            <a [routerLink]="mod.route" class="menu-link">
+              <i class="{{ mod.icon }}"></i>
+              <span>{{ mod.label }}</span>
+            </a>
+          </li>
+        }
       }
 
       <li class="treeview">
@@ -54,13 +78,17 @@
           <i class="fa fa-angle-left pull-right"></i>
         </a>
         <ul class="treeview-menu">
-          <li><a href="../forms/general.html"><i class="fa fa-circle-o"></i> Dependencias</a></li>
-          <li><a href="../forms/advanced.html"><i class="fa fa-circle-o"></i> Finalizados</a></li>
-          <li><a href="../forms/editors.html"><i class="fa fa-circle-o"></i> Vencidos</a></li>
+          <li>
+            <a href="../forms/general.html"><i class="fa fa-circle-o"></i> Dependencias</a>
+          </li>
+          <li>
+            <a href="../forms/advanced.html"><i class="fa fa-circle-o"></i> Finalizados</a>
+          </li>
+          <li>
+            <a href="../forms/editors.html"><i class="fa fa-circle-o"></i> Vencidos</a>
+          </li>
         </ul>
       </li>
-
-
     </ul>
   </section>
   <!-- /.sidebar -->
