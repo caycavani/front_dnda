@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { MenuItem } from '../../../core/menu/models/menu.model';
 import { NavigationService } from 'app/shell/navigation/navigation.service';
+import { NavigationItem } from 'app/shell/navigation/navigation.model';
 
 @Component({
   selector: 'app-nav-bar',
@@ -18,7 +18,7 @@ export class NavBar {
 
   menu = this.navigation.menu;
 
-  toggle(module: MenuItem) {
+  toggle(module: NavigationItem) {
     this.openModules.update((state) => {
       const newState: Record<string, boolean> = {};
 
@@ -32,7 +32,7 @@ export class NavBar {
     });
   }
 
-  isModuleOpen(mod: MenuItem): boolean {
+  isModuleOpen(mod: NavigationItem): boolean {
     return this.openModules()[mod.label] === true;
   }
 

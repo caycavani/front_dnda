@@ -1,0 +1,126 @@
+{
+  "app": {
+    "name": "Sistema de Correspondencia DNDA",
+    "loading": "Cargando...",
+    "noData": "No hay información disponible",
+    "actions": {
+      "confirm": "Confirmar",
+      "cancel": "Cancelar",
+      "close": "Cerrar"
+    }
+  },
+
+  "auth": {
+    "login": {
+      "title": "Iniciar sesión",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "submit": "Ingresar",
+      "forgotPassword": "¿Olvidó su contraseña?"
+    },
+    "errors": {
+      "invalidCredentials": "Usuario o contraseña incorrectos",
+      "locked": "El usuario se encuentra bloqueado",
+      "expired": "La sesión ha expirado"
+    }
+  },
+
+  "navigation": {
+    "dashboard": "Panel principal",
+    "security": "Seguridad",
+    "users": "Usuarios",
+    "roles": "Roles",
+    "permissions": "Permisos",
+    "modules": "Módulos",
+    "correspondence": "Correspondencia",
+    "radication": "Radicación",
+    "mailbox": "Buzón"
+  },
+
+  "common": {
+    "buttons": {
+      "create": "Crear",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "search": "Buscar",
+      "clean": "Limpiar",
+      "export": "Exportar",
+      "import": "Importar",
+      "back": "Volver"
+    },
+    "states": {
+      "active": "Activo",
+      "inactive": "Inactivo"
+    }
+  },
+
+  "forms": {
+    "labels": {
+      "name": "Nombre",
+      "description": "Descripción",
+      "email": "Correo electrónico",
+      "status": "Estado",
+      "username": "Usuario",
+      "password": "Contraseña",
+      "role": "Rol",
+      "country": "País"
+    },
+    "placeholders": {
+      "select": "Seleccione una opción",
+      "search": "Ingrese texto para buscar"
+    }
+  },
+
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "email": "Correo electrónico inválido",
+    "minLength": "Debe tener al menos {{min}} caracteres",
+    "maxLength": "No puede superar {{max}} caracteres",
+    "pattern": "Formato inválido"
+  },
+
+  "table": {
+    "empty": "No hay registros para mostrar",
+    "total": "Total registros: {{total}}"
+  },
+
+  "messages": {
+    "success": {
+      "created": "Registro creado correctamente",
+      "updated": "Registro actualizado correctamente",
+      "deleted": "Registro eliminado correctamente"
+    },
+    "error": {
+      "server": "Ocurrió un error en el servidor",
+      "network": "No se pudo conectar con el servidor",
+      "forbidden": "No tiene permisos para realizar esta acción"
+    }
+  },
+
+  "features": {
+    "security": {
+      "users": {
+        "title": "Gestión de usuarios",
+        "create": "Crear usuario",
+        "edit": "Editar usuario"
+      },
+      "roles": {
+        "title": "Gestión de roles"
+      },
+      "permissions": {
+        "title": "Listado de permisos"
+      }
+    },
+
+    "correspondence": {
+      "radication": {
+        "title": "Radicación de correspondencia"
+      },
+      "mailbox": {
+        "title": "Buzón de correspondencia"
+      }
+    }
+  }
+}
