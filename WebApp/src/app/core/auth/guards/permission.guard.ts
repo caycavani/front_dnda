@@ -1,22 +1,22 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthFacade } from '../application/auth.facade';
-import { PermissionService } from '../domain/services/permission.service';
+import { PermissionService } from '../application/permission.service';
 
-export const permissionGuard = (requiredPermissions: string[]): CanActivateFn => {
-  return () => {
-    const auth = inject(AuthFacade);
-    const permission = inject(PermissionService);
-    const router = inject(Router);
+export const permissionGuard: CanActivateFn = (route) => {
+  const auth = inject(AuthFacade);
+  const permissionService = inject(PermissionService);
+  const router = inject(Router);
 
-    if (!auth.isAuthenticated()) {
-      return router.parseUrl('/login');
-    }
+  if (!auth.isAuthenticated()) {
+    return router.parseUrl('/login');
+  }
 
-    if (permission.hasAny(requiredPermissions)) {
-      return true;
-    }
+  const required = route.data?.['permissions'] as string[] | undefined;
 
-    return router.parseUrl('/unauthorized');
-  };
+  if (!required || required.length === 0) {
+    return true;
+  }
+
+  return permissionService.hasAny(required) ? true : router.parseUrl('/unauthorized');
 };

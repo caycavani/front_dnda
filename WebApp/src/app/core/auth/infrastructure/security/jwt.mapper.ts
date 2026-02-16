@@ -6,7 +6,6 @@ export function mapJwtToSession(token: string, payload: JwtPayload): Session {
   const user: User = {
     id: payload.UserId,
     username: payload.unique_name,
-    authorities: payload.authorities.map((a) => a.authority),
   };
 
   return {

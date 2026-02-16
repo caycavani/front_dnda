@@ -7,28 +7,26 @@ import { ForgotPassword } from './Pages/Auth/Password/forgot-password/forgot-pas
 import { ResetPassword } from './Pages/Auth/Password/reset-password/reset-password';
 import { Dashboard } from './Pages/Shared/dashboard/dashboard';
 import { EntriesStatus } from './Pages/Correspondence/entriesActive/entries-status';
+import { authGuard } from './core/auth/guards/auth.guard';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
+
   { path: 'login', component: Login },
   { path: 'register', component: Register },
   { path: 'forgot-password', component: ForgotPassword },
   { path: 'reset-password', component: ResetPassword },
   { path: 'not-found', component: NotFound },
+
   {
     path: 'DNDA',
     component: WorkSpace,
-    // canActivate: [authGuard],
+    canActivate: [authGuard],
     children: [
-      {
-        path: '',
-        redirectTo: 'Dashboard',
-        pathMatch: 'full',
-      },
-      {
-        path: 'Dashboard',
-        component: Dashboard,
-      },
+      { path: '', redirectTo: 'Dashboard', pathMatch: 'full' },
+
+      { path: 'Dashboard', component: Dashboard },
+
       {
         path: 'Admin',
         loadChildren: () => import('./Pages/Admin/AdminRoutes').then((m) => m.AdminRoutes),

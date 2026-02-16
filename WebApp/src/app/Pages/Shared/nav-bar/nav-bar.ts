@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { MENU_CONFIG } from '../../../core/menu/config/menu.config';
 import { MenuItem } from '../../../core/menu/models/menu.model';
+import { NavigationService } from 'app/shell/navigation/navigation.service';
 
 @Component({
   selector: 'app-nav-bar',
@@ -12,16 +13,10 @@ import { MenuItem } from '../../../core/menu/models/menu.model';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NavBar {
-  auth = inject(AuthService);
-  private router = inject(Router);
+  navigation = inject(NavigationService);
   openModules = signal<Record<string, boolean>>({});
 
-  menu = computed(() =>
-    MENU_CONFIG.map((item) => ({
-      ...item,
-      children: item.children?.filter((child) => this.auth.hasAnyAuthority(child.required ?? [])),
-    })).filter((item) => item.children && item.children.length > 0)
-  );
+  menu = this.navigation.menu;
 
   toggle(module: MenuItem) {
     this.openModules.update((state) => {

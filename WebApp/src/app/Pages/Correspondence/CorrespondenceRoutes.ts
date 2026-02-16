@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { Entries } from './entries/entries';
 import { MyBox } from './my-box/my-box';
 import { permissionGuard } from '../../core/auth/guards/permission.guard';
-import { PERMISSIONS } from '../../core/constants/permissions';
+import { PERMISSIONS } from '../../core/auth/domain/authorization/permission-catalog';
 import { AreaMailbox } from './areaMailbox/area-mailbox';
 import { EntriesStatus } from './entriesActive/entries-status';
 

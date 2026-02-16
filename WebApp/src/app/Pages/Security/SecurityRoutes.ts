@@ -3,7 +3,7 @@ import { Permision } from './permision/permision';
 import { Role } from './role/role';
 import { User } from './user/user';
 import { permissionGuard } from '../../core/auth/guards/permission.guard';
-import { PERMISSIONS } from '../../core/constants/permissions';
+import { PERMISSIONS } from '../../core/auth/domain/authorization/permission-catalog';
 import { Module } from './module/module';
 
 export const SecurityRoutes: Routes = [
@@ -13,7 +13,7 @@ export const SecurityRoutes: Routes = [
       {
         path: 'permision',
         component: Permision,
-        // canActivate: [permissionGuard([PERMISSIONS.SECURITY.PERMISSION_FIND_ALL])],
+        canActivate: [permissionGuard([PERMISSIONS.SECURITY.PERMISSION_FIND_ALL])],
       },
       {
         path: 'module',
