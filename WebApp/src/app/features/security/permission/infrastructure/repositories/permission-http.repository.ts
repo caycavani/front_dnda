@@ -2,13 +2,13 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClientService } from 'app/core/api/http-client.service';
 import { environment } from 'environments/environment';
 import { firstValueFrom } from 'rxjs';
-import { PermissionRepository } from '../../domain/repositories/permission-repository';
-import { Permission } from '../../domain/entities/permission';
 import { PermissionDto } from '../dto/permission.dto';
 import { PermissionMapper } from '../mappers/permission.mapper';
 import { Page } from 'app/shared/domain/page';
 import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
 import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
+import { PermissionRepository } from 'app/features/security/domain/repositories/permission-repository';
+import { Permission } from 'app/features/security/domain/entities/permission';
 
 @Injectable()
 export class PermissionHttpRepository implements PermissionRepository {

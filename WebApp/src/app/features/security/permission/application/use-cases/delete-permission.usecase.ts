@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { PermissionRepository } from '../../domain/repositories/permission-repository';
+import { PermissionRepository } from 'app/features/security/domain/repositories/permission-repository';
 
 @Injectable()
 export class DeletePermissionUseCase {

@@ -20,7 +20,6 @@ import { PermissionListViewModel } from '../../application/view-models/permissio
   providers: [{ provide: MatPaginatorIntl, useFactory: CustomPaginator }],
 })
 export class Permision {
-
   vm = inject(PermissionListViewModel);
 
   selectedField = '';

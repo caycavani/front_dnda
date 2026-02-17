@@ -1,6 +1,6 @@
 import { inject, Injectable } from '@angular/core';
-import { PermissionRepository } from '../../domain/repositories/permission-repository';
-import { Permission } from '../../domain/entities/permission';
+import { Permission } from 'app/features/security/domain/entities/permission';
+import { PermissionRepository } from 'app/features/security/domain/repositories/permission-repository';
 
 @Injectable()
 export class UpdatePermissionUseCase {
