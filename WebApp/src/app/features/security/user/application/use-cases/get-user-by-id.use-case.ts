@@ -1,0 +1,12 @@
+import { inject, Injectable } from '@angular/core';
+import { User } from '../../domain/entities/User';
+import { UserRepository } from '../../domain/repositories/user-repository';
+
+@Injectable()
+export class GetUserByIdUseCase {
+  private repo = inject(UserRepository);
+
+  execute(id: number): Promise<User> {
+    return this.repo.getById(id);
+  }
+}
