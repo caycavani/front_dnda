@@ -1,0 +1,12 @@
+import { inject, Injectable } from '@angular/core';
+import { ModuleRepository } from '../../domain/repositories/module-repository';
+import { Module } from '../../domain/entities/module';
+
+@Injectable()
+export class CreateModuleUseCase {
+  private repo = inject(ModuleRepository);
+
+  execute(module: Module): Promise<Module> {
+    return this.repo.create(module);
+  }
+}

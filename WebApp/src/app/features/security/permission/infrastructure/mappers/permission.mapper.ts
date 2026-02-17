@@ -1,5 +1,5 @@
-import { Permission } from "../../domain/entities/permission";
-import { PermissionDto } from "../dto/permission.dto";
+import { Permission } from 'app/features/security/domain/entities/permission';
+import { PermissionDto } from '../dto/permission.dto';
 
 export class PermissionMapper {
   static fromDto(dto: PermissionDto): Permission {
