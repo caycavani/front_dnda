@@ -1,44 +1,56 @@
-import { inject, Injectable } from "@angular/core";
-import { HttpClientService } from "app/core/api/http-client.service";
-import { environment } from "environments/environment";
-import { firstValueFrom } from "rxjs";
-import { MunicipalityRepository } from "../../domain/repositories/municipality-repository";
-import { Municipality } from "../../domain/entities/municipality";
-import { MunicipalityDto } from "../dto/municipality.dto";
-import { MunicipalityMapper } from "../mappers/role.mapper";
+import { inject, Injectable } from '@angular/core';
+import { HttpClientService } from 'app/core/api/http-client.service';
+import { environment } from 'environments/environment';
+import { firstValueFrom } from 'rxjs';
+import { RoleMapper } from '../mappers/role.mapper';
+import { Page } from 'app/shared/domain/page';
+import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
+import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
+import { RoleWithPermissionsDto } from '../dto/role-with-permissions.dto';
+import { RoleRepository } from 'app/features/security/domain/repositories/role.repository';
+import { Role } from 'app/features/security/domain/entities/role';
+import { RoleDto } from '../dto/role.dto';
 
 @Injectable()
-export class MunicipalityHttpRepository implements MunicipalityRepository {
+export class RoleHttpRepository implements RoleRepository {
   private http = inject(HttpClientService);
-  private url = `${environment.api.correspondenceManager}/municipalitys`;
+  private url = `${environment.api.auth}`;
+  private urlRole = `${this.url}/roles`;
+  private urlRolePermission = `${this.url}/roles-permission`;
 
-  async getAll(): Promise<Municipality[]> {
-    const response = await firstValueFrom(this.http.get<MunicipalityDto[]>(`${this.url}/MunicipalityList`));
-
-    return response.map(MunicipalityMapper.fromDto);
-  }
-
-  async getById(id: number): Promise<Municipality> {
-    const dto = await firstValueFrom(
-      this.http.post<MunicipalityDto>(`${this.url}/GetMunicipalityByMunicipalityId`, id),
+  async getRoles(page: number, size: number): Promise<Page<Role>> {
+    const response = await firstValueFrom(
+      this.http.get<PaginatedApiResult<RoleDto>>(`${this.urlRole}`, { params: { page, size } }),
     );
 
-    return MunicipalityMapper.fromDto(dto);
+    return PageMapper.fromApi(response, RoleMapper.fromDto);
   }
 
-  async create(Municipality: Municipality): Promise<Municipality> {
-    const dto = await firstValueFrom(
-      this.http.post<MunicipalityDto>(`${this.url}/MunicipalityAdd`, MunicipalityMapper.toDto(Municipality)),
+  async getRole(id: number): Promise<Role> {
+    const response = await firstValueFrom(
+      this.http.get<RoleWithPermissionsDto>(`${this.urlRole}/${id}`),
     );
 
-    return MunicipalityMapper.fromDto(dto);
+    return RoleMapper.fromWithPermissionsDto(response);
   }
 
-  async update(Municipality: Municipality): Promise<void> {
-    await firstValueFrom(this.http.put(`${this.url}/MunicipalityUpdt`, MunicipalityMapper.toDto(Municipality)));
+  async createRole(role: Role): Promise<Role> {
+    const dto = RoleMapper.toDto(role);
+
+    const response = await firstValueFrom(this.http.post<RoleDto>(`${this.urlRole}`, dto));
+
+    return RoleMapper.fromDto(response);
   }
 
-  async delete(id: number): Promise<void> {
-    await firstValueFrom(this.http.delete(`${this.url}/MunicipalityDelete/${id}`));
+  async updateRole(role: Role): Promise<void> {
+    await firstValueFrom(this.http.put(`${this.urlRole}/${role.id}`, RoleMapper.toDto(role)));
+  }
+
+  async deleteRole(id: number): Promise<void> {
+    await firstValueFrom(this.http.delete(`${this.urlRole}/${id}`));
+  }
+
+  async updatePermissions(roleId: number, permissionIds: number[]): Promise<void> {
+    await firstValueFrom(this.http.put(`${this.urlRolePermission}/${roleId}`, { permissionIds }));
   }
 }
