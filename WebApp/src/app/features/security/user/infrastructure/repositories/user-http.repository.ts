@@ -10,6 +10,7 @@ import { UserRepository } from '../../domain/repositories/user-repository';
 import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
 import { UserDto } from '../dto/user.dto';
 import { User } from '../../domain/entities/User';
+import { AssignRoleToUserCommand } from '../../application/commands/assign-role-to-user.command';
 
 @Injectable()
 export class UserHttpRepository implements UserRepository {
@@ -27,19 +28,14 @@ export class UserHttpRepository implements UserRepository {
   }
 
   async getById(id: number): Promise<User> {
-    const dto = await firstValueFrom(
-      this.http.post<UserDto>(`${this.url}/GetUserById`, id),
-    );
+    const dto = await firstValueFrom(this.http.post<UserDto>(`${this.url}/GetUserById`, id));
 
     return UserMapper.fromDto(dto);
   }
 
   async create(command: UpsertUserCommand): Promise<User> {
     const dto = await firstValueFrom(
-      this.http.post<UserDto>(
-        `${this.url}/CreateUser`,
-        UserMapper.commandToUpsertDto(command),
-      ),
+      this.http.post<UserDto>(`${this.url}/CreateUser`, UserMapper.commandToUpsertDto(command)),
     );
 
     return UserMapper.fromDto(dto);
@@ -53,5 +49,15 @@ export class UserHttpRepository implements UserRepository {
 
   async delete(id: number): Promise<void> {
     await firstValueFrom(this.http.delete(`${this.url}/DeleteUser/${id}`));
+  }
+
+  async assignRole(userRoleId: number, command: AssignRoleToUserCommand): Promise<string> {
+    const dto = {
+      UserId: command.userId,
+      RolId: command.roleId,
+      State: true,
+    };
+
+    return await firstValueFrom(this.http.put(`${this.url}/UserRole/${userRoleId}`, dto));
   }
 }

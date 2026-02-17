@@ -1,6 +1,6 @@
-@let f = form; @let firstName = 'fullName'; @let lastName = 'lastName'; @let secondLastName =
-'secondLastName'; @let userName = 'userName'; @let password = 'password'; @let email = 'email'; @let
-countryId = 'countryId';
+@let f = form; @let firstName = 'fullName'; @let lastName = 'lastName';
+@let secondLastName = 'secondLastName'; @let userName = 'userName'; @let password = 'password';
+@let email = 'email'; @let countryId = 'countryId';
 
 <div class="modal-container">
   <h2 class="modal-title">Crear usuario</h2>
@@ -98,8 +98,8 @@ countryId = 'countryId';
           [class.is-invalid]="validation.shouldShowError(f, countryId)"
         >
           <option value="">Seleccione país...</option>
-          @for (c of countries(); track c.countryId) {
-          <option [value]="c.countryId">{{ c.name }}</option>
+          @for (c of vm.countries(); track c.id) {
+            <option [value]="c.id">{{ c.name }}</option>
           }
         </select>
 
@@ -107,13 +107,14 @@ countryId = 'countryId';
           {{ validation.getValidationMessage(f, countryId, validationMessages) }}
         </div>
       </div>
-
     </div>
 
     <div class="modal-actions">
       <button type="button" class="btn btn-secondary" (click)="cancel()">Cancelar</button>
 
-      <button type="button" class="btn btn-primary" (click)="onSubmit()" [disabled]="isSubmitting">Editar</button>
+      <button type="button" class="btn btn-primary" (click)="submit()" [disabled]="isSubmitting()">
+        Guardar cambios
+      </button>
     </div>
   </form>
 </div>
