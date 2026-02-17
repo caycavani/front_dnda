@@ -1,51 +1,64 @@
-<div class="toolbar">
-  <input type="text" placeholder="Buscar..." #search />
-
-  <select (change)="onFieldChange($event)">
-    <option value="">Buscar por...</option>
-    <option value="id">ID</option>
-  </select>
-
-  <button (click)="onSearch(search.value)">🔍</button>
+<div class="container-title">
+  <h1 class="page-title">Administración de Permisos</h1>
 </div>
 
-@if (vm.loading()) {
-  <p>Cargando...</p>
-}
+<div class="user-admin-container">
+  <div class="toolbar">
+    <div class="toolbar-item search-box">
+      <input type="text" class="search-input" placeholder="Buscar..." #search />
+      <span class="search-icon" title="Buscar" (click)="onSearch(search.value)">🔍</span>
+    </div>
 
-@if (vm.error()) {
-  <p class="error">{{ vm.error() }}</p>
-}
+    <div class="toolbar-item search-filter">
+      <select class="filter-select" (change)="onFieldChange($event)">
+        <option value="">Buscar por...</option>
+        <option value="id">ID</option>
+        <option value="fullname">Permiso</option>
+        <option value="username">Metodo HTTP</option>
+      </select>
+    </div>
+  </div>
+  @if (vm.loading()) {
+    <p>Cargando...</p>
+  }
 
-<table>
-  <thead>
-    <tr>
-      <th>ID</th>
-      <th>Módulo</th>
-      <th>Nombre</th>
-      <th>Path</th>
-      <th>Método</th>
-      <th>Permitido</th>
-    </tr>
-  </thead>
+  @if (vm.error()) {
+    <p class="error">{{ vm.error() }}</p>
+  }
+  <div class="table-container">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th><input type="checkbox" /></th>
+          <th>ID</th>
+          <th>Modulo</th>
+          <th>Permiso Nombre</th>
+          <th>Path</th>
+          <th>Method</th>
+          <th>Permitido para todos</th>
+        </tr>
+      </thead>
 
-  <tbody>
-    @for (p of vm.permissions(); track p.id) {
-      <tr>
-        <td>{{ p.id }}</td>
-        <td>{{ p.module }}</td>
-        <td>{{ p.name }}</td>
-        <td>{{ p.path }}</td>
-        <td>{{ p.method }}</td>
-        <td>{{ p.permitAll }}</td>
-      </tr>
-    }
-  </tbody>
-</table>
-
-<mat-paginator
-  [length]="vm.total()"
-  [pageSize]="vm.size()"
-  [pageIndex]="vm.page()"
-  (page)="onPageChange($event)"
-></mat-paginator>
+      <tbody>
+        @for (p of vm.permissions(); track p.id) {
+          <tr>
+            <td><input type="checkbox" /></td>
+            <td>{{ p.id }}</td>
+            <td>{{ p.module }}</td>
+            <td>{{ p.name }}</td>
+            <td>{{ p.path }}</td>
+            <td>{{ p.method }}</td>
+            <td>{{ p.permitAll }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <mat-paginator
+      [length]="vm.total()"
+      [pageSize]="vm.size()"
+      [pageIndex]="vm.page()"
+      [pageSizeOptions]="[5, 10, 20, 50]"
+      (page)="onPageChange($event)"
+    ></mat-paginator>
+  </div>
+</div>
