@@ -1,0 +1,51 @@
+<div class="toolbar">
+  <input type="text" placeholder="Buscar..." #search />
+
+  <select (change)="onFieldChange($event)">
+    <option value="">Buscar por...</option>
+    <option value="id">ID</option>
+  </select>
+
+  <button (click)="onSearch(search.value)">🔍</button>
+</div>
+
+@if (vm.loading()) {
+  <p>Cargando...</p>
+}
+
+@if (vm.error()) {
+  <p class="error">{{ vm.error() }}</p>
+}
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Módulo</th>
+      <th>Nombre</th>
+      <th>Path</th>
+      <th>Método</th>
+      <th>Permitido</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (p of vm.permissions(); track p.id) {
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.module }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.path }}</td>
+        <td>{{ p.method }}</td>
+        <td>{{ p.permitAll }}</td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<mat-paginator
+  [length]="vm.total()"
+  [pageSize]="vm.size()"
+  [pageIndex]="vm.page()"
+  (page)="onPageChange($event)"
+></mat-paginator>
