@@ -1,0 +1,12 @@
+import { inject, Injectable } from '@angular/core';
+import { UpsertUserCommand } from '../commands/upsert-user.command';
+import { UserRepository } from '../../domain/repositories/user-repository';
+
+@Injectable()
+export class UpdateUserUseCase {
+  private repo = inject(UserRepository);
+
+  execute(id: number, user: UpsertUserCommand): Promise<void> {
+    return this.repo.update(id, user);
+  }
+}

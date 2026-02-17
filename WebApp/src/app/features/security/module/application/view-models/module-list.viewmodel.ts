@@ -31,12 +31,12 @@ export class ModuleListViewModel {
       }
 
       if (this.filterField() === 'id') {
-        const permission = await this.facade.getById(Number(this.filterValue()));
-        this.modules.set([permission]);
+        const module = await this.facade.getById(Number(this.filterValue()));
+        this.modules.set([module]);
         this.total.set(1);
       }
     } catch {
-      this.error.set('PERMISSION.LOAD_ERROR');
+      this.error.set('MODULE.LOAD_ERROR');
     } finally {
       this.loading.set(false);
     }
@@ -49,7 +49,7 @@ export class ModuleListViewModel {
       await this.facade.delete(id);
       await this.load();
     } catch {
-      this.error.set('Permission.DELETE_ERROR');
+      this.error.set('MODULE.DELETE_ERROR');
     } finally {
       this.loading.set(false);
     }
