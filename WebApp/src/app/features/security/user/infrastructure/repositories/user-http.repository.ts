@@ -15,11 +15,13 @@ import { AssignRoleToUserCommand } from '../../application/commands/assign-role-
 @Injectable()
 export class UserHttpRepository implements UserRepository {
   private http = inject(HttpClientService);
-  private url = `${environment.api.correspondenceManager}/Users`;
+  private url = `${environment.api.correspondenceManager}`;
+  private urlUser = `${this.url}/users`;
+  private urlUserRole = `${this.url}/user-roles`;
 
   async getAll(page: number, size: number): Promise<Page<User>> {
     const response = await firstValueFrom(
-      this.http.get<PaginatedApiResult<UserDto>>(`${this.url}/UserList`, {
+      this.http.get<PaginatedApiResult<UserDto>>(`${this.urlUser}/UserList`, {
         params: { page, size },
       }),
     );
@@ -28,14 +30,14 @@ export class UserHttpRepository implements UserRepository {
   }
 
   async getById(id: number): Promise<User> {
-    const dto = await firstValueFrom(this.http.post<UserDto>(`${this.url}/GetUserById`, id));
+    const dto = await firstValueFrom(this.http.post<UserDto>(`${this.urlUser}/GetUserById`, id));
 
     return UserMapper.fromDto(dto);
   }
 
   async create(command: UpsertUserCommand): Promise<User> {
     const dto = await firstValueFrom(
-      this.http.post<UserDto>(`${this.url}/CreateUser`, UserMapper.commandToUpsertDto(command)),
+      this.http.post<UserDto>(`${this.urlUser}/CreateUser`, UserMapper.commandToUpsertDto(command)),
     );
 
     return UserMapper.fromDto(dto);
@@ -43,12 +45,12 @@ export class UserHttpRepository implements UserRepository {
 
   async update(id: number, command: UpsertUserCommand): Promise<void> {
     await firstValueFrom(
-      this.http.put(`${this.url}/UpdateUser/${id}`, UserMapper.commandToUpsertDto(command)),
+      this.http.put(`${this.urlUser}/UpdateUser/${id}`, UserMapper.commandToUpsertDto(command)),
     );
   }
 
   async delete(id: number): Promise<void> {
-    await firstValueFrom(this.http.delete(`${this.url}/DeleteUser/${id}`));
+    await firstValueFrom(this.http.delete(`${this.urlUser}/DeleteUser/${id}`));
   }
 
   async assignRole(userRoleId: number, command: AssignRoleToUserCommand): Promise<string> {
@@ -58,6 +60,6 @@ export class UserHttpRepository implements UserRepository {
       State: true,
     };
 
-    return await firstValueFrom(this.http.put(`${this.url}/UserRole/${userRoleId}`, dto));
+    return await firstValueFrom(this.http.put(`${this.urlUserRole}/${userRoleId}`, dto));
   }
 }

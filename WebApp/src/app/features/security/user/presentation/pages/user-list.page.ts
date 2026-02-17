@@ -4,13 +4,12 @@ import { UserListViewModel } from '../../application/view-models/user-list.viewm
 import { User } from '../../domain/entities/User';
 import { Dialog } from '@angular/cdk/dialog';
 import { ToastrService } from 'ngx-toastr';
-import { UserCreateModalComponent } from './components/user-create-modal/user-create-modal.component';
 import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
-import { UserEditModalComponent } from './components/user-edit-modal/user-edit-modal.component';
 import { firstValueFrom } from 'rxjs';
-import { UserRolesModalComponent } from './components/user-roles-modal/user-roles-modal.component';
-import { AssignRoleToUserCommand } from '../../application/commands/assign-role-to-user.command';
 import { UserSecurityChangesResult } from '../../application/results/user-security-changes.result.ts';
+import { UserCreateModalComponent } from '../components/user-create-modal/user-create-modal.component';
+import { UserEditModalComponent } from '../components/user-edit-modal/user-edit-modal.component';
+import { UserRolesModalComponent } from '../components/user-roles-modal/user-roles-modal.component';
 
 @Component({
   standalone: true,

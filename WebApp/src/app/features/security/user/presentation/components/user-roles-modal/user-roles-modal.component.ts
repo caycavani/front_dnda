@@ -1,16 +1,6 @@
-import {
-  Component,
-  ChangeDetectionStrategy,
-  OnInit,
-  inject,
-  ChangeDetectorRef,
-  signal,
-} from '@angular/core';
+import { Component, ChangeDetectionStrategy, OnInit, inject, signal } from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { finalize, forkJoin, Observable, of } from 'rxjs';
-import { UserRolesModalResult } from './models/user-role.model';
-import { UpsertUserCommand } from 'app/features/security/user/application/commands/upsert-user.command';
 import { User } from 'app/features/security/user/domain/entities/User';
 import { UserFormViewModel } from 'app/features/security/user/application/view-models/user-form.viewmodel';
 import { UserSecurityChangesResult } from 'app/features/security/user/application/results/user-security-changes.result.ts';
