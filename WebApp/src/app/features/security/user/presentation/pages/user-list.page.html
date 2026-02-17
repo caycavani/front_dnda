@@ -19,6 +19,12 @@
         <option value="status">Estado</option>
       </select>
     </div>
+    <div class="toolbar-right">
+      <button class="btn-excel" (click)="openCreateModal()">
+        Exportar
+        <img class="icon-excel" src="./assets/svg/excel.svg" alt="Excel" />
+      </button>
+    </div>
   </div>
   @if (vm.loading()) {
     <p>Cargando...</p>
@@ -68,6 +74,13 @@
             <td class="action-buttons">
               <button class="btn-edit" title="Editar rol" (click)="openEditModal(u)">✏️</button>
               <button class="btn-delete" title="Desactivar rol" (click)="onDelete(u.id)">🗑️</button>
+              <button
+                class="btn-delete"
+                title="Editar campos especiales"
+                (click)="onManageRoles(u)"
+              >
+                ⚙️
+              </button>
             </td>
           </tr>
         }
