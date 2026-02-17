@@ -9,6 +9,7 @@ import { RoleService } from './services/role.service';
 import { Dialog } from '@angular/cdk/dialog';
 import { RoleCreateModalComponent } from './components/role-create/role-create-modal.component';
 import { ToastrService } from 'ngx-toastr';
+import { UserEditModalComponent } from '../user/components/user-edit/user-edit-modal.component';
 
 @Component({
   selector: 'app-role',
@@ -114,12 +115,12 @@ export class Role extends BasePaginatedComponent<RoleModel, RoleFilterField> {
   }
 
   openEditModal(user: RoleModel) {
-    // this.dialog
-    //   .open<RoleModel>(UserEditModalComponent, { data: user })
-    //   .closed.subscribe((updated) => {
-    //     if (!updated) return;
-    //     alert('Usuario actualizado correctamente');
-    //     this.data.set(this.data().map((u) => (u.id === updated.id ? updated : u)));
-    //   });
+    this.dialog
+      .open<RoleModel>(UserEditModalComponent, { data: user })
+      .closed.subscribe((updated) => {
+        if (!updated) return;
+        alert('Usuario actualizado correctamente');
+        this.data.set(this.data().map((u) => (u.id === updated.id ? updated : u)));
+      });
   }
 }
