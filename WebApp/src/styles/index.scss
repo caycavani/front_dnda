@@ -1,0 +1,37 @@
+/* ======================================================
+   DESIGN TOKENS
+   ====================================================== */
+
+@use 'variables';
+@use 'mixins';
+@use 'typography';
+
+/* ======================================================
+   FOUNDATIONS (HTML base)
+   ====================================================== */
+
+@use 'foundations/reset';
+@use 'foundations/base';
+
+/* ======================================================
+   UTILITIES (helpers atomicos)
+   ====================================================== */
+
+@use 'utilities/spacing';
+@use 'utilities/display';
+@use 'utilities/flex';
+
+/* ======================================================
+   PATTERNS (componentes abstractos reutilizables)
+   ====================================================== */
+
+@use 'patterns/form-common';
+@use 'patterns/dashbord-common';
+@use 'patterns/tables';
+@use 'patterns/buttons';
+
+/* ======================================================
+   THEMES
+   ====================================================== */
+
+@use 'themes/light';

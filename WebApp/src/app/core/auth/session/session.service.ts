@@ -9,15 +9,12 @@ import { User } from '../domain/models/user.model';
 export class SessionService {
   private tokenStorage = inject(TokenStorage);
 
-  // identidad
   private _user = signal<User | null>(null);
   user = this._user.asReadonly();
 
-  // permisos
   private _permissions = signal<Permission[]>([]);
   permissions = this._permissions.asReadonly();
 
-  // estado auth
   isAuthenticated = computed(() => this._user() !== null);
 
   restore(token: string) {
