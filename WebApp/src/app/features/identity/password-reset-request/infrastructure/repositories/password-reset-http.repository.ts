@@ -1,0 +1,16 @@
+import { Injectable, inject } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
+import { environment } from 'environments/environment';
+
+import { PasswordResetRepository } from '../../domain/repositories/password-reset.repository';
+
+@Injectable()
+export class PasswordResetHttpRepository implements PasswordResetRepository {
+  private http = inject(HttpClient);
+  private baseUrl = `${environment.api.auth}/auth`;
+
+  async request(email: string): Promise<void> {
+    await firstValueFrom(this.http.post(`${this.baseUrl}/request-password-reset`, { email }));
+  }
+}
