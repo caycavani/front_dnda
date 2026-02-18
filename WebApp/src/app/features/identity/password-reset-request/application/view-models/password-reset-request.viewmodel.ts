@@ -1,9 +1,11 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { PasswordResetRequestFacade } from '../facades/password-reset-request.facade';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 
 @Injectable()
 export class PasswordResetRequestViewModel {
   private facade = inject(PasswordResetRequestFacade);
+  private notifications = inject(NotificationService);
 
   loading = signal(false);
   success = signal(false);
@@ -17,6 +19,10 @@ export class PasswordResetRequestViewModel {
     try {
       await this.facade.request(email);
       this.success.set(true);
+      this.notifications.show({
+        type: 'success',
+        message: 'auth.send.success',
+      });
     } catch {
       this.error.set('auth.reset.email_not_found');
     }

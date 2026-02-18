@@ -1,7 +1,7 @@
-import { inject, Injectable } from "@angular/core";
-import { Route, Router } from "@angular/router";
-import { PermissionService } from "app/core/auth/application/permission.service";
-import { NavigationItem } from "./navigation.model";
+import { inject, Injectable } from '@angular/core';
+import { Route, Router } from '@angular/router';
+import { NavigationItem } from './navigation.model';
+import { PermissionService } from 'app/core/session/application/permission.service';
 
 @Injectable({ providedIn: 'root' })
 export class NavigationBuilder {

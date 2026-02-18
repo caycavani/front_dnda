@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { WorkSpace } from './shared/ui/layout/app-shell/app-shell.layout';
+import { WorkSpace } from './shell/layout/app-shell/app-shell.layout';
 import { NotFound } from './shared/ui/layout/not-found/not-found';
 import { ResetPassword } from './Pages/Auth/Password/reset-password/reset-password';
 import { Dashboard } from './Pages/Shared/dashboard/dashboard';
