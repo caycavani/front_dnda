@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Header } from '../header/header';
-import { NavBar } from '../nav-bar/nav-bar';
-import { Footer } from '../footer/footer';
+import { Header } from '../../../shared/ui/layout/header/header';
+import { NavBar } from '../../../shared/ui/layout/nav-bar/nav-bar';
+import { Footer } from '../../../shared/ui/layout/footer/footer';
 
 @Component({
   selector: 'app-shell-layout',

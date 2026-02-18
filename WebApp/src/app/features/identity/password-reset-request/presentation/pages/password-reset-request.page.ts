@@ -8,6 +8,7 @@ import { PasswordResetRequestViewModel } from '../../application/view-models/pas
   standalone: true,
   selector: 'app-password-reset-request-page',
   templateUrl: './password-reset-request.page.html',
+  styleUrl: './password-reset-request.page.scss',
   providers: [PasswordResetRequestViewModel],
   imports: [ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,

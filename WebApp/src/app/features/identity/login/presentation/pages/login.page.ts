@@ -6,7 +6,6 @@ import { CommonModule } from '@angular/common';
 
 import { LoginViewModel } from '../../application/view-models/login.viewmodel';
 import { ValidationService } from 'app/shared/validators/validation.service';
-import { AUTH_VALIDATION_MESSAGES } from 'app/Pages/Auth/login/constants/auth-validation-messages.const';
 
 @Component({
   standalone: true,
