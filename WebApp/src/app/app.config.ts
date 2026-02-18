@@ -10,9 +10,11 @@ import { APP_CONFIG } from './core/config/app-config.token';
 import { DEFAULT_APP_CONFIG } from './core/config/app-config.default';
 import { STORAGE } from './core/tokens/storage.token';
 import { browserStorage } from './core/tokens/browser.storage';
+import { provideI18n } from './core/i18n/transloco.config';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideI18n(),
     provideAnimations(),
     provideToastr({ timeOut: 4000, preventDuplicates: false, positionClass: 'toast-top-right' }),
     provideRouter(routes),
