@@ -4,8 +4,8 @@ import { CreatePermissionUseCase } from '../use-cases/create-permission.usecase'
 import { UpdatePermissionUseCase } from '../use-cases/update-permission.usecase';
 import { DeletePermissionUseCase } from '../use-cases/delete-permission.usecase';
 import { GetPermissionsUseCase } from '../use-cases/get-permissions.usecase';
-import { Permission } from '../../domain/entities/permission';
 import { Page } from 'app/shared/domain/page';
+import { Permission } from 'app/features/security/domain/entities/permission';
 
 @Injectable({ providedIn: 'root' })
 export class PermissionFacade {

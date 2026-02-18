@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { Login } from './Pages/Auth/login/login';
-import { WorkSpace } from './Pages/Shared/work-space/work-space';
-import { NotFound } from './Pages/not-found/not-found';
+import { WorkSpace } from './shared/ui/layout/app-shell/app-shell.layout';
+import { NotFound } from './shared/ui/layout/not-found/not-found';
 import { Register } from './Pages/Auth/register/register';
 import { ForgotPassword } from './Pages/Auth/Password/forgot-password/forgot-password';
 import { ResetPassword } from './Pages/Auth/Password/reset-password/reset-password';
