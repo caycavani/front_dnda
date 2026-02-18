@@ -1,0 +1,76 @@
+@let f = form;
+@let userForm = 'username';
+@let passwordForm = 'password';
+
+<body class="login-page">
+  <div class="login-wrapper">
+    <div class="login-card">
+      <div class="login-visual">
+        <img src="assets/svg/LogoColorDNDA.svg" alt="DNDA" class="visual-logo" />
+      </div>
+
+      <div class="login-content">
+        <h2 class="login-title">Ingresa con tu cuenta</h2>
+
+        <form [formGroup]="f" (ngSubmit)="submit()" autocomplete="off" class="login-form">
+          <div class="form-group">
+            <div class="input-group">
+              <i class="fa fa-user input-icon-left"></i>
+              <input
+                type="text"
+                [formControlName]="userForm"
+                placeholder="Nombre de usuario"
+                [class.invalid]="validation.shouldShowError(f, userForm)"
+              />
+            </div>
+
+            <div class="error-slot" [class.visible]="validation.shouldShowError(f, userForm)">
+              {{ validation.getValidationMessage(f, userForm, validationMessages) }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="input-group">
+              <i class="fa fa-lock input-icon-left"></i>
+
+              <input
+                [type]="showPassword ? 'text' : 'password'"
+                [formControlName]="passwordForm"
+                placeholder="Contraseña"
+                [class.invalid]="validation.shouldShowError(f, passwordForm)"
+              />
+
+              <button type="button" class="toggle-password" (click)="togglePassword()">
+                <i class="fa" [ngClass]="showPassword ? 'fa-eye' : 'fa-eye-slash'"></i>
+              </button>
+            </div>
+
+            <div class="error-slot" [class.visible]="validation.shouldShowError(f, passwordForm)">
+              {{ validation.getValidationMessage(f, passwordForm, validationMessages) }}
+            </div>
+          </div>
+
+          @if (vm.error()) {
+            <div class="server-error">
+              {{ vm.error() }}
+            </div>
+          }
+
+          <button type="submit" class="btn-login" [disabled]="f.invalid || vm.loading()">
+            @if (!vm.loading()) {
+              Ingresar
+            } @else {
+              <i class="bi bi-arrow-repeat spin"></i> Cargando...
+            }
+          </button>
+
+          <div class="login-links">
+            <a routerLink="/forgot-password">Recuperar contraseña</a>
+            <span>|</span>
+            <a routerLink="/reset-password">Desbloquear cuenta</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>

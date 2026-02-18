@@ -1,0 +1,11 @@
+import { Injectable, inject } from '@angular/core';
+import { AuthRepository } from '../../domain/repositories/auth.repository';
+
+@Injectable()
+export class LoginUseCase {
+  private repo = inject(AuthRepository);
+
+  execute(username: string, password: string): Promise<string> {
+    return this.repo.login(username, password);
+  }
+}
