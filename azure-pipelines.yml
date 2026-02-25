@@ -89,7 +89,7 @@ stages:
           - task: AzureStaticWebApp@0
             displayName: "Deploy to Azure SWA"
             inputs:
-              azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN_MANGO_COAST_088B8640F)  # <--- PON AQUÍ EL NOMBRE EXACTO DE TU VARIABLE
+              azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN_MANGO_COAST_088B8640F)  
               app_location: "/"
               output_location: "dist/WebApp/browser"
               skip_api_build: true
