@@ -1,9 +1,15 @@
+# Pipeline CI/CD para Frontend Angular 20 en Azure Static Web Apps (SWA)
+# - Dispara en dev y main
+# - Permite seleccionar la rama al ejecutar manualmente
+# - Usa Variable Group con variable secreta SWA_TOKEN
+
 trigger:
   branches:
     include:
       - dev
       - main
 
+# Parámetro para ejecuciones manuales
 parameters:
 - name: branch
   displayName: Selecciona la rama a construir/desplegar
@@ -13,18 +19,22 @@ parameters:
     - dev
     - main
 
+# Vincula el Variable Group (nombre EXACTO como aparece en la UI)
 variables:
 - group: azure-static-web-apps-mango-coast-088b64e40f-variable-group
 
+# Derivar la rama efectiva (por trigger o por parámetro manual)
 - name: EffectiveBranch
   value: ${{ coalesce(parameters.branch, variables['Build.SourceBranchName']) }}
 
+# Environment por rama
 - name: TargetEnvironment
   ${{ if eq(variables['EffectiveBranch'], 'main') }}:
     value: 'production'
   ${{ if ne(variables['EffectiveBranch'], 'main') }}:
     value: 'development'
 
+# production_branch que espera la tarea SWA
 - name: ProductionBranchForSWA
   ${{ if eq(variables['EffectiveBranch'], 'main') }}:
     value: 'main'
@@ -32,6 +42,9 @@ variables:
     value: 'dev'
 
 stages:
+# -------------------------------
+# 1) BUILD
+# -------------------------------
 - stage: Build
   displayName: "Build Frontend Angular ($(EffectiveBranch))"
   jobs:
@@ -41,7 +54,7 @@ stages:
       vmImage: 'ubuntu-latest'
     variables:
       nodeVersion: '20.x'
-      appName: 'WebApp'
+      appName: 'WebApp'   # Según tu angular.json
     steps:
     - task: NodeTool@0
       inputs:
@@ -70,6 +83,9 @@ stages:
       artifact: drop
       displayName: "Publish Angular artifact"
 
+# -------------------------------
+# 2) DEPLOY
+# -------------------------------
 - stage: Deploy
   displayName: "Deploy to Azure Static Web Apps ($(TargetEnvironment))"
   dependsOn: Build
@@ -86,10 +102,16 @@ stages:
             artifact: drop
             displayName: "Download build artifact"
 
+          - script: |
+              echo "Variable Group: azure-static-web-apps-mango-coast-088b64e40f-variable-group"
+              echo "Usando secreto: SWA_TOKEN (del Variable Group)"
+            displayName: "Diagnóstico de variables"
+
           - task: AzureStaticWebApp@0
             displayName: "Deploy to Azure SWA"
             inputs:
-              azure_static_web_apps_api_token: $(AZURE_STATIC_WEB_APPS_API_TOKEN_MANGO_COAST_088B8640F)  
+              # Usa la variable secreta corta definida en tu Variable Group
+              azure_static_web_apps_api_token: $(SWA_TOKEN)
               app_location: "/"
               output_location: "dist/WebApp/browser"
               skip_api_build: true
