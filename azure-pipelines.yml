@@ -13,19 +13,22 @@ parameters:
     - dev
     - main
 
-# Variable Group simple y autorizado
+# Variable Group simple con el secreto SWA_TOKEN
 variables:
 - group: swa-vg
 
+# Derivar la rama efectiva (por trigger o parámetro)
 - name: EffectiveBranch
   value: ${{ coalesce(parameters.branch, variables['Build.SourceBranchName']) }}
 
+# Environment por rama
 - name: TargetEnvironment
   ${{ if eq(variables['EffectiveBranch'], 'main') }}:
     value: 'production'
   ${{ if ne(variables['EffectiveBranch'], 'main') }}:
     value: 'development'
 
+# Branch que reporta la tarea de SWA como “producción”
 - name: ProductionBranchForSWA
   ${{ if eq(variables['EffectiveBranch'], 'main') }}:
     value: 'main'
@@ -33,6 +36,9 @@ variables:
     value: 'dev'
 
 stages:
+# -------------------------------
+# 1) BUILD
+# -------------------------------
 - stage: Build
   displayName: "Build Frontend Angular ($(EffectiveBranch))"
   jobs:
@@ -42,8 +48,11 @@ stages:
       vmImage: 'ubuntu-latest'
     variables:
       nodeVersion: '20.x'
-      appName: 'WebApp'
+      appName: 'WebApp'  # Nombre del proyecto en angular.json
+      uiFolder: 'WebApp' # Subcarpeta donde está angular.json
     steps:
+    - checkout: self
+
     - task: NodeTool@0
       inputs:
         versionSpec: '$(nodeVersion)'
@@ -51,7 +60,7 @@ stages:
 
     - task: Cache@2
       inputs:
-        key: 'npm | "$(Agent.OS)" | package-lock.json'
+        key: 'npm | "$(Agent.OS)" | $(Build.SourcesDirectory)/$(uiFolder)/package-lock.json'
         restoreKeys: 'npm | "$(Agent.OS)"'
         path: $(Pipeline.Workspace)/.npm
       displayName: "Cache NPM"
@@ -59,18 +68,24 @@ stages:
     - script: |
         npm ci
         npm install -g @angular/cli
+      workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
       displayName: "Install dependencies and Angular CLI"
 
     - script: |
         echo "Rama efectiva: $(EffectiveBranch)"
         npx ng version
         npx ng build --configuration production
+      workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
       displayName: "ng build --configuration production"
 
-    - publish: "$(System.DefaultWorkingDirectory)/dist/$(appName)/browser"
+    # Publica el artefacto construido (ya estático)
+    - publish: "$(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)/browser"
       artifact: drop
       displayName: "Publish Angular artifact"
 
+# -------------------------------
+# 2) DEPLOY
+# -------------------------------
 - stage: Deploy
   displayName: "Deploy to Azure Static Web Apps ($(TargetEnvironment))"
   dependsOn: Build
@@ -87,11 +102,19 @@ stages:
             artifact: drop
             displayName: "Download build artifact"
 
+          # Opcional: inspeccionar dónde quedó el artefacto
+          - script: |
+              echo "Contenido del artefacto descargado:"
+              ls -la $(Pipeline.Workspace)/drop
+            displayName: "List artifact (debug)"
+
           - task: AzureStaticWebApp@0
             displayName: "Deploy to Azure SWA"
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: "/"
-              output_location: "dist/WebApp/browser"
+              # El artefacto YA es la salida final; úsalo como app_location
+              app_location: "$(Pipeline.Workspace)/drop"
+              # La salida final está en la raíz del artefacto
+              output_location: "."
               skip_api_build: true
               production_branch: "$(ProductionBranchForSWA)"
