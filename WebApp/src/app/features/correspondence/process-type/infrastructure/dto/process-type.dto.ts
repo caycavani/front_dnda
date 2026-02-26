@@ -1,11 +1,11 @@
-export interface ProceTypeModel {
+export interface ProcessTypeDto {
   ProcessTypeId: number;
   Name: string;
   Description: string;
   State: number;
-  StateName: null;
+  StateName: string | null;
   DaysTypes: number;
-  DaysTypesName: null;
+  DaysTypesName: string | null;
   HasResponse: boolean;
   IsRegistry: boolean;
   ResponseTimeInDays: number;
