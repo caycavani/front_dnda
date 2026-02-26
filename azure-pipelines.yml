@@ -13,11 +13,11 @@ parameters:
     - dev
     - main
 
-# Variable Group con el secreto SWA_TOKEN (asegúrate de que el pipeline esté autorizado)
+# Variable Group con el secreto SWA_TOKEN
 variables:
 - group: swa-vg
 
-# Derivar la rama efectiva (por trigger o por parámetro manual)
+# Derivar la rama efectiva (por trigger o parámetro)
 - name: EffectiveBranch
   value: ${{ coalesce(parameters.branch, variables['Build.SourceBranchName']) }}
 
@@ -28,7 +28,7 @@ variables:
   ${{ if ne(variables['EffectiveBranch'], 'main') }}:
     value: 'development'
 
-# Branch de producción que reporta la tarea de SWA
+# Rama “de producción” que reporta la tarea de SWA
 - name: ProductionBranchForSWA
   ${{ if eq(variables['EffectiveBranch'], 'main') }}:
     value: 'main'
@@ -58,13 +58,12 @@ stages:
         versionSpec: '$(nodeVersion)'
       displayName: "Instalar Node.js"
 
-    # (Opcional) inspeccionar la carpeta del UI
     - script: |
         pwd
         ls -la $(Build.SourcesDirectory)/$(uiFolder)
       displayName: "Listar WebApp (debug)"
 
-    # 1) Instalar Bun en el agente y exportar PATH para esta shell
+    # Instalar Bun en el agente
     - script: |
         set -e
         curl -fsSL https://bun.sh/install | bash
@@ -75,7 +74,7 @@ stages:
         bun --version
       displayName: "Instalar Bun runtime"
 
-    # 2) Instalar dependencias con bun (el workspace está configurado para bun)
+    # Instalar dependencias con bun (workspace configurado para bun)
     - script: |
         set -e
         export BUN_INSTALL="$HOME/.bun"
@@ -84,7 +83,7 @@ stages:
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
       displayName: "bun install"
 
-    # 3) Compilar Angular con bunx ng
+    # Compilar Angular con bunx ng
     - script: |
         set -e
         export BUN_INSTALL="$HOME/.bun"
@@ -94,7 +93,7 @@ stages:
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
       displayName: "Build Angular (bunx ng)"
 
-    # 4) Publicar artefacto construido (contenido estático)
+    # Publicar artefacto construido (contenido estático)
     - publish: "$(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)/browser"
       artifact: drop
       displayName: "Publicar artefacto Angular"
@@ -118,19 +117,23 @@ stages:
             artifact: drop
             displayName: "Descargar artefacto"
 
-          # (Opcional) inspeccionar el artefacto descargado
+          # Copiar el artefacto al workspace del repo para que el task de SWA lo vea
           - script: |
-              echo "Contenido del artefacto:"
-              ls -la $(Pipeline.Workspace)/drop
-            displayName: "Listar artefacto (debug)"
+              set -e
+              rm -rf "$(System.DefaultWorkingDirectory)/swa_deploy"
+              mkdir -p "$(System.DefaultWorkingDirectory)/swa_deploy"
+              cp -R "$(Pipeline.Workspace)/drop/." "$(System.DefaultWorkingDirectory)/swa_deploy/"
+              echo "Contenido de swa_deploy:"
+              ls -la "$(System.DefaultWorkingDirectory)/swa_deploy"
+            displayName: "Preparar carpeta para SWA (copiar artefacto al workspace)"
 
           - task: AzureStaticWebApp@0
             displayName: "Deploy to Azure SWA"
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              # Usamos el artefacto ya compilado como app_location
-              app_location: "$(Pipeline.Workspace)/drop"
-              # La salida final está en la raíz del artefacto
+              # Usamos la carpeta DENTRO del workspace del repo
+              app_location: "swa_deploy"
+              # La salida final está en la raíz de esa carpeta (ya construida)
               output_location: "."
               skip_api_build: true
               production_branch: "$(ProductionBranchForSWA)"
