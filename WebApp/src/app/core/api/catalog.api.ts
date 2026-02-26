@@ -8,8 +8,8 @@ import { DependencyRefDto } from 'app/features/security/user/infrastructure/refe
 
 @Injectable({ providedIn: 'root' })
 export class CatalogApi {
-  private http = inject(HttpClientService);
-  private urlCorrespondence = `${environment.api.correspondenceManager}`;
+  private readonly http = inject(HttpClientService);
+  private readonly urlCorrespondence = `${environment.api.correspondenceManager}`;
 
   getCountries() {
     return firstValueFrom(this.http.get<CountryRefDto[]>(`${this.urlCorrespondence}/Countries`));

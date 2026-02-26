@@ -11,13 +11,13 @@ import { AssignRoleToUserCommand } from '../commands/assign-role-to-user.command
 
 @Injectable({ providedIn: 'root' })
 export class UserFacade {
-  private getUsersUseCase = inject(GetUsersUseCase);
-  private getUserByIdUseCase = inject(GetUserByIdUseCase);
-  private createUserUseCase = inject(CreateUserUseCase);
-  private updateUserUseCase = inject(UpdateUserUseCase);
-  private deleteUserUseCase = inject(DeleteUserUseCase);
-  private getUserCatalogsUseCase = inject(GetUserCatalogsUseCase);
-  private assignRoleUseCase = inject(AssignRoleToUserUseCase);
+  private readonly getUsersUseCase = inject(GetUsersUseCase);
+  private readonly getUserByIdUseCase = inject(GetUserByIdUseCase);
+  private readonly createUserUseCase = inject(CreateUserUseCase);
+  private readonly updateUserUseCase = inject(UpdateUserUseCase);
+  private readonly deleteUserUseCase = inject(DeleteUserUseCase);
+  private readonly getUserCatalogsUseCase = inject(GetUserCatalogsUseCase);
+  private readonly assignRoleUseCase = inject(AssignRoleToUserUseCase);
 
   getAll(page: number, size: number) {
     return this.getUsersUseCase.execute(page, size);

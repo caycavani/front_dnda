@@ -10,7 +10,7 @@ export type UserFilterField = 'id' | 'username' | null;
 
 @Injectable()
 export class UserListViewModel {
-  private facade = inject(UserFacade);
+  private readonly facade = inject(UserFacade);
 
   users = signal<User[]>([]);
   total = signal(0);

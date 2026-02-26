@@ -2,10 +2,10 @@ import { Component, inject, ChangeDetectionStrategy, OnInit, signal, Signal } fr
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { UpsertUserCommand } from 'app/features/security/user/application/commands/upsert-user.command';
-import { User } from 'app/features/security/user/domain/entities/User';
 import { UserFormViewModel } from 'app/features/security/user/application/view-models/user-form.viewmodel';
 import { ValidationService } from 'app/shared/validators/validation.service';
 import { AUTH_VALIDATION_MESSAGES } from 'app/Pages/Auth/login/constants/auth-validation-messages.const';
+import { User } from '../../../domain/entities/User';
 @Component({
   selector: 'app-user-create-modal',
   standalone: true,
@@ -15,9 +15,9 @@ import { AUTH_VALIDATION_MESSAGES } from 'app/Pages/Auth/login/constants/auth-va
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserEditModalComponent implements OnInit {
-  private dialogRef = inject(DialogRef<UpsertUserCommand | null>);
-  private fb = inject(FormBuilder);
-  private user = inject<User>(DIALOG_DATA);
+  private readonly dialogRef = inject(DialogRef<UpsertUserCommand | null>);
+  private readonly fb = inject(FormBuilder);
+  private readonly user = inject<User>(DIALOG_DATA);
 
   vm = inject(UserFormViewModel);
   validation = inject(ValidationService);

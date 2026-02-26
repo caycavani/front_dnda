@@ -9,7 +9,7 @@ import { UserStatus } from '../../domain/enums/user-status';
 
 @Injectable()
 export class UserFormViewModel {
-  private facade = inject(UserFacade);
+  private readonly facade = inject(UserFacade);
 
   countries = signal<CountryRef[]>([]);
   dependencies = signal<DependencyRef[]>([]);

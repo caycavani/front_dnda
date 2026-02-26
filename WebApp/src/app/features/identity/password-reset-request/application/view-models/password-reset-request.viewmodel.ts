@@ -4,8 +4,8 @@ import { NotificationService } from 'app/core/ui/notifications/notification.serv
 
 @Injectable()
 export class PasswordResetRequestViewModel {
-  private facade = inject(PasswordResetRequestFacade);
-  private notifications = inject(NotificationService);
+  private readonly facade = inject(PasswordResetRequestFacade);
+  private readonly notifications = inject(NotificationService);
 
   loading = signal(false);
   success = signal(false);

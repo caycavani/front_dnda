@@ -2,9 +2,8 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RoleListViewModel } from '../../application/view-models/role-list.viewmodel';
 import { Dialog } from '@angular/cdk/dialog';
 import { PageEvent, MatPaginator } from '@angular/material/paginator';
-import { RoleCreateModalComponent } from 'app/Pages/Security/role/components/role-create/role-create-modal.component';
 import { Role } from 'app/features/security/domain/entities/role';
-import { UserEditModalComponent } from 'app/Pages/Security/user/components/user-edit/user-edit-modal.component';
+import { UserEditModalComponent } from 'app/features/security/user/presentation/components/user-edit-modal/user-edit-modal.component';
 
 @Component({
   selector: 'app-role-list',

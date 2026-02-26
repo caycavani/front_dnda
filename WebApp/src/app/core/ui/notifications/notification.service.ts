@@ -3,7 +3,7 @@ import { Notification } from './notification.model';
 
 @Injectable({ providedIn: 'root' })
 export class NotificationService {
-  private _notification = signal<Notification | null>(null);
+  private readonly _notification = signal<Notification | null>(null);
   notification = this._notification.asReadonly();
 
   show(notification: Notification) {
