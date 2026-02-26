@@ -1,4 +1,4 @@
-export interface CustomerModel {
+export interface CustomerDto {
   CustomerId: number;
   FullName: string;
   Username: string;
@@ -6,5 +6,5 @@ export interface CustomerModel {
   Email: string;
   FailedLoginAttempts: number;
   State: number;
-  StateName: null;
+  StateName: string | null;
 }
