@@ -9,7 +9,7 @@ export interface HttpRequestOptions {
 
 @Injectable({ providedIn: 'root' })
 export class HttpClientService {
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
   get<T>(url: string, options?: HttpRequestOptions): Observable<T> {
     return this.http.get<T>(url, options);
