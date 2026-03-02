@@ -3,10 +3,10 @@ import { ChangeDetectionStrategy, Component, effect, inject, OnInit } from '@ang
 import { CorrespondenceListViewModel } from '../../application/view-models/correspondence-list.viewmodel';
 import { Dialog } from '@angular/cdk/dialog';
 import { ToastrService } from 'ngx-toastr';
-import { CorrespondenceFilterField } from 'app/Pages/Correspondence/entries/constants/correspondence.constants';
 import { CorrespondenceModalComponent } from '../components/correspondence-create-modal/correspondence-create-modal.component';
 import { firstValueFrom } from 'rxjs';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 
 @Component({
   standalone: true,

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { UpsertCorrespondenceCommand } from '../../../application/commands/upsert-correspondence.command';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { CorrespondenceDialogData } from 'app/Pages/Correspondence/entries/constants/correspondence-dialog-data';
 import { CorrespondenceFormViewModel } from '../../../application/view-models/correspondence-form.viewmodel';
-import { CORRESPONDENCE_VALIDATION_MESSAGES } from 'app/Pages/Correspondence/entries/constants/correspondence-validation-messages.const';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ValidationService } from 'app/shared/validators/validation.service';
+import { CorrespondenceDialogData } from '../../../constants/correspondence-dialog-data';
+import { CORRESPONDENCE_VALIDATION_MESSAGES } from '../../../constants/correspondence-validation-messages.const';
 
 @Component({
   standalone: true,
