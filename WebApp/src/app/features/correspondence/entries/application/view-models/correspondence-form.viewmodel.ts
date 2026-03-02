@@ -1,0 +1,159 @@
+import { signal, inject } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
+import { CorrespondenceFacade } from '../facades/correspondence.facade';
+import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
+import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { DependencyRef } from '../../domain/references/dependency-ref';
+import { ProcesTypeRef } from '../../domain/references/procesType-ref';
+import { CustomerRef } from '../../domain/references/customer-ref';
+
+export interface FormNotification {
+  type: 'success' | 'error';
+  message: string;
+}
+
+export class CorrespondenceFormViewModel {
+  private readonly facade = inject(CorrespondenceFacade);
+  private readonly fb = inject(FormBuilder);
+
+  loading = signal(false);
+  notification = signal<FormNotification | null>(null);
+
+  customers = signal<CustomerRef[]>([]);
+  dependencies = signal<DependencyRef[]>([]);
+  processTypes = signal<ProcesTypeRef[]>([]);
+
+  form = this.fb.nonNullable.group({
+    correspondenceType: [0, Validators.required],
+    sender: [0, Validators.required],
+    dependency: [0, Validators.required],
+    processType: [0, Validators.required],
+    folios: ['', Validators.required],
+    annexes: ['', Validators.required],
+    subject: ['', [Validators.required, Validators.minLength(5)]],
+    observations: ['', [Validators.required, Validators.minLength(5)]],
+    hasExtensionDays: ['0'],
+    extensionDays: [{ value: '', disabled: true }],
+    entryType: ['', Validators.required],
+    file: [null],
+  });
+
+  async initialize(mode: 'create' | 'edit', entity?: Correspondence): Promise<void> {
+    this.loading.set(true);
+
+    try {
+      const [customers, dependencies, processTypes] = await this.facade.getCatalogs();
+
+      this.customers.set(customers);
+      this.dependencies.set(dependencies);
+      this.processTypes.set(processTypes);
+
+      if (mode === 'edit' && entity) {
+        this.patch(entity);
+      }
+    } catch {
+      this.notification.set({
+        type: 'error',
+        message: 'correspondence.catalog.error',
+      });
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  private patch(entity: Correspondence): void {
+    this.form.patchValue({
+      correspondenceType: entity.correspondenceType,
+      sender: entity.remitterId,
+      dependency: entity.destinationDependencyId,
+      processType: entity.processTypeId,
+      subject: entity.subject,
+      observations: entity.observations,
+    });
+  }
+
+  buildCommand(): UpsertCorrespondenceCommand | null {
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      return null;
+    }
+
+    const value = this.form.getRawValue();
+
+    return {
+      correspondenceType: Number(value.correspondenceType),
+      remitterId: Number(value.sender),
+      destinationDependencyId: Number(value.dependency),
+      processTypeId: Number(value.processType),
+
+      foliosNumber: Number(value.folios),
+      annexesNumber: Number(value.annexes),
+
+      subject: value.subject,
+      observations: value.observations,
+
+      hasExtensionDays: value.hasExtensionDays === '1',
+      extensionDays: value.extensionDays ? Number(value.extensionDays) : undefined,
+
+      typeEntryDocument: Number(value.entryType),
+
+      file: value.file ?? undefined,
+    };
+  }
+
+  async submitCreate(): Promise<boolean> {
+    const command = this.buildCommand();
+    if (!command) return false;
+
+    try {
+      this.loading.set(true);
+      await this.facade.create(command);
+
+      this.notification.set({
+        type: 'success',
+        message: 'correspondence.create.success',
+      });
+
+      return true;
+    } catch {
+      this.notification.set({
+        type: 'error',
+        message: 'correspondence.create.error',
+      });
+
+      return false;
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  async submitUpdate(id: number): Promise<boolean> {
+    const command = this.buildCommand();
+    if (!command) return false;
+
+    try {
+      this.loading.set(true);
+      await this.facade.update(id, command);
+
+      this.notification.set({
+        type: 'success',
+        message: 'correspondence.update.success',
+      });
+
+      return true;
+    } catch {
+      this.notification.set({
+        type: 'error',
+        message: 'correspondence.update.error',
+      });
+
+      return false;
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  clearNotification(): void {
+    this.notification.set(null);
+  }
+}

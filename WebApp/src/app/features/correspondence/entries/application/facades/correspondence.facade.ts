@@ -5,6 +5,7 @@ import { UpdateCorrespondenceUseCase } from '../use-cases/update-correspondence.
 import { DeleteCorrespondenceUseCase } from '../use-cases/delete-correspondence.usecase';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
+import { GetCorrespondenceCatalogsUseCase } from '../use-cases/get-correspondences-catalogs.use-case';
 
 @Injectable({ providedIn: 'root' })
 export class CorrespondenceFacade {
@@ -12,6 +13,7 @@ export class CorrespondenceFacade {
   private readonly createUseCase = inject(CreateCorrespondenceUseCase);
   private readonly updateUseCase = inject(UpdateCorrespondenceUseCase);
   private readonly deleteUseCase = inject(DeleteCorrespondenceUseCase);
+  private readonly getCorrespondenceCatalogsUseCase = inject(GetCorrespondenceCatalogsUseCase);
 
   async getAll(): Promise<Correspondence[]> {
     return await this.getAllUseCase.execute();
@@ -27,5 +29,9 @@ export class CorrespondenceFacade {
 
   async delete(id: number): Promise<void> {
     await this.deleteUseCase.execute(id);
+  }
+
+  getCatalogs() {
+    return this.getCorrespondenceCatalogsUseCase.execute();
   }
 }
