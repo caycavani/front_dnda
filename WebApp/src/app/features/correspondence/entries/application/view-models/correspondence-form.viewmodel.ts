@@ -6,6 +6,7 @@ import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { DependencyRef } from '../../domain/references/dependency-ref';
 import { ProcesTypeRef } from '../../domain/references/procesType-ref';
 import { CustomerRef } from '../../domain/references/customer-ref';
+import { CorrespondenceMapper } from '../../infrastructure/mappers/correspondence.mapper';
 
 export interface FormNotification {
   type: 'success' | 'error';
@@ -35,21 +36,21 @@ export class CorrespondenceFormViewModel {
     hasExtensionDays: ['0'],
     extensionDays: [{ value: '', disabled: true }],
     entryType: ['', Validators.required],
-    file: [null],
+    file: [null as File | null],
   });
 
-  async initialize(mode: 'create' | 'edit', entity?: Correspondence): Promise<void> {
+  async initialize(mode: 'create' | 'edit', correspondence?: Correspondence): Promise<void> {
     this.loading.set(true);
 
     try {
-      const [customers, dependencies, processTypes] = await this.facade.getCatalogs();
+      const [customersRef, dependenciesRef, processTypesRef] = await this.facade.getCatalogs();
 
-      this.customers.set(customers);
-      this.dependencies.set(dependencies);
-      this.processTypes.set(processTypes);
+      this.customers.set(customersRef);
+      this.dependencies.set(dependenciesRef);
+      this.processTypes.set(processTypesRef);
 
-      if (mode === 'edit' && entity) {
-        this.patch(entity);
+      if (mode === 'edit' && correspondence) {
+        this.patch(correspondence);
       }
     } catch {
       this.notification.set({
@@ -60,7 +61,6 @@ export class CorrespondenceFormViewModel {
       this.loading.set(false);
     }
   }
-
   private patch(entity: Correspondence): void {
     this.form.patchValue({
       correspondenceType: entity.correspondenceType,

@@ -1,6 +1,7 @@
 import { signal, inject } from '@angular/core';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { CorrespondenceFilterField } from 'app/Pages/Correspondence/entries/constants/correspondence.constants';
 
 export interface UiNotification {
   type: 'success' | 'error';
@@ -13,6 +14,19 @@ export class CorrespondenceListViewModel {
   correspondences = signal<Correspondence[]>([]);
   loading = signal(false);
   notification = signal<UiNotification | null>(null);
+
+  filters = {
+    filterValue: signal(''),
+    filterField: signal<CorrespondenceFilterField | ''>(''),
+
+    setValue(value: string) {
+      this.filterValue.set(value);
+    },
+
+    setField(value: CorrespondenceFilterField | '') {
+      this.filterField.set(value);
+    },
+  };
 
   async load(): Promise<void> {
     this.loading.set(true);
@@ -30,11 +44,54 @@ export class CorrespondenceListViewModel {
     }
   }
 
+  async search(filterValue: string | null, filterField: CorrespondenceFilterField | '') {
+    if (!filterValue || !filterField) {
+      await this.load();
+      return;
+    }
+
+    const baseList = this.correspondences();
+    const filtered = baseList.filter((item) => {
+      const fieldValue = String((item as any)[filterField]);
+      return fieldValue.toLowerCase().includes(filterValue.toLowerCase());
+    });
+
+    this.correspondences.set(filtered);
+  }
+
+  exportExcel(): void {
+    this.notification.set({
+      type: 'success',
+      message: 'correspondence.export.success',
+    });
+  }
+
+  setFilterFieldEvent(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.filters.setField(value as CorrespondenceFilterField);
+  }
+
+  getStatePercentage(stateInDays: string): number {
+    if (!stateInDays) return 0;
+
+    const [used, total] = stateInDays.split('/').map(Number);
+    if (!total) return 0;
+
+    return Number(Math.min((used / total) * 100, 100).toFixed(2));
+  }
+
+  getStateClass(stateInDays: string): string {
+    const p = this.getStatePercentage(stateInDays);
+
+    if (p <= 40) return 'state-green';
+    if (p <= 80) return 'state-yellow';
+    return 'state-red';
+  }
+
   async create(command: any): Promise<void> {
     try {
       await this.facade.create(command);
       await this.load();
-
       this.notification.set({
         type: 'success',
         message: 'correspondence.create.success',
@@ -51,7 +108,6 @@ export class CorrespondenceListViewModel {
     try {
       await this.facade.update(id, command);
       await this.load();
-
       this.notification.set({
         type: 'success',
         message: 'correspondence.update.success',
@@ -68,7 +124,6 @@ export class CorrespondenceListViewModel {
     try {
       await this.facade.delete(id);
       await this.load();
-
       this.notification.set({
         type: 'success',
         message: 'correspondence.delete.success',
