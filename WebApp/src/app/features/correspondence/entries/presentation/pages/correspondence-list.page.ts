@@ -43,7 +43,7 @@ export class CorrespondenceListPage implements OnInit {
     this.vm.load();
   }
 
-  onSearch(value: string) {
+  onSearch(value: CorrespondenceFilterField) {
     this.vm.search(this.selectedField, value);
     this.vm.load();
   }
