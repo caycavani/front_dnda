@@ -9,9 +9,9 @@ import { TranslocoService } from '@ngneat/transloco';
   template: '',
 })
 export class NotificationListenerComponent {
-  private toastr = inject(ToastrService);
-  private notifications = inject(NotificationService);
-  private i18n = inject(TranslocoService);
+  private readonly toastr = inject(ToastrService);
+  private readonly notifications = inject(NotificationService);
+  private readonly i18n = inject(TranslocoService);
 
   constructor() {
     effect(() => {

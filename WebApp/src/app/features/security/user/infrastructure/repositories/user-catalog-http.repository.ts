@@ -7,7 +7,7 @@ import { RoleRef } from '../../domain/references/role-ref';
 
 @Injectable()
 export class UserCatalogHttpRepository implements UserCatalogRepository {
-  private api = inject(CatalogApi);
+  private readonly api = inject(CatalogApi);
 
   async getCountries(): Promise<CountryRef[]> {
     const dtos = await this.api.getCountries();

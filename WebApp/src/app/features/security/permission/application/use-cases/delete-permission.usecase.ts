@@ -3,7 +3,7 @@ import { PermissionRepository } from 'app/features/security/domain/repositories/
 
 @Injectable()
 export class DeletePermissionUseCase {
-  private repo = inject(PermissionRepository);
+  private readonly repo = inject(PermissionRepository);
 
   execute(id: number): Promise<void> {
     return this.repo.delete(id);

@@ -1,13 +1,13 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal } from '@angular/core';
 import { Permission } from '../domain/authorization/permission.model';
 import { User } from '../domain/models/user.model';
 
 @Injectable({ providedIn: 'root' })
 export class SessionService {
-  private _user = signal<User | null>(null);
+  private readonly _user = signal<User | null>(null);
   user = this._user.asReadonly();
 
-  private _permissions = signal<Permission[]>([]);
+  private readonly _permissions = signal<Permission[]>([]);
   permissions = this._permissions.asReadonly();
 
   isAuthenticated = computed(() => this._user() !== null);

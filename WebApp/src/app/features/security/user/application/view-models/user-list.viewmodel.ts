@@ -3,7 +3,7 @@ import { User } from '../../domain/entities/User';
 import { UserFacade } from '../facades/user.facade';
 import { UpsertUserCommand } from '../commands/upsert-user.command';
 import { AssignRoleToUserCommand } from '../commands/assign-role-to-user.command';
-import { UserSecurityChangesResult } from '../results/user-security-changes.result.ts';
+import { UserSecurityChangesResult } from '../results/user-security-changes.result';
 export type UiEvent = { type: 'success'; key: string } | { type: 'error'; key: string } | null;
 
 export type UserFilterField = 'id' | 'username' | null;

@@ -9,5 +9,5 @@ export abstract class UserRepository {
   abstract create(command: UpsertUserCommand): Promise<User>;
   abstract update(id: number, command: UpsertUserCommand): Promise<void>;
   abstract delete(id: number): Promise<void>;
-  abstract assignRole(idUserRol: number, command: AssignRoleToUserCommand): Promise<string>;
+  abstract assignRole(idUserRol: number | null, command: AssignRoleToUserCommand): Promise<string>;
 }

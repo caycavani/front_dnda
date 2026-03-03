@@ -4,9 +4,9 @@ import { NavigationItem } from './navigation.model';
 
 @Injectable({ providedIn: 'root' })
 export class NavigationService {
-  private builder = inject(NavigationBuilder);
+  private readonly builder = inject(NavigationBuilder);
 
-  private _menu = signal<NavigationItem[]>([]);
+  private readonly _menu = signal<NavigationItem[]>([]);
   menu = this._menu.asReadonly();
 
   rebuild() {

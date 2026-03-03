@@ -4,7 +4,7 @@ import { Departament } from '../../domain/entities/departament';
 
 @Injectable()
 export class DepartamentListViewModel {
-  private facade = inject(DepartamentFacade);
+  private readonly facade = inject(DepartamentFacade);
 
   departaments = signal<Departament[]>([]);
   loading = signal(false);

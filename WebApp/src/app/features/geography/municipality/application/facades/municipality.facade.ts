@@ -8,11 +8,11 @@ import { Municipality } from '../../domain/entities/municipality';
 
 @Injectable({ providedIn: 'root' })
 export class MunicipalityFacade {
-  private getMunicipalitys = inject(GetMunicipalitiessUseCase);
-  private getById = inject(GetMunicipalityByIdUseCase);
-  private create = inject(CreateMunicipalityUseCase);
-  private update = inject(UpdateMunicipalityUseCase);
-  private delete = inject(DeleteMunicipalityUseCase);
+  private readonly getMunicipalitys = inject(GetMunicipalitiessUseCase);
+  private readonly getById = inject(GetMunicipalityByIdUseCase);
+  private readonly create = inject(CreateMunicipalityUseCase);
+  private readonly update = inject(UpdateMunicipalityUseCase);
+  private readonly delete = inject(DeleteMunicipalityUseCase);
 
   getMunicipalitysList(): Promise<Municipality[]> {
     return this.getMunicipalitys.execute();

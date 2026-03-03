@@ -12,8 +12,8 @@ import { Module } from '../../domain/entities/module';
 
 @Injectable()
 export class ModuleHttpRepository implements ModuleRepository {
-  private http = inject(HttpClientService);
-  private url = `${environment.api.correspondenceManager}/Modules`;
+  private readonly http = inject(HttpClientService);
+  private readonly url = `${environment.api.correspondenceManager}/Modules`;
 
   async getAll(page: number, size: number): Promise<Page<Module>> {
     const response = await firstValueFrom(

@@ -3,7 +3,7 @@ import { MunicipalityRepository } from "../../domain/repositories/municipality-r
 
 @Injectable()
 export class DeleteMunicipalityUseCase {
-  private repo = inject(MunicipalityRepository);
+  private readonly repo = inject(MunicipalityRepository);
 
   execute(id: number): Promise<void> {
     return this.repo.delete(id);

@@ -4,7 +4,7 @@ import { Municipality } from '../../domain/entities/municipality';
 
 @Injectable()
 export class MunicipalityListViewModel {
-  private facade = inject(MunicipalityFacade);
+  private readonly facade = inject(MunicipalityFacade);
 
   municipalitys = signal<Municipality[]>([]);
   loading = signal(false);

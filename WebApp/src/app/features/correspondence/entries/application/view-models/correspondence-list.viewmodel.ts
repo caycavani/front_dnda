@@ -1,7 +1,7 @@
 import { signal, inject } from '@angular/core';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
-import { CorrespondenceFilterField } from 'app/Pages/Correspondence/entries/constants/correspondence.constants';
+import { CorrespondenceFilterField } from '../../constants/area-mailbox.constants';
 
 export interface UiNotification {
   type: 'success' | 'error';

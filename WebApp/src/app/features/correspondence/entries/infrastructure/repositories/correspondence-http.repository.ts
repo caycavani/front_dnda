@@ -1,15 +1,13 @@
-import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { CorrespondenceRepository } from '../../domain/repositories/correspondence.repository';
-import { Correspondence } from '../../domain/entities/correspondence.entity';
-import { CorrespondenceDto } from '../dto/correspondence.dto';
-import { CorrespondenceMapper } from '../mappers/correspondence.mapper';
 import { environment } from 'environments/environment';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
-import { ResultModel } from 'app/shared/models/result.model';
-import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
+import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { CorrespondenceRepository } from '../../domain/repositories/correspondence.repository';
+import { CorrespondenceDto } from '../dto/correspondence.dto';
+import { CorrespondenceMapper } from '../mappers/correspondence.mapper';
 
 @Injectable({ providedIn: 'root' })
 export class CorrespondenceHttpRepository implements CorrespondenceRepository {

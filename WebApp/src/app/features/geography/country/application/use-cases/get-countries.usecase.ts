@@ -4,7 +4,7 @@ import { Country } from '../../domain/entities/country';
 
 @Injectable()
 export class GetCountriesUseCase {
-  private repo = inject(CountryRepository);
+  private readonly repo = inject(CountryRepository);
 
   execute(): Promise<Country[]> {
     return this.repo.getAll();

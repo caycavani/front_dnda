@@ -6,9 +6,9 @@ import { TokenStorage } from '../infrastructure/storage/token-storage.service';
 
 @Injectable({ providedIn: 'root' })
 export class SessionFacade {
-  private session = inject(SessionService);
-  private navigation = inject(NavigationService);
-  private tokenStorage = inject(TokenStorage);
+  private readonly session = inject(SessionService);
+  private readonly navigation = inject(NavigationService);
+  private readonly tokenStorage = inject(TokenStorage);
 
   user = this.session.user;
   isAuthenticated = this.session.isAuthenticated;

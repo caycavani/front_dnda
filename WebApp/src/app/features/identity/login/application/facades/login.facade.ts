@@ -5,9 +5,9 @@ import { TokenStorage } from 'app/core/session/infrastructure/storage/token-stor
 
 @Injectable()
 export class LoginFacade {
-  private login = inject(LoginUseCase);
-  private session = inject(SessionFacade);
-  private storage = inject(TokenStorage);
+  private readonly login = inject(LoginUseCase);
+  private readonly session = inject(SessionFacade);
+  private readonly storage = inject(TokenStorage);
 
   async loginUser(username: string, password: string): Promise<void> {
     const token = await this.login.execute(username, password);

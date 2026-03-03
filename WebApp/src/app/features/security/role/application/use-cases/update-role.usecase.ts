@@ -4,7 +4,7 @@ import { RoleRepository } from 'app/features/security/domain/repositories/role.r
 
 @Injectable()
 export class UpdateRoleUseCase {
-  private repo = inject(RoleRepository);
+  private readonly repo = inject(RoleRepository);
 
   execute(role: Role) {
     return this.repo.updateRole(role);

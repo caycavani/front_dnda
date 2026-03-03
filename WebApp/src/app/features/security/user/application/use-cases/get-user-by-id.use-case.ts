@@ -4,7 +4,7 @@ import { UserRepository } from '../../domain/repositories/user-repository';
 
 @Injectable()
 export class GetUserByIdUseCase {
-  private repo = inject(UserRepository);
+  private readonly repo = inject(UserRepository);
 
   execute(id: number): Promise<User> {
     return this.repo.getById(id);

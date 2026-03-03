@@ -5,7 +5,7 @@ import { Page } from 'app/shared/domain/page';
 
 @Injectable()
 export class GetPermissionsUseCase {
-  private repo = inject(PermissionRepository);
+  private readonly repo = inject(PermissionRepository);
 
   execute(page: number, size: number): Promise<Page<Permission>> {
     return this.repo.getAll(page, size);

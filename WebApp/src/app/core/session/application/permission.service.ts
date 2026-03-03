@@ -4,7 +4,7 @@ import { Permission } from '../domain/authorization/permission.model';
 
 @Injectable({ providedIn: 'root' })
 export class PermissionService {
-  private session = inject(SessionService);
+  private readonly session = inject(SessionService);
 
   has(permission: Permission): boolean {
     return this.session.permissions().includes(permission);

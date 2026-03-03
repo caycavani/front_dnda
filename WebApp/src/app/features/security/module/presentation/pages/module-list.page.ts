@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { ModuleListViewModel } from '../../application/view-models/module-list.viewmodel';
 import { PageEvent, MatPaginator } from '@angular/material/paginator';
 
@@ -11,7 +11,7 @@ import { PageEvent, MatPaginator } from '@angular/material/paginator';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatPaginator],
 })
-export class ModuleListPage {
+export class ModuleListPage implements OnInit {
   vm = inject(ModuleListViewModel);
 
   selectedField = '';

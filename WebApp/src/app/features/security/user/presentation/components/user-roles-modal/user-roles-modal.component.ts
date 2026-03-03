@@ -3,7 +3,7 @@ import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { User } from 'app/features/security/user/domain/entities/User';
 import { UserFormViewModel } from 'app/features/security/user/application/view-models/user-form.viewmodel';
-import { UserSecurityChangesResult } from 'app/features/security/user/application/results/user-security-changes.result.ts';
+import { UserSecurityChangesResult } from '../../../application/results/user-security-changes.result';
 
 @Component({
   selector: 'app-user-roles-modal',
@@ -14,9 +14,9 @@ import { UserSecurityChangesResult } from 'app/features/security/user/applicatio
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class UserRolesModalComponent implements OnInit {
-  private dialogRef = inject(DialogRef<UserSecurityChangesResult | null>);
-  private fb = inject(FormBuilder);
-  private user = inject<User>(DIALOG_DATA);
+  private readonly dialogRef = inject(DialogRef<UserSecurityChangesResult | null>);
+  private readonly fb = inject(FormBuilder);
+  private readonly user = inject<User>(DIALOG_DATA);
 
   vm = inject(UserFormViewModel);
 

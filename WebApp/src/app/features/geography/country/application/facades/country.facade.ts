@@ -8,11 +8,11 @@ import { DeleteCountryUseCase } from '../use-cases/delete-country.usecase';
 
 @Injectable({ providedIn: 'root' })
 export class CountryFacade {
-  private getCountries = inject(GetCountriesUseCase);
-  private getById = inject(GetCountryByIdUseCase);
-  private create = inject(CreateCountryUseCase);
-  private update = inject(UpdateCountryUseCase);
-  private delete = inject(DeleteCountryUseCase);
+  private readonly getCountries = inject(GetCountriesUseCase);
+  private readonly getById = inject(GetCountryByIdUseCase);
+  private readonly create = inject(CreateCountryUseCase);
+  private readonly update = inject(UpdateCountryUseCase);
+  private readonly delete = inject(DeleteCountryUseCase);
 
   getCountriesList(): Promise<Country[]> {
     return this.getCountries.execute();

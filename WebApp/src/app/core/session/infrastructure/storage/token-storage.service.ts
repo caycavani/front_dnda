@@ -3,7 +3,7 @@ import { STORAGE } from 'app/core/tokens/storage.token';
 
 @Injectable({ providedIn: 'root' })
 export class TokenStorage {
-  private storage = inject(STORAGE);
+  private readonly storage = inject(STORAGE);
   private readonly TOKEN_KEY = 'auth_token';
 
   setToken(token: string): void {

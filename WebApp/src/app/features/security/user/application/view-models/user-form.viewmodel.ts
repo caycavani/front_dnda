@@ -6,6 +6,7 @@ import { RoleRef } from '../../domain/references/role-ref';
 import { User } from '../../domain/entities/User';
 import { UpsertUserCommand } from '../commands/upsert-user.command';
 import { UserStatus } from '../../domain/enums/user-status';
+import { AUTH_VALIDATION_KEYS } from 'app/features/identity/login/presentation/validation/auth-validation.keys';
 
 @Injectable()
 export class UserFormViewModel {
@@ -18,6 +19,7 @@ export class UserFormViewModel {
   loading = signal(false);
   submitting = signal(false);
   editingUser = signal<User | null>(null);
+  validationMessages = AUTH_VALIDATION_KEYS;
 
   async loadCatalogs() {
     this.loading.set(true);

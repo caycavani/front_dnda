@@ -4,7 +4,7 @@ import { Module } from '../../domain/entities/module';
 
 @Injectable()
 export class UpdateModuleUseCase {
-    private repo = inject(ModuleRepository);
+    private readonly repo = inject(ModuleRepository);
 
   execute(module: Module): Promise<void> {
     return this.repo.update(module);

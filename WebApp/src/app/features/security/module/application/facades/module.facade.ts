@@ -8,11 +8,11 @@ import { Module } from '../../domain/entities/module';
 
 @Injectable({ providedIn: 'root' })
 export class ModuleFacade {
-  private getModulesUseCase = inject(GetModulesUseCase);
-  private getModuleByIdUseCase = inject(GetModuleByIdUseCase);
-  private createModuleUseCase = inject(CreateModuleUseCase);
-  private updateModuleUseCase = inject(UpdateModuleUseCase);
-  private deleteModuleUseCase = inject(DeleteModuleUseCase);
+  private readonly getModulesUseCase = inject(GetModulesUseCase);
+  private readonly getModuleByIdUseCase = inject(GetModuleByIdUseCase);
+  private readonly createModuleUseCase = inject(CreateModuleUseCase);
+  private readonly updateModuleUseCase = inject(UpdateModuleUseCase);
+  private readonly deleteModuleUseCase = inject(DeleteModuleUseCase);
 
   getAll(page: number, size: number) {
     return this.getModulesUseCase.execute(page, size);

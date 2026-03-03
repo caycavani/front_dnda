@@ -3,7 +3,7 @@ import { UserCatalogRepository } from '../../domain/repositories/user-catalog.re
 
 @Injectable({ providedIn: 'root' })
 export class GetUserCatalogsUseCase {
-  private repo = inject(UserCatalogRepository);
+  private readonly repo = inject(UserCatalogRepository);
 
   execute() {
     return Promise.all([

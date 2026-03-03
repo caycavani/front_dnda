@@ -14,8 +14,8 @@ import { PasswordResetConfirmViewModel } from '../../application/view-models/pas
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PasswordResetConfirmPage {
-  private fb = inject(FormBuilder);
-  private route = inject(ActivatedRoute);
+  private readonly fb = inject(FormBuilder);
+  private readonly route = inject(ActivatedRoute);
 
   vm = inject(PasswordResetConfirmViewModel);
 

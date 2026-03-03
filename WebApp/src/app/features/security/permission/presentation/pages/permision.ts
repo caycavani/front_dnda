@@ -1,13 +1,7 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { PermissionService } from './services/permission.service';
-import { PermissionFilterField } from './constants/permission.constants';
-import { Observable } from 'rxjs';
-import { PermissionModel } from './models/permission.model';
-import { BasePaginatedComponent } from '../../Shared/pagination/base-paginated.component';
-import { CustomPaginator } from '../../Shared/paginator/custom-paginator';
-import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { DialogModule } from '@angular/cdk/dialog';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatDialogModule } from '@angular/material/dialog';
+import { MatPaginatorIntl, MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { PermissionListViewModel } from '../../application/view-models/permission-list.viewmodel';
 
 @Component({
@@ -17,7 +11,7 @@ import { PermissionListViewModel } from '../../application/view-models/permissio
   templateUrl: './permision.html',
   styleUrl: './permision.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [{ provide: MatPaginatorIntl, useFactory: CustomPaginator }],
+  providers: [{ provide: MatPaginatorIntl }],
 })
 export class Permision {
   vm = inject(PermissionListViewModel);

@@ -43,7 +43,7 @@ export class UserFacade {
     return this.getUserCatalogsUseCase.execute();
   }
 
-  assignRole(idUser: number, command: AssignRoleToUserCommand) {
+  assignRole(idUser: number | null, command: AssignRoleToUserCommand) {
     return this.assignRoleUseCase.execute(idUser, command);
   }
 }

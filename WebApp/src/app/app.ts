@@ -13,7 +13,7 @@ import { SessionFacade } from './core/session/application/session.facade';
 export class App implements OnInit {
   protected readonly title = signal('Correspondencia DNDA');
 
-  private session = inject(SessionFacade);
+  private readonly session = inject(SessionFacade);
 
   ngOnInit(): void {
     this.session.restoreFromStorage();

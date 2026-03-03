@@ -6,10 +6,10 @@ import { Dialog } from '@angular/cdk/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
 import { firstValueFrom } from 'rxjs';
-import { UserSecurityChangesResult } from '../../application/results/user-security-changes.result.ts';
 import { UserCreateModalComponent } from '../components/user-create-modal/user-create-modal.component';
 import { UserEditModalComponent } from '../components/user-edit-modal/user-edit-modal.component';
 import { UserRolesModalComponent } from '../components/user-roles-modal/user-roles-modal.component';
+import { UserSecurityChangesResult } from '../../application/results/user-security-changes.result';
 
 @Component({
   standalone: true,

@@ -1,5 +1,5 @@
 import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
-import { User } from '../../domain/entities/user';
+import { User } from '../../domain/entities/User';
 import { CountryRef } from '../../domain/references/country-ref';
 import { DependencyRef } from '../../domain/references/dependency-ref';
 import { RoleRef } from '../../domain/references/role-ref';

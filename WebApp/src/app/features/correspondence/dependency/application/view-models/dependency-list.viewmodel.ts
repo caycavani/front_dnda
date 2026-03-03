@@ -1,10 +1,9 @@
-import { signal } from '@angular/core';
-import { inject } from '@angular/core';
-import { DependencyFacade } from '../facades/dependency.facade';
+import { inject, signal } from '@angular/core';
 import { Dependency } from '../../domain/entities/dependency.entity';
+import { DependencyFacade } from '../facades/dependency.facade';
 
 export class DependencyListViewModel {
-  private facade = inject(DependencyFacade);
+  private readonly facade = inject(DependencyFacade);
 
   dependencies = signal<Dependency[]>([]);
   loading = signal(false);

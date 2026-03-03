@@ -9,12 +9,12 @@ import { Role } from 'app/features/security/domain/entities/role';
 
 @Injectable({ providedIn: 'root' })
 export class RoleFacade {
-  private getRoles = inject(GetRolesUseCase);
-  private getRole = inject(GetRoleUseCase);
-  private createRoleUC = inject(CreateRoleUseCase);
-  private updateRoleUC = inject(UpdateRoleUseCase);
-  private deleteRoleUC = inject(DeleteRoleUseCase);
-  private updatePermissionsUC = inject(UpdateRolePermissionsUseCase);
+  private readonly getRoles = inject(GetRolesUseCase);
+  private readonly getRole = inject(GetRoleUseCase);
+  private readonly createRoleUC = inject(CreateRoleUseCase);
+  private readonly updateRoleUC = inject(UpdateRoleUseCase);
+  private readonly deleteRoleUC = inject(DeleteRoleUseCase);
+  private readonly updatePermissionsUC = inject(UpdateRolePermissionsUseCase);
 
   getRolesList(page: number, size: number) {
     return this.getRoles.execute(page, size);

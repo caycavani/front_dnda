@@ -3,7 +3,7 @@ import { ResetPasswordUseCase } from '../use-cases/reset-password.usecase';
 
 @Injectable()
 export class PasswordResetConfirmFacade {
-  private reset = inject(ResetPasswordUseCase);
+  private readonly reset = inject(ResetPasswordUseCase);
 
   resetPassword(token: string, newPassword: string, confirmPassword: string): Promise<void> {
     return this.reset.execute(token, newPassword, confirmPassword);
