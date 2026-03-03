@@ -4,7 +4,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UpsertUserCommand } from 'app/features/security/user/application/commands/upsert-user.command';
 import { UserFormViewModel } from 'app/features/security/user/application/view-models/user-form.viewmodel';
 import { ValidationService } from 'app/shared/validators/validation.service';
-import { User } from '../../../domain/entities/User';
+import { User } from '../../../domain/entities/user';
 @Component({
   selector: 'app-user-create-modal',
   standalone: true,

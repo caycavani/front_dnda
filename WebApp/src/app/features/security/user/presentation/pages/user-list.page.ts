@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, effect, inject, OnInit } from '@angular/core';
 import { PageEvent, MatPaginator } from '@angular/material/paginator';
 import { UserListViewModel } from '../../application/view-models/user-list.viewmodel';
-import { User } from '../../domain/entities/User';
+import { User } from '../../domain/entities/user';
 import { Dialog } from '@angular/cdk/dialog';
 import { ToastrService } from 'ngx-toastr';
 import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
@@ -14,8 +14,8 @@ import { UserSecurityChangesResult } from '../../application/results/user-securi
 @Component({
   standalone: true,
   selector: 'app-User-list',
-  templateUrl: './User-list.page.html',
-  styleUrl: './User-list.page.scss',
+  templateUrl: './user-list.page.html',
+  styleUrl: './user-list.page.scss',
   providers: [UserListViewModel],
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatPaginator],

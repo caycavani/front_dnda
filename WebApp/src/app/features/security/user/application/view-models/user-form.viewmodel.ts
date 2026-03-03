@@ -3,7 +3,7 @@ import { UserFacade } from '../facades/user.facade';
 import { CountryRef } from '../../domain/references/country-ref';
 import { DependencyRef } from '../../domain/references/dependency-ref';
 import { RoleRef } from '../../domain/references/role-ref';
-import { User } from '../../domain/entities/User';
+import { User } from '../../domain/entities/user';
 import { UpsertUserCommand } from '../commands/upsert-user.command';
 import { UserStatus } from '../../domain/enums/user-status';
 import { AUTH_VALIDATION_KEYS } from 'app/features/identity/login/presentation/validation/auth-validation.keys';
