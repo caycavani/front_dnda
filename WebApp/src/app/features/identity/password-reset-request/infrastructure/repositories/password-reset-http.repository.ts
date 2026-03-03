@@ -5,7 +5,7 @@ import { environment } from 'environments/environment';
 
 import { PasswordResetRepository } from '../../domain/repositories/password-reset.repository';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PasswordResetHttpRepository implements PasswordResetRepository {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.api.auth}/auth`;

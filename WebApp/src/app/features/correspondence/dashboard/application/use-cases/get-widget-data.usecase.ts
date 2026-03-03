@@ -3,7 +3,7 @@ import { WidgetData } from '../../domain/entities/widget-data';
 import { DashboardWidgetRepository } from '../../domain/repositories/dashboard-widget.repository';
 import { DashboardWidgetType } from '../../domain/enums/dashboard-widget-type.enum';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class GetWidgetDataUseCase {
   private readonly repository = inject(DashboardWidgetRepository);
 

@@ -11,7 +11,7 @@ import { RoleRepository } from 'app/features/security/domain/repositories/role.r
 import { Role } from 'app/features/security/domain/entities/role';
 import { RoleDto } from '../dto/role.dto';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class RoleHttpRepository implements RoleRepository {
   private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.auth}`;

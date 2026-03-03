@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { AuthRepository } from '../../domain/repositories/auth.repository';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LoginUseCase {
   private readonly repo = inject(AuthRepository);
 

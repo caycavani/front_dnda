@@ -7,7 +7,7 @@ import { HttpClientService } from 'app/core/api/http-client.service';
 import { environment } from 'environments/environment';
 import { DependencyMapper } from '../mappers/dependency.mapper';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DependencyHttpRepository implements DependencyRepository {
   private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.correspondenceManager}/dependencies`;

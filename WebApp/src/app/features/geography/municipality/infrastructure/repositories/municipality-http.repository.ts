@@ -7,7 +7,7 @@ import { Municipality } from "../../domain/entities/municipality";
 import { MunicipalityDto } from "../dto/municipality.dto";
 import { MunicipalityMapper } from "../mappers/municipality.mapper";
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class MunicipalityHttpRepository implements MunicipalityRepository {
   private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.correspondenceManager}/municipalitys`;

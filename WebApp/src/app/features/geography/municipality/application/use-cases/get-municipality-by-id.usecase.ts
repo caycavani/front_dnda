@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { MunicipalityRepository } from '../../domain/repositories/municipality-repository';
 import { Municipality } from '../../domain/entities/municipality';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class GetMunicipalityByIdUseCase {
   private readonly repo = inject(MunicipalityRepository);
 

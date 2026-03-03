@@ -2,7 +2,7 @@ import { Injectable, signal, inject } from '@angular/core';
 import { DepartamentFacade } from '../facades/departament.facade';
 import { Departament } from '../../domain/entities/departament';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DepartamentListViewModel {
   private readonly facade = inject(DepartamentFacade);
 

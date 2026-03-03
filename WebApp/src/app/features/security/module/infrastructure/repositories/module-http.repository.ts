@@ -10,7 +10,7 @@ import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
 import { ModuleMapper } from '../mappers/module.mapper';
 import { Module } from '../../domain/entities/module';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ModuleHttpRepository implements ModuleRepository {
   private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.correspondenceManager}/Modules`;

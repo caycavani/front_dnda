@@ -3,7 +3,7 @@ import { LoginUseCase } from '../use-cases/login.usecase';
 import { SessionFacade } from 'app/core/session/application/session.facade';
 import { TokenStorage } from 'app/core/session/infrastructure/storage/token-storage.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LoginFacade {
   private readonly login = inject(LoginUseCase);
   private readonly session = inject(SessionFacade);

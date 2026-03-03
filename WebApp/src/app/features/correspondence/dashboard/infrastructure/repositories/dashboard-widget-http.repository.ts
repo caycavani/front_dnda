@@ -9,7 +9,7 @@ import { WidgetDataDto } from '../dto/widget-data.dto';
 import { WidgetDataMapper } from '../mappers/widget-data.mapper';
 import { DashboardWidgetType } from '../../domain/enums/dashboard-widget-type.enum';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DashboardWidgetHttpRepository implements DashboardWidgetRepository {
   private http = inject(HttpClient);
 

@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Departament } from '../../domain/entities/departament';
 import { DepartamentRepository } from '../../domain/repositories/departament-repository';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class GetDepartamentByIdUseCase {
   private readonly repo = inject(DepartamentRepository);
 

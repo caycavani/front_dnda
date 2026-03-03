@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { PermissionRepository } from 'app/features/security/domain/repositories/permission-repository';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DeletePermissionUseCase {
   private readonly repo = inject(PermissionRepository);
 

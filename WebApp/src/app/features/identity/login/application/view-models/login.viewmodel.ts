@@ -2,7 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { LoginFacade } from '../facades/login.facade';
 import { AUTH_VALIDATION_KEYS } from '../../presentation/validation/auth-validation.keys';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class LoginViewModel {
   private readonly facade = inject(LoginFacade);
 

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { ResetPasswordUseCase } from '../use-cases/reset-password.usecase';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PasswordResetConfirmFacade {
   private readonly reset = inject(ResetPasswordUseCase);
 

@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { RoleRepository } from 'app/features/security/domain/repositories/role.repository';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DeleteRoleUseCase {
   private readonly repo = inject(RoleRepository);
 

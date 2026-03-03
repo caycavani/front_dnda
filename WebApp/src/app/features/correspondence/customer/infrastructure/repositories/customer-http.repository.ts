@@ -7,7 +7,7 @@ import { CustomerMapper } from '../mappers/customer.mapper';
 import { HttpClientService } from 'app/core/api/http-client.service';
 import { environment } from 'environments/environment';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CustomerHttpRepository implements CustomerRepository {
   private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.correspondenceManager}/Customer`;

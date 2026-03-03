@@ -1,7 +1,7 @@
 import { inject, Injectable } from "@angular/core";
 import { CountryRepository } from "../../domain/repositories/country.repository";
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DeleteCountryUseCase {
   private readonly repo = inject(CountryRepository);
 

@@ -12,7 +12,7 @@ import { UserDto } from '../dto/user.dto';
 import { User } from '../../domain/entities/user';
 import { AssignRoleToUserCommand } from '../../application/commands/assign-role-to-user.command';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class UserHttpRepository implements UserRepository {
   private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.correspondenceManager}`;

@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { DashboardFacade } from '../facades/dashboard.facade';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DashboardViewModel {
   private readonly facade = inject(DashboardFacade);
 
