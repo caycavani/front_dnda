@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { Permission } from 'app/features/security/domain/entities/permission';
 import { PermissionRepository } from 'app/features/security/domain/repositories/permission-repository';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class GetPermissionByIdUseCase {
   private readonly repo = inject(PermissionRepository);
 

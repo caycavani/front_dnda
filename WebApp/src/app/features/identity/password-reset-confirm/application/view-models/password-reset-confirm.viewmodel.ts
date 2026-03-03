@@ -2,7 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { PasswordResetConfirmFacade } from '../facades/password-reset-confirm.facade';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PasswordResetConfirmViewModel {
   private readonly facade = inject(PasswordResetConfirmFacade);
   private readonly notifications = inject(NotificationService);

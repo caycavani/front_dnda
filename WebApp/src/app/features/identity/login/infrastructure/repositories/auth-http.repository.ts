@@ -8,7 +8,7 @@ import { LoginResponseDto } from '../dto/login-response.dto';
 import { HttpClientService } from 'app/core/api/http-client.service';
 import { APP_CONFIG, AppConfig } from 'app/core/config';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class AuthHttpRepository implements AuthRepository {
   private readonly http = inject(HttpClientService);
   private readonly config = inject<AppConfig>(APP_CONFIG);

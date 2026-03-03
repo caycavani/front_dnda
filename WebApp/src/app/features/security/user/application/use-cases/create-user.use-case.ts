@@ -3,7 +3,7 @@ import { User } from '../../domain/entities/user';
 import { UpsertUserCommand } from '../commands/upsert-user.command';
 import { UserRepository } from '../../domain/repositories/user-repository';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CreateUserUseCase {
   private readonly repo = inject(UserRepository);
 

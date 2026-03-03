@@ -7,7 +7,7 @@ import { firstValueFrom } from "rxjs";
 import { DepartamentDto } from "../dto/departament.dto";
 import { DepartamentMapper } from "../mappers/departament.mapper";
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DepartamentHttpRepository implements DepartamentRepository {
   private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.correspondenceManager}/departaments`;

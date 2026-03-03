@@ -8,7 +8,7 @@ export type UiEvent = { type: 'success'; key: string } | { type: 'error'; key: s
 
 export type UserFilterField = 'id' | 'username' | null;
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class UserListViewModel {
   private readonly facade = inject(UserFacade);
 

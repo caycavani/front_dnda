@@ -4,7 +4,7 @@ import { GetWidgetDataUseCase } from '../use-cases/get-widget-data.usecase';
 import { Dashboard } from '../../domain/entities/dashboard';
 import { WidgetData } from '../../domain/entities/widget-data';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DashboardFacade {
   private readonly getConfigUseCase = inject(GetDashboardConfigUseCase);
   private readonly getWidgetDataUseCase = inject(GetWidgetDataUseCase);

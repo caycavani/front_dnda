@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { ModuleRepository } from '../../domain/repositories/module-repository';
 import { Module } from '../../domain/entities/module';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CreateModuleUseCase {
   private readonly repo = inject(ModuleRepository);
 

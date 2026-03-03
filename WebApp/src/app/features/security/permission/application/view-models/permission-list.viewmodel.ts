@@ -2,7 +2,7 @@ import { Injectable, signal, inject } from '@angular/core';
 import { PermissionFacade } from '../facades/permission.facade';
 import { Permission } from 'app/features/security/domain/entities/permission';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PermissionListViewModel {
   private readonly facade = inject(PermissionFacade);
 

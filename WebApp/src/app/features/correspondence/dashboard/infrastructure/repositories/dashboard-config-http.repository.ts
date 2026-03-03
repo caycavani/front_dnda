@@ -7,7 +7,7 @@ import { Dashboard } from '../../domain/entities/dashboard';
 import { DashboardConfigDto } from '../dto/dashboard-config.dto';
 import { DashboardConfigMapper } from '../mappers/dashboard-config.mapper';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class DashboardConfigHttpRepository implements DashboardConfigRepository {
   private readonly http = inject(HttpClient);
 

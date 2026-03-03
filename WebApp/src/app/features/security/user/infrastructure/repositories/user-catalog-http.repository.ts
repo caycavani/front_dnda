@@ -5,7 +5,7 @@ import { CountryRef } from '../../domain/references/country-ref';
 import { DependencyRef } from '../../domain/references/dependency-ref';
 import { RoleRef } from '../../domain/references/role-ref';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class UserCatalogHttpRepository implements UserCatalogRepository {
   private readonly api = inject(CatalogApi);
 

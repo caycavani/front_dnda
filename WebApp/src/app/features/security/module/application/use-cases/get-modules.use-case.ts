@@ -3,7 +3,7 @@ import { ModuleRepository } from '../../domain/repositories/module-repository';
 import { Page } from 'app/shared/domain/page';
 import { Module } from '../../domain/entities/module';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class GetModulesUseCase {
   private readonly repo = inject(ModuleRepository);
 

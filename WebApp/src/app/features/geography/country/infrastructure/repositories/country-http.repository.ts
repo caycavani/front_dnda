@@ -7,7 +7,7 @@ import { firstValueFrom } from "rxjs";
 import { CountryDto } from "../dto/country.dto";
 import { CountryMapper } from "../mappers/country.mapper";
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class CountryHttpRepository implements CountryRepository {
 
   private readonly http = inject(HttpClientService);

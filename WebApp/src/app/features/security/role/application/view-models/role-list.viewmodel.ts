@@ -2,7 +2,7 @@ import { inject, Injectable, signal } from '@angular/core';
 import { RoleFacade } from '../facades/role.facade';
 import { Role } from 'app/features/security/domain/entities/role';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class RoleListViewModel {
   private readonly facade = inject(RoleFacade);
 

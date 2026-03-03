@@ -10,7 +10,7 @@ import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
 import { PermissionRepository } from 'app/features/security/domain/repositories/permission-repository';
 import { Permission } from 'app/features/security/domain/entities/permission';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class PermissionHttpRepository implements PermissionRepository {
   private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.correspondenceManager}/Permissions`;

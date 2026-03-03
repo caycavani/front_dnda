@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { PasswordResetConfirmRepository } from '../../domain/repositories/password-reset-confirm.repository';
 
-@Injectable()
+@Injectable({ providedIn: 'root' })
 export class ResetPasswordUseCase {
   private readonly repo = inject(PasswordResetConfirmRepository);
 
