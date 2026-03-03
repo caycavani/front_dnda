@@ -6,6 +6,9 @@ import { DeleteCorrespondenceUseCase } from '../use-cases/delete-correspondence.
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
 import { GetCorrespondenceCatalogsUseCase } from '../use-cases/get-correspondences-catalogs.use-case';
+import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
+import { SearchMailboxUseCase } from '../use-cases/search-mailbox.usecase';
+import { GetCorrespondenceByStatusUseCase } from '../use-cases/get-correspondence-by-status.usecase';
 
 @Injectable({ providedIn: 'root' })
 export class CorrespondenceFacade {
@@ -14,9 +17,15 @@ export class CorrespondenceFacade {
   private readonly updateUseCase = inject(UpdateCorrespondenceUseCase);
   private readonly deleteUseCase = inject(DeleteCorrespondenceUseCase);
   private readonly getCorrespondenceCatalogsUseCase = inject(GetCorrespondenceCatalogsUseCase);
+  private readonly searchMailboxUseCase = inject(SearchMailboxUseCase);
+  private readonly getByStatusUseCase = inject(GetCorrespondenceByStatusUseCase);
 
   async getAll(): Promise<Correspondence[]> {
     return await this.getAllUseCase.execute();
+  }
+
+  async getByStatus(status: number): Promise<Correspondence[]> {
+    return this.getByStatusUseCase.execute(status);
   }
 
   async create(command: UpsertCorrespondenceCommand): Promise<Correspondence> {
@@ -33,5 +42,9 @@ export class CorrespondenceFacade {
 
   getCatalogs() {
     return this.getCorrespondenceCatalogsUseCase.execute();
+  }
+
+  async searchMailbox(field: CorrespondenceFilterField, value: string): Promise<Correspondence[]> {
+    return this.searchMailboxUseCase.execute(field, value);
   }
 }

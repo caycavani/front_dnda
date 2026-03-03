@@ -3,11 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
 
 import { DashboardWidgetRepository } from '../../domain/repositories/dashboard-widget.repository';
-import { DashboardWidgetType } from '../../domain/enums/dashboard-widget-type.enum';
 import { WidgetData } from '../../domain/entities/widget-data';
 
 import { WidgetDataDto } from '../dto/widget-data.dto';
 import { WidgetDataMapper } from '../mappers/widget-data.mapper';
+import { DashboardWidgetType } from '../../domain/enums/dashboard-widget-type.enum';
 
 @Injectable()
 export class DashboardWidgetHttpRepository implements DashboardWidgetRepository {

@@ -1,3 +1,4 @@
+import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 import { Correspondence } from '../entities/correspondence.entity';
 
 export abstract class CorrespondenceRepository {
@@ -10,4 +11,11 @@ export abstract class CorrespondenceRepository {
   abstract update(data: FormData): Promise<void>;
 
   abstract delete(id: number): Promise<void>;
+
+  abstract searchMailbox(
+    field: CorrespondenceFilterField,
+    value: string,
+  ): Promise<Correspondence[]>;
+
+  abstract getByStatus(status: number): Promise<Correspondence[]>;
 }

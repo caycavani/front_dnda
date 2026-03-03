@@ -1,6 +1,6 @@
 export enum DashboardWidgetType {
-  ACTIVE_CORRESPONDENCE = 'ACTIVE_CORRESPONDENCE',
-  EXPIRED_CORRESPONDENCE = 'EXPIRED_CORRESPONDENCE',
-  FINISHED_CORRESPONDENCE = 'FINISHED_CORRESPONDENCE',
-  STATUS_DISTRIBUTION = 'STATUS_DISTRIBUTION',
+  TotalActives = 'TotalActives',
+  TotalFinished = 'TotalFinished',
+  TotalExpired = 'TotalExpired',
+  TotalDocuments = 'TotalDocuments',
 }

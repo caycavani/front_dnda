@@ -1,17 +1,17 @@
 import { Routes } from '@angular/router';
-import { WorkSpace } from './shell/layout/app-shell/app-shell.layout';
 import { NotFound } from './shared/ui/layout/not-found/not-found';
-import { ResetPassword } from './Pages/Auth/Password/reset-password/reset-password';
-import { Dashboard } from './Pages/Shared/dashboard/dashboard';
 import { sessionGuard } from './core/session/guards/session.guard';
 import { LoginPage } from './features/identity/login/presentation/pages/login.page';
+import { Dashboard } from './features/correspondence/dashboard/domain/entities/dashboard';
+import { PasswordResetRequestPage } from './features/identity/password-reset-request/presentation/pages/password-reset-request.page';
+import { PasswordResetConfirmPage } from './features/identity/password-reset-confirm/presentation/pages/password-reset-confirm.page';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
 
   { path: 'login', component: LoginPage },
-  { path: 'forgot-password', component: ForgotPassword },
-  { path: 'reset-password', component: ResetPassword },
+  { path: 'forgot-password', component: PasswordResetRequestPage },
+  { path: 'reset-password', component: PasswordResetConfirmPage },
   { path: 'not-found', component: NotFound },
 
   {

@@ -1,0 +1,47 @@
+<div class="container-title">
+  <h1 class="page-title">{{ title() }}</h1>
+</div>
+
+@if (loading()) {
+  <p>Cargando...</p>
+} @else {
+  <div class="table-container">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Tipo</th>
+          <th>Remitente</th>
+          <th>Destino</th>
+          <th>Tipo Proceso</th>
+          <th>Codigo</th>
+          <th>Estado</th>
+          <th>Estado en Dias</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of data(); track item.id) {
+          <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.correspondenceTypeName }}</td>
+            <td>{{ item.remitterName }}</td>
+            <td>{{ item.destinationDependencyName }}</td>
+            <td>{{ item.processTypeName }}</td>
+            <td>{{ item.radicationCode }}</td>
+            <td>{{ item.stateName }}</td>
+            <td>
+              <span
+                class="state-badge"
+                [ngClass]="getStateClass(item.stateInDays)"
+                [title]="getStatePercentage(item.stateInDays) + '% consumido'"
+              >
+                {{ item.stateInDays }}
+              </span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}
