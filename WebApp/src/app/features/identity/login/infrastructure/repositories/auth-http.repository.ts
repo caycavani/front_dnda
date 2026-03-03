@@ -10,10 +10,10 @@ import { APP_CONFIG, AppConfig } from 'app/core/config';
 
 @Injectable()
 export class AuthHttpRepository implements AuthRepository {
-  private http = inject(HttpClientService);
-  private config = inject<AppConfig>(APP_CONFIG);
+  private readonly http = inject(HttpClientService);
+  private readonly config = inject<AppConfig>(APP_CONFIG);
 
-  private baseUrl = this.config.api.auth;
+  private readonly baseUrl = this.config.api.auth;
 
   async login(username: string, password: string): Promise<string> {
     const dto = await firstValueFrom(

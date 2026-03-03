@@ -3,7 +3,7 @@ import { RoleRepository } from "app/features/security/domain/repositories/role.r
 
 @Injectable()
 export class GetRoleUseCase {
-  private repo = inject(RoleRepository);
+  private readonly repo = inject(RoleRepository);
   execute(id: number) {
     return this.repo.getRole(id);
   }

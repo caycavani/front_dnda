@@ -1,10 +1,9 @@
-import { Component, inject, ChangeDetectionStrategy, OnInit, signal, Signal } from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { UpsertUserCommand } from 'app/features/security/user/application/commands/upsert-user.command';
 import { UserFormViewModel } from 'app/features/security/user/application/view-models/user-form.viewmodel';
 import { ValidationService } from 'app/shared/validators/validation.service';
-import { AUTH_VALIDATION_MESSAGES } from 'app/Pages/Auth/login/constants/auth-validation-messages.const';
 import { User } from '../../../domain/entities/User';
 @Component({
   selector: 'app-user-create-modal',
@@ -22,7 +21,7 @@ export class UserEditModalComponent implements OnInit {
   vm = inject(UserFormViewModel);
   validation = inject(ValidationService);
 
-  validationMessages = AUTH_VALIDATION_MESSAGES;
+  validationMessages = this.vm.validationMessages;
   isSubmitting = signal(false);
 
   form = this.fb.group({

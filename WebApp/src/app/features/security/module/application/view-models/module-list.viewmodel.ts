@@ -4,7 +4,7 @@ import { Module } from '../../domain/entities/module';
 
 @Injectable()
 export class ModuleListViewModel {
-  private facade = inject(ModuleFacade);
+  private readonly facade = inject(ModuleFacade);
 
   modules = signal<Module[]>([]);
   total = signal(0);

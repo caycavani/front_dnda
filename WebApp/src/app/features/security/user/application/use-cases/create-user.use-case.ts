@@ -5,7 +5,7 @@ import { UserRepository } from '../../domain/repositories/user-repository';
 
 @Injectable()
 export class CreateUserUseCase {
-  private repo = inject(UserRepository);
+  private readonly repo = inject(UserRepository);
 
   execute(user: UpsertUserCommand): Promise<User> {
     return this.repo.create(user);

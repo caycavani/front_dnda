@@ -4,7 +4,7 @@ import { Departament } from '../../domain/entities/departament';
 
 @Injectable()
 export class GetDepartamentsUseCase {
-  private repo = inject(DepartamentRepository);
+  private readonly repo = inject(DepartamentRepository);
 
   execute(): Promise<Departament[]> {
     return this.repo.getAll();

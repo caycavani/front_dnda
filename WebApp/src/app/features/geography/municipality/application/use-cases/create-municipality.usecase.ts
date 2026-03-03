@@ -4,7 +4,7 @@ import { Municipality } from '../../domain/entities/municipality';
 
 @Injectable()
 export class CreateMunicipalityUseCase {
-  private repo = inject(MunicipalityRepository);
+  private readonly repo = inject(MunicipalityRepository);
 
   execute(municipality: Municipality): Promise<Municipality> {
     return this.repo.create(municipality);

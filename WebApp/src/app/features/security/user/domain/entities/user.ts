@@ -5,7 +5,7 @@ import { RoleRef } from '../references/role-ref';
 
 export class User {
   constructor(
-    public readonly id: number,
+    public readonly id: number | null,
     public readonly fullName: string,
     public readonly lastName: string,
     public readonly secondLastName: string,

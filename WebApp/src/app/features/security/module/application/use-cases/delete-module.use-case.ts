@@ -3,7 +3,7 @@ import { ModuleRepository } from "../../domain/repositories/module-repository";
 
 @Injectable()
 export class DeleteModuleUseCase {
-  private repo = inject(ModuleRepository);
+  private readonly repo = inject(ModuleRepository);
 
   execute(id: number): Promise<void> {
     return this.repo.delete(id);

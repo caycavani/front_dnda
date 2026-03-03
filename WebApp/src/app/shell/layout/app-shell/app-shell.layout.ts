@@ -14,5 +14,5 @@ import { LanguageService } from 'app/core/i18n/language.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AppShellComponent {
-  private lang = inject(LanguageService);
+  private readonly lang = inject(LanguageService);
 }

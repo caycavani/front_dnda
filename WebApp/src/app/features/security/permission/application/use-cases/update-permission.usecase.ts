@@ -4,7 +4,7 @@ import { PermissionRepository } from 'app/features/security/domain/repositories/
 
 @Injectable()
 export class UpdatePermissionUseCase {
-  private repo = inject(PermissionRepository);
+  private readonly repo = inject(PermissionRepository);
 
   execute(permission: Permission): Promise<void> {
     return this.repo.update(permission);

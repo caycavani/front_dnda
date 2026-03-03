@@ -1,8 +1,7 @@
 import { inject, signal } from '@angular/core';
-import { CorrespondenceFacade } from '../facades/correspondence.facade';
-import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
-import { FiltersStore } from 'app/Pages/Shared/filters/filters.store';
+import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { CorrespondenceFacade } from '../facades/correspondence.facade';
 
 export class AreaMailboxViewModel {
   private readonly facade = inject(CorrespondenceFacade);
@@ -10,8 +9,8 @@ export class AreaMailboxViewModel {
   loading = signal(false);
   data = signal<Correspondence[]>([]);
 
-  private filterField = signal<CorrespondenceFilterField | ''>('');
-  private filterValue = signal('');
+  private readonly filterField = signal<CorrespondenceFilterField | ''>('');
+  private readonly filterValue = signal('');
 
   async load(): Promise<void> {
     this.loading.set(true);

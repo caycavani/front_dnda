@@ -4,7 +4,7 @@ import { CountryFacade } from '../facades/country.facade';
 
 @Injectable()
 export class CountryListViewModel {
-  private facade = inject(CountryFacade);
+  private readonly facade = inject(CountryFacade);
 
   countries = signal<Country[]>([]);
   loading = signal(false);

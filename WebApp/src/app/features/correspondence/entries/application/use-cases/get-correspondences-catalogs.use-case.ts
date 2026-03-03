@@ -3,7 +3,7 @@ import { CorrespondenceCatalogRepository } from '../../domain/repositories/corre
 
 @Injectable({ providedIn: 'root' })
 export class GetCorrespondenceCatalogsUseCase {
-  private repo = inject(CorrespondenceCatalogRepository);
+  private readonly repo = inject(CorrespondenceCatalogRepository);
 
   execute() {
     return Promise.all([

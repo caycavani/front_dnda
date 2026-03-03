@@ -5,7 +5,7 @@ import { DashboardWidgetType } from '../../domain/enums/dashboard-widget-type.en
 
 @Injectable()
 export class GetWidgetDataUseCase {
-  private repository = inject(DashboardWidgetRepository);
+  private readonly repository = inject(DashboardWidgetRepository);
 
   execute(type: DashboardWidgetType): Promise<WidgetData> {
     return this.repository.getData(type);

@@ -14,10 +14,10 @@ import { AssignRoleToUserCommand } from '../../application/commands/assign-role-
 
 @Injectable()
 export class UserHttpRepository implements UserRepository {
-  private http = inject(HttpClientService);
-  private url = `${environment.api.correspondenceManager}`;
-  private urlUser = `${this.url}/users`;
-  private urlUserRole = `${this.url}/user-roles`;
+  private readonly http = inject(HttpClientService);
+  private readonly url = `${environment.api.correspondenceManager}`;
+  private readonly urlUser = `${this.url}/users`;
+  private readonly urlUserRole = `${this.url}/user-roles`;
 
   async getAll(page: number, size: number): Promise<Page<User>> {
     const response = await firstValueFrom(

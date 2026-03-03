@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { RoleListViewModel } from '../../application/view-models/role-list.viewmodel';
 import { Dialog } from '@angular/cdk/dialog';
 import { PageEvent, MatPaginator } from '@angular/material/paginator';
@@ -14,7 +14,7 @@ import { UserEditModalComponent } from 'app/features/security/user/presentation/
   providers: [RoleListViewModel],
   imports: [MatPaginator],
 })
-export class RoleListPage {
+export class RoleListPage implements OnInit {
   vm = inject(RoleListViewModel);
   dialog = inject(Dialog);
   selectedField = '';
@@ -41,7 +41,7 @@ export class RoleListPage {
   }
 
   openCreateModal() {
-    this.dialog.open(RoleCreateModalComponent);
+    // this.dialog.open(RoleCreateModalComponent);
   }
 
   openEditModal(role: Role) {

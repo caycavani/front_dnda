@@ -5,7 +5,7 @@ import { Module } from '../../domain/entities/module';
 
 @Injectable()
 export class GetModulesUseCase {
-  private repo = inject(ModuleRepository);
+  private readonly repo = inject(ModuleRepository);
 
   execute(page: number, size: number): Promise<Page<Module>> {
     return this.repo.getAll(page, size);

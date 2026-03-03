@@ -4,7 +4,7 @@ import { Role } from 'app/features/security/domain/entities/role';
 
 @Injectable()
 export class RoleListViewModel {
-  private facade = inject(RoleFacade);
+  private readonly facade = inject(RoleFacade);
 
   roles = signal<Role[]>([]);
   total = signal(0);

@@ -10,7 +10,7 @@ import { Location } from '@angular/common';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NotFound {
-  private location = inject(Location);
+  private readonly location = inject(Location);
 
   goBack() {
     this.location.back();

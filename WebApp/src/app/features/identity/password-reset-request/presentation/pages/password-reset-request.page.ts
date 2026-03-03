@@ -14,8 +14,8 @@ import { PasswordResetRequestViewModel } from '../../application/view-models/pas
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PasswordResetRequestPage {
-  private fb = inject(FormBuilder);
-  private location = inject(Location);
+  private readonly fb = inject(FormBuilder);
+  private readonly location = inject(Location);
 
   vm = inject(PasswordResetRequestViewModel);
 

@@ -8,11 +8,11 @@ import { Departament } from '../../domain/entities/departament';
 
 @Injectable({ providedIn: 'root' })
 export class DepartamentFacade {
-  private getDepartaments = inject(GetDepartamentsUseCase);
-  private getById = inject(GetDepartamentByIdUseCase);
-  private create = inject(CreateDepartamentUseCase);
-  private update = inject(UpdateDepartamentUseCase);
-  private delete = inject(DeleteDepartamentUseCase);
+  private readonly getDepartaments = inject(GetDepartamentsUseCase);
+  private readonly getById = inject(GetDepartamentByIdUseCase);
+  private readonly create = inject(CreateDepartamentUseCase);
+  private readonly update = inject(UpdateDepartamentUseCase);
+  private readonly delete = inject(DeleteDepartamentUseCase);
 
   getDepartamentsList(): Promise<Departament[]> {
     return this.getDepartaments.execute();

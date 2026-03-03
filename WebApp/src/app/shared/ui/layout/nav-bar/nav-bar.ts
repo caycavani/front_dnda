@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { NavigationService } from 'app/shell/navigation/navigation.service';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { NavigationItem } from 'app/shell/navigation/navigation.model';
+import { NavigationService } from 'app/shell/navigation/navigation.service';
 
 @Component({
   selector: 'app-nav-bar',
@@ -14,7 +14,7 @@ import { NavigationItem } from 'app/shell/navigation/navigation.model';
 export class NavBar {
   navigation = inject(NavigationService);
   openModules = signal<Record<string, boolean>>({});
-  private router = inject(Router);
+  private readonly router = inject(Router);
 
   menu = this.navigation.menu;
 

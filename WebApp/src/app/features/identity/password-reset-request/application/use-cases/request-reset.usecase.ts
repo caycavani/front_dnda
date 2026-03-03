@@ -3,7 +3,7 @@ import { PasswordResetRepository } from '../../domain/repositories/password-rese
 
 @Injectable()
 export class RequestPasswordResetUseCase {
-  private repo = inject(PasswordResetRepository);
+  private readonly repo = inject(PasswordResetRepository);
 
   execute(email: string): Promise<void> {
     return this.repo.request(email);

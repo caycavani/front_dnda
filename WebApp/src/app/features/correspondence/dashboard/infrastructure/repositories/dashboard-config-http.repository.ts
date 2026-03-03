@@ -9,7 +9,7 @@ import { DashboardConfigMapper } from '../mappers/dashboard-config.mapper';
 
 @Injectable()
 export class DashboardConfigHttpRepository implements DashboardConfigRepository {
-  private http = inject(HttpClient);
+  private readonly http = inject(HttpClient);
 
   async getForCurrentUser(): Promise<Dashboard> {
     const dto = await firstValueFrom(this.http.get<DashboardConfigDto>('/api/dashboard'));

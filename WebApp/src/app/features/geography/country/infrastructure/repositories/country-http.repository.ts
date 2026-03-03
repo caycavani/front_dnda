@@ -10,8 +10,8 @@ import { CountryMapper } from "../mappers/country.mapper";
 @Injectable()
 export class CountryHttpRepository implements CountryRepository {
 
-  private http = inject(HttpClientService);
-  private url = `${environment.api.correspondenceManager}/countries`;
+  private readonly http = inject(HttpClientService);
+  private readonly url = `${environment.api.correspondenceManager}/countries`;
 
   async getAll(): Promise<Country[]> {
     const response = await firstValueFrom(

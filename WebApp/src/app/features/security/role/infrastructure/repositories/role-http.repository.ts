@@ -13,10 +13,10 @@ import { RoleDto } from '../dto/role.dto';
 
 @Injectable()
 export class RoleHttpRepository implements RoleRepository {
-  private http = inject(HttpClientService);
-  private url = `${environment.api.auth}`;
-  private urlRole = `${this.url}/roles`;
-  private urlRolePermission = `${this.url}/roles-permission`;
+  private readonly http = inject(HttpClientService);
+  private readonly url = `${environment.api.auth}`;
+  private readonly urlRole = `${this.url}/roles`;
+  private readonly urlRolePermission = `${this.url}/roles-permission`;
 
   async getRoles(page: number, size: number): Promise<Page<Role>> {
     const response = await firstValueFrom(

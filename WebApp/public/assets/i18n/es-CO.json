@@ -9,7 +9,6 @@
       "close": "Cerrar"
     }
   },
-
   "auth": {
     "login": {
       "title": "Iniciar sesión",
@@ -22,9 +21,40 @@
       "invalidCredentials": "Usuario o contraseña incorrectos",
       "locked": "El usuario se encuentra bloqueado",
       "expired": "La sesión ha expirado"
+    },
+    "validation": {
+      "firstName": {
+        "required": "El nombre completo es requerido",
+        "minlength": "Mínimo {{requiredLength}} caracteres para el nombre completo",
+        "maxlength": "Nombre demasiado largo"
+      },
+      "lastName": {
+        "required": "El primer apellido es requerido",
+        "minlength": "Mínimo {{requiredLength}} caracteres para el primer apellido",
+        "maxlength": "Apellido demasiado largo"
+      },
+      "userName": {
+        "required": "El nombre de usuario es requerido",
+        "minlength": "Mínimo {{requiredLength}} caracteres para el usuario",
+        "maxlength": "Usuario demasiado largo"
+      },
+      "password": {
+        "required": "La contraseña es requerida",
+        "minlength": "La contraseña debe tener al menos {{requiredLength}} caracteres",
+        "pattern": "Debe contener letras y números"
+      },
+      "countryId": {
+        "required": "El país es requerido"
+      },
+      "dependencyId": {
+        "required": "La dependencia es requerida"
+      },
+      "email": {
+        "required": "El correo electrónico es requerido",
+        "email": "Debe ingresar un correo electrónico válido"
+      }
     }
   },
-
   "navigation": {
     "dashboard": "Panel principal",
     "security": "Seguridad",

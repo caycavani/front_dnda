@@ -4,7 +4,7 @@ import { DashboardConfigRepository } from '../../domain/repositories/dashboard-c
 
 @Injectable()
 export class GetDashboardConfigUseCase {
-  private repository = inject(DashboardConfigRepository);
+  private readonly repository = inject(DashboardConfigRepository);
 
   execute(): Promise<Dashboard> {
     return this.repository.getForCurrentUser();

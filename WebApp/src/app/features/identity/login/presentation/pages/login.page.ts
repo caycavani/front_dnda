@@ -17,12 +17,12 @@ import { ValidationService } from 'app/shared/validators/validation.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
-  private fb = inject(FormBuilder);
-  private router = inject(Router);
+  private readonly fb = inject(FormBuilder);
+  private readonly router = inject(Router);
 
   vm = inject(LoginViewModel);
   validation = inject(ValidationService);
-  validationMessages = AUTH_VALIDATION_MESSAGES;
+  validationMessages = this.vm.validationKeys;
 
   showPassword = false;
 

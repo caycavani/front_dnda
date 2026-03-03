@@ -9,11 +9,11 @@ import { Permission } from 'app/features/security/domain/entities/permission';
 
 @Injectable({ providedIn: 'root' })
 export class PermissionFacade {
-  private getPermissions = inject(GetPermissionsUseCase);
-  private getById = inject(GetPermissionByIdUseCase);
-  private create = inject(CreatePermissionUseCase);
-  private update = inject(UpdatePermissionUseCase);
-  private delete = inject(DeletePermissionUseCase);
+  private readonly getPermissions = inject(GetPermissionsUseCase);
+  private readonly getById = inject(GetPermissionByIdUseCase);
+  private readonly create = inject(CreatePermissionUseCase);
+  private readonly update = inject(UpdatePermissionUseCase);
+  private readonly delete = inject(DeletePermissionUseCase);
 
   getPermissionsList(page: number, size: number): Promise<Page<Permission>> {
     return this.getPermissions.execute(page, size);

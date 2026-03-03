@@ -5,8 +5,8 @@ import { PermissionService } from 'app/core/session/application/permission.servi
 
 @Injectable({ providedIn: 'root' })
 export class NavigationBuilder {
-  private router = inject(Router);
-  private permission = inject(PermissionService);
+  private readonly router = inject(Router);
+  private readonly permission = inject(PermissionService);
 
   build(): NavigationItem[] {
     return this.extractRoutes(this.router.config);

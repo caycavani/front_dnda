@@ -4,7 +4,7 @@ import { Module } from '../../domain/entities/module';
 
 @Injectable()
 export class GetModuleByIdUseCase {
-  private repo = inject(ModuleRepository);
+  private readonly repo = inject(ModuleRepository);
 
   execute(id: number): Promise<Module> {
     return this.repo.getById(id);

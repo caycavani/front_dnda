@@ -4,7 +4,7 @@ import { Municipality } from '../../domain/entities/municipality';
 
 @Injectable()
 export class GetMunicipalityByIdUseCase {
-  private repo = inject(MunicipalityRepository);
+  private readonly repo = inject(MunicipalityRepository);
 
   execute(id: number): Promise<Municipality> {
     return this.repo.getById(id);

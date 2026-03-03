@@ -3,8 +3,8 @@ import { UserRepository } from '../../domain/repositories/user-repository';
 
 @Injectable()
 export class DeleteUserUseCase {
-  private repo = inject(UserRepository);
-
+  private readonly repo = inject(UserRepository);
+ 
   execute(id: number): Promise<void> {
     return this.repo.delete(id);
   }

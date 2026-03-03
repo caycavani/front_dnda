@@ -4,7 +4,7 @@ import { Dependency } from '../../domain/entities/dependency.entity';
 
 @Injectable({ providedIn: 'root' })
 export class DependencyFacade {
-  private getDependenciesUseCase = inject(GetDependenciesUseCase);
+  private readonly getDependenciesUseCase = inject(GetDependenciesUseCase);
 
   async getAll(): Promise<Dependency[]> {
     return await this.getDependenciesUseCase.execute();
