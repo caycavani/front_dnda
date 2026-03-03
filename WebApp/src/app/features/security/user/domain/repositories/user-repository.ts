@@ -1,6 +1,6 @@
 import { Page } from 'app/shared/domain/page';
 import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
-import { User } from '../entities/User';
+import { User } from '../entities/user';
 import { AssignRoleToUserCommand } from '../../application/commands/assign-role-to-user.command';
 
 export abstract class UserRepository {

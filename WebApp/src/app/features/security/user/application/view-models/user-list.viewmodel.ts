@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { User } from '../../domain/entities/User';
+import { User } from '../../domain/entities/user';
 import { UserFacade } from '../facades/user.facade';
 import { UpsertUserCommand } from '../commands/upsert-user.command';
 import { AssignRoleToUserCommand } from '../commands/assign-role-to-user.command';

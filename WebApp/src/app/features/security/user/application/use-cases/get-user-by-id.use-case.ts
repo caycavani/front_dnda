@@ -1,5 +1,5 @@
 import { inject, Injectable } from '@angular/core';
-import { User } from '../../domain/entities/User';
+import { User } from '../../domain/entities/user';
 import { UserRepository } from '../../domain/repositories/user-repository';
 
 @Injectable()

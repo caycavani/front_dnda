@@ -1,7 +1,7 @@
 import { Component, ChangeDetectionStrategy, OnInit, inject, signal } from '@angular/core';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { User } from 'app/features/security/user/domain/entities/User';
+import { User } from 'app/features/security/user/domain/entities/user';
 import { UserFormViewModel } from 'app/features/security/user/application/view-models/user-form.viewmodel';
 import { UserSecurityChangesResult } from '../../../application/results/user-security-changes.result';
 

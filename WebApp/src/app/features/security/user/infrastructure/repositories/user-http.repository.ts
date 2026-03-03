@@ -9,7 +9,7 @@ import { UserMapper } from '../mappers/user.mapper';
 import { UserRepository } from '../../domain/repositories/user-repository';
 import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
 import { UserDto } from '../dto/user.dto';
-import { User } from '../../domain/entities/User';
+import { User } from '../../domain/entities/user';
 import { AssignRoleToUserCommand } from '../../application/commands/assign-role-to-user.command';
 
 @Injectable()

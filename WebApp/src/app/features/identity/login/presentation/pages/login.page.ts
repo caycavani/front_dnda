@@ -6,6 +6,7 @@ import { CommonModule } from '@angular/common';
 
 import { LoginViewModel } from '../../application/view-models/login.viewmodel';
 import { ValidationService } from 'app/shared/validators/validation.service';
+import { LoginFacade } from '../../application/facades/login.facade';
 
 @Component({
   standalone: true,
@@ -13,7 +14,7 @@ import { ValidationService } from 'app/shared/validators/validation.service';
   templateUrl: './login.page.html',
   styleUrl: './login.page.scss',
   imports: [ReactiveFormsModule, CommonModule],
-  providers: [LoginViewModel],
+  providers: [LoginViewModel, LoginFacade],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LoginPage {
