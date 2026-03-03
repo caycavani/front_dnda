@@ -1,8 +1,8 @@
-import { DashboardWidgetType } from '../enums/dashboard-widget-type.enum';
+import { DashboardWidgetKind } from '../enums/dashboard-widget-kind.enum';
 
 export class WidgetData<T = unknown> {
   constructor(
-    public readonly type: DashboardWidgetType,
+    public readonly type: DashboardWidgetKind,
     public readonly payload: T,
   ) {}
 }

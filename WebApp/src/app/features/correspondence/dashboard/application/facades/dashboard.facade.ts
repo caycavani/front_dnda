@@ -1,39 +1,37 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { GetDashboardConfigUseCase } from '../use-cases/get-dashboard-config.usecase';
 import { GetWidgetDataUseCase } from '../use-cases/get-widget-data.usecase';
-import { DashboardWidget } from '../../domain/entities/dashboard-widget';
-import { DashboardWidgetType } from '../../domain/enums/dashboard-widget-type.enum';
+import { Dashboard } from '../../domain/entities/dashboard';
+import { WidgetData } from '../../domain/entities/widget-data';
 
 @Injectable()
 export class DashboardFacade {
-  private getConfig = inject(GetDashboardConfigUseCase);
-  private getWidgetData = inject(GetWidgetDataUseCase);
+  private readonly getConfigUseCase = inject(GetDashboardConfigUseCase);
+  private readonly getWidgetDataUseCase = inject(GetWidgetDataUseCase);
 
-  widgets = signal<DashboardWidget[]>([]);
-  widgetData = signal<Record<string, unknown>>({});
   loading = signal(false);
+  dashboard = signal<Dashboard | null>(null);
+  widgetData = signal<Record<string, WidgetData>>({});
 
   async load(): Promise<void> {
     this.loading.set(true);
 
-    const dashboard = await this.getConfig.execute();
-    const ordered = dashboard.getOrderedWidgets();
+    try {
+      const config = await this.getConfigUseCase.execute();
+      this.dashboard.set(config);
 
-    this.widgets.set(ordered);
+      const ordered = config.getOrderedWidgets();
 
-    for (const widget of ordered) {
-      await this.loadWidget(widget.type);
+      for (const widget of ordered) {
+        const data = await this.getWidgetDataUseCase.execute(widget.type);
+
+        this.widgetData.update((current) => ({
+          ...current,
+          [widget.id]: data,
+        }));
+      }
+    } finally {
+      this.loading.set(false);
     }
-
-    this.loading.set(false);
-  }
-
-  async loadWidget(type: DashboardWidgetType): Promise<void> {
-    const data = await this.getWidgetData.execute(type);
-
-    this.widgetData.update((current) => ({
-      ...current,
-      [type]: data.payload,
-    }));
   }
 }

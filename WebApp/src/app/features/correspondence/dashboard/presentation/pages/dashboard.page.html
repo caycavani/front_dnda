@@ -1,0 +1,68 @@
+<section class="content">
+  @if (dashboard(); as d) {
+    <div class="row">
+      @for (widget of d.getOrderedWidgets(); track widget.id) {
+        @if (widgetData()[widget.id]; as data) {
+          <!-- ACTIVOS -->
+          @if (widget.type == dashboardWidgetType.TotalActives) {
+            <div class="col-lg-3 col-xs-6 cursor" (click)="onRadicateFilter('active')">
+              <div class="small-box bg-green">
+                <div class="inner">
+                  <h3>{{ data.payload.percentage }}<sup>%</sup></h3>
+                  <p>Activos {{ data.payload.total }}</p>
+                </div>
+                <div class="icon">
+                  <i class="ion ion-document"></i>
+                </div>
+              </div>
+            </div>
+          }
+
+          @if (widget.type === dashboardWidgetType.TotalFinished) {
+            <div class="col-lg-3 col-xs-6 cursor" (click)="onRadicateFilter('inactive')">
+              <div class="small-box bg-yellow">
+                <div class="inner">
+                  <h3>{{ data.payload.percentage }}<sup>%</sup></h3>
+                  <p>Finalizados {{ data.payload.total }}</p>
+                </div>
+                <div class="icon">
+                  <i class="ion ion-ios-paper"></i>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- VENCIDOS -->
+          @if (widget.type === dashboardWidgetType.TotalExpired) {
+            <div class="col-lg-3 col-xs-6 cursor" (click)="onRadicateFilter('expired')">
+              <div class="small-box bg-red">
+                <div class="inner">
+                  <h3>{{ data.payload.percentage }}<sup>%</sup></h3>
+                  <p>Vencidos {{ data.payload.total }}</p>
+                </div>
+                <div class="icon">
+                  <i class="ion ion-ios-pulse"></i>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- TOTAL DOCUMENTOS -->
+          @if (widget.type === dashboardWidgetType.TotalDocuments) {
+            <div class="col-lg-3 col-xs-6">
+              <div class="small-box bg-aqua">
+                <div class="inner">
+                  <h3>{{ data.payload.total }}</h3>
+                  <p>Total Documentos</p>
+                </div>
+                <div class="icon">
+                  <i class="ion ion-bag"></i>
+                </div>
+              </div>
+            </div>
+          }
+        }
+      }
+    </div>
+  }
+</section>

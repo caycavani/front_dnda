@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { SessionService } from './core/auth/session/session.service';
-import { NavigationService } from './shell/navigation/navigation.service';
+import { SessionFacade } from './core/session/application/session.facade';
 
 @Component({
   selector: 'app-root',
@@ -14,12 +13,9 @@ import { NavigationService } from './shell/navigation/navigation.service';
 export class App implements OnInit {
   protected readonly title = signal('Correspondencia DNDA');
 
-  private session = inject(SessionService);
-  private navigation = inject(NavigationService);
+  private session = inject(SessionFacade);
 
   ngOnInit(): void {
     this.session.restoreFromStorage();
-
-    this.navigation.rebuild();
   }
 }

@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { WidgetData } from '../../domain/entities/widget-data';
-import { DashboardWidgetType } from '../../domain/enums/dashboard-widget-type.enum';
 import { DashboardWidgetRepository } from '../../domain/repositories/dashboard-widget.repository';
+import { DashboardWidgetType } from '../../domain/enums/dashboard-widget-type.enum';
 
 @Injectable()
 export class GetWidgetDataUseCase {

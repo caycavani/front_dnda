@@ -3,13 +3,13 @@ import { DashboardFacade } from '../facades/dashboard.facade';
 
 @Injectable()
 export class DashboardViewModel {
-  private vm = inject(DashboardFacade);
+  private readonly facade = inject(DashboardFacade);
 
-  widgets = this.vm.widgets;
-  widgetData = this.vm.widgetData;
-  loading = this.vm.loading;
+  loading = this.facade.loading;
+  dashboard = this.facade.dashboard;
+  widgetData = this.facade.widgetData;
 
-  load(): Promise<void> {
-    return this.vm.load();
+  async load(): Promise<void> {
+    await this.facade.load();
   }
 }
