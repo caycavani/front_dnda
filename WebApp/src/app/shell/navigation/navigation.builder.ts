@@ -1,49 +1,33 @@
 import { inject, Injectable } from '@angular/core';
-import { Route, Router } from '@angular/router';
 import { NavigationItem } from './navigation.model';
 import { PermissionService } from 'app/core/session/application/permission.service';
+import { NAV_CATALOG, NavCatalogItem } from './navigation-catalog';
 
 @Injectable({ providedIn: 'root' })
 export class NavigationBuilder {
-  private readonly router = inject(Router);
   private readonly permission = inject(PermissionService);
 
   build(): NavigationItem[] {
-    return this.extractRoutes(this.router.config);
+    return NAV_CATALOG.map((item) => this.buildItem(item)).filter(
+      (item): item is NavigationItem => item !== null,
+    );
   }
 
-  private extractRoutes(routes: Route[], parentPath = ''): NavigationItem[] {
-    const items: NavigationItem[] = [];
+  private buildItem(item: NavCatalogItem): NavigationItem | null {
+    if (item.children) {
+      const children = item.children
+        .map((child) => this.buildItem(child))
+        .filter((c): c is NavigationItem => c !== null);
 
-    for (const route of routes) {
-      const fullPath = this.join(parentPath, route.path);
+      if (children.length === 0) return null;
 
-      const menu = route.data?.['menu'];
-      const permissions = route.data?.['permissions'] as string[] | undefined;
-
-      if (menu) {
-        if (permissions && !this.permission.hasAny(permissions)) {
-          continue;
-        }
-
-        items.push({
-          label: menu.label,
-          icon: menu.icon,
-          route: fullPath,
-        });
-      }
-
-      if (route.children) {
-        const children = this.extractRoutes(route.children, fullPath);
-        items.push(...children);
-      }
+      return { label: item.label, icon: item.icon, children };
     }
 
-    return items;
-  }
+    if (item.permission && !this.permission.has(item.permission)) {
+      return null;
+    }
 
-  private join(parent: string, path?: string): string {
-    if (!path) return parent;
-    return `${parent}/${path}`.replace(/\/\/+/g, '/');
+    return { label: item.label, icon: item.icon, route: item.route };
   }
 }

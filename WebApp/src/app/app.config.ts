@@ -16,10 +16,6 @@ import { AuthHttpRepository } from './features/identity/login/infrastructure/rep
 // Repositories - Correspondence
 import { CustomerRepository } from './features/correspondence/customer/domain/repositories/customer.repository';
 import { CustomerHttpRepository } from './features/correspondence/customer/infrastructure/repositories/customer-http.repository';
-import { DashboardConfigRepository } from './features/correspondence/dashboard/domain/repositories/dashboard-config.repository';
-import { DashboardWidgetRepository } from './features/correspondence/dashboard/domain/repositories/dashboard-widget.repository';
-import { DashboardConfigHttpRepository } from './features/correspondence/dashboard/infrastructure/repositories/dashboard-config-http.repository';
-import { DashboardWidgetHttpRepository } from './features/correspondence/dashboard/infrastructure/repositories/dashboard-widget-http.repository';
 import { DependencyRepository } from './features/correspondence/dependency/domain/repositories/dependency.repository';
 import { DependencyHttpRepository } from './features/correspondence/dependency/infrastructure/repositories/dependency-http.repository';
 import { CorrespondenceCatalogRepository } from './features/correspondence/entries/domain/repositories/correspondence-catalog.repository';
@@ -51,6 +47,8 @@ import { UserCatalogRepository } from './features/security/user/domain/repositor
 import { UserRepository } from './features/security/user/domain/repositories/user-repository';
 import { UserCatalogHttpRepository } from './features/security/user/infrastructure/repositories/user-catalog-http.repository';
 import { UserHttpRepository } from './features/security/user/infrastructure/repositories/user-http.repository';
+import { DashboardRepository } from './features/correspondence/dashboard/domain/repositories/dashboard.repository';
+import { DashboardHttpRepository } from './features/correspondence/dashboard/infrastructure/repositories/dashboard-http.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -61,8 +59,7 @@ export const appConfig: ApplicationConfig = {
     { provide: ModuleRepository, useClass: ModuleHttpRepository },
     { provide: UserRepository, useClass: UserHttpRepository },
     { provide: CustomerRepository, useClass: CustomerHttpRepository },
-    { provide: DashboardConfigRepository, useClass: DashboardConfigHttpRepository },
-    { provide: DashboardWidgetRepository, useClass: DashboardWidgetHttpRepository },
+    { provide: DashboardRepository, useClass: DashboardHttpRepository },
     { provide: DependencyRepository, useClass: DependencyHttpRepository },
     { provide: CorrespondenceRepository, useClass: CorrespondenceHttpRepository },
     { provide: CorrespondenceCatalogRepository, useClass: CorrespondenceCatalogHttpRepository },

@@ -3,22 +3,22 @@ import { SessionService } from './session.service';
 import { NavigationService } from 'app/shell/navigation/navigation.service';
 import { mapTokenToSession } from '../infrastructure/security/session-token.mapper';
 import { TokenStorage } from '../infrastructure/storage/token-storage.service';
-import { mapAuthoritiesToPermissions } from '../infrastructure/security/jwt-permission.mapper';
+import { Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class SessionFacade {
   private readonly session = inject(SessionService);
   private readonly navigation = inject(NavigationService);
   private readonly tokenStorage = inject(TokenStorage);
+  private readonly router = inject(Router);
 
   user = this.session.user;
   isAuthenticated = this.session.isAuthenticated;
 
   startSession(token: string, codes: string[]): void {
     const { user } = mapTokenToSession(token);
-    const permissions = mapAuthoritiesToPermissions(codes);
 
-    this.session.start(user, permissions);
+    this.session.start(user, codes);
     this.navigation.rebuild();
   }
 
@@ -26,6 +26,7 @@ export class SessionFacade {
     this.tokenStorage.clear();
     this.session.clear();
     this.navigation.rebuild();
+    this.router.navigateByUrl('/login');
   }
 
   restoreFromStorage(): void {
@@ -35,9 +36,8 @@ export class SessionFacade {
     if (!token) return;
 
     const { user } = mapTokenToSession(token);
-    const permissions = mapAuthoritiesToPermissions(codes);
 
-    this.session.start(user, permissions);
+    this.session.start(user, codes);
     this.navigation.rebuild();
   }
 }
