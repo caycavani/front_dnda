@@ -16,10 +16,13 @@ export class AuthHttpRepository implements AuthRepository {
   private readonly baseUrl = this.config.api.auth;
 
   async login(username: string, password: string): Promise<string> {
-    const dto = await firstValueFrom(
-      this.http.post<LoginResponseDto>(`${this.baseUrl}/auth/login`, { username, password }),
+    const response = await firstValueFrom(
+      this.http.post<{ Data: string }>(`${this.baseUrl}/auth/login`, { username, password }),
     );
+    return response.Data;
+  }
 
-    return AuthMapper.toDomain(dto);
+  async getMyPermissions(): Promise<string[]> {
+    return firstValueFrom(this.http.get<string[]>(`${this.baseUrl}/users/me/permissions`));
   }
 }

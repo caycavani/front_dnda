@@ -1,7 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable, retry } from 'rxjs';
-
 export interface HttpRequestOptions {
   headers?: HttpHeaders;
   params?: HttpParams | Record<string, string | number | boolean>;
