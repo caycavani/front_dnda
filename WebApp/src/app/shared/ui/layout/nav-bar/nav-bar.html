@@ -22,24 +22,6 @@
     <!-- MENU DINÁMICO -->
     <ul class="sidebar-menu">
       <li class="header">Menu Navegación</li>
-
-      <li class="treeview">
-        <a href="#">
-          <i class="fa fa-edit"></i> <span>Administracion</span>
-          <i class="fa fa-angle-left pull-right"></i>
-        </a>
-        <ul class="treeview-menu">
-          <li>
-            <a href="../forms/general.html"><i class="fa fa-circle-o"></i> Gestion Dependencias</a>
-          </li>
-          <li>
-            <a href="../forms/advanced.html"
-              ><i class="fa fa-circle-o"></i> Gestion Tipos de Proceso</a
-            >
-          </li>
-        </ul>
-      </li>
-
       @for (mod of menu(); track mod.label) {
         @if (mod.children?.length) {
           <li class="treeview" [class.active]="isModuleOpen(mod)">
@@ -60,9 +42,8 @@
               }
             </ul>
           </li>
-        }
 
-        @else {
+        } @else {
           <li [class.active]="isChildActive(mod.route)">
             <a [routerLink]="mod.route" class="menu-link">
               <i class="{{ mod.icon }}"></i>
@@ -71,24 +52,6 @@
           </li>
         }
       }
-
-      <li class="treeview">
-        <a href="#">
-          <i class="fa fa-edit"></i> <span>Reportes Generales</span>
-          <i class="fa fa-angle-left pull-right"></i>
-        </a>
-        <ul class="treeview-menu">
-          <li>
-            <a href="../forms/general.html"><i class="fa fa-circle-o"></i> Dependencias</a>
-          </li>
-          <li>
-            <a href="../forms/advanced.html"><i class="fa fa-circle-o"></i> Finalizados</a>
-          </li>
-          <li>
-            <a href="../forms/editors.html"><i class="fa fa-circle-o"></i> Vencidos</a>
-          </li>
-        </ul>
-      </li>
     </ul>
   </section>
   <!-- /.sidebar -->

@@ -1,24 +1,21 @@
 export const PERMISSIONS = {
   SECURITY: {
-    VIEW_ROLES: 'security.roles.view',
-    VIEW_USERS: 'security.users.view',
-    VIEW_MODULES: 'security.modules.view',
-    VIEW_PERMISSIONS: 'security.permissions.view',
+    VIEW_ROLES: 'ROLFINDALL',
+    VIEW_USERS: 'USEFINDALL',
+    VIEW_MODULES: 'MODFINDALL',
+    VIEW_PERMISSIONS: 'PERFINDALL',
   },
-
   ADMIN: {
-    VIEW_COUNTRIES: 'admin.countries.view',
-    VIEW_DEPARTMENTS: 'admin.departments.view',
-    VIEW_MUNICIPALITIES: 'admin.municipalities.view',
+    VIEW_COUNTRIES: 'ADMIN_COUNTRY_FIND_ALL',
+    VIEW_DEPARTMENTS: 'ADMIN_DEPARTAMENT_FIND_ALL',
+    VIEW_MUNICIPALITIES: 'ADMIN_MUNICIPALITY_FIND_ALL',
   },
-
   CORRESPONDENCE: {
-    VIEW: 'correspondence.view',
-    VIEW_MYBOX: 'correspondence.mybox.view',
+    VIEW: 'CORRFINDALL',
+    VIEW_MYBOX: 'CORR_MYBOX_FIND_ALL',
   },
-
   REPORTS: {
-    VIEW: 'reports.view',
-    VIEW_GRAPH: 'reports.graph.view',
+    VIEW: 'REPORT_VIEW',
+    VIEW_GRAPH: 'REPORT_GRAPH_VIEW',
   },
 } as const;
