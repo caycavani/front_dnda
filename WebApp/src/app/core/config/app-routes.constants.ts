@@ -6,6 +6,6 @@ export const APP_ROUTES = {
     PERMISSIONS: '/DNDA/Security/Permissions',
   },
   CORRESPONDENCE: {
-    ROOT: '/DNDA/Correspondence',
+    ENTRY: '/DNDA/Correspondence/entries',
   },
 } as const;

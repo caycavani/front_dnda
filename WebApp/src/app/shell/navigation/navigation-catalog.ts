@@ -45,9 +45,9 @@ export const NAV_CATALOG: NavCatalogItem[] = [
     icon: 'fa fa-envelope',
     children: [
       {
-        label: 'Radicados',
+        label: 'Entradas',
         icon: 'fa fa-file',
-        route: APP_ROUTES.CORRESPONDENCE.ROOT,
+        route: APP_ROUTES.CORRESPONDENCE.ENTRY,
         permission: PERMISSIONS.CORRESPONDENCE.VIEW,
       },
     ],

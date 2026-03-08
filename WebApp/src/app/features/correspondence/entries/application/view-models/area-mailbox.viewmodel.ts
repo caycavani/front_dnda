@@ -3,21 +3,32 @@ import { CorrespondenceFilterField } from '../../constants/correspondence.consta
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 
+export interface UiNotification {
+  type: 'success' | 'error';
+  message: string;
+}
+
 export class AreaMailboxViewModel {
   private readonly facade = inject(CorrespondenceFacade);
 
   loading = signal(false);
   data = signal<Correspondence[]>([]);
+  page = signal(0);
+  size = signal(10);
+  total = signal(0);
+  notification = signal<UiNotification | null>(null);
 
   private readonly filterField = signal<CorrespondenceFilterField | ''>('');
   private readonly filterValue = signal('');
 
   async load(): Promise<void> {
     this.loading.set(true);
-
     try {
-      const result = await this.facade.getAll();
-      this.data.set(result);
+      const result = await this.facade.getAll(this.page(), this.size());
+      this.data.set(result.items);
+      this.total.set(result.total);
+    } catch {
+      this.notification.set({ type: 'error', message: 'Error al cargar correspondencias' });
     } finally {
       this.loading.set(false);
     }

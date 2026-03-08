@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { CorrespondenceCatalogRepository } from '../../domain/repositories/correspondence-catalog.repository';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class GetCorrespondenceCatalogsUseCase {
   private readonly repo = inject(CorrespondenceCatalogRepository);
 
