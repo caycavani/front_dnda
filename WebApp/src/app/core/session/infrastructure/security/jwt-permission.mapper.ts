@@ -1,5 +1,5 @@
-import { PERMISSIONS } from "../../domain/authorization/permission-catalog";
-import { Permission } from "../../domain/authorization/permission.model";
+import { PERMISSIONS } from '../../domain/authorization/permission-catalog';
+import { Permission } from '../../domain/authorization/permission.model';
 
 const BACKEND_PERMISSION_MAP: Record<string, Permission> = {
   ROLFINDALL: PERMISSIONS.SECURITY.VIEW_ROLES,
@@ -18,8 +18,6 @@ const BACKEND_PERMISSION_MAP: Record<string, Permission> = {
   REPORT_GRAPH_VIEW: PERMISSIONS.REPORTS.VIEW_GRAPH,
 };
 
-export function mapAuthoritiesToPermissions(authorities: string[]): Permission[] {
-  return authorities
-    .map(a => BACKEND_PERMISSION_MAP[a])
-    .filter((p): p is Permission => !!p);
+export function mapAuthoritiesToPermissions(codes: string[]): Permission[] {
+  return codes.map((code) => BACKEND_PERMISSION_MAP[code]).filter((p): p is Permission => !!p);
 }

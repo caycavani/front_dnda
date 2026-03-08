@@ -3,10 +3,9 @@ export interface Authority {
 }
 
 export interface JwtPayload {
+  sub: string;
   unique_name: string;
-  UserId: string;
   jti: string;
-  authorities: Authority[];
   nbf: number;
   exp: number;
   iss: string;
