@@ -8,18 +8,23 @@ import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceRepository } from '../../domain/repositories/correspondence.repository';
 import { CorrespondenceDto } from '../dto/correspondence.dto';
 import { CorrespondenceMapper } from '../mappers/correspondence.mapper';
+import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
+import { Page } from 'app/shared/domain/page';
+import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class CorrespondenceHttpRepository implements CorrespondenceRepository {
   private readonly http = inject(HttpClient);
   private readonly url = `${environment.api.correspondenceManager}/correspondence`;
 
-  async getAll(): Promise<Correspondence[]> {
+  async getAll(page: number, size: number): Promise<Page<Correspondence>> {
     const response = await firstValueFrom(
-      this.http.get<CorrespondenceDto[]>(`${this.url}/CorrespondenceList`),
+      this.http.get<PaginatedApiResult<CorrespondenceDto>>(`${this.url}`, {
+        params: { page, size },
+      }),
     );
 
-    return response.map(CorrespondenceMapper.toDomain);
+    return PageMapper.fromApi(response, CorrespondenceMapper.toDomain);
   }
 
   async getById(id: number): Promise<Correspondence> {

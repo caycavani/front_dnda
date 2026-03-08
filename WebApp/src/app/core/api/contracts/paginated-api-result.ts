@@ -1,10 +1,10 @@
 export interface PaginatedApiResult<T> {
-  content: T[];
-  pageNumber: number;
-  pageSize: number;
-  totalElements: number;
-  totalPages: number;
-  first: boolean;
-  last: boolean;
-  empty: boolean;
+  Content: T[];
+  PageNumber: number;
+  PageSize: number;
+  TotalElements: number;
+  TotalPages: number;
+  First: boolean;
+  Last: boolean;
+  Empty: boolean;
 }

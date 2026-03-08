@@ -7,6 +7,8 @@ import { CorrespondenceModalComponent } from '../components/correspondence-creat
 import { firstValueFrom } from 'rxjs';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { ENTRY_PROVIDERS } from '../../entry.providers';
 
 @Component({
   standalone: true,
@@ -14,8 +16,8 @@ import { CorrespondenceFilterField } from '../../constants/correspondence.consta
   templateUrl: './correspondence-list.page.html',
   styleUrl: './correspondence-list.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule],
-  providers: [CorrespondenceListViewModel],
+  imports: [CommonModule, MatPaginatorModule],
+  providers: [ENTRY_PROVIDERS],
 })
 export class CorrespondenceListPage implements OnInit {
   vm = inject(CorrespondenceListViewModel);
@@ -46,6 +48,10 @@ export class CorrespondenceListPage implements OnInit {
   onSearch(value: CorrespondenceFilterField) {
     this.vm.search(this.selectedField, value);
     this.vm.load();
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.vm.changePage(event.pageIndex, event.pageSize);
   }
 
   onFieldChange(event: Event) {

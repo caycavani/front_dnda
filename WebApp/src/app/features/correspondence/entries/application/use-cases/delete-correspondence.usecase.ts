@@ -1,6 +1,7 @@
-import { inject } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { CorrespondenceRepository } from '../../domain/repositories/correspondence.repository';
 
+@Injectable()
 export class DeleteCorrespondenceUseCase {
   private readonly repository = inject(CorrespondenceRepository);
 

@@ -1,7 +1,8 @@
-import { inject } from "@angular/core";
-import { Correspondence } from "../../domain/entities/correspondence.entity";
-import { CorrespondenceRepository } from "../../domain/repositories/correspondence.repository";
+import { inject, Injectable } from '@angular/core';
+import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { CorrespondenceRepository } from '../../domain/repositories/correspondence.repository';
 
+@Injectable()
 export class GetCorrespondenceByStatusUseCase {
   private readonly repo = inject(CorrespondenceRepository);
 

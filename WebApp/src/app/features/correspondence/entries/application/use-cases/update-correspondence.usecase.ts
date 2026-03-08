@@ -1,7 +1,8 @@
-import { inject } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { CorrespondenceRepository } from '../../domain/repositories/correspondence.repository';
 import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
 
+@Injectable()
 export class UpdateCorrespondenceUseCase {
   private readonly repository = inject(CorrespondenceRepository);
 

@@ -4,10 +4,10 @@ import { Page } from 'app/shared/domain/page';
 export class PageMapper {
   static fromApi<T, D>(api: PaginatedApiResult<D>, mapFn: (dto: D) => T): Page<T> {
     return {
-      items: api.content.map(mapFn),
-      page: api.pageNumber,
-      size: api.pageSize,
-      total: api.totalElements,
+      items: api.Content.map(mapFn),
+      page: api.PageNumber,
+      size: api.PageSize,
+      total: api.TotalElements,
     };
   }
 }

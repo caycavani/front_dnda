@@ -1,4 +1,4 @@
-import { signal, inject } from '@angular/core';
+import { signal, inject, Injectable } from '@angular/core';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceFilterField } from '../../constants/area-mailbox.constants';
@@ -8,10 +8,14 @@ export interface UiNotification {
   message: string;
 }
 
+@Injectable()
 export class CorrespondenceListViewModel {
   private readonly facade = inject(CorrespondenceFacade);
 
   correspondences = signal<Correspondence[]>([]);
+  page = signal(0);
+  size = signal(10);
+  total = signal(0);
   loading = signal(false);
   notification = signal<UiNotification | null>(null);
 
@@ -30,18 +34,21 @@ export class CorrespondenceListViewModel {
 
   async load(): Promise<void> {
     this.loading.set(true);
-
     try {
-      const data = await this.facade.getAll();
-      this.correspondences.set(data);
+      const result = await this.facade.getAll(this.page(), this.size());
+      this.correspondences.set(result.items);
+      this.total.set(result.total);
     } catch {
-      this.notification.set({
-        type: 'error',
-        message: 'correspondence.load.error',
-      });
+      this.notification.set({ type: 'error', message: 'Error al cargar correspondencias' });
     } finally {
       this.loading.set(false);
     }
+  }
+
+  changePage(pageIndex: number, pageSize: number): void {
+    this.page.set(pageIndex);
+    this.size.set(pageSize);
+    this.load();
   }
 
   async search(filterValue: string | null, filterField: CorrespondenceFilterField | '') {

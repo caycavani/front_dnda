@@ -30,13 +30,11 @@ export const routes: Routes = [
           import('./features/security/security.routes').then((m) => m.SecurityRoutes),
       },
 
-      // {
-      //   path: 'Correspondence',
-      //   loadChildren: () =>
-      //     import('./features/correspondence/correspondence.routes').then(
-      //       (m) => m.CorrespondenceRoutes,
-      //     ),
-      // },
+      {
+        path: 'Correspondence',
+        loadChildren: () =>
+          import('./features/correspondence/correspondece.route').then((m) => m.CorrespondeceRoutes),
+      },
     ],
   },
 

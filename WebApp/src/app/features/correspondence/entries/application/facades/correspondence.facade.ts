@@ -9,8 +9,9 @@ import { GetCorrespondenceCatalogsUseCase } from '../use-cases/get-correspondenc
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 import { SearchMailboxUseCase } from '../use-cases/search-mailbox.usecase';
 import { GetCorrespondenceByStatusUseCase } from '../use-cases/get-correspondence-by-status.usecase';
+import { Page } from 'app/shared/domain/page';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class CorrespondenceFacade {
   private readonly getAllUseCase = inject(GetCorrespondencesUseCase);
   private readonly createUseCase = inject(CreateCorrespondenceUseCase);
@@ -20,8 +21,8 @@ export class CorrespondenceFacade {
   private readonly searchMailboxUseCase = inject(SearchMailboxUseCase);
   private readonly getByStatusUseCase = inject(GetCorrespondenceByStatusUseCase);
 
-  async getAll(): Promise<Correspondence[]> {
-    return await this.getAllUseCase.execute();
+  async getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence>> {
+    return await this.getAllUseCase.execute(page, size);
   }
 
   async getByStatus(status: number): Promise<Correspondence[]> {

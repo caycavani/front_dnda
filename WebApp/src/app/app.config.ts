@@ -18,10 +18,6 @@ import { CustomerRepository } from './features/correspondence/customer/domain/re
 import { CustomerHttpRepository } from './features/correspondence/customer/infrastructure/repositories/customer-http.repository';
 import { DependencyRepository } from './features/correspondence/dependency/domain/repositories/dependency.repository';
 import { DependencyHttpRepository } from './features/correspondence/dependency/infrastructure/repositories/dependency-http.repository';
-import { CorrespondenceCatalogRepository } from './features/correspondence/entries/domain/repositories/correspondence-catalog.repository';
-import { CorrespondenceRepository } from './features/correspondence/entries/domain/repositories/correspondence.repository';
-import { CorrespondenceCatalogHttpRepository } from './features/correspondence/entries/infrastructure/repositories/correspondence-catalog-http.repository';
-import { CorrespondenceHttpRepository } from './features/correspondence/entries/infrastructure/repositories/correspondence-http.repository';
 import { ProcessTypeRepository } from './features/correspondence/process-type/domain/repositories/process-type.repository';
 import { ProcessTypeHttpRepository } from './features/correspondence/process-type/infrastructure/repositories/process-type-http.repository';
 // Repositories - Geography
@@ -61,8 +57,6 @@ export const appConfig: ApplicationConfig = {
     { provide: CustomerRepository, useClass: CustomerHttpRepository },
     { provide: DashboardRepository, useClass: DashboardHttpRepository },
     { provide: DependencyRepository, useClass: DependencyHttpRepository },
-    { provide: CorrespondenceRepository, useClass: CorrespondenceHttpRepository },
-    { provide: CorrespondenceCatalogRepository, useClass: CorrespondenceCatalogHttpRepository },
     { provide: ProcessTypeRepository, useClass: ProcessTypeHttpRepository },
     { provide: CountryRepository, useClass: CountryHttpRepository },
     { provide: AuthRepository, useClass: AuthHttpRepository },

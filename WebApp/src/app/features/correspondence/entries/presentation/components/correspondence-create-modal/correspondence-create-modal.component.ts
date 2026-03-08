@@ -15,13 +15,6 @@ import { CORRESPONDENCE_VALIDATION_MESSAGES } from '../../../constants/correspon
   imports: [ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-@Component({
-  standalone: true,
-  selector: 'app-correspondence-modal',
-  templateUrl: './correspondence-modal.component.html',
-  styleUrls: ['./correspondence-modal.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush,
-})
 export class CorrespondenceModalComponent implements OnInit {
   private readonly dialogRef = inject(DialogRef<UpsertCorrespondenceCommand | null>);
   private readonly data = inject<CorrespondenceDialogData>(DIALOG_DATA);
