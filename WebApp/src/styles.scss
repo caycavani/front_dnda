@@ -4,3 +4,33 @@
 // @use 'ngx-toastr/toastr';
 
 @use './styles/index.scss';
+.snack-success {
+  background: #4caf50 !important;
+  color: white !important;
+}
+.snack-error {
+  background: #f44336 !important;
+  color: white !important;
+}
+.snack-warning {
+  background: #ff9800 !important;
+  color: white !important;
+}
+.snack-info {
+  background: #2196f3 !important;
+  color: white !important;
+}
+.mat-mdc-snack-bar-action {
+  .mat-mdc-button-persistent-ripple,
+  .mat-ripple-element {
+    display: none !important;
+  }
+
+  .mdc-button__label {
+    color: white !important;
+  }
+}
+.cdk-overlay-container,
+.mat-mdc-snack-bar-container {
+  z-index: 99999 !important;
+}

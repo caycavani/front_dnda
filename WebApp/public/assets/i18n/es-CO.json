@@ -145,6 +145,17 @@
     },
 
     "correspondence": {
+      "create": {
+        "success": "Correspondencia creada correctamente",
+        "error": "Error al crear la correspondencia"
+      },
+      "update": {
+        "success": "Correspondencia actualizada correctamente",
+        "error": "Error al actualizar la correspondencia"
+      },
+      "catalog": {
+        "error": "Error al cargar los catálogos"
+      },
       "radication": {
         "title": "Radicación de correspondencia"
       },

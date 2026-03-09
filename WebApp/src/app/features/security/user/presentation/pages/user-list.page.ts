@@ -1,15 +1,14 @@
-import { ChangeDetectionStrategy, Component, effect, inject, OnInit } from '@angular/core';
-import { PageEvent, MatPaginator } from '@angular/material/paginator';
+import { Dialog } from '@angular/cdk/dialog';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { firstValueFrom } from 'rxjs';
+import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
+import { UserSecurityChangesResult } from '../../application/results/user-security-changes.result';
 import { UserListViewModel } from '../../application/view-models/user-list.viewmodel';
 import { User } from '../../domain/entities/user';
-import { Dialog } from '@angular/cdk/dialog';
-import { ToastrService } from 'ngx-toastr';
-import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
-import { firstValueFrom } from 'rxjs';
 import { UserCreateModalComponent } from '../components/user-create-modal/user-create-modal.component';
 import { UserEditModalComponent } from '../components/user-edit-modal/user-edit-modal.component';
 import { UserRolesModalComponent } from '../components/user-roles-modal/user-roles-modal.component';
-import { UserSecurityChangesResult } from '../../application/results/user-security-changes.result';
 
 @Component({
   standalone: true,
@@ -23,21 +22,8 @@ import { UserSecurityChangesResult } from '../../application/results/user-securi
 export class UserListPage implements OnInit {
   vm = inject(UserListViewModel);
   dialog = inject(Dialog);
-  toastr = inject(ToastrService);
 
   selectedField: 'id' | 'username' | null = null;
-
-  constructor() {
-    effect(() => {
-      const event = this.vm.uiEvent();
-      if (!event) return;
-
-      if (event.type === 'success') this.toastr.success(event.key, 'OK');
-      else this.toastr.error(event.key, 'ERROR');
-
-      this.vm.uiEvent.set(null);
-    });
-  }
 
   ngOnInit() {
     this.vm.load();

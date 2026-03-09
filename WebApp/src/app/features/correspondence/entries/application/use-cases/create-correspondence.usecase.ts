@@ -9,9 +9,7 @@ export class CreateCorrespondenceUseCase {
 
   async execute(command: UpsertCorrespondenceCommand): Promise<Correspondence> {
     if (!command.subject) throw new Error('SUBJECT_REQUIRED');
-
     const formData = this.toFormData(command);
-
     return await this.repository.create(formData);
   }
 

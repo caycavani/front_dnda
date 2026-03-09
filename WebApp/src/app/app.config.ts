@@ -1,8 +1,6 @@
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
-import { provideAnimations } from '@angular/platform-browser/animations';
 import { provideRouter } from '@angular/router';
-import { provideToastr } from 'ngx-toastr';
 import { routes } from './app.routes';
 import { DEFAULT_APP_CONFIG } from './core/config/app-config.default';
 import { APP_CONFIG } from './core/config/app-config.token';
@@ -29,6 +27,8 @@ import { PasswordResetConfirmHttpRepository } from './features/identity/password
 import { PasswordResetRepository } from './features/identity/password-reset-request/domain/repositories/password-reset.repository';
 import { PasswordResetHttpRepository } from './features/identity/password-reset-request/infrastructure/repositories/password-reset-http.repository';
 // Repositories - Security
+import { DashboardRepository } from './features/correspondence/dashboard/domain/repositories/dashboard.repository';
+import { DashboardHttpRepository } from './features/correspondence/dashboard/infrastructure/repositories/dashboard-http.repository';
 import { DepartamentRepository } from './features/geography/departament/domain/repositories/departament-repository';
 import { DepartamentHttpRepository } from './features/geography/departament/infrastructure/repositories/departament-http.repository';
 import { MunicipalityRepository } from './features/geography/municipality/domain/repositories/municipality-repository';
@@ -43,8 +43,6 @@ import { UserCatalogRepository } from './features/security/user/domain/repositor
 import { UserRepository } from './features/security/user/domain/repositories/user-repository';
 import { UserCatalogHttpRepository } from './features/security/user/infrastructure/repositories/user-catalog-http.repository';
 import { UserHttpRepository } from './features/security/user/infrastructure/repositories/user-http.repository';
-import { DashboardRepository } from './features/correspondence/dashboard/domain/repositories/dashboard.repository';
-import { DashboardHttpRepository } from './features/correspondence/dashboard/infrastructure/repositories/dashboard-http.repository';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -65,8 +63,6 @@ export const appConfig: ApplicationConfig = {
     { provide: RoleRepository, useClass: RoleHttpRepository },
     { provide: UserCatalogRepository, useClass: UserCatalogHttpRepository },
     provideI18n(),
-    provideAnimations(),
-    provideToastr({ timeOut: 4000, preventDuplicates: false, positionClass: 'toast-top-right' }),
     provideRouter(routes),
     provideHttpClient(withFetch(), withInterceptors([authInterceptor, errorInterceptor])),
     provideZonelessChangeDetection(),

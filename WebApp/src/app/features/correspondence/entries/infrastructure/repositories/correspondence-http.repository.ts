@@ -11,6 +11,8 @@ import { CorrespondenceMapper } from '../mappers/correspondence.mapper';
 import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
 import { Page } from 'app/shared/domain/page';
 import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
+import { ApiResult } from 'app/core/api/contracts/api-result';
+import { ApiResultMapper } from 'app/shared/infrastructure/mappers/api.mapper';
 
 @Injectable()
 export class CorrespondenceHttpRepository implements CorrespondenceRepository {
@@ -37,10 +39,9 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
 
   async create(data: FormData): Promise<Correspondence> {
     const response = await firstValueFrom(
-      this.http.post<CorrespondenceDto>(`${this.url}/Radication`, data),
+      this.http.post<ApiResult<CorrespondenceDto>>(this.url, data),
     );
-
-    return CorrespondenceMapper.toDomain(response);
+    return ApiResultMapper.getData(response, CorrespondenceMapper.toDomain);
   }
 
   async update(data: FormData): Promise<void> {

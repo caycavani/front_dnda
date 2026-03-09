@@ -1,4 +1,4 @@
-import { inject, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CustomerRef } from '../../domain/references/customer-ref';
@@ -6,18 +6,16 @@ import { DependencyRef } from '../../domain/references/dependency-ref';
 import { ProcesTypeRef } from '../../domain/references/procesType-ref';
 import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
+import { Notification } from 'app/core/ui/notifications/notification.model';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 
-export interface FormNotification {
-  type: 'success' | 'error';
-  message: string;
-}
-
+@Injectable()
 export class CorrespondenceFormViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
 
   loading = signal(false);
-  notification = signal<FormNotification | null>(null);
+  notification = signal<Notification | null>(null);
 
   customers = signal<CustomerRef[]>([]);
   dependencies = signal<DependencyRef[]>([]);
@@ -40,26 +38,23 @@ export class CorrespondenceFormViewModel {
 
   async initialize(mode: 'create' | 'edit', correspondence?: Correspondence): Promise<void> {
     this.loading.set(true);
-
     try {
       const [customersRef, dependenciesRef, processTypesRef] = await this.facade.getCatalogs();
-
       this.customers.set(customersRef);
       this.dependencies.set(dependenciesRef);
       this.processTypes.set(processTypesRef);
-
-      if (mode === 'edit' && correspondence) {
-        this.patch(correspondence);
-      }
-    } catch {
+      if (mode === 'edit' && correspondence) this.patch(correspondence);
+    } catch (error: any) {
       this.notification.set({
         type: 'error',
-        message: 'correspondence.catalog.error',
+        message: 'features.correspondence.catalog.error',
+        detail: extractHttpError(error),
       });
     } finally {
       this.loading.set(false);
     }
   }
+
   private patch(entity: Correspondence): void {
     this.form.patchValue({
       correspondenceType: entity.correspondenceType,
@@ -100,52 +95,40 @@ export class CorrespondenceFormViewModel {
     };
   }
 
-  async submitCreate(): Promise<boolean> {
+  async submitCreate(): Promise<Correspondence | null> {
     const command = this.buildCommand();
-    if (!command) return false;
-
+    if (!command) return null;
     try {
       this.loading.set(true);
-      await this.facade.create(command);
-
-      this.notification.set({
-        type: 'success',
-        message: 'correspondence.create.success',
-      });
-
-      return true;
-    } catch {
+      const created = await this.facade.create(command);
+      this.notification.set({ type: 'success', message: 'features.correspondence.create.success' });
+      return created;
+    } catch (error: any) {
+      console.log(error);
       this.notification.set({
         type: 'error',
-        message: 'correspondence.create.error',
+        message: 'features.correspondence.create.error',
+        detail: extractHttpError(error),
       });
-
-      return false;
+      return null;
     } finally {
       this.loading.set(false);
     }
   }
-
   async submitUpdate(id: number): Promise<boolean> {
     const command = this.buildCommand();
     if (!command) return false;
-
     try {
       this.loading.set(true);
       await this.facade.update(id, command);
-
-      this.notification.set({
-        type: 'success',
-        message: 'correspondence.update.success',
-      });
-
+      this.notification.set({ type: 'success', message: 'features.correspondence.update.success' });
       return true;
-    } catch {
+    } catch (error: any) {
       this.notification.set({
         type: 'error',
-        message: 'correspondence.update.error',
+        message: 'features.correspondence.update.error',
+        detail: extractHttpError(error),
       });
-
       return false;
     } finally {
       this.loading.set(false);
