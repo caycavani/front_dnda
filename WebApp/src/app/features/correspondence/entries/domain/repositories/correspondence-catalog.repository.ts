@@ -3,9 +3,9 @@ import { DependencyRef } from '../references/dependency-ref';
 import { ProcesTypeRef } from '../references/procesType-ref';
 
 export abstract class CorrespondenceCatalogRepository {
-  abstract getCountries(): Promise<CustomerRef[]>;
+  abstract getCustomers(): Promise<CustomerRef[]>;
 
   abstract getDependencies(): Promise<DependencyRef[]>;
 
-  abstract getProcesTypes(): Promise<ProcesTypeRef[]>;
+  abstract getProcessTypes(): Promise<ProcesTypeRef[]>;
 }
