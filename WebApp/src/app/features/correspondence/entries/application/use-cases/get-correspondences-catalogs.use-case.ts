@@ -7,9 +7,9 @@ export class GetCorrespondenceCatalogsUseCase {
 
   execute() {
     return Promise.all([
-      this.repo.getCountries(),
+      this.repo.getCustomers(),
       this.repo.getDependencies(),
-      this.repo.getProcesTypes(),
+      this.repo.getProcessTypes(),
     ]);
   }
 }

@@ -24,8 +24,8 @@
           [formControlName]="correspondenceType"
           [class.is-invalid]="validation.shouldShowError(f, correspondenceType)"
         >
-          <option value="">Seleccione tipo correspondencia...</option>
-          <option value="0">Entradas</option>
+          <option value="0">Seleccione tipo correspondencia...</option>
+          <option value="1">Entradas</option>
         </select>
 
         <div class="error-slot" [class.visible]="validation.shouldShowError(f, correspondenceType)">
@@ -39,7 +39,7 @@
           [formControlName]="sender"
           [class.is-invalid]="validation.shouldShowError(f, sender)"
         >
-          <option value="">Seleccione remitente...</option>
+          <option value="0">Seleccione remitente...</option>
           @for (c of vm.customers(); track c.id) {
             <option [value]="c.id">{{ c.name }}</option>
           }
@@ -56,7 +56,7 @@
           [formControlName]="dependencyForm"
           [class.is-invalid]="validation.shouldShowError(f, dependencyForm)"
         >
-          <option value="">Seleccione dependencia...</option>
+          <option value="0">Seleccione dependencia...</option>
           @for (d of vm.dependencies(); track d.id) {
             <option [value]="d.id">{{ d.name }}</option>
           }
@@ -73,9 +73,9 @@
           [formControlName]="processType"
           [class.is-invalid]="validation.shouldShowError(f, processType)"
         >
-          <option value="">Seleccione tipo de proceso...</option>
+          <option value="0">Seleccione tipo de proceso...</option>
           @for (p of vm.processTypes(); track p.id) {
-            <option [value]="p.id">{{ p.daysTypesName }}</option>
+            <option [value]="p.id">{{ p.name }}</option>
           }
         </select>
 

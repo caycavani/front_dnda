@@ -16,33 +16,39 @@ import { ProcesTypeRef } from '../../domain/references/procesType-ref';
 import { CustomerRefMapper } from '../mappers/customer-ref.mapper';
 import { DependencyRefMapper } from '../mappers/dependency-ref.mapper';
 import { ProcesTypeRefMapper } from '../mappers/proces-type-ref.mapper';
+import { ApiResult } from 'app/core/api/contracts/api-result';
+import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalogRepository {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.api.correspondenceManager}`;
 
-  async getCountries(): Promise<CustomerRef[]> {
+  async getCustomers(): Promise<CustomerRef[]> {
     const response = await firstValueFrom(
-      this.http.get<CustomerRefDto[]>(`${this.baseUrl}/Customer/CustomerList`),
+      this.http.get<ApiResult<CustomerRefDto[]>>(`${this.baseUrl}/Customers`),
     );
 
-    return response.map(CustomerRefMapper.toDomain);
+    return response.Data.map(CustomerRefMapper.toDomain);
   }
 
   async getDependencies(): Promise<DependencyRef[]> {
     const response = await firstValueFrom(
-      this.http.get<DependencyRefDto[]>(`${this.baseUrl}/dependencies/DependencyList`),
+      this.http.get<ApiResult<PaginatedApiResult<DependencyRefDto>>>(
+        `${this.baseUrl}/dependencies`,
+      ),
     );
 
-    return response.map(DependencyRefMapper.toDomain);
+    return response.Data.Content.map(DependencyRefMapper.toDomain);
   }
 
-  async getProcesTypes(): Promise<ProcesTypeRef[]> {
+  async getProcessTypes(): Promise<ProcesTypeRef[]> {
     const response = await firstValueFrom(
-      this.http.get<ProcesTypeRefDto[]>(`${this.baseUrl}/ProcessTypes/ProcessTypeList`),
+      this.http.get<PaginatedApiResult<ProcesTypeRefDto>>(
+        `${this.baseUrl}/process-types`,
+      ),
     );
-
-    return response.map(ProcesTypeRefMapper.toDomain);
+    
+    return response.Content.map(ProcesTypeRefMapper.toDomain);
   }
 }
