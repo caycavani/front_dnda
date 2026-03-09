@@ -12,6 +12,7 @@ import { SearchMailboxUseCase } from './application/use-cases/search-mailbox.use
 import { GetCorrespondenceByStatusUseCase } from './application/use-cases/get-correspondence-by-status.usecase';
 import { CorrespondenceFacade } from './application/facades/correspondence.facade';
 import { CorrespondenceListViewModel } from './application/view-models/correspondence-list.viewmodel';
+import { CorrespondenceFormViewModel } from './application/view-models/correspondence-form.viewmodel';
 
 export const ENTRY_PROVIDERS: Provider[] = [
   // Repositorios — solo los de este feature
@@ -30,4 +31,5 @@ export const ENTRY_PROVIDERS: Provider[] = [
   // Facade y ViewModel
   CorrespondenceFacade,
   CorrespondenceListViewModel,
+  CorrespondenceFormViewModel
 ];

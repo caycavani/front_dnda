@@ -1,0 +1,26 @@
+.snack-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.snack-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.snack-message {
+  font-weight: 500;
+}
+
+.snack-detail {
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+button {
+  color: white !important;
+  min-width: unset;
+}

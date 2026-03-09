@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
-import { UpsertCorrespondenceCommand } from '../../../application/commands/upsert-correspondence.command';
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { CorrespondenceFormViewModel } from '../../../application/view-models/correspondence-form.viewmodel';
+import { ChangeDetectionStrategy, Component, effect, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { ValidationService } from 'app/shared/validators/validation.service';
+import { UpsertCorrespondenceCommand } from '../../../application/commands/upsert-correspondence.command';
+import { CorrespondenceFormViewModel } from '../../../application/view-models/correspondence-form.viewmodel';
 import { CorrespondenceDialogData } from '../../../constants/correspondence-dialog-data';
 import { CORRESPONDENCE_VALIDATION_MESSAGES } from '../../../constants/correspondence-validation-messages.const';
 
@@ -14,6 +15,7 @@ import { CORRESPONDENCE_VALIDATION_MESSAGES } from '../../../constants/correspon
   styleUrls: ['./correspondence-create-modal.component.scss'],
   imports: [ReactiveFormsModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [CorrespondenceFormViewModel],
 })
 export class CorrespondenceModalComponent implements OnInit {
   private readonly dialogRef = inject(DialogRef<UpsertCorrespondenceCommand | null>);
@@ -29,6 +31,15 @@ export class CorrespondenceModalComponent implements OnInit {
 
   mode = this.data.mode;
 
+  private readonly notificationService = inject(NotificationService);
+
+  private readonly _ = effect(() => {
+    const n = this.vm.notification();
+    if (!n) return;
+    this.notificationService.show(n);
+    this.vm.clearNotification();
+  });
+
   async ngOnInit(): Promise<void> {
     await this.vm.initialize(this.data.mode, this.data.correspondence);
   }
@@ -40,21 +51,18 @@ export class CorrespondenceModalComponent implements OnInit {
   async submit(): Promise<void> {
     if (this.vm.loading()) return;
 
-    const command = this.vm.buildCommand();
-    if (!command) return;
-
     if (this.mode === 'create') {
-      if (!(await this.vm.submitCreate())) return;
-      this.dialogRef.close(command);
+      const created = await this.vm.submitCreate();
+      if (!created) return;
+      this.dialogRef.close(created);
       return;
     }
 
     const id = this.data.correspondence?.id;
     if (id == null) return;
-
-    if (!(await this.vm.submitUpdate(id))) return;
-
-    this.dialogRef.close(command);
+    const updated = await this.vm.submitUpdate(id);
+    if (!updated) return;
+    this.dialogRef.close();
   }
 
   onFileChange(event: Event): void {

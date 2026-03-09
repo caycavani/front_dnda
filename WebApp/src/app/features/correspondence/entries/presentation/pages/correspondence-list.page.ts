@@ -1,14 +1,13 @@
-import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, effect, inject, OnInit } from '@angular/core';
-import { CorrespondenceListViewModel } from '../../application/view-models/correspondence-list.viewmodel';
 import { Dialog } from '@angular/cdk/dialog';
-import { ToastrService } from 'ngx-toastr';
-import { CorrespondenceModalComponent } from '../components/correspondence-create-modal/correspondence-create-modal.component';
-import { firstValueFrom } from 'rxjs';
-import { Correspondence } from '../../domain/entities/correspondence.entity';
-import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
+import { CommonModule } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject, Injector, OnInit } from '@angular/core';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { firstValueFrom } from 'rxjs';
+import { CorrespondenceListViewModel } from '../../application/view-models/correspondence-list.viewmodel';
+import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
+import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { ENTRY_PROVIDERS } from '../../entry.providers';
+import { CorrespondenceModalComponent } from '../components/correspondence-create-modal/correspondence-create-modal.component';
 
 @Component({
   standalone: true,
@@ -20,26 +19,12 @@ import { ENTRY_PROVIDERS } from '../../entry.providers';
   providers: [ENTRY_PROVIDERS],
 })
 export class CorrespondenceListPage implements OnInit {
+  private readonly injector = inject(Injector);
+
   vm = inject(CorrespondenceListViewModel);
   dialog = inject(Dialog);
-  toastr = inject(ToastrService);
 
   selectedField: CorrespondenceFilterField | null = null;
-
-  constructor() {
-    effect(() => {
-      const notification = this.vm.notification();
-      if (!notification) return;
-
-      if (notification.type === 'success') {
-        this.toastr.success(notification.message, 'OK');
-      } else {
-        this.toastr.error(notification.message, 'ERROR');
-      }
-
-      this.vm.clearNotification();
-    });
-  }
 
   ngOnInit(): void {
     this.vm.load();
@@ -60,14 +45,15 @@ export class CorrespondenceListPage implements OnInit {
   }
 
   async openCreateModal() {
-    const dialogRef = this.dialog.open(CorrespondenceModalComponent, {
+    const dialogRef = this.dialog.open<Correspondence>(CorrespondenceModalComponent, {
       data: { mode: 'create' },
+      injector: this.injector,
     });
 
     const result = await firstValueFrom(dialogRef.closed);
     if (!result) return;
 
-    await this.vm.create(result);
+    this.vm.addToList(result);
   }
 
   async openEditModal(entity: Correspondence) {

@@ -45,6 +45,11 @@ export class CorrespondenceListViewModel {
     }
   }
 
+  addToList(item: Correspondence): void {
+    this.correspondences.update((current) => [item, ...current]);
+    this.total.update((t) => t + 1);
+  }
+
   changePage(pageIndex: number, pageSize: number): void {
     this.page.set(pageIndex);
     this.size.set(pageSize);
@@ -93,22 +98,6 @@ export class CorrespondenceListViewModel {
     if (p <= 40) return 'state-green';
     if (p <= 80) return 'state-yellow';
     return 'state-red';
-  }
-
-  async create(command: any): Promise<void> {
-    try {
-      await this.facade.create(command);
-      await this.load();
-      this.notification.set({
-        type: 'success',
-        message: 'correspondence.create.success',
-      });
-    } catch {
-      this.notification.set({
-        type: 'error',
-        message: 'correspondence.create.error',
-      });
-    }
   }
 
   async update(id: number, command: any): Promise<void> {

@@ -1,15 +1,18 @@
 import { Component, effect, inject } from '@angular/core';
-import { ToastrService } from 'ngx-toastr';
-import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { TranslocoService } from '@ngneat/transloco';
+import { NotificationSnackComponent } from 'app/core/ui/notifications/notification-snack.component';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-notification-listener',
   standalone: true,
+  imports: [MatSnackBarModule],
   template: '',
 })
 export class NotificationListenerComponent {
-  private readonly toastr = inject(ToastrService);
+  private readonly snackBar = inject(MatSnackBar);
   private readonly notifications = inject(NotificationService);
   private readonly i18n = inject(TranslocoService);
 
@@ -18,12 +21,18 @@ export class NotificationListenerComponent {
       const n = this.notifications.notification();
       if (!n) return;
 
-      const message = this.i18n.translate(n.message);
-
-      if (n.type === 'success') this.toastr.success(message);
-      if (n.type === 'error') this.toastr.error(message);
-      if (n.type === 'info') this.toastr.info(message);
-      if (n.type === 'warning') this.toastr.warning(message);
+      this.i18n
+        .selectTranslate(n.message)
+        .pipe(take(1))
+        .subscribe((message) => {
+          this.snackBar.openFromComponent(NotificationSnackComponent, {
+            data: { message, detail: n.detail ?? null },
+            duration: 5000,
+            horizontalPosition: n.horizontal ?? 'right',
+            verticalPosition: n.vertical ?? 'top',
+            panelClass: [`snack-${n.type}`],
+          });
+        });
 
       this.notifications.clear();
     });
