@@ -2,8 +2,6 @@ import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { AuthRepository } from '../../domain/repositories/auth.repository';
-import { AuthMapper } from '../mappers/auth.mapper';
-import { LoginResponseDto } from '../dto/login-response.dto';
 
 import { HttpClientService } from 'app/core/api/http-client.service';
 import { APP_CONFIG, AppConfig } from 'app/core/config';
