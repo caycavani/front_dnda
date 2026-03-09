@@ -1,21 +1,22 @@
-import { inject, Injectable, reflectComponentType, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
+import { Notification } from 'app/core/ui/notifications/notification.model';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CustomerRef } from '../../domain/references/customer-ref';
 import { DependencyRef } from '../../domain/references/dependency-ref';
 import { ProcesTypeRef } from '../../domain/references/procesType-ref';
 import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
-import { Notification } from 'app/core/ui/notifications/notification.model';
-import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 
 @Injectable()
 export class CorrespondenceFormViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
+  private readonly notificationService = inject(NotificationService);
 
   loading = signal(false);
-  notification = signal<Notification | null>(null);
 
   customers = signal<CustomerRef[]>([]);
   dependencies = signal<DependencyRef[]>([]);
@@ -45,7 +46,7 @@ export class CorrespondenceFormViewModel {
       this.processTypes.set(processTypesRef);
       if (mode === 'edit' && correspondence) this.patch(correspondence);
     } catch (error: any) {
-      this.notification.set({
+      this.notificationService.show({
         type: 'error',
         message: 'features.correspondence.catalog.error',
         detail: extractHttpError(error),
@@ -101,11 +102,14 @@ export class CorrespondenceFormViewModel {
     try {
       this.loading.set(true);
       const created = await this.facade.create(command);
-      this.notification.set({ type: 'success', message: 'features.correspondence.create.success' });
+      this.notificationService.show({
+        type: 'success',
+        message: 'features.correspondence.create.success',
+      });
       return created;
     } catch (error: any) {
       console.log(error);
-      this.notification.set({
+      this.notificationService.show({
         type: 'error',
         message: 'features.correspondence.create.error',
         detail: extractHttpError(error),
@@ -121,10 +125,10 @@ export class CorrespondenceFormViewModel {
     try {
       this.loading.set(true);
       await this.facade.update(id, command);
-      this.notification.set({ type: 'success', message: 'features.correspondence.update.success' });
+      this.notificationService.show({ type: 'success', message: 'features.correspondence.update.success' });
       return true;
     } catch (error: any) {
-      this.notification.set({
+      this.notificationService.show({
         type: 'error',
         message: 'features.correspondence.update.error',
         detail: extractHttpError(error),
@@ -136,6 +140,6 @@ export class CorrespondenceFormViewModel {
   }
 
   clearNotification(): void {
-    this.notification.set(null);
+    this.notificationService.clear();
   }
 }

@@ -1,23 +1,20 @@
-import { signal, inject, Injectable } from '@angular/core';
-import { CorrespondenceFacade } from '../facades/correspondence.facade';
-import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { inject, Injectable, signal } from '@angular/core';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { CorrespondenceFilterField } from '../../constants/area-mailbox.constants';
-
-export interface UiNotification {
-  type: 'success' | 'error';
-  message: string;
-}
+import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { CorrespondenceFacade } from '../facades/correspondence.facade';
 
 @Injectable()
 export class CorrespondenceListViewModel {
   private readonly facade = inject(CorrespondenceFacade);
+  private readonly notificationService = inject(NotificationService);
 
   correspondences = signal<Correspondence[]>([]);
   page = signal(0);
   size = signal(10);
   total = signal(0);
   loading = signal(false);
-  notification = signal<UiNotification | null>(null);
 
   filters = {
     filterValue: signal(''),
@@ -38,8 +35,12 @@ export class CorrespondenceListViewModel {
       const result = await this.facade.getAll(this.page(), this.size());
       this.correspondences.set(result.items);
       this.total.set(result.total);
-    } catch {
-      this.notification.set({ type: 'error', message: 'Error al cargar correspondencias' });
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.create.error',
+        detail: extractHttpError(error),
+      });
     } finally {
       this.loading.set(false);
     }
@@ -72,7 +73,7 @@ export class CorrespondenceListViewModel {
   }
 
   exportExcel(): void {
-    this.notification.set({
+    this.notificationService.show({
       type: 'success',
       message: 'correspondence.export.success',
     });
@@ -104,15 +105,7 @@ export class CorrespondenceListViewModel {
     try {
       await this.facade.update(id, command);
       await this.load();
-      this.notification.set({
-        type: 'success',
-        message: 'correspondence.update.success',
-      });
     } catch {
-      this.notification.set({
-        type: 'error',
-        message: 'correspondence.update.error',
-      });
     }
   }
 
@@ -120,19 +113,8 @@ export class CorrespondenceListViewModel {
     try {
       await this.facade.delete(id);
       await this.load();
-      this.notification.set({
-        type: 'success',
-        message: 'correspondence.delete.success',
-      });
     } catch {
-      this.notification.set({
-        type: 'error',
-        message: 'correspondence.delete.error',
-      });
     }
   }
 
-  clearNotification(): void {
-    this.notification.set(null);
-  }
 }

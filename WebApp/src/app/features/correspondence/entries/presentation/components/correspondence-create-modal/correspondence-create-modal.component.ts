@@ -1,7 +1,6 @@
 import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { ChangeDetectionStrategy, Component, effect, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
-import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { ValidationService } from 'app/shared/validators/validation.service';
 import { UpsertCorrespondenceCommand } from '../../../application/commands/upsert-correspondence.command';
 import { CorrespondenceFormViewModel } from '../../../application/view-models/correspondence-form.viewmodel';
@@ -30,15 +29,6 @@ export class CorrespondenceModalComponent implements OnInit {
   validationMessages = CORRESPONDENCE_VALIDATION_MESSAGES;
 
   mode = this.data.mode;
-
-  private readonly notificationService = inject(NotificationService);
-
-  private readonly _ = effect(() => {
-    const n = this.vm.notification();
-    if (!n) return;
-    this.notificationService.show(n);
-    this.vm.clearNotification();
-  });
 
   async ngOnInit(): Promise<void> {
     await this.vm.initialize(this.data.mode, this.data.correspondence);
