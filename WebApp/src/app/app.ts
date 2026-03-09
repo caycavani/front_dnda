@@ -10,12 +10,6 @@ import { SessionFacade } from './core/session/application/session.facade';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App implements OnInit {
+export class App {
   protected readonly title = signal('Correspondencia DNDA');
-
-  private readonly session = inject(SessionFacade);
-
-  ngOnInit(): void {
-    this.session.restoreFromStorage();
-  }
 }
