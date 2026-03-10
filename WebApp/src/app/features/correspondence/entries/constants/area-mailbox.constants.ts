@@ -3,5 +3,5 @@ export const correspondenceFilterConfig = {
   code: true,
 } as const;
 
-export type CorrespondenceFilterField = keyof typeof correspondenceFilterConfig;
+export type CorrespondenceAreaMailFilterField = keyof typeof correspondenceFilterConfig;
 

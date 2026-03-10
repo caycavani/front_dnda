@@ -1,27 +1,27 @@
 import { Routes } from '@angular/router';
 import { PERMISSIONS } from 'app/core/session/domain/authorization/permission-catalog';
 import { permissionGuard } from 'app/core/session/guards/permission.guard';
+import { EntriesStatusPage } from './presentation/pages/status/entries-status.page';
+import { AreaMailboxPage } from './presentation/pages/area-mailbox/area-mailbox.page';
+import { CorrespondenceListPage } from './presentation/pages/correspondence-list.page';
 
 export const EntryRoutes: Routes = [
   {
     path: '',
     canActivate: [permissionGuard],
     data: { permissions: [PERMISSIONS.CORRESPONDENCE.VIEW] },
-    loadComponent: () =>
-      import('./presentation/pages/correspondence-list.page').then((m) => m.CorrespondenceListPage),
+    component: CorrespondenceListPage,
   },
   {
     path: 'area-mailbox',
     canActivate: [permissionGuard],
     data: { permissions: [PERMISSIONS.CORRESPONDENCE.VIEW] },
-    loadComponent: () =>
-      import('./presentation/pages/area-mailbox/area-mailbox.page').then((m) => m.AreaMailboxPage),
+    component: AreaMailboxPage,
   },
   {
-    path: 'status',
+    path: 'status/:status',
     canActivate: [permissionGuard],
     data: { permissions: [PERMISSIONS.CORRESPONDENCE.VIEW] },
-    loadComponent: () =>
-      import('./presentation/pages/status/entries-status.page').then((m) => m.EntriesStatusPage),
+    component: EntriesStatusPage,
   },
 ];

@@ -1,13 +1,6 @@
 import { Dialog } from '@angular/cdk/dialog';
 import { CommonModule } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  Injector,
-  OnInit,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Injector, OnInit } from '@angular/core';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { firstValueFrom } from 'rxjs';
 import { CorrespondenceListViewModel } from '../../application/view-models/correspondence-list.viewmodel';
@@ -15,7 +8,6 @@ import { CorrespondenceFilterField } from '../../constants/correspondence.consta
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { ENTRY_PROVIDERS } from '../../entry.providers';
 import { CorrespondenceModalComponent } from '../components/correspondence-create-modal/correspondence-create-modal.component';
-import { Notification } from 'app/core/ui/notifications/notification.model';
 
 @Component({
   standalone: true,
@@ -30,6 +22,7 @@ export class CorrespondenceListPage implements OnInit {
   private readonly injector = inject(Injector);
 
   vm = inject(CorrespondenceListViewModel);
+  data = this.vm.correspondences;
   dialog = inject(Dialog);
 
   selectedField: CorrespondenceFilterField | null = null;
@@ -38,9 +31,13 @@ export class CorrespondenceListPage implements OnInit {
     this.vm.load();
   }
 
-  onSearch(value: CorrespondenceFilterField) {
-    this.vm.search(this.selectedField, value);
-    this.vm.load();
+  onSearch(): void {
+    this.vm.search();
+  }
+
+  onFilterChange(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.vm.updateFilter(value);
   }
 
   onPageChange(event: PageEvent): void {
@@ -62,6 +59,11 @@ export class CorrespondenceListPage implements OnInit {
     if (!result) return;
 
     this.vm.addToList(result);
+  }
+
+  setFilterFieldEvent(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.vm.filters.setField(value as CorrespondenceFilterField | '');
   }
 
   async openEditModal(entity: Correspondence) {

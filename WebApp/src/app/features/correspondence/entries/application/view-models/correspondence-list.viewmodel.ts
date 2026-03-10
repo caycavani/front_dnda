@@ -1,14 +1,15 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
-import { CorrespondenceFilterField } from '../../constants/area-mailbox.constants';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
+import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 
 @Injectable()
 export class CorrespondenceListViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly notificationService = inject(NotificationService);
+  readonly isSearchMode = signal(false);
 
   correspondences = signal<Correspondence[]>([]);
   page = signal(0);
@@ -31,6 +32,7 @@ export class CorrespondenceListViewModel {
 
   async load(): Promise<void> {
     this.loading.set(true);
+    this.isSearchMode.set(false);
     try {
       const result = await this.facade.getAll(this.page(), this.size());
       this.correspondences.set(result.items);
@@ -57,19 +59,35 @@ export class CorrespondenceListViewModel {
     this.load();
   }
 
-  async search(filterValue: string | null, filterField: CorrespondenceFilterField | '') {
-    if (!filterValue || !filterField) {
+  async search(): Promise<void> {
+    const filterValue = this.filters.filterValue();
+    const filterField = this.filters.filterField();
+
+    if (!filterValue || filterField === '') {
       await this.load();
       return;
     }
 
-    const baseList = this.correspondences();
-    const filtered = baseList.filter((item) => {
-      const fieldValue = String((item as any)[filterField]);
-      return fieldValue.toLowerCase().includes(filterValue.toLowerCase());
-    });
+    this.isSearchMode.set(true);
+    this.loading.set(true);
 
-    this.correspondences.set(filtered);
+    try {
+      const result = await this.facade.searchMailbox(filterField, filterValue);
+      this.correspondences.set(result);
+      this.total.set(result.length);
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.list.search.error',
+        detail: extractHttpError(error),
+      });
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  updateFilter(value: string): void {
+    this.filters.setValue(value);
   }
 
   exportExcel(): void {
@@ -105,16 +123,13 @@ export class CorrespondenceListViewModel {
     try {
       await this.facade.update(id, command);
       await this.load();
-    } catch {
-    }
+    } catch {}
   }
 
   async remove(id: number): Promise<void> {
     try {
       await this.facade.delete(id);
       await this.load();
-    } catch {
-    }
+    } catch {}
   }
-
 }

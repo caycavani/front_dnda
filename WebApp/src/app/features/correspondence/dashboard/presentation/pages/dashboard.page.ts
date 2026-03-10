@@ -18,6 +18,6 @@ export class DashboardPage implements OnInit {
   }
 
   onRadicateFilter(status: string) {
-    this.router.navigate(['/DNDA/Correspondence/entries', status]);
+    this.router.navigate(['/DNDA/Correspondence/entries/status', status]);
   }
 }

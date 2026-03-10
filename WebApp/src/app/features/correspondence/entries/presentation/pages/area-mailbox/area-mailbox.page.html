@@ -8,7 +8,7 @@
           type="text"
           class="search-input"
           placeholder="Buscar..."
-          (input)="setFilterValue($event.target.value)"
+          (input)="onFilterChange($event)"
         />
         <span class="search-icon" title="Buscar" (click)="onSearch()">🔍</span>
       </div>
@@ -67,6 +67,14 @@
         }
       </tbody>
     </table>
-    <!--<mat-paginator [length]="total()" [pageSize]="pagination.size()" [pageIndex]="pagination.page()" [pageSizeOptions]="[5, 10, 20, 50]" (page)="onPageChange($event)"></mat-paginator>-->
+    @if (!vm.isSearchMode()) {
+      <mat-paginator
+        [length]="vm.total()"
+        [pageSize]="vm.size()"
+        [pageIndex]="vm.page()"
+        [pageSizeOptions]="[5, 10, 20, 50]"
+        (page)="onPageChange($event)"
+      />
+    }
   </div>
 </div>
