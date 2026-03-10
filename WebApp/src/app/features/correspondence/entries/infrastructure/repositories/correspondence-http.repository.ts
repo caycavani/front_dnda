@@ -67,9 +67,9 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
 
   async getByStatus(status: number): Promise<Correspondence[]> {
     const response = await firstValueFrom(
-      this.http.post<CorrespondenceDto[]>(`${this.url}/report`, status),
+      this.http.post<ApiResult<CorrespondenceDto[]>>(`${this.url}/report`, status),
     );
 
-    return response.map(CorrespondenceMapper.toDomain);
+    return ApiResultMapper.getDataList(response, CorrespondenceMapper.toDomain);
   }
 }
