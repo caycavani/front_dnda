@@ -39,7 +39,7 @@ export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalo
       ),
     );
 
-    return response.Data.Content.map(DependencyRefMapper.toDomain);
+    return response.Data.Items.map(DependencyRefMapper.toDomain);
   }
 
   async getProcessTypes(): Promise<ProcesTypeRef[]> {
@@ -49,6 +49,6 @@ export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalo
       ),
     );
     
-    return response.Content.map(ProcesTypeRefMapper.toDomain);
+    return response.Items.map(ProcesTypeRefMapper.toDomain);
   }
 }

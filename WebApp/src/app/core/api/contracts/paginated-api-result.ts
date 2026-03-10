@@ -1,5 +1,5 @@
 export interface PaginatedApiResult<T> {
-  Content: T[];
+  Items: T[];
   PageNumber: number;
   PageSize: number;
   TotalElements: number;
