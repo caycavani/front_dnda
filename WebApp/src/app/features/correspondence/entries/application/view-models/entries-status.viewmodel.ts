@@ -1,7 +1,8 @@
-import { inject, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 
+@Injectable()
 export class EntriesStatusViewModel {
   private readonly facade = inject(CorrespondenceFacade);
 

@@ -50,6 +50,18 @@ export const NAV_CATALOG: NavCatalogItem[] = [
         route: APP_ROUTES.CORRESPONDENCE.ENTRY,
         permission: PERMISSIONS.CORRESPONDENCE.VIEW,
       },
+      {
+        label: 'Buzón',
+        icon: 'fa fa-file',
+        route: APP_ROUTES.CORRESPONDENCE.AREAMAILBOX,
+        permission: PERMISSIONS.CORRESPONDENCE.VIEW,
+      },
+      {
+        label: 'Radicación',
+        icon: 'fa fa-file',
+        route: APP_ROUTES.CORRESPONDENCE.STATUS,
+        permission: PERMISSIONS.CORRESPONDENCE.VIEW,
+      },
     ],
   },
 ];

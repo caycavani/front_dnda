@@ -2,14 +2,17 @@ import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/cor
 import { ActivatedRoute } from '@angular/router';
 import { EntriesStatusViewModel } from '../../../application/view-models/entries-status.viewmodel';
 import { CommonModule } from '@angular/common';
+import { ENTRY_PROVIDERS } from '../../../entry.providers';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-entries-status',
   standalone: true,
   templateUrl: './entries-status.page.html',
   styleUrl: './entries-status.page.scss',
-  imports: [CommonModule],
+  imports: [CommonModule, MatPaginatorModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ENTRY_PROVIDERS],
 })
 export class EntriesStatusPage implements OnInit {
   private readonly route = inject(ActivatedRoute);

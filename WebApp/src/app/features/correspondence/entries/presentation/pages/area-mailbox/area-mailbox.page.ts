@@ -1,14 +1,17 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { AreaMailboxViewModel } from '../../../application/view-models/area-mailbox.viewmodel';
+import { ENTRY_PROVIDERS } from '../../../entry.providers';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-area-mailbox',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, MatPaginatorModule],
   templateUrl: './area-mailbox.page.html',
   styleUrl: './area-mailbox.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [ENTRY_PROVIDERS],
 })
 export class AreaMailboxPage implements OnInit {
   private readonly vm = inject(AreaMailboxViewModel);
