@@ -2,7 +2,8 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { AreaMailboxViewModel } from '../../../application/view-models/area-mailbox.viewmodel';
 import { ENTRY_PROVIDERS } from '../../../entry.providers';
-import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { CorrespondenceAreaMailFilterField } from '../../../constants/area-mailbox.constants';
 
 @Component({
   selector: 'app-area-mailbox',
@@ -14,26 +15,31 @@ import { MatPaginatorModule } from '@angular/material/paginator';
   providers: [ENTRY_PROVIDERS],
 })
 export class AreaMailboxPage implements OnInit {
-  private readonly vm = inject(AreaMailboxViewModel);
+  vm = inject(AreaMailboxViewModel);
 
-  data = this.vm.data;
+  data = this.vm.correspondences;
   loading = this.vm.loading;
 
   ngOnInit(): void {
     this.vm.load();
   }
 
-  setFilterValue(value: string): void {
-    this.vm.setFilterValue(value);
-  }
-
   onSearch(): void {
     this.vm.search();
   }
 
+  onFilterChange(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.vm.updateFilter(value);
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.vm.changePage(event.pageIndex, event.pageSize);
+  }
+
   setFilterFieldEvent(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
-    this.vm.setFilterField(value);
+    this.vm.filters.setField(value as CorrespondenceAreaMailFilterField | '');
   }
 
   getStatePercentage = (v: string) => this.vm.getStatePercentage(v);

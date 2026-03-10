@@ -3,7 +3,8 @@ import { ActivatedRoute } from '@angular/router';
 import { EntriesStatusViewModel } from '../../../application/view-models/entries-status.viewmodel';
 import { CommonModule } from '@angular/common';
 import { ENTRY_PROVIDERS } from '../../../entry.providers';
-import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { CorrespondenceStatusFilterField } from '../../../constants/entries-status.constants';
 
 @Component({
   selector: 'app-entries-status',
@@ -16,9 +17,9 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 })
 export class EntriesStatusPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
-  private readonly vm = inject(EntriesStatusViewModel);
+  vm = inject(EntriesStatusViewModel);
 
-  data = this.vm.data;
+  data = this.vm.correspondences;
   loading = this.vm.loading;
   title = this.vm.title;
 
@@ -28,6 +29,24 @@ export class EntriesStatusPage implements OnInit {
     if (!statusParam) return;
 
     await this.vm.load(statusParam);
+  }
+
+  onFilterChange(event: Event): void {
+    const value = (event.target as HTMLInputElement).value;
+    this.vm.updateFilter(value);
+  }
+
+  setFilterFieldEvent(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.vm.filters.setField(value as CorrespondenceStatusFilterField | '');
+  }
+
+  onSearch(): void {
+    this.vm.search();
+  }
+
+  onPageChange(event: PageEvent): void {
+    this.vm.changePage(event.pageIndex, event.pageSize);
   }
 
   getStatePercentage = (value: string) => this.vm.getStatePercentage(value);

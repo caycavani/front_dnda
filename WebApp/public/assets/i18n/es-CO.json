@@ -161,6 +161,11 @@
       },
       "mailbox": {
         "title": "Buzón de correspondencia"
+      },
+      "list": {
+        "search": {
+          "error": "No se logro realizar la busqueda por el parametro seleccionado"
+        }
       }
     }
   }

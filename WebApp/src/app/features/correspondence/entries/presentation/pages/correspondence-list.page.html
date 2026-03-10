@@ -14,18 +14,13 @@
           type="text"
           class="search-input"
           placeholder="Buscar..."
-          (input)="vm.filters.setValue($event.target.value)"
+          (input)="onFilterChange($event)"
         />
-        <span
-          class="search-icon"
-          title="Buscar"
-          (click)="vm.search(vm.filters.filterValue(), vm.filters.filterField())"
-          >🔍</span
-        >
+        <span class="search-icon" title="Buscar" (click)="onSearch()">🔍</span>
       </div>
 
       <div class="toolbar-item search-filter">
-        <select class="filter-select" (change)="vm.setFilterFieldEvent($event)">
+        <select class="filter-select" (change)="setFilterFieldEvent($event)">
           <option value="">Buscar por...</option>
           <option value="id">ID</option>
           <option value="code">Codigo</option>
@@ -40,10 +35,6 @@
       </button>
     </div>
   </div>
-
-  @if (vm.loading()) {
-    <p>Cargando...</p>
-  }
 
   <div class="table-container">
     <table class="user-table">
@@ -62,7 +53,7 @@
       </thead>
 
       <tbody>
-        @for (item of vm.correspondences(); track item.id) {
+        @for (item of data(); track item.id) {
           <tr>
             <td>{{ item.id }}</td>
             <td>{{ item.correspondenceTypeName }}</td>
@@ -90,12 +81,14 @@
       </tbody>
     </table>
 
-    <mat-paginator
-      [length]="vm.total()"
-      [pageSize]="vm.size()"
-      [pageIndex]="vm.page()"
-      [pageSizeOptions]="[5, 10, 20, 50]"
-      (page)="onPageChange($event)"
-    />
+    @if (!vm.isSearchMode()) {
+      <mat-paginator
+        [length]="vm.total()"
+        [pageSize]="vm.size()"
+        [pageIndex]="vm.page()"
+        [pageSizeOptions]="[5, 10, 20, 50]"
+        (page)="onPageChange($event)"
+      />
+    }
   </div>
 </div>

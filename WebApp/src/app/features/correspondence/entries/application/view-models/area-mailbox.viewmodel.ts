@@ -1,65 +1,82 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { CorrespondenceAreaMailFilterField } from '../../constants/area-mailbox.constants';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
-
-export interface UiNotification {
-  type: 'success' | 'error';
-  message: string;
-}
 
 @Injectable()
 export class AreaMailboxViewModel {
   private readonly facade = inject(CorrespondenceFacade);
-
+  private readonly notificationService = inject(NotificationService);
+  readonly isSearchMode = signal(false);
   loading = signal(false);
-  data = signal<Correspondence[]>([]);
+  correspondences = signal<Correspondence[]>([]);
   page = signal(0);
   size = signal(10);
   total = signal(0);
-  notification = signal<UiNotification | null>(null);
 
-  private readonly filterField = signal<CorrespondenceFilterField | ''>('');
-  private readonly filterValue = signal('');
+  filters = {
+    filterValue: signal(''),
+    filterField: signal<CorrespondenceAreaMailFilterField | ''>(''),
+
+    setValue(value: string) {
+      this.filterValue.set(value);
+    },
+
+    setField(value: CorrespondenceAreaMailFilterField | '') {
+      this.filterField.set(value);
+    },
+  };
 
   async load(): Promise<void> {
     this.loading.set(true);
+    this.isSearchMode.set(false);
     try {
       const result = await this.facade.getAll(this.page(), this.size());
-      this.data.set(result.items);
+      this.correspondences.set(result.items);
       this.total.set(result.total);
     } catch {
-      this.notification.set({ type: 'error', message: 'Error al cargar correspondencias' });
+      this.notificationService.show({ type: 'error', message: 'Error al cargar correspondencias' });
     } finally {
       this.loading.set(false);
     }
   }
 
-  setFilterValue(value: string): void {
-    this.filterValue.set(value);
-  }
-
-  setFilterField(field: string): void {
-    this.filterField.set(field as CorrespondenceFilterField);
+  setFilterFieldEvent(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.filters.setField(value as CorrespondenceAreaMailFilterField);
   }
 
   async search(): Promise<void> {
-    const value = this.filterValue();
-    const field = this.filterField();
+    const filterValue = this.filters.filterValue();
+    const filterField = this.filters.filterField();
 
-    if (!value || field === '') {
+    if (!filterValue || filterField === '') {
       await this.load();
       return;
     }
 
+    this.isSearchMode.set(true);
     this.loading.set(true);
 
     try {
-      const result = await this.facade.searchMailbox(field, value);
-      this.data.set(result);
+      const result = await this.facade.searchMailbox(filterField, filterValue);
+      this.correspondences.set(result);
+      this.total.set(result.length);
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.list.search.error',
+        detail: extractHttpError(error),
+      });
     } finally {
       this.loading.set(false);
     }
+  }
+
+  updateFilter(value: string): void {
+    this.filters.setValue(value);
   }
 
   getStatePercentage(stateInDays: string): number {
@@ -69,6 +86,12 @@ export class AreaMailboxViewModel {
     if (!total) return 0;
 
     return Math.min((used / total) * 100, 100);
+  }
+
+  changePage(pageIndex: number, pageSize: number): void {
+    this.page.set(pageIndex);
+    this.size.set(pageSize);
+    this.load();
   }
 
   getStateClass(stateInDays: string): string {
