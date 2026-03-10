@@ -1,4 +1,4 @@
-import { inject, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
@@ -8,6 +8,7 @@ export interface UiNotification {
   message: string;
 }
 
+@Injectable()
 export class AreaMailboxViewModel {
   private readonly facade = inject(CorrespondenceFacade);
 

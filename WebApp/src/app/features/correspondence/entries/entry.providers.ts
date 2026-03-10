@@ -13,6 +13,8 @@ import { GetCorrespondenceByStatusUseCase } from './application/use-cases/get-co
 import { CorrespondenceFacade } from './application/facades/correspondence.facade';
 import { CorrespondenceListViewModel } from './application/view-models/correspondence-list.viewmodel';
 import { CorrespondenceFormViewModel } from './application/view-models/correspondence-form.viewmodel';
+import { AreaMailboxViewModel } from './application/view-models/area-mailbox.viewmodel';
+import { EntriesStatusViewModel } from './application/view-models/entries-status.viewmodel';
 
 export const ENTRY_PROVIDERS: Provider[] = [
   // Repositorios — solo los de este feature
@@ -31,5 +33,7 @@ export const ENTRY_PROVIDERS: Provider[] = [
   // Facade y ViewModel
   CorrespondenceFacade,
   CorrespondenceListViewModel,
-  CorrespondenceFormViewModel
+  CorrespondenceFormViewModel,
+  AreaMailboxViewModel,
+  EntriesStatusViewModel,
 ];
