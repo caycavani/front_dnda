@@ -30,8 +30,8 @@ export class CorrespondenceModalComponent implements OnInit {
 
   mode = this.data.mode;
 
-  async ngOnInit(): Promise<void> {
-    await this.vm.initialize(this.data.mode, this.data.correspondence);
+  ngOnInit(): void {
+    void this.vm.initialize(this.data.mode, this.data.correspondence);
   }
 
   cancel(): void {

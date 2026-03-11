@@ -123,9 +123,10 @@ export class CorrespondenceListViewModel {
     return 'state-red';
   }
 
-  async update(id: number, command: any): Promise<void> {
+  async update(id: number, correspondeceUpdate: Correspondence): Promise<void> {
+    console.log(correspondeceUpdate);
     try {
-      await this.facade.update(id, command);
+      await this.facade.update(id, correspondeceUpdate);
       await this.load();
     } catch {}
   }

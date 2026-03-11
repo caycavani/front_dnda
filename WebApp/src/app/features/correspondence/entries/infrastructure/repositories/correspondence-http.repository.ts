@@ -31,10 +31,10 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
 
   async getById(id: number): Promise<Correspondence> {
     const response = await firstValueFrom(
-      this.http.post<CorrespondenceDto>(`${this.url}/GetCorrespondenceByCorrespondenceId`, id),
+      this.http.post<ApiResult<CorrespondenceDto>>(`${this.url}/${id}`, id),
     );
 
-    return CorrespondenceMapper.toDomain(response);
+    return ApiResultMapper.getData(response, CorrespondenceMapper.toDomain);
   }
 
   async create(data: FormData): Promise<Correspondence> {

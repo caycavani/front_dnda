@@ -1,7 +1,6 @@
-import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
+import { Page } from 'app/shared/domain/page';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 import { Correspondence } from '../entities/correspondence.entity';
-import { Page } from 'app/shared/domain/page';
 
 export abstract class CorrespondenceRepository {
   abstract getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence>>;
