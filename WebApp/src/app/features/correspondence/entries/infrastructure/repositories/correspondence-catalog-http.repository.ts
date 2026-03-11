@@ -18,37 +18,35 @@ import { DependencyRefMapper } from '../mappers/dependency-ref.mapper';
 import { ProcesTypeRefMapper } from '../mappers/proces-type-ref.mapper';
 import { ApiResult } from 'app/core/api/contracts/api-result';
 import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
+import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
+import { Page } from 'app/shared/domain/page';
 
 @Injectable()
 export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalogRepository {
   private readonly http = inject(HttpClient);
   private readonly baseUrl = `${environment.api.correspondenceManager}`;
 
-  async getCustomers(): Promise<CustomerRef[]> {
+  async getCustomers(): Promise<Page<CustomerRef>> {
     const response = await firstValueFrom(
-      this.http.get<ApiResult<CustomerRefDto[]>>(`${this.baseUrl}/Customers`),
+      this.http.get<ApiResult<PaginatedApiResult<CustomerRefDto>>>(`${this.baseUrl}/Customers`),
     );
 
-    return response.Data.map(CustomerRefMapper.toDomain);
+    return PageMapper.fromApiResult(response, CustomerRefMapper.toDomain);
   }
 
-  async getDependencies(): Promise<DependencyRef[]> {
+  async getDependencies(): Promise<Page<DependencyRef>> {
     const response = await firstValueFrom(
       this.http.get<ApiResult<PaginatedApiResult<DependencyRefDto>>>(
         `${this.baseUrl}/dependencies`,
       ),
     );
-
-    return response.Data.Items.map(DependencyRefMapper.toDomain);
+    return PageMapper.fromApiResult(response, DependencyRefMapper.toDomain);
   }
 
-  async getProcessTypes(): Promise<ProcesTypeRef[]> {
+  async getProcessTypes(): Promise<Page<ProcesTypeRef>> {
     const response = await firstValueFrom(
-      this.http.get<PaginatedApiResult<ProcesTypeRefDto>>(
-        `${this.baseUrl}/process-types`,
-      ),
+      this.http.get<ApiResult<PaginatedApiResult<ProcesTypeRefDto>>>(`${this.baseUrl}/process-types`),
     );
-    
-    return response.Items.map(ProcesTypeRefMapper.toDomain);
+    return PageMapper.fromApiResult(response, ProcesTypeRefMapper.toDomain);
   }
 }

@@ -21,12 +21,12 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
 
   async getAll(page: number, size: number): Promise<Page<Correspondence>> {
     const response = await firstValueFrom(
-      this.http.get<PaginatedApiResult<CorrespondenceDto>>(`${this.url}`, {
+      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>>>(`${this.url}`, {
         params: { page, size },
       }),
     );
 
-    return PageMapper.fromApi(response, CorrespondenceMapper.toDomain);
+    return PageMapper.fromApiResult(response, CorrespondenceMapper.toDomain);
   }
 
   async getById(id: number): Promise<Correspondence> {

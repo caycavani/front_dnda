@@ -41,9 +41,9 @@ export class CorrespondenceFormViewModel {
     this.loading.set(true);
     try {
       const [customersRef, dependenciesRef, processTypesRef] = await this.facade.getCatalogs();
-      this.customers.set(customersRef);
-      this.dependencies.set(dependenciesRef);
-      this.processTypes.set(processTypesRef);
+      this.customers.set(customersRef.items);
+      this.dependencies.set(dependenciesRef.items);
+      this.processTypes.set(processTypesRef.items);
       if (mode === 'edit' && correspondence) this.patch(correspondence);
     } catch (error: any) {
       this.notificationService.show({
