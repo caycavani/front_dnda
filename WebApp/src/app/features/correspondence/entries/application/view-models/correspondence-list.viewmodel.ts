@@ -49,7 +49,11 @@ export class CorrespondenceListViewModel {
   }
 
   addToList(item: Correspondence): void {
-    this.correspondences.update((current) => [item, ...current]);
+    this.correspondences.update((current) => {
+      const updated = [item, ...current];
+      updated.pop();
+      return updated;
+    });
     this.total.update((t) => t + 1);
   }
 
