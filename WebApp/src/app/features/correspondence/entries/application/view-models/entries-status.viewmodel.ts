@@ -107,7 +107,7 @@ export class EntriesStatusViewModel {
 
   getStatePercentage(stateInDays: string): number {
     if (!stateInDays) return 0;
-
+    console.log(stateInDays);
     const [used, total] = stateInDays.split('/').map(Number);
 
     if (!total || total === 0) return 0;
