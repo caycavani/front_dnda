@@ -1,14 +1,13 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
-import { Notification } from 'app/core/ui/notifications/notification.model';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CustomerRef } from '../../domain/references/customer-ref';
 import { DependencyRef } from '../../domain/references/dependency-ref';
 import { ProcesTypeRef } from '../../domain/references/procesType-ref';
 import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
-import { NotificationService } from 'app/core/ui/notifications/notification.service';
 
 @Injectable()
 export class CorrespondenceFormViewModel {
@@ -33,7 +32,7 @@ export class CorrespondenceFormViewModel {
     observations: ['', [Validators.required, Validators.minLength(5)]],
     hasExtensionDays: ['0'],
     extensionDays: [{ value: '', disabled: true }],
-    entryType: ['', Validators.required],
+    entryType: ["", Validators.required],
     file: [null as File | null],
   });
 
@@ -44,7 +43,7 @@ export class CorrespondenceFormViewModel {
       this.customers.set(customersRef.items);
       this.dependencies.set(dependenciesRef.items);
       this.processTypes.set(processTypesRef.items);
-      if (mode === 'edit' && correspondence) this.patch(correspondence);
+      if (mode === 'edit' && correspondence) this.patch(correspondence.id!);
     } catch (error: any) {
       this.notificationService.show({
         type: 'error',
@@ -56,14 +55,18 @@ export class CorrespondenceFormViewModel {
     }
   }
 
-  private patch(entity: Correspondence): void {
+  private async patch(id: number): Promise<void> {
+    const correspondeFromDB = await this.facade.getById(id);
     this.form.patchValue({
-      correspondenceType: entity.correspondenceType,
-      sender: entity.remitterId,
-      dependency: entity.destinationDependencyId,
-      processType: entity.processTypeId,
-      subject: entity.subject,
-      observations: entity.observations,
+      correspondenceType: correspondeFromDB.correspondenceType,
+      sender: correspondeFromDB.remitterId,
+      dependency: correspondeFromDB.destinationDependencyId,
+      processType: correspondeFromDB.processTypeId,
+      subject: correspondeFromDB.subject,
+      observations: correspondeFromDB.observations,
+      folios: correspondeFromDB.foliosNumber.toString(),
+      annexes: correspondeFromDB.annexesNumber.toString(),
+      entryType: correspondeFromDB.typeEntryDocument.toString()
     });
   }
 
@@ -108,7 +111,6 @@ export class CorrespondenceFormViewModel {
       });
       return created;
     } catch (error: any) {
-      console.log(error);
       this.notificationService.show({
         type: 'error',
         message: 'features.correspondence.create.error',

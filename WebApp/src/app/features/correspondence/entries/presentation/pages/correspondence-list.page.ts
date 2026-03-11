@@ -67,13 +67,13 @@ export class CorrespondenceListPage implements OnInit {
   }
 
   async openEditModal(entity: Correspondence) {
-    const dialogRef = this.dialog.open(CorrespondenceModalComponent, {
+    const dialogRef = this.dialog.open<Correspondence>(CorrespondenceModalComponent, {
       data: { mode: 'edit', correspondence: entity },
+      injector: this.injector,
     });
 
     const result = await firstValueFrom(dialogRef.closed);
     if (!result) return;
-
     await this.vm.update(entity.id!, result);
   }
 

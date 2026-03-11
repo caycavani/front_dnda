@@ -15,6 +15,7 @@ import { CorrespondenceListViewModel } from './application/view-models/correspon
 import { CorrespondenceFormViewModel } from './application/view-models/correspondence-form.viewmodel';
 import { AreaMailboxViewModel } from './application/view-models/area-mailbox.viewmodel';
 import { EntriesStatusViewModel } from './application/view-models/entries-status.viewmodel';
+import { GetCorrespondenceByIdUseCase } from './application/use-cases/get-correspondence-by-id.usecase';
 
 export const ENTRY_PROVIDERS: Provider[] = [
   // Repositorios — solo los de este feature
@@ -29,6 +30,7 @@ export const ENTRY_PROVIDERS: Provider[] = [
   GetCorrespondenceCatalogsUseCase,
   SearchMailboxUseCase,
   GetCorrespondenceByStatusUseCase,
+  GetCorrespondenceByIdUseCase,
 
   // Facade y ViewModel
   CorrespondenceFacade,
