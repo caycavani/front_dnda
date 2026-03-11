@@ -8,6 +8,8 @@ import { DashboardRepository } from '../../domain/repositories/dashboard.reposit
 import { DashboardReport } from '../../domain/entities/dashboard-report';
 import { DashboardReportDto } from '../dto/dashboard-report.dto';
 import { DashboardMapper } from '../mappers/dashboard.mapper';
+import { ApiResult } from 'app/core/api/contracts/api-result';
+import { ApiResultMapper } from 'app/shared/infrastructure/mappers/api.mapper';
 
 @Injectable()
 export class DashboardHttpRepository implements DashboardRepository {
@@ -17,10 +19,10 @@ export class DashboardHttpRepository implements DashboardRepository {
   private readonly correspondenceUrl = `${this.mainUrl}/correspondence`;
 
   async getReport(): Promise<DashboardReport> {
-    const dto = await firstValueFrom(
-      this.http.get<DashboardReportDto>(`${this.correspondenceUrl}/report`),
+    const response = await firstValueFrom(
+      this.http.get<ApiResult<DashboardReportDto>>(`${this.correspondenceUrl}/report`),
     );
 
-    return DashboardMapper.fromDto(dto);
+    return ApiResultMapper.getData(response, DashboardMapper.fromDto);
   }
 }
