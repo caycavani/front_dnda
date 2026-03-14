@@ -9,7 +9,7 @@ import { NavBar } from '../../../shared/ui/layout/nav-bar/nav-bar';
 @Component({
   selector: 'app-shell-layout',
   standalone: true,
-  imports: [Header, NavBar, Footer, RouterOutlet, NotificationListenerComponent],
+  imports: [Header, NavBar, Footer, RouterOutlet],
   templateUrl: './app-shell.layout.html',
   styleUrl: './app-shell.layout.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

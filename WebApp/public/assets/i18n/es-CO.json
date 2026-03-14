@@ -15,7 +15,8 @@
       "username": "Usuario",
       "password": "Contraseña",
       "submit": "Ingresar",
-      "forgotPassword": "¿Olvidó su contraseña?"
+      "forgotPassword": "¿Olvidó su contraseña?",
+      "invalid_credentials": "Ocurrio un error al tratar de ingresar."
     },
     "errors": {
       "invalidCredentials": "Usuario o contraseña incorrectos",

@@ -49,13 +49,6 @@
               {{ validation.getValidationMessage(f, passwordForm, validationMessages) }}
             </div>
           </div>
-
-          @if (vm.error()) {
-            <div class="server-error">
-              {{ vm.error() }}
-            </div>
-          }
-
           <button type="submit" class="btn-login" [disabled]="f.invalid || vm.loading()">
             @if (!vm.loading()) {
               Ingresar
