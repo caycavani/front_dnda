@@ -5,11 +5,27 @@ import { CorrespondenceCatalogRepository } from '../../domain/repositories/corre
 export class GetCorrespondenceCatalogsUseCase {
   private readonly repo = inject(CorrespondenceCatalogRepository);
 
-  execute() {
-    return Promise.all([
-      this.repo.getCustomers(),
-      this.repo.getDependencies(),
+  async execute() {
+    const [
+      requesterTypes,
+      representativeQualities,
+      classificationTypes,
+      dependencies,
+      receptionMedia,
+    ] = await Promise.all([
+      this.repo.getRequesterTypes(),
+      this.repo.getRepresentativeQualities(),
       this.repo.getProcessTypes(),
+      this.repo.getDependencies(),
+      this.repo.getReceptionMedia(),
     ]);
+
+    return {
+      requesterTypes,
+      representativeQualities,
+      classificationTypes,
+      dependencies,
+      receptionMedia,
+    };
   }
 }

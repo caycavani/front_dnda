@@ -9,7 +9,6 @@ export interface RequestData {
   receptionMedium: string;
   subject: string;
   description: string;
-  webPage: string | null;
 }
 
 export class CorrespondenceRequest {

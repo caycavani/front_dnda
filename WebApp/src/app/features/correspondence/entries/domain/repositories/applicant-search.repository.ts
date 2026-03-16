@@ -1,4 +1,5 @@
 import { Applicant } from '../entities/applicant';
+import { ApplicantSummary } from '../entities/applicantSummary';
 
 export interface ApplicantSearchQuery {
   documentNumber?: string;
@@ -8,6 +9,6 @@ export interface ApplicantSearchQuery {
 }
 
 export abstract class ApplicantSearchRepository {
-  abstract search(query: ApplicantSearchQuery): Promise<Applicant[]>;
+  abstract search(query: ApplicantSearchQuery): Promise<ApplicantSummary[]>;
   abstract getById(id: string): Promise<Applicant>;
 }

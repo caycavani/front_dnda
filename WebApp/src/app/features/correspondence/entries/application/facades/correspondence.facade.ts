@@ -11,6 +11,10 @@ import { SearchMailboxUseCase } from '../use-cases/search-mailbox.usecase';
 import { GetCorrespondenceByStatusUseCase } from '../use-cases/get-correspondence-by-status.usecase';
 import { Page } from 'app/shared/domain/page';
 import { GetCorrespondenceByIdUseCase } from '../use-cases/get-correspondence-by-id.usecase';
+import { SearchApplicantUseCase } from '../use-cases/search-applicant.usecase';
+import { GetApplicantByIdUseCase } from '../use-cases/get-applicant-by-id.usecase';
+import { ApplicantSearchQuery } from '../../domain/repositories/applicant-search.repository';
+import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
 
 @Injectable()
 export class CorrespondenceFacade {
@@ -22,6 +26,8 @@ export class CorrespondenceFacade {
   private readonly searchMailboxUseCase = inject(SearchMailboxUseCase);
   private readonly getByStatusUseCase = inject(GetCorrespondenceByStatusUseCase);
   private readonly getByIdUseCase = inject(GetCorrespondenceByIdUseCase);
+  private readonly searchApplicant = inject(SearchApplicantUseCase);
+  private readonly getApplicantById = inject(GetApplicantByIdUseCase);
 
   async getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence>> {
     return await this.getAllUseCase.execute(page, size);
@@ -39,12 +45,24 @@ export class CorrespondenceFacade {
     return await this.createUseCase.execute(command);
   }
 
+  createCorrespondenceEntry(request: CorrespondenceRequest) {
+    return this.createUseCase.executeTwo(request);
+  }
+
   async update(id: number, command: UpsertCorrespondenceCommand): Promise<void> {
     await this.updateUseCase.execute(id, command);
   }
 
   async delete(id: number): Promise<void> {
     await this.deleteUseCase.execute(id);
+  }
+
+  async searchApplicants(query: ApplicantSearchQuery) {
+    return this.searchApplicant.execute(query);
+  }
+
+  async getApplicantsById(id: string) {
+    return this.getApplicantById.execute(id);
   }
 
   getCatalogs() {

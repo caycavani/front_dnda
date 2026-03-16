@@ -2,6 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { CorrespondenceRepository } from '../../domain/repositories/correspondence.repository';
 import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
 
 @Injectable()
 export class CreateCorrespondenceUseCase {
@@ -11,6 +12,10 @@ export class CreateCorrespondenceUseCase {
     if (!command.subject) throw new Error('SUBJECT_REQUIRED');
     const formData = this.toFormData(command);
     return await this.repository.create(formData);
+  }
+
+  async executeTwo(request: CorrespondenceRequest): Promise<Correspondence> {
+    return await this.repository.createTwo(request);
   }
 
   private toFormData(command: UpsertCorrespondenceCommand): FormData {

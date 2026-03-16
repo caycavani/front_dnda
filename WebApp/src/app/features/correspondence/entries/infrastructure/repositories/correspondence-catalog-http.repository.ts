@@ -20,6 +20,9 @@ import { ApiResult } from 'app/core/api/contracts/api-result';
 import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
 import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
 import { Page } from 'app/shared/domain/page';
+import { ReceptionMediumRef } from '../../domain/references/reception-medium.ref';
+import { RepresentativeQualityRef } from '../../domain/references/representative-quality.ref';
+import { RequesterTypeRef } from '../../domain/references/requester-type.ref';
 
 @Injectable()
 export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalogRepository {
@@ -45,8 +48,20 @@ export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalo
 
   async getProcessTypes(): Promise<Page<ProcesTypeRef>> {
     const response = await firstValueFrom(
-      this.http.get<ApiResult<PaginatedApiResult<ProcesTypeRefDto>>>(`${this.baseUrl}/process-types`),
+      this.http.get<ApiResult<PaginatedApiResult<ProcesTypeRefDto>>>(
+        `${this.baseUrl}/process-types`,
+      ),
     );
     return PageMapper.fromApiResult(response, ProcesTypeRefMapper.toDomain);
+  }
+
+  async getRequesterTypes(): Promise<Page<RequesterTypeRef>> {
+    throw new Error('Method not implemented.');
+  }
+  async getRepresentativeQualities(): Promise<Page<RepresentativeQualityRef>> {
+    throw new Error('Method not implemented.');
+  }
+  async getReceptionMedia(): Promise<Page<ReceptionMediumRef>> {
+    throw new Error('Method not implemented.');
   }
 }

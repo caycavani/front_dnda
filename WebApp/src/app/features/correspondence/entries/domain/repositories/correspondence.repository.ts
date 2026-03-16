@@ -10,7 +10,7 @@ export abstract class CorrespondenceRepository {
 
   abstract create(data: FormData): Promise<Correspondence>;
 
-  abstract createTwo(request: CorrespondenceRequest): Promise<void>;
+  abstract createTwo(request: CorrespondenceRequest): Promise<Correspondence>;
 
   abstract update(data: FormData): Promise<void>;
 
