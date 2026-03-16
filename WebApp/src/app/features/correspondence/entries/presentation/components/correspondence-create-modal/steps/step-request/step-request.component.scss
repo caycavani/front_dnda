@@ -7,13 +7,13 @@
 .step-form {
   display: flex;
   flex-direction: column;
-  gap: 0;
-  padding-top: 24px;
+  padding-top: 16px;
 }
 
 .form-row {
   display: flex;
   gap: 16px;
+  width: 100%;
 
   @media (max-width: 600px) {
     flex-direction: column;
@@ -23,6 +23,7 @@
 
 .field-half {
   flex: 1;
+  min-width: 0; // evita que el flex item desborde
 }
 
 .field-full {

@@ -5,7 +5,6 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatStepperModule } from '@angular/material/stepper';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
-import { CorrespondenceFormViewModel } from '../../../application/view-models/correspondence-form.viewmodel';
 import { StepApplicantViewModel } from '../../../application/view-models/step-applicant.viewmodel';
 import { StepAttachmentsViewModel } from '../../../application/view-models/step-attachments.viewmodel';
 import { StepRequestViewModel } from '../../../application/view-models/step-request.viewmodel';
@@ -30,7 +29,6 @@ import { StepRequestComponent } from './steps/step-request/step-request.componen
     StepAttachmentsComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [CorrespondenceFormViewModel],
 })
 export class CorrespondenceModalComponent {
   private readonly dialogRef = inject(MatDialogRef<CorrespondenceModalComponent>);
@@ -67,7 +65,7 @@ export class CorrespondenceModalComponent {
         this.stepAttachmentsVm.getObservations(),
       );
 
-      // await this.stepAttachmentsVm.submit(request);
+      await this.stepAttachmentsVm.submit(request);
       this.notificationService.show({
         type: 'success',
         message: 'features.correspondence.create.success',

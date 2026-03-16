@@ -13,7 +13,6 @@ import { GetCorrespondenceByStatusUseCase } from './use-cases/get-correspondence
 import { GetCorrespondenceByIdUseCase } from './use-cases/get-correspondence-by-id.usecase';
 import { CorrespondenceFacade } from './facades/correspondence.facade';
 import { CorrespondenceListViewModel } from './view-models/correspondence-list.viewmodel';
-import { CorrespondenceFormViewModel } from './view-models/correspondence-form.viewmodel';
 import { AreaMailboxViewModel } from './view-models/area-mailbox.viewmodel';
 import { EntriesStatusViewModel } from './view-models/entries-status.viewmodel';
 import { ApplicantSearchRepository } from '../domain/repositories/applicant-search.repository';
@@ -45,7 +44,6 @@ export const ENTRY_PROVIDERS: Provider[] = [
   // Facade y ViewModel
   CorrespondenceFacade,
   CorrespondenceListViewModel,
-  CorrespondenceFormViewModel,
   AreaMailboxViewModel,
   EntriesStatusViewModel,
   StepApplicantViewModel,

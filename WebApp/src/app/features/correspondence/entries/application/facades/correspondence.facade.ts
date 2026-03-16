@@ -45,7 +45,7 @@ export class CorrespondenceFacade {
     return await this.createUseCase.execute(command);
   }
 
-  createCorrespondenceEntry(request: CorrespondenceRequest) {
+  async createCorrespondenceEntry(request: CorrespondenceRequest) {
     return this.createUseCase.executeTwo(request);
   }
 

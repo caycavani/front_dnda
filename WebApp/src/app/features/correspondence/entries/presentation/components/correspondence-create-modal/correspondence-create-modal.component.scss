@@ -1,4 +1,86 @@
-.modal-container {
-  max-height: 80dvh;
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px 8px;
+  border-bottom: 1px solid #e0e0e0;
+
+  .modal-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    color: #1a1a1a;
+  }
+}
+
+.modal-content {
+  padding: 0 !important;
+  min-width: 580px;
+  max-height: 80vh;
   overflow-y: auto;
+}
+
+.entry-stepper {
+  background: transparent;
+
+  // Header del stepper - fondo gris claro
+  ::ng-deep .mat-stepper-header-container {
+    background: #f0f0f0;
+    padding: 0 16px;
+  }
+
+  // Cada paso en el header
+  ::ng-deep .mat-step-header {
+    height: 48px;
+    padding: 0 12px;
+
+    &[aria-selected='true'] {
+      background: #1565c0;
+
+      .mat-step-label {
+        color: #fff;
+        font-weight: 600;
+      }
+
+      .mat-step-icon {
+        background: #fff;
+        color: #1565c0;
+      }
+    }
+
+    &[aria-selected='false'] {
+      .mat-step-label {
+        color: #555;
+      }
+
+      .mat-step-icon {
+        background: #bdbdbd;
+        color: #fff;
+      }
+    }
+
+    .mat-step-label {
+      font-size: 0.82rem;
+    }
+  }
+
+  // Línea conectora entre pasos
+  ::ng-deep .mat-stepper-horizontal-line {
+    border-top-color: #bdbdbd;
+    margin: 0;
+  }
+
+  // Contenido de cada paso
+  ::ng-deep .mat-horizontal-content-container {
+    padding: 24px;
+  }
+}
+
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid #e0e0e0;
 }

@@ -1,6 +1,8 @@
-import { inject, Injectable, signal } from "@angular/core";
-import { FormBuilder } from "@angular/forms";
-import { Attachment } from "../../domain/entities/attachment";
+import { inject, Injectable, signal } from '@angular/core';
+import { FormBuilder } from '@angular/forms';
+import { Attachment } from '../../domain/entities/attachment';
+import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
+import { CorrespondenceFacade } from '../facades/correspondence.facade';
 
 const ALLOWED_MIME_TYPES = [
   'application/pdf',
@@ -14,8 +16,10 @@ const MAX_SIZE_MB = 20;
 
 @Injectable()
 export class StepAttachmentsViewModel {
+  private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
 
+  loading = signal(false);
   attachments = signal<Attachment[]>([]);
   rejectedFile = signal<{ name: string; reason: 'size' | 'mime' } | null>(null);
 
@@ -45,7 +49,7 @@ export class StepAttachmentsViewModel {
   }
 
   isValid(): boolean {
-    return true; 
+    return true;
   }
 
   getAttachments(): Attachment[] {
@@ -54,5 +58,14 @@ export class StepAttachmentsViewModel {
 
   getObservations(): string {
     return this.form.getRawValue().observations;
+  }
+
+  async submit(request: CorrespondenceRequest): Promise<void> {
+    this.loading.set(true);
+    try {
+      await this.facade.createCorrespondenceEntry(request);
+    } finally {
+      this.loading.set(false);
+    }
   }
 }
