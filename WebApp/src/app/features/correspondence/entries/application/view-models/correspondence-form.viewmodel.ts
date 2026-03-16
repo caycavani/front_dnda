@@ -39,7 +39,7 @@ export class CorrespondenceFormViewModel {
   async initialize(mode: 'create' | 'edit', correspondence?: Correspondence): Promise<void> {
     this.loading.set(true);
     try {
-      const [customersRef, dependenciesRef, processTypesRef] = await this.facade.getCatalogs();
+      const [requesterTypes, representativeQualities, processTypesRef,dependenciesRef, receptionMedia] = await this.facade.getCatalogs();
       this.customers.set(customersRef.items);
       this.dependencies.set(dependenciesRef.items);
       this.processTypes.set(processTypesRef.items);

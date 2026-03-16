@@ -1,9 +1,9 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { AreaMailboxViewModel } from '../../../application/view-models/area-mailbox.viewmodel';
-import { ENTRY_PROVIDERS } from '../../../entry.providers';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { CorrespondenceAreaMailFilterField } from '../../../constants/area-mailbox.constants';
+import { ENTRY_PROVIDERS } from '../../../application/entry.providers';
 
 @Component({
   selector: 'app-area-mailbox',

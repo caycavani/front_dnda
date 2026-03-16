@@ -17,6 +17,7 @@ import { CorrespondenceFormViewModel } from './view-models/correspondence-form.v
 import { AreaMailboxViewModel } from './view-models/area-mailbox.viewmodel';
 import { EntriesStatusViewModel } from './view-models/entries-status.viewmodel';
 import { ApplicantSearchRepository } from '../domain/repositories/applicant-search.repository';
+import { ApplicantSearchHttpRepository } from '../infrastructure/repositories/applicant-search-http.repository';
 
 export const ENTRY_PROVIDERS: Provider[] = [
   // Repositorios — solo los de este feature

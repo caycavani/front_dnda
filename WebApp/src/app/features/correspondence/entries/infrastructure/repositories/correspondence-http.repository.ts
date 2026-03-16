@@ -1,23 +1,33 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
+import { ApiResult } from 'app/core/api/contracts/api-result';
+import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
+import { HttpClientService } from 'app/core/api/http-client.service';
+import { Page } from 'app/shared/domain/page';
+import { ApiResultMapper } from 'app/shared/infrastructure/mappers/api.mapper';
+import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
 import { environment } from 'environments/environment';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
+import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceRepository } from '../../domain/repositories/correspondence.repository';
 import { CorrespondenceDto } from '../dto/correspondence.dto';
 import { CorrespondenceMapper } from '../mappers/correspondence.mapper';
-import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
-import { Page } from 'app/shared/domain/page';
-import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
-import { ApiResult } from 'app/core/api/contracts/api-result';
-import { ApiResultMapper } from 'app/shared/infrastructure/mappers/api.mapper';
+import { CorrespondenceEntryMapper } from '../mappers/correspondence-entry.mapper';
 
 @Injectable()
 export class CorrespondenceHttpRepository implements CorrespondenceRepository {
-  private readonly http = inject(HttpClient);
+  private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.correspondenceManager}/correspondence`;
+
+  async createTwo(request: CorrespondenceRequest): Promise<Correspondence> {
+    const formData = CorrespondenceEntryMapper.toFormData(request);
+    const response = (
+      await firstValueFrom(this.http.post<ApiResult<Correspondence>>(this.url, formData))
+    ).Data;
+    return response;
+  }
 
   async getAll(page: number, size: number): Promise<Page<Correspondence>> {
     const response = await firstValueFrom(

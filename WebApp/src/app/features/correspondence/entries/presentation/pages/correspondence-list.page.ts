@@ -6,8 +6,8 @@ import { firstValueFrom } from 'rxjs';
 import { CorrespondenceListViewModel } from '../../application/view-models/correspondence-list.viewmodel';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
-import { ENTRY_PROVIDERS } from '../../entry.providers';
 import { CorrespondenceModalComponent } from '../components/correspondence-create-modal/correspondence-create-modal.component';
+import { ENTRY_PROVIDERS } from '../../application/entry.providers';
 
 @Component({
   standalone: true,

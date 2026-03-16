@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/cor
 import { ActivatedRoute } from '@angular/router';
 import { EntriesStatusViewModel } from '../../../application/view-models/entries-status.viewmodel';
 import { CommonModule } from '@angular/common';
-import { ENTRY_PROVIDERS } from '../../../entry.providers';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { CorrespondenceStatusFilterField } from '../../../constants/entries-status.constants';
+import { ENTRY_PROVIDERS } from '../../../application/entry.providers';
 
 @Component({
   selector: 'app-entries-status',
