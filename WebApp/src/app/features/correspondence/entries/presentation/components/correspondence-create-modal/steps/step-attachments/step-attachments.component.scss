@@ -1,0 +1,82 @@
+.step-attachments {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 24px;
+}
+
+.alert-warning {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff8e1;
+  border: 1px solid #ffe082;
+  border-radius: 6px;
+  padding: 12px 16px;
+  color: #7a5c00;
+  font-size: 0.9rem;
+
+  mat-icon {
+    color: #f9a825;
+    flex-shrink: 0;
+  }
+}
+
+.upload-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  .upload-hint {
+    font-size: 0.8rem;
+    color: #888;
+  }
+}
+
+.attachments-table {
+  width: 100%;
+  border: 1px solid #e0e0e0;
+  border-radius: 6px;
+  overflow: hidden;
+
+  .file-name {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    .file-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: #1976d2;
+    }
+  }
+}
+
+.empty-files {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 0;
+  color: #aaa;
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+}
+
+.obs-form {
+  margin-top: 8px;
+}
+
+.field-full {
+  width: 100%;
+}

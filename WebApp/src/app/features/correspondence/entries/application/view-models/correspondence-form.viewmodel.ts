@@ -32,17 +32,23 @@ export class CorrespondenceFormViewModel {
     observations: ['', [Validators.required, Validators.minLength(5)]],
     hasExtensionDays: ['0'],
     extensionDays: [{ value: '', disabled: true }],
-    entryType: ["", Validators.required],
+    entryType: ['', Validators.required],
     file: [null as File | null],
   });
 
   async initialize(mode: 'create' | 'edit', correspondence?: Correspondence): Promise<void> {
     this.loading.set(true);
     try {
-      const [requesterTypes, representativeQualities, processTypesRef,dependenciesRef, receptionMedia] = await this.facade.getCatalogs();
-      this.customers.set(customersRef.items);
-      this.dependencies.set(dependenciesRef.items);
-      this.processTypes.set(processTypesRef.items);
+      const {
+        requesterTypes,
+        representativeQualities,
+        classificationTypes,
+        dependencies,
+        receptionMedia,
+      } = await this.facade.getCatalogs();
+
+      this.dependencies.set(dependencies.items);
+      this.processTypes.set(classificationTypes.items);
       if (mode === 'edit' && correspondence) this.patch(correspondence.id!);
     } catch (error: any) {
       this.notificationService.show({
@@ -66,7 +72,7 @@ export class CorrespondenceFormViewModel {
       observations: correspondeFromDB.observations,
       folios: correspondeFromDB.foliosNumber.toString(),
       annexes: correspondeFromDB.annexesNumber.toString(),
-      entryType: correspondeFromDB.typeEntryDocument.toString()
+      entryType: correspondeFromDB.typeEntryDocument.toString(),
     });
   }
 
@@ -127,7 +133,10 @@ export class CorrespondenceFormViewModel {
     try {
       this.loading.set(true);
       await this.facade.update(id, command);
-      this.notificationService.show({ type: 'success', message: 'features.correspondence.update.success' });
+      this.notificationService.show({
+        type: 'success',
+        message: 'features.correspondence.update.success',
+      });
       return true;
     } catch (error: any) {
       this.notificationService.show({

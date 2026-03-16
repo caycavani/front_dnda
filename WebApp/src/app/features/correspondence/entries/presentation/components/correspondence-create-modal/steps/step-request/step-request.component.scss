@@ -1,0 +1,30 @@
+.step-loader {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0;
+}
+
+.step-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 24px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.field-half {
+  flex: 1;
+}
+
+.field-full {
+  width: 100%;
+}

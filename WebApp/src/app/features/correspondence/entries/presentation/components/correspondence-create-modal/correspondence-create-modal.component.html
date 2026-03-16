@@ -1,217 +1,63 @@
-@let f = form;
-@let correspondenceType = 'correspondenceType';
-@let sender = 'sender';
-@let dependencyForm = 'dependency';
-@let processType = 'processType';
-@let folios = 'folios';
-@let annexes = 'annexes';
-@let subject = 'subject';
-@let observations = 'observations';
-@let hasExtensionDays = 'hasExtensionDays';
-@let extensionDays = 'extensionDays';
-@let entryType = 'entryType';
-
-<div class="modal-container">
-  <h2 class="modal-title">
-    {{ mode === 'create' ? 'Crear correspondencia' : 'Editar correspondencia' }}
-  </h2>
-
-  <form [formGroup]="f" class="modal-body">
-    <div class="form-grid">
-      <div class="form-group">
-        <select
-          class="form-control"
-          [formControlName]="correspondenceType"
-          [class.is-invalid]="validation.shouldShowError(f, correspondenceType)"
-        >
-          <option value="0">Seleccione tipo correspondencia...</option>
-          <option value="1">Entradas</option>
-        </select>
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, correspondenceType)">
-          {{ validation.getValidationMessage(f, correspondenceType, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <select
-          class="form-control"
-          [formControlName]="sender"
-          [class.is-invalid]="validation.shouldShowError(f, sender)"
-        >
-          <option value="0">Seleccione remitente...</option>
-          @for (c of vm.customers(); track c.id) {
-            <option [value]="c.id">{{ c.name }}</option>
-          }
-        </select>
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, sender)">
-          {{ validation.getValidationMessage(f, sender, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <select
-          class="form-control"
-          [formControlName]="dependencyForm"
-          [class.is-invalid]="validation.shouldShowError(f, dependencyForm)"
-        >
-          <option value="0">Seleccione dependencia...</option>
-          @for (d of vm.dependencies(); track d.id) {
-            <option [value]="d.id">{{ d.name }}</option>
-          }
-        </select>
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, dependencyForm)">
-          {{ validation.getValidationMessage(f, dependencyForm, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <select
-          class="form-control"
-          [formControlName]="processType"
-          [class.is-invalid]="validation.shouldShowError(f, processType)"
-        >
-          <option value="0">Seleccione tipo de proceso...</option>
-          @for (p of vm.processTypes(); track p.id) {
-            <option [value]="p.id">{{ p.name }}</option>
-          }
-        </select>
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, processType)">
-          {{ validation.getValidationMessage(f, processType, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <input
-          type="number"
-          class="form-control"
-          placeholder="Cantidad de folios *"
-          [formControlName]="folios"
-          [class.is-invalid]="validation.shouldShowError(f, folios)"
-        />
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, folios)">
-          {{ validation.getValidationMessage(f, folios, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <input
-          type="number"
-          class="form-control"
-          placeholder="Número de anexos *"
-          [formControlName]="annexes"
-          [class.is-invalid]="validation.shouldShowError(f, annexes)"
-        />
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, annexes)">
-          {{ validation.getValidationMessage(f, annexes, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Asunto *"
-          [formControlName]="subject"
-          [class.is-invalid]="validation.shouldShowError(f, subject)"
-        />
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, subject)">
-          {{ validation.getValidationMessage(f, subject, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <textarea
-          class="form-control"
-          placeholder="Observaciones *"
-          [formControlName]="observations"
-          [class.is-invalid]="validation.shouldShowError(f, observations)"
-        ></textarea>
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, observations)">
-          {{ validation.getValidationMessage(f, observations, validationMessages) }}
-        </div>
-      </div>
-
-      @if (mode !== 'create') {
-        <div class="form-group">
-          <select
-            class="form-control"
-            [formControlName]="hasExtensionDays"
-            [class.is-invalid]="validation.shouldShowError(f, hasExtensionDays)"
-          >
-            <option value="">Seleccione si tiene días de extensión...</option>
-            <option value="1">SI</option>
-            <option value="0">NO</option>
-          </select>
-
-          <div class="error-slot" [class.visible]="validation.shouldShowError(f, hasExtensionDays)">
-            {{ validation.getValidationMessage(f, hasExtensionDays, validationMessages) }}
-          </div>
-        </div>
-
-        <div class="form-group">
-          <input
-            type="number"
-            class="form-control"
-            placeholder="Días de extensión *"
-            [formControlName]="extensionDays"
-            [class.is-invalid]="validation.shouldShowError(f, extensionDays)"
-          />
-
-          <div class="error-slot" [class.visible]="validation.shouldShowError(f, extensionDays)">
-            {{ validation.getValidationMessage(f, extensionDays, validationMessages) }}
-          </div>
-        </div>
-      }
-
-      <div class="form-group">
-        <select
-          class="form-control"
-          [formControlName]="entryType"
-          [class.is-invalid]="validation.shouldShowError(f, entryType)"
-        >
-          <option value="">Seleccione tipo de entrada documento...</option>
-          <option value="0">Fisico</option>
-          <option value="1">Digital</option>
-          <option value="2">Correo electrónico</option>
-          <option value="3">Formulario web</option>
-          <option value="4">Sistema interno</option>
-        </select>
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, entryType)">
-          {{ validation.getValidationMessage(f, entryType, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <input type="file" class="form-control" (change)="onFileChange($event)" />
-      </div>
-    </div>
-
-    <div class="modal-actions">
-      <button
-        type="button"
-        class="btn btn-secondary"
-        (click)="cancel()"
-        [disabled]="isSubmitting()"
-      >
-        Cancelar
-      </button>
-
-      <button type="button" class="btn btn-primary" (click)="submit()" [disabled]="isSubmitting()">
-        @if (!isSubmitting()) {
-          {{ mode === 'create' ? 'Crear' : 'Actualizar' }}
-        } @else {
-          Procesando...
-        }
-      </button>
-    </div>
-  </form>
+<div class="modal-header">
+  <h2 class="modal-title">Crear correspondencia</h2>
+  <button mat-icon-button class="close-btn" type="button" (click)="cancel()">
+    <mat-icon>close</mat-icon>
+  </button>
 </div>
+
+<mat-dialog-content class="modal-content">
+  <mat-stepper linear #stepper class="entry-stepper">
+    <mat-step [completed]="false">
+      <ng-template matStepLabel>Datos de la solicitud</ng-template>
+      <app-step-request (requesterTypeChange)="onRequesterTypeChange($event)" />
+      <div class="step-actions">
+        <button mat-button type="button" (click)="cancel()">Cancelar</button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          (click)="canAdvanceFromStep1() && stepper.next()"
+        >
+          Siguiente
+        </button>
+      </div>
+    </mat-step>
+
+    <mat-step [completed]="false">
+      <ng-template matStepLabel>Datos del solicitante</ng-template>
+      <app-step-applicant />
+      <div class="step-actions">
+        <button mat-button type="button" (click)="stepper.previous()">Atrás</button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          (click)="canAdvanceFromStep2() && stepper.next()"
+        >
+          Siguiente
+        </button>
+      </div>
+    </mat-step>
+
+    <mat-step>
+      <ng-template matStepLabel>Anexos</ng-template>
+      <app-step-attachments />
+      <div class="step-actions">
+        <button mat-button type="button" (click)="stepper.previous()">Atrás</button>
+        <button
+          mat-flat-button
+          color="primary"
+          type="button"
+          [disabled]="submitting()"
+          (click)="submit()"
+        >
+          @if (submitting()) {
+            Enviando...
+          } @else {
+            Finalizar
+          }
+        </button>
+      </div>
+    </mat-step>
+  </mat-stepper>
+</mat-dialog-content>

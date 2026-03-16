@@ -1,64 +1,90 @@
-import { DIALOG_DATA, DialogRef } from '@angular/cdk/dialog';
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
-import { ReactiveFormsModule } from '@angular/forms';
-import { ValidationService } from 'app/shared/validators/validation.service';
-import { UpsertCorrespondenceCommand } from '../../../application/commands/upsert-correspondence.command';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MatIconModule } from '@angular/material/icon';
+import { MatStepperModule } from '@angular/material/stepper';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { CorrespondenceFormViewModel } from '../../../application/view-models/correspondence-form.viewmodel';
-import { CorrespondenceDialogData } from '../../../constants/correspondence-dialog-data';
-import { CORRESPONDENCE_VALIDATION_MESSAGES } from '../../../constants/correspondence-validation-messages.const';
+import { StepApplicantViewModel } from '../../../application/view-models/step-applicant.viewmodel';
+import { StepAttachmentsViewModel } from '../../../application/view-models/step-attachments.viewmodel';
+import { StepRequestViewModel } from '../../../application/view-models/step-request.viewmodel';
+import { RequesterKind } from '../../../domain/entities/applicant';
+import { CorrespondenceRequest } from '../../../domain/entities/correspondence-request';
+import { StepApplicantComponent } from './steps/step-applicant/step-applicant.component';
+import { StepAttachmentsComponent } from './steps/step-attachments/step-attachments.component';
+import { StepRequestComponent } from './steps/step-request/step-request.component';
 
 @Component({
   standalone: true,
   selector: 'app-correspondence-modal',
   templateUrl: './correspondence-create-modal.component.html',
   styleUrls: ['./correspondence-create-modal.component.scss'],
-  imports: [ReactiveFormsModule],
+  imports: [
+    MatStepperModule,
+    MatButtonModule,
+    MatDialogModule,
+    MatIconModule,
+    StepRequestComponent,
+    StepApplicantComponent,
+    StepAttachmentsComponent,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [CorrespondenceFormViewModel],
 })
-export class CorrespondenceModalComponent implements OnInit {
-  private readonly dialogRef = inject(DialogRef<UpsertCorrespondenceCommand | null>);
-  private readonly data = inject<CorrespondenceDialogData>(DIALOG_DATA);
+export class CorrespondenceModalComponent {
+  private readonly dialogRef = inject(MatDialogRef<CorrespondenceModalComponent>);
+  private readonly notificationService = inject(NotificationService);
 
-  vm = inject(CorrespondenceFormViewModel);
-  validation = inject(ValidationService);
+  readonly stepRequestVm = inject(StepRequestViewModel);
+  readonly stepApplicantVm = inject(StepApplicantViewModel);
+  readonly stepAttachmentsVm = inject(StepAttachmentsViewModel);
 
-  form = this.vm.form;
-  isSubmitting = this.vm.loading;
+  submitting = signal(false);
 
-  validationMessages = CORRESPONDENCE_VALIDATION_MESSAGES;
+  onRequesterTypeChange(kind: RequesterKind): void {
+    this.stepApplicantVm.setRequesterKind(kind);
+  }
 
-  mode = this.data.mode;
+  canAdvanceFromStep1(): boolean {
+    return this.stepRequestVm.isValid();
+  }
 
-  ngOnInit(): void {
-    void this.vm.initialize(this.data.mode, this.data.correspondence);
+  canAdvanceFromStep2(): boolean {
+    return this.stepApplicantVm.isValid();
+  }
+
+  async submit(): Promise<void> {
+    if (!this.stepAttachmentsVm.isValid()) return;
+    if (this.submitting()) return;
+
+    this.submitting.set(true);
+    try {
+      const request = new CorrespondenceRequest(
+        this.stepRequestVm.getRequestData(),
+        this.stepApplicantVm.getApplicant(),
+        this.stepAttachmentsVm.getAttachments(),
+        this.stepAttachmentsVm.getObservations(),
+      );
+
+      // await this.stepAttachmentsVm.submit(request);
+      this.notificationService.show({
+        type: 'success',
+        message: 'features.correspondence.create.success',
+      });
+      this.dialogRef.close(true);
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.create.error',
+        detail: extractHttpError(error),
+      });
+    } finally {
+      this.submitting.set(false);
+    }
   }
 
   cancel(): void {
     this.dialogRef.close(null);
-  }
-
-  async submit(): Promise<void> {
-    if (this.vm.loading()) return;
-
-    if (this.mode === 'create') {
-      const created = await this.vm.submitCreate();
-      if (!created) return;
-      this.dialogRef.close(created);
-      return;
-    }
-
-    const id = this.data.correspondence?.id;
-    if (id == null) return;
-    const updated = await this.vm.submitUpdate(id);
-    if (!updated) return;
-    this.dialogRef.close();
-  }
-
-  onFileChange(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0] ?? null;
-
-    this.form.patchValue({ file });
   }
 }

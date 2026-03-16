@@ -1,13 +1,13 @@
-import { Dialog } from '@angular/cdk/dialog';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, Injector, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { firstValueFrom } from 'rxjs';
+import { ENTRY_PROVIDERS } from '../../application/entry.providers';
 import { CorrespondenceListViewModel } from '../../application/view-models/correspondence-list.viewmodel';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceModalComponent } from '../components/correspondence-create-modal/correspondence-create-modal.component';
-import { ENTRY_PROVIDERS } from '../../application/entry.providers';
 
 @Component({
   standalone: true,
@@ -23,7 +23,7 @@ export class CorrespondenceListPage implements OnInit {
 
   vm = inject(CorrespondenceListViewModel);
   data = this.vm.correspondences;
-  dialog = inject(Dialog);
+  private readonly matDialog = inject(MatDialog);
 
   selectedField: CorrespondenceFilterField | null = null;
 
@@ -49,15 +49,18 @@ export class CorrespondenceListPage implements OnInit {
     this.selectedField = value ? (value as CorrespondenceFilterField) : null;
   }
 
-  async openCreateModal() {
-    const dialogRef = this.dialog.open<Correspondence>(CorrespondenceModalComponent, {
+  async openCreateModal(): Promise<void> {
+    const dialogRef = this.matDialog.open(CorrespondenceModalComponent, {
       data: { mode: 'create' },
       injector: this.injector,
+      width: '90vw',
+      minWidth: '600px',
+      maxWidth: '900px',
+      disableClose: true,
     });
 
-    const result = await firstValueFrom(dialogRef.closed);
+    const result = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
-
     this.vm.addToList(result);
   }
 
@@ -66,13 +69,19 @@ export class CorrespondenceListPage implements OnInit {
     this.vm.filters.setField(value as CorrespondenceFilterField | '');
   }
 
-  async openEditModal(entity: Correspondence) {
-    const dialogRef = this.dialog.open<Correspondence>(CorrespondenceModalComponent, {
-      data: { mode: 'edit', correspondence: entity },
-      injector: this.injector,
-    });
+  async openEditModal(entity: Correspondence): Promise<void> {
+    const dialogRef = this.matDialog.open<CorrespondenceModalComponent, any, Correspondence>(
+      CorrespondenceModalComponent,
+      {
+        data: { mode: 'edit', correspondence: entity },
+        injector: this.injector,
+        width: '90vw',
+        minWidth: '600px',
+        maxWidth: '900px',
+      },
+    );
 
-    const result = await firstValueFrom(dialogRef.closed);
+    const result = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
     await this.vm.update(entity.id!, result);
   }

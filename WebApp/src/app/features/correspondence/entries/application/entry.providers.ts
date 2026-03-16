@@ -18,6 +18,11 @@ import { AreaMailboxViewModel } from './view-models/area-mailbox.viewmodel';
 import { EntriesStatusViewModel } from './view-models/entries-status.viewmodel';
 import { ApplicantSearchRepository } from '../domain/repositories/applicant-search.repository';
 import { ApplicantSearchHttpRepository } from '../infrastructure/repositories/applicant-search-http.repository';
+import { SearchApplicantUseCase } from './use-cases/search-applicant.usecase';
+import { GetApplicantByIdUseCase } from './use-cases/get-applicant-by-id.usecase';
+import { StepApplicantViewModel } from './view-models/step-applicant.viewmodel';
+import { StepAttachmentsViewModel } from './view-models/step-attachments.viewmodel';
+import { StepRequestViewModel } from './view-models/step-request.viewmodel';
 
 export const ENTRY_PROVIDERS: Provider[] = [
   // Repositorios — solo los de este feature
@@ -34,6 +39,8 @@ export const ENTRY_PROVIDERS: Provider[] = [
   SearchMailboxUseCase,
   GetCorrespondenceByStatusUseCase,
   GetCorrespondenceByIdUseCase,
+  SearchApplicantUseCase,
+  GetApplicantByIdUseCase,
 
   // Facade y ViewModel
   CorrespondenceFacade,
@@ -41,4 +48,7 @@ export const ENTRY_PROVIDERS: Provider[] = [
   CorrespondenceFormViewModel,
   AreaMailboxViewModel,
   EntriesStatusViewModel,
+  StepApplicantViewModel,
+  StepAttachmentsViewModel,
+  StepRequestViewModel
 ];
