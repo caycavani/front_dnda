@@ -14,8 +14,8 @@
         <select formControlName="requesterType" (change)="onRequesterTypeChange($event)">
           <option value="">Seleccione</option>
           <option value="1">Natural</option>
-          <option value="1">Juridico</option>
-          <option value="1">Anonimo</option>
+          <option value="2">Juridico</option>
+          <option value="3">Anonimo</option>
           @for (item of vm.requesterTypes(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
           }
@@ -33,8 +33,8 @@
         <select formControlName="representativeQuality">
           <option value="">Seleccione</option>
           <option value="1">En calidad de menor</option>
-          <option value="1">En calidad de natural</option>
-          <option value="1">En calidad de juridico</option>
+          <option value="2">En calidad de natural</option>
+          <option value="3">En calidad de juridico</option>
           @for (item of vm.representativeQualities(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
           }

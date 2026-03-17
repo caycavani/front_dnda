@@ -22,6 +22,7 @@ import { GetApplicantByIdUseCase } from './use-cases/get-applicant-by-id.usecase
 import { StepApplicantViewModel } from './view-models/step-applicant.viewmodel';
 import { StepAttachmentsViewModel } from './view-models/step-attachments.viewmodel';
 import { StepRequestViewModel } from './view-models/step-request.viewmodel';
+import { GetRepresentativeQualitiesUseCase } from './use-cases/get-representative-qualities.usecase';
 
 export const ENTRY_PROVIDERS: Provider[] = [
   // Repositorios — solo los de este feature
@@ -40,6 +41,7 @@ export const ENTRY_PROVIDERS: Provider[] = [
   GetCorrespondenceByIdUseCase,
   SearchApplicantUseCase,
   GetApplicantByIdUseCase,
+  GetRepresentativeQualitiesUseCase,
 
   // Facade y ViewModel
   CorrespondenceFacade,

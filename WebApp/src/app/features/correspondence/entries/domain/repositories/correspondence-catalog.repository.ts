@@ -15,7 +15,7 @@ export abstract class CorrespondenceCatalogRepository {
 
   abstract getRequesterTypes(): Promise<Page<RequesterTypeRef>>;
 
-  abstract getRepresentativeQualities(): Promise<Page<RepresentativeQualityRef>>;
+  abstract getRepresentativeQualities(idRequester: number): Promise<Page<RepresentativeQualityRef>>;
 
   abstract getReceptionMedia(): Promise<Page<ReceptionMediumRef>>;
 }

@@ -156,7 +156,8 @@
       },
       "catalog": {
         "error": "Error al cargar los catálogos",
-        "partial": "Algunos catálogos no pudieron cargarse"
+        "partial": "Algunos catálogos no pudieron cargarse",
+        "qualitiesError": "Error al cargar las calidades del solicitante"
       },
       "radication": {
         "title": "Radicación de correspondencia"

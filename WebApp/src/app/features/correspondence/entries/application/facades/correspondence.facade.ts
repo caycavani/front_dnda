@@ -15,6 +15,8 @@ import { SearchApplicantUseCase } from '../use-cases/search-applicant.usecase';
 import { GetApplicantByIdUseCase } from '../use-cases/get-applicant-by-id.usecase';
 import { ApplicantSearchQuery } from '../../domain/repositories/applicant-search.repository';
 import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
+import { GetRepresentativeQualitiesUseCase } from '../use-cases/get-representative-qualities.usecase';
+import { RepresentativeQualityRef } from '../../domain/references/representative-quality.ref';
 
 @Injectable()
 export class CorrespondenceFacade {
@@ -28,6 +30,11 @@ export class CorrespondenceFacade {
   private readonly getByIdUseCase = inject(GetCorrespondenceByIdUseCase);
   private readonly searchApplicant = inject(SearchApplicantUseCase);
   private readonly getApplicantById = inject(GetApplicantByIdUseCase);
+  private readonly getRepresentativeQualitiesUseCase = inject(GetRepresentativeQualitiesUseCase);
+
+  async getRepresentativeQualities(requesterId: number): Promise<Page<RepresentativeQualityRef>> {
+    return this.getRepresentativeQualitiesUseCase.execute(requesterId);
+  }
 
   async getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence>> {
     return await this.getAllUseCase.execute(page, size);

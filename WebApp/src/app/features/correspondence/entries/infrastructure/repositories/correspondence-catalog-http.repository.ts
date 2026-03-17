@@ -69,10 +69,10 @@ export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalo
     );
     return PageMapper.fromApiResult(response, RequesterTypeRefMapper.toDomain);
   }
-  async getRepresentativeQualities(): Promise<Page<RepresentativeQualityRef>> {
+  async getRepresentativeQualities(idRequester: number): Promise<Page<RepresentativeQualityRef>> {
     const response = await firstValueFrom(
       this.http.get<ApiResult<PaginatedApiResult<RepresentativeQualityRefDto>>>(
-        `${this.baseUrl}/representative-qualities`,
+        `${this.baseUrl}/representative-qualities/${idRequester}`,
       ),
     );
     return PageMapper.fromApiResult(response, RepresentativeQualityRefMapper.toDomain);

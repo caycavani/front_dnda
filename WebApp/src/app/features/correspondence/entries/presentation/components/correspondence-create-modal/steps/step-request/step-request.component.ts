@@ -35,5 +35,14 @@ export class StepRequestComponent implements OnInit {
   onRequesterTypeChange(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
     this.requesterTypeChange.emit(value as RequesterKind);
+
+    if (value) {
+      const isAnonymous = Number(value) === 3;
+      void this.vm.loadRepresentativeQualities(Number(value), isAnonymous);
+    } else {
+      this.vm.representativeQualities.set([]);
+      this.vm.form.controls.representativeQuality.setValue('');
+      this.vm.form.controls.representativeQuality.enable();
+    }
   }
 }
