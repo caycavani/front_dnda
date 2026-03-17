@@ -4,7 +4,7 @@ import { Attachment } from './attachment';
 export interface RequestData {
   requesterType: string;
   representativeQuality: string;
-  classificationType: string;
+  ProcessTypeId: string;
   dependency: string;
   receptionMedium: string;
   subject: string;

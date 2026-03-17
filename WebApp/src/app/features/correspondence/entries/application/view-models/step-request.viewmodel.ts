@@ -86,7 +86,7 @@ export class StepRequestViewModel {
     return {
       requesterType: v.requesterType,
       representativeQuality: v.representativeQuality,
-      classificationType: v.classificationType,
+      ProcessTypeId: v.classificationType,
       dependency: v.dependency,
       receptionMedium: v.receptionMedium,
       subject: v.subject,
