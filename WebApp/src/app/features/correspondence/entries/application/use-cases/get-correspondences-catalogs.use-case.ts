@@ -12,7 +12,7 @@ export class GetCorrespondenceCatalogsUseCase {
       classificationTypes,
       dependencies,
       receptionMedia,
-    ] = await Promise.all([
+    ] = await Promise.allSettled([
       this.repo.getRequesterTypes(),
       this.repo.getRepresentativeQualities(),
       this.repo.getProcessTypes(),
@@ -21,11 +21,15 @@ export class GetCorrespondenceCatalogsUseCase {
     ]);
 
     return {
-      requesterTypes,
-      representativeQualities,
-      classificationTypes,
-      dependencies,
-      receptionMedia,
+      requesterTypes: requesterTypes.status === 'fulfilled' ? requesterTypes.value : { items: [] },
+      representativeQualities:
+        representativeQualities.status === 'fulfilled'
+          ? representativeQualities.value
+          : { items: [] },
+      classificationTypes:
+        classificationTypes.status === 'fulfilled' ? classificationTypes.value : { items: [] },
+      dependencies: dependencies.status === 'fulfilled' ? dependencies.value : { items: [] },
+      receptionMedia: receptionMedia.status === 'fulfilled' ? receptionMedia.value : { items: [] },
     };
   }
 }

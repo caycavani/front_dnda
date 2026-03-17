@@ -2,33 +2,28 @@
 
 @import '@angular/material/prebuilt-themes/indigo-pink.css';
 
-
-.snack-success {
-  background: #4caf50 !important;
-  color: white !important;
-}
-.snack-error {
-  background: #f44336 !important;
-  color: white !important;
-}
-.snack-warning {
-  background: #ff9800 !important;
-  color: white !important;
-}
-.snack-info {
-  background: #2196f3 !important;
+.snack-success .mdc-snackbar__surface,
+.snack-success.mdc-snackbar__surface {
+  background-color: #4caf50 !important;
   color: white !important;
 }
 
-.mat-mdc-snack-bar-action {
-  .mat-mdc-button-persistent-ripple,
-  .mat-ripple-element {
-    display: none !important;
-  }
+.snack-error .mdc-snackbar__surface,
+.snack-error.mdc-snackbar__surface {
+  background-color: #f44336 !important;
+  color: white !important;
+}
 
-  .mdc-button__label {
-    color: white !important;
-  }
+.snack-warning .mdc-snackbar__surface,
+.snack-warning.mdc-snackbar__surface {
+  background-color: #ff9800 !important;
+  color: white !important;
+}
+
+.snack-info .mdc-snackbar__surface,
+.snack-info.mdc-snackbar__surface {
+  background-color: #2196f3 !important;
+  color: white !important;
 }
 
 .cdk-overlay-container,

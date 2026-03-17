@@ -155,7 +155,8 @@
         "error": "Error al actualizar la correspondencia"
       },
       "catalog": {
-        "error": "Error al cargar los catálogos"
+        "error": "Error al cargar los catálogos",
+        "partial": "Algunos catálogos no pudieron cargarse"
       },
       "radication": {
         "title": "Radicación de correspondencia"

@@ -8,11 +8,14 @@ import { DependencyRef } from '../../domain/references/dependency-ref';
 import { ReceptionMediumRef } from '../../domain/references/reception-medium.ref';
 import { RequesterKind } from '../../domain/entities/applicant';
 import { RequestData } from '../../domain/entities/correspondence-request';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 
 @Injectable()
 export class StepRequestViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
+  private readonly notificationService = inject(NotificationService);
 
   loading = signal(false);
 
@@ -45,6 +48,26 @@ export class StepRequestViewModel {
       this.classificationTypes.set(catalogs.classificationTypes.items);
       this.dependencies.set(catalogs.dependencies.items);
       this.receptionMedia.set(catalogs.receptionMedia.items);
+
+      const hasErrors = [
+        catalogs.requesterTypes,
+        catalogs.representativeQualities,
+        catalogs.classificationTypes,
+        catalogs.receptionMedia,
+      ].some((c) => c.items.length === 0);
+
+      if (hasErrors) {
+        this.notificationService.show({
+          type: 'warning',
+          message: 'features.correspondence.catalog.partial',
+        });
+      }
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.catalog.error',
+        detail: extractHttpError(error),
+      });
     } finally {
       this.loading.set(false);
     }

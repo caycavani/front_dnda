@@ -1,8 +1,29 @@
+:host-context(.snack-success) {
+  background: #4caf50;
+  color: white;
+}
+
+:host-context(.snack-error) {
+  background: #f44336;
+  color: white;
+}
+
+:host-context(.snack-warning) {
+  background: #ff9800;
+  color: white;
+}
+
+:host-context(.snack-info) {
+  background: #2196f3;
+  color: white;
+}
+
 .snack-wrapper {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+  color: white;
 }
 
 .snack-content {
