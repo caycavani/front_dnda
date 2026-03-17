@@ -32,7 +32,8 @@ export class StepRequestComponent implements OnInit {
     void this.vm.initialize();
   }
 
-  onRequesterTypeChange(value: string): void {
+  onRequesterTypeChange(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
     this.requesterTypeChange.emit(value as RequesterKind);
   }
 }

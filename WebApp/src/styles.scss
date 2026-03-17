@@ -1,9 +1,8 @@
-/* You can add global styles to this file, and also import other style files */
-// @use 'sass:color';
-
-// @use 'ngx-toastr/toastr';
-
 @use './styles/index.scss';
+
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+
 .snack-success {
   background: #4caf50 !important;
   color: white !important;
@@ -20,6 +19,7 @@
   background: #2196f3 !important;
   color: white !important;
 }
+
 .mat-mdc-snack-bar-action {
   .mat-mdc-button-persistent-ripple,
   .mat-ripple-element {
@@ -30,6 +30,7 @@
     color: white !important;
   }
 }
+
 .cdk-overlay-container,
 .mat-mdc-snack-bar-container {
   z-index: 99999 !important;

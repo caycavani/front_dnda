@@ -13,6 +13,7 @@ import { CorrespondenceRequest } from '../../../domain/entities/correspondence-r
 import { StepApplicantComponent } from './steps/step-applicant/step-applicant.component';
 import { StepAttachmentsComponent } from './steps/step-attachments/step-attachments.component';
 import { StepRequestComponent } from './steps/step-request/step-request.component';
+import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 
 @Component({
   standalone: true,
@@ -29,6 +30,12 @@ import { StepRequestComponent } from './steps/step-request/step-request.componen
     StepAttachmentsComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [
+    {
+      provide: STEPPER_GLOBAL_OPTIONS,
+      useValue: { showError: true },
+    },
+  ],
 })
 export class CorrespondenceModalComponent {
   private readonly dialogRef = inject(MatDialogRef<CorrespondenceModalComponent>);

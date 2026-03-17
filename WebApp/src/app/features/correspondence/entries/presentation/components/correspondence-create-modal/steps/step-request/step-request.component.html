@@ -3,98 +3,109 @@
 
 @if (vm.loading()) {
   <div class="step-loader">
-    <mat-spinner diameter="40" />
+    <div class="spinner"></div>
   </div>
 } @else {
   <form [formGroup]="f" class="step-form">
+    <!-- ROW 1 -->
     <div class="form-row">
-      <mat-form-field appearance="outline" class="field-half">
-        <mat-label>Tipo de solicitante *</mat-label>
-        <mat-select
-          formControlName="requesterType"
-          (selectionChange)="onRequesterTypeChange($event.value)"
-        >
+      <div class="field">
+        <label>Tipo de solicitante *</label>
+        <select formControlName="requesterType" (selectionChange)="onRequesterTypeChange($event)">
+          <option value="">Seleccione</option>
           @for (item of vm.requesterTypes(); track item.id) {
-            <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            <option [value]="item.id">{{ item.name }}</option>
           }
-        </mat-select>
+        </select>
+
         @if (controls.requesterType.invalid && controls.requesterType.touched) {
-          <mat-error>Campo requerido</mat-error>
+          <span class="error">Campo requerido</span>
         }
-      </mat-form-field>
+      </div>
 
-      <mat-form-field appearance="outline" class="field-half">
-        <mat-label>Calidad del solicitante *</mat-label>
-        <mat-select formControlName="representativeQuality">
+      <div class="field">
+        <label>Calidad del solicitante *</label>
+        <select formControlName="representativeQuality">
+          <option value="">Seleccione</option>
           @for (item of vm.representativeQualities(); track item.id) {
-            <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            <option [value]="item.id">{{ item.name }}</option>
           }
-        </mat-select>
+        </select>
+
         @if (controls.representativeQuality.invalid && controls.representativeQuality.touched) {
-          <mat-error>Campo requerido</mat-error>
+          <span class="error">Campo requerido</span>
         }
-      </mat-form-field>
+      </div>
     </div>
 
+    <!-- ROW 2 -->
     <div class="form-row">
-      <mat-form-field appearance="outline" class="field-half">
-        <mat-label>Tipo de clasificación *</mat-label>
-        <mat-select formControlName="classificationType">
+      <div class="field">
+        <label>Tipo de clasificación *</label>
+        <select formControlName="classificationType">
+          <option value="">Seleccione</option>
           @for (item of vm.classificationTypes(); track item.id) {
-            <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            <option [value]="item.id">{{ item.name }}</option>
           }
-        </mat-select>
+        </select>
         @if (controls.classificationType.invalid && controls.classificationType.touched) {
-          <mat-error>Campo requerido</mat-error>
+          <span class="error">Campo requerido</span>
         }
-      </mat-form-field>
+      </div>
 
-      <mat-form-field appearance="outline" class="field-half">
-        <mat-label>Dependencia *</mat-label>
-        <mat-select formControlName="dependency">
+      <div class="field">
+        <label>Dependencia *</label>
+        <select formControlName="dependency">
+          <option value="">Seleccione</option>
           @for (item of vm.dependencies(); track item.id) {
-            <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            <option [value]="item.id">{{ item.name }}</option>
           }
-        </mat-select>
+        </select>
         @if (controls.dependency.invalid && controls.dependency.touched) {
-          <mat-error>Campo requerido</mat-error>
+          <span class="error">Campo requerido</span>
         }
-      </mat-form-field>
+      </div>
     </div>
 
+    <!-- ROW 3 -->
     <div class="form-row">
-      <mat-form-field appearance="outline" class="field-half">
-        <mat-label>Medio de correspondencia *</mat-label>
-        <mat-select formControlName="receptionMedium">
+      <div class="field">
+        <label>Medio de correspondencia *</label>
+        <select formControlName="receptionMedium">
+          <option value="">Seleccione</option>
           @for (item of vm.receptionMedia(); track item.id) {
-            <mat-option [value]="item.id">{{ item.name }}</mat-option>
+            <option [value]="item.id">{{ item.name }}</option>
           }
-        </mat-select>
+        </select>
         @if (controls.receptionMedium.invalid && controls.receptionMedium.touched) {
-          <mat-error>Campo requerido</mat-error>
+          <span class="error">Campo requerido</span>
         }
-      </mat-form-field>
+      </div>
 
-      <mat-form-field appearance="outline" class="field-half">
-        <mat-label>Asunto *</mat-label>
-        <input matInput formControlName="subject" />
+      <div class="field">
+        <label>Asunto *</label>
+        <input type="text" formControlName="subject" />
+
         @if (controls.subject.invalid && controls.subject.touched) {
-          <mat-error>Campo requerido</mat-error>
+          <span class="error">Campo requerido</span>
         }
-      </mat-form-field>
+      </div>
     </div>
 
-    <mat-form-field appearance="outline" class="field-full">
-      <mat-label>Descripción *</mat-label>
-      <textarea matInput formControlName="description" rows="3"></textarea>
-      @if (controls.description.invalid && controls.description.touched) {
-        <mat-error>Campo requerido</mat-error>
-      }
-    </mat-form-field>
+    <!-- DESCRIPCIÓN -->
+    <div class="field full">
+      <label>Descripción *</label>
+      <textarea formControlName="description" rows="3"></textarea>
 
-    <mat-form-field appearance="outline" class="field-half">
-      <mat-label>Página web (opcional)</mat-label>
-      <input matInput formControlName="webPage" />
-    </mat-form-field>
+      @if (controls.description.invalid && controls.description.touched) {
+        <span class="error">Campo requerido</span>
+      }
+    </div>
+
+    <!-- WEB -->
+    <div class="field">
+      <label>Página web (opcional)</label>
+      <input type="text" formControlName="webPage" />
+    </div>
   </form>
 }

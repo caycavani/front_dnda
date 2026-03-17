@@ -53,9 +53,13 @@ export class CorrespondenceListPage implements OnInit {
     const dialogRef = this.matDialog.open(CorrespondenceModalComponent, {
       data: { mode: 'create' },
       injector: this.injector,
+
       width: '90vw',
-      minWidth: '600px',
       maxWidth: '900px',
+
+      maxHeight: '85vh',
+      panelClass: 'custom-dialog',
+
       disableClose: true,
     });
 
