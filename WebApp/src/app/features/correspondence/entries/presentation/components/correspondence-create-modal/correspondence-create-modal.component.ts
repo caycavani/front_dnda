@@ -46,17 +46,23 @@ export class CorrespondenceModalComponent {
   readonly stepAttachmentsVm = inject(StepAttachmentsViewModel);
 
   submitting = signal(false);
+  step1Completed = signal(false);
+  step2Completed = signal(false);
 
   onRequesterTypeChange(kind: RequesterKind): void {
     this.stepApplicantVm.setRequesterKind(kind);
   }
 
   canAdvanceFromStep1(): boolean {
-    return this.stepRequestVm.isValid();
+    const valid = this.stepRequestVm.isValid();
+    if (valid) this.step1Completed.set(true);
+    return valid;
   }
 
   canAdvanceFromStep2(): boolean {
-    return this.stepApplicantVm.isValid();
+    const valid = this.stepApplicantVm.isValid();
+    if (valid) this.step2Completed.set(true);
+    return valid;
   }
 
   async submit(): Promise<void> {

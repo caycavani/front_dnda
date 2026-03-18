@@ -3,6 +3,7 @@ import { FormBuilder } from '@angular/forms';
 import { Attachment } from '../../domain/entities/attachment';
 import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 
 const ALLOWED_MIME_TYPES = [
   'application/pdf',
@@ -18,6 +19,7 @@ const MAX_SIZE_MB = 20;
 export class StepAttachmentsViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
+  private readonly notificationService = inject(NotificationService);
 
   loading = signal(false);
   attachments = signal<Attachment[]>([]);
@@ -28,16 +30,22 @@ export class StepAttachmentsViewModel {
   });
 
   addFile(file: File, folios: number): void {
-    this.rejectedFile.set(null);
-
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      this.rejectedFile.set({ name: file.name, reason: 'mime' });
+      this.notificationService.show({
+        type: 'warning',
+        message: 'features.correspondence.attachments.invalidMime',
+        detail: file.name,
+      });
       return;
     }
 
     const sizeInMB = file.size / (1024 * 1024);
     if (sizeInMB > MAX_SIZE_MB) {
-      this.rejectedFile.set({ name: file.name, reason: 'size' });
+      this.notificationService.show({
+        type: 'warning',
+        message: 'features.correspondence.attachments.invalidSize',
+        detail: file.name,
+      });
       return;
     }
 

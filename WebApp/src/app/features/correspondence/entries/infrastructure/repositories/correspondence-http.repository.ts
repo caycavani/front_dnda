@@ -23,6 +23,18 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
 
   async createTwo(request: CorrespondenceRequest): Promise<Correspondence> {
     const formData = CorrespondenceEntryMapper.toFormData(request);
+
+    // Log temporal para verificar
+    console.log('--- FormData entries ---');
+    formData.forEach((value, key) => {
+      if (value instanceof File) {
+        console.log(key, '→ File:', value.name, value.size, 'bytes');
+      } else {
+        console.log(key, '→', value);
+      }
+    });
+    console.log('------------------------');
+
     const response = (
       await firstValueFrom(this.http.post<ApiResult<Correspondence>>(this.url, formData))
     ).Data;

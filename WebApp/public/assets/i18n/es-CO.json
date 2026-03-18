@@ -169,6 +169,10 @@
         "search": {
           "error": "No se logro realizar la busqueda por el parametro seleccionado"
         }
+      },
+      "attachments": {
+        "invalidMime": "Formato de archivo no permitido",
+        "invalidSize": "El archivo supera los 20MB permitidos"
       }
     }
   }

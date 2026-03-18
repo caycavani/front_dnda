@@ -1,24 +1,21 @@
 <div class="modal-container">
-  <!-- HEADER -->
   <div class="modal-header">
     <h2 class="modal-title">Crear correspondencia</h2>
-
     <button class="close-btn" type="button" (click)="cancel()">✕</button>
   </div>
 
-  <!-- BODY -->
   <div class="modal-body">
-    
     <mat-stepper linear #stepper class="entry-stepper" color="primary">
       <!-- STEP 1 -->
-      <mat-step [stepControl]="stepRequestVm.form" errorMessage="Complete los campos requeridos.">
+      <mat-step
+        [stepControl]="stepRequestVm.form"
+        [completed]="step1Completed()"
+        errorMessage="Complete los campos requeridos."
+      >
         <ng-template matStepLabel>Datos de la solicitud</ng-template>
-
         <app-step-request (requesterTypeChange)="onRequesterTypeChange($event)" />
-
         <div class="step-actions">
           <button class="btn-secondary" type="button" (click)="cancel()">Cancelar</button>
-
           <button
             class="btn-primary"
             type="button"
@@ -30,14 +27,11 @@
       </mat-step>
 
       <!-- STEP 2 -->
-      <mat-step [completed]="false">
+      <mat-step [completed]="step2Completed()">
         <ng-template matStepLabel>Datos del solicitante</ng-template>
-
         <app-step-applicant />
-
         <div class="step-actions">
           <button class="btn-secondary" type="button" (click)="stepper.previous()">Atrás</button>
-
           <button
             class="btn-primary"
             type="button"
@@ -51,12 +45,9 @@
       <!-- STEP 3 -->
       <mat-step>
         <ng-template matStepLabel>Anexos</ng-template>
-
         <app-step-attachments />
-
         <div class="step-actions">
           <button class="btn-secondary" type="button" (click)="stepper.previous()">Atrás</button>
-
           <button class="btn-primary" type="button" [disabled]="submitting()" (click)="submit()">
             @if (submitting()) {
               Enviando...

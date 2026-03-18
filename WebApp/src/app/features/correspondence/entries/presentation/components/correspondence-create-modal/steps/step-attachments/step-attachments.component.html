@@ -1,70 +1,55 @@
-@let controls = vm.form.controls;
-
 <div class="step-attachments">
-  @if (vm.rejectedFile(); as rejected) {
-    <div class="alert-warning">
-      <mat-icon>warning_amber</mat-icon>
-      @if (rejected.reason === 'size') {
-        El archivo "{{ rejected.name }}" supera los 20MB permitidos.
-      }
-      @if (rejected.reason === 'mime') {
-        El archivo "{{ rejected.name }}" tiene un formato no permitido.
-      }
-    </div>
-  }
+  <!-- HEADER EN COLUMNA (como imagen 2) -->
+  <div class="upload-section">
+    <h3>Anexos y Otros</h3>
 
-  <div class="upload-area">
-    <button mat-stroked-button color="primary" type="button" (click)="fileInput.click()">
-      <mat-icon>attach_file</mat-icon>
-      Adjuntar archivo
+    <p class="subtitle">Adjuntar archivos</p>
+
+    <p class="hint">Tipos de archivo permitidos: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG</p>
+
+    <button type="button" class="btn-primary" (click)="fileInput.click()">
+      📎 Seleccionar archivos
     </button>
-    <span class="upload-hint">PDF, JPG, PNG, DOC, DOCX — máx. 20MB</span>
-    <input #fileInput type="file" hidden (change)="onFileSelected($event)" />
+
+    <!-- IMPORTANTE: totalmente oculto -->
+    <input #fileInput type="file" class="file-input-hidden" (change)="onFileSelected($event)" />
   </div>
 
+  <!-- TABLA -->
   @if (vm.attachments().length > 0) {
-    <table mat-table [dataSource]="vm.attachments()" class="attachments-table">
-      <ng-container matColumnDef="name">
-        <th mat-header-cell *matHeaderCellDef>Nombre del archivo</th>
-        <td mat-cell *matCellDef="let item">
-          <div class="file-name">
-            <mat-icon class="file-icon">insert_drive_file</mat-icon>
-            {{ item.name }}
+    <div class="file-table">
+      <div class="file-row header">
+        <div>Nombre</div>
+        <div>Tamaño</div>
+        <div></div>
+      </div>
+
+      @for (item of vm.attachments(); track $index) {
+        <div class="file-row">
+          <div class="file-name">📄 {{ item.name }}</div>
+
+          <div class="file-size">{{ item.sizeInMB | number: '1.2-2' }} MB</div>
+
+          <div class="file-actions">
+            <button type="button" class="btn-icon danger" (click)="vm.removeFile($index)">
+              🗑
+            </button>
           </div>
-        </td>
-      </ng-container>
-
-      <ng-container matColumnDef="size">
-        <th mat-header-cell *matHeaderCellDef>Tamaño</th>
-        <td mat-cell *matCellDef="let item">{{ item.sizeInMB | number: '1.2-2' }} MB</td>
-      </ng-container>
-
-      <ng-container matColumnDef="actions">
-        <th mat-header-cell *matHeaderCellDef></th>
-        <td mat-cell *matCellDef="let item; let i = index">
-          <button mat-icon-button color="warn" type="button" (click)="vm.removeFile(i)">
-            <mat-icon>delete_outline</mat-icon>
-          </button>
-        </td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
-    </table>
+        </div>
+      }
+    </div>
   } @else {
     <div class="empty-files">
-      <mat-icon>folder_open</mat-icon>
+      📂
       <p>No hay archivos adjuntos</p>
     </div>
   }
 
-  <form [formGroup]="vm.form" class="obs-form">
-    <mat-form-field appearance="outline" class="field-full">
-      <mat-label>Observaciones (opcional)</mat-label>
-      <textarea matInput formControlName="observations" rows="4"></textarea>
-      @if (controls.observations.invalid && controls.observations.touched) {
-        <mat-error>Campo requerido</mat-error>
-      }
-    </mat-form-field>
+  <!-- OBSERVACIONES -->
+  <form [formGroup]="vm.form" class="step-form">
+    <div class="field full">
+      <label>Observaciones (opcional)</label>
+      <textarea formControlName="observations" rows="4"></textarea>
+    </div>
   </form>
 </div>
