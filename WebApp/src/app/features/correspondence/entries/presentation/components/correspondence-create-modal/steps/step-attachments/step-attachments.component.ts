@@ -38,21 +38,27 @@ export class StepAttachmentsComponent {
   displayedColumns = ['name', 'size', 'actions'];
 
   async onFileSelected(event: Event): Promise<void> {
-    const input = event.target as HTMLInputElement;
-    const file = input.files?.[0];
+    const file = this.extractFile(event);
     if (!file) return;
 
+    await this.processFile(file);
+    this.clearInput(event);
+  }
+
+  private extractFile(event: Event): File | null {
+    return (event.target as HTMLInputElement).files?.[0] ?? null;
+  }
+
+  private async processFile(file: File): Promise<void> {
     this.adding.set(true);
     this.cdr.markForCheck();
 
-    // espera que el archivo se lea completamente + 2 segundos extra
     await this.readFile(file);
-    await new Promise((resolve) => setTimeout(resolve, 2000));
+    await this.delay(2000);
 
     this.vm.addFile(file, 1);
     this.adding.set(false);
     this.cdr.markForCheck();
-    input.value = '';
   }
 
   private readFile(file: File): Promise<void> {
@@ -61,5 +67,13 @@ export class StepAttachmentsComponent {
       reader.onload = () => resolve();
       reader.readAsArrayBuffer(file);
     });
+  }
+
+  private delay(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
+  }
+
+  private clearInput(event: Event): void {
+    (event.target as HTMLInputElement).value = '';
   }
 }
