@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, output } from '@angular/core';
+import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, OnInit, output } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatOptionModule } from '@angular/material/core';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -24,12 +24,15 @@ import { RequesterKind } from 'app/features/correspondence/entries/domain/entiti
   ],
 })
 export class StepRequestComponent implements OnInit {
+  private readonly cdr = inject(ChangeDetectorRef); 
+
   readonly vm = inject(StepRequestViewModel);
 
   requesterTypeChange = output<RequesterKind>();
 
   ngOnInit(): void {
     void this.vm.initialize();
+    this.vm.form.statusChanges.subscribe(() => this.cdr.markForCheck());
   }
 
   onRequesterTypeChange(event: Event): void {

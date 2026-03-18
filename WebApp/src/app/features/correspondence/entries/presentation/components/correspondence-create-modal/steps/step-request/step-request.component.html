@@ -9,7 +9,10 @@
   <form [formGroup]="f" class="step-form">
     <!-- ROW 1 -->
     <div class="form-row">
-      <div class="field">
+      <div
+        class="field"
+        [class.is-invalid]="controls.requesterType.invalid && controls.requesterType.touched"
+      >
         <label>Tipo de solicitante *</label>
         <select formControlName="requesterType" (change)="onRequesterTypeChange($event)">
           <option value="">Seleccione</option>
@@ -28,7 +31,12 @@
         </span>
       </div>
 
-      <div class="field">
+      <div
+        class="field"
+        [class.is-invalid]="
+          controls.representativeQuality.invalid && controls.representativeQuality.touched
+        "
+      >
         <label>Calidad del solicitante *</label>
         <select formControlName="representativeQuality">
           <option value="">Seleccione</option>
@@ -52,7 +60,12 @@
 
     <!-- ROW 2 -->
     <div class="form-row">
-      <div class="field">
+      <div
+        class="field"
+        [class.is-invalid]="
+          controls.classificationType.invalid && controls.classificationType.touched
+        "
+      >
         <label>Tipo de clasificación *</label>
         <select formControlName="classificationType">
           <option value="">Seleccione</option>
@@ -70,7 +83,10 @@
         </span>
       </div>
 
-      <div class="field">
+      <div
+        class="field"
+        [class.is-invalid]="controls.dependency.invalid && controls.dependency.touched"
+      >
         <label>Dependencia *</label>
         <select formControlName="dependency">
           <option value="">Seleccione</option>
@@ -89,12 +105,14 @@
 
     <!-- ROW 3 -->
     <div class="form-row">
-      <div class="field">
+      <div
+        class="field"
+        [class.is-invalid]="controls.receptionMedium.invalid && controls.receptionMedium.touched"
+      >
         <label>Medio de correspondencia *</label>
         <select formControlName="receptionMedium">
           <option value="">Seleccione</option>
           <option value="1">prueba</option>
-
           @for (item of vm.receptionMedia(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
           }
@@ -107,7 +125,7 @@
         </span>
       </div>
 
-      <div class="field">
+      <div class="field" [class.is-invalid]="controls.subject.invalid && controls.subject.touched">
         <label>Asunto *</label>
         <input type="text" formControlName="subject" />
         <span
@@ -120,7 +138,10 @@
     </div>
 
     <!-- DESCRIPCIÓN -->
-    <div class="field full">
+    <div
+      class="field full"
+      [class.is-invalid]="controls.description.invalid && controls.description.touched"
+    >
       <label>Descripción *</label>
       <textarea formControlName="description" rows="3"></textarea>
       <span

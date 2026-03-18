@@ -10,12 +10,14 @@ import { RequesterKind } from '../../domain/entities/applicant';
 import { RequestData } from '../../domain/entities/correspondence-request';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Injectable()
 export class StepRequestViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
   private readonly notificationService = inject(NotificationService);
+  
 
   loading = signal(false);
   loadingQualities = signal(false);
@@ -35,6 +37,8 @@ export class StepRequestViewModel {
     subject: ['', Validators.required],
     description: ['', Validators.required],
   });
+
+  formStatus = toSignal(this.form.statusChanges, { initialValue: this.form.status });
 
   requesterTypeSelected = computed(
     () => this.form.controls.requesterType.value as RequesterKind | '',
