@@ -10,7 +10,6 @@ export class ApplicantSearchMapper {
           phone: dto.Contact.Phone,
           fax: dto.Contact.Fax,
           email: dto.Contact.Email,
-          web: dto.Contact.Web ?? '',
         }
       : null;
 

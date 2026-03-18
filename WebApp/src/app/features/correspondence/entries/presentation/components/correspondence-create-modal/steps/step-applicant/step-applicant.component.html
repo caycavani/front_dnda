@@ -5,144 +5,230 @@
 
 <div class="step-applicant">
   @if (vm.loading()) {
-    <div class="step-loader"><mat-spinner diameter="40" /></div>
-  }
-
-  @if (kind === null) {
-    <div class="step-empty">
-      <mat-icon>info_outline</mat-icon>
-      <p>Seleccione el tipo de solicitante en el paso anterior para continuar.</p>
+    <div class="step-loader">
+      <div class="spinner"></div>
     </div>
-  }
+  } @else {
+    @if (kind === null) {
+      <div class="step-empty">
+        <p>Seleccione el tipo de solicitante en el paso anterior para continuar.</p>
+      </div>
+    }
 
-  @if (kind !== 'anonymous' && kind !== null) {
-    <div class="search-bar">
-      <button mat-stroked-button color="primary" type="button" (click)="openSearch()">
-        <mat-icon>person_search</mat-icon>
-        Buscar solicitante existente
-      </button>
-    </div>
-  }
+    @if (kind !== 'anonymous' && kind !== null) {
+      <div class="search-bar">
+        <button type="button" class="btn-secondary" (click)="openSearch()">
+          Buscar solicitante existente
+        </button>
+      </div>
+    }
 
-  @if (kind === 'natural') {
-    <form [formGroup]="vm.naturalForm" class="step-form">
-      <p class="section-label">Datos personales</p>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Tipo de documento *</mat-label>
-          <input matInput formControlName="documentType" />
-          @if (naturalControls.documentType.invalid && naturalControls.documentType.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Número de documento *</mat-label>
-          <input matInput formControlName="documentNumber" />
-          @if (naturalControls.documentNumber.invalid && naturalControls.documentNumber.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-      </div>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Nombres *</mat-label>
-          <input matInput formControlName="firstName" />
-          @if (naturalControls.firstName.invalid && naturalControls.firstName.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Primer apellido *</mat-label>
-          <input matInput formControlName="firstLastName" />
-          @if (naturalControls.firstLastName.invalid && naturalControls.firstLastName.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-      </div>
-      <mat-form-field appearance="outline" class="field-half">
-        <mat-label>Segundo apellido</mat-label>
-        <input matInput formControlName="secondLastName" />
-      </mat-form-field>
-    </form>
-  }
+    <!-- ================= NATURAL ================= -->
+    @if (kind === 'natural') {
+      <form [formGroup]="vm.naturalForm" class="step-form">
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="
+              naturalControls.documentType.invalid && naturalControls.documentType.touched
+            "
+          >
+            <label>Tipo de documento *</label>
+            <input type="text" formControlName="documentType" />
+            <span
+              class="error-slot"
+              [class.visible]="
+                naturalControls.documentType.invalid && naturalControls.documentType.touched
+              "
+            >
+              Campo requerido
+            </span>
+          </div>
 
-  @if (kind === 'legal') {
-    <form [formGroup]="vm.legalForm" class="step-form">
-      <p class="section-label">Datos de la empresa</p>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>NIT *</mat-label>
-          <input matInput formControlName="nit" />
-          @if (legalControls.nit.invalid && legalControls.nit.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Razón social *</mat-label>
-          <input matInput formControlName="companyName" />
-          @if (legalControls.companyName.invalid && legalControls.companyName.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-      </div>
-    </form>
-  }
+          <div
+            class="field"
+            [class.is-invalid]="
+              naturalControls.documentNumber.invalid && naturalControls.documentNumber.touched
+            "
+          >
+            <label>Número de documento *</label>
+            <input type="text" formControlName="documentNumber" />
+            <span
+              class="error-slot"
+              [class.visible]="
+                naturalControls.documentNumber.invalid && naturalControls.documentNumber.touched
+              "
+            >
+              Campo requerido
+            </span>
+          </div>
+        </div>
 
-  @if (kind === 'anonymous') {
-    <form [formGroup]="vm.anonymousForm" class="step-form">
-      <p class="section-label">Datos de contacto</p>
-      <mat-form-field appearance="outline" class="field-half">
-        <mat-label>Correo electrónico (opcional)</mat-label>
-        <input matInput formControlName="email" type="email" />
-      </mat-form-field>
-    </form>
-  }
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="
+              naturalControls.firstName.invalid && naturalControls.firstName.touched
+            "
+          >
+            <label>Nombres *</label>
+            <input type="text" formControlName="firstName" />
+            <span
+              class="error-slot"
+              [class.visible]="
+                naturalControls.firstName.invalid && naturalControls.firstName.touched
+              "
+            >
+              Campo requerido
+            </span>
+          </div>
 
-  @if (kind !== 'anonymous' && kind !== null) {
-    <form [formGroup]="vm.contactForm" class="step-form">
-      <p class="section-label">Información de contacto</p>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Dirección *</mat-label>
-          <input matInput formControlName="address" />
-          @if (contactControls.address.invalid && contactControls.address.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Ciudad *</mat-label>
-          <input matInput formControlName="city" />
-          @if (contactControls.city.invalid && contactControls.city.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-      </div>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Teléfono *</mat-label>
-          <input matInput formControlName="phone" />
-          @if (contactControls.phone.invalid && contactControls.phone.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Fax</mat-label>
-          <input matInput formControlName="fax" />
-        </mat-form-field>
-      </div>
-      <div class="form-row">
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Correo electrónico *</mat-label>
-          <input matInput formControlName="email" type="email" />
-          @if (contactControls.email.invalid && contactControls.email.touched) {
-            <mat-error>Campo requerido</mat-error>
-          }
-        </mat-form-field>
-        <mat-form-field appearance="outline" class="field-half">
-          <mat-label>Página web</mat-label>
-          <input matInput formControlName="web" />
-        </mat-form-field>
-      </div>
-    </form>
+          <div
+            class="field"
+            [class.is-invalid]="
+              naturalControls.firstLastName.invalid && naturalControls.firstLastName.touched
+            "
+          >
+            <label>Primer apellido *</label>
+            <input type="text" formControlName="firstLastName" />
+            <span
+              class="error-slot"
+              [class.visible]="
+                naturalControls.firstLastName.invalid && naturalControls.firstLastName.touched
+              "
+            >
+              Campo requerido
+            </span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Segundo apellido</label>
+          <input type="text" formControlName="secondLastName" />
+        </div>
+      </form>
+    }
+
+    <!-- ================= LEGAL ================= -->
+    @if (kind === 'legal') {
+      <form [formGroup]="vm.legalForm" class="step-form">
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="legalControls.nit.invalid && legalControls.nit.touched"
+          >
+            <label>NIT *</label>
+            <input type="text" formControlName="nit" />
+            <span
+              class="error-slot"
+              [class.visible]="legalControls.nit.invalid && legalControls.nit.touched"
+            >
+              Campo requerido
+            </span>
+          </div>
+
+          <div
+            class="field"
+            [class.is-invalid]="
+              legalControls.companyName.invalid && legalControls.companyName.touched
+            "
+          >
+            <label>Razón social *</label>
+            <input type="text" formControlName="companyName" />
+            <span
+              class="error-slot"
+              [class.visible]="
+                legalControls.companyName.invalid && legalControls.companyName.touched
+              "
+            >
+              Campo requerido
+            </span>
+          </div>
+        </div>
+      </form>
+    }
+
+    <!-- ================= ANONYMOUS ================= -->
+    @if (kind === 'anonymous') {
+      <form [formGroup]="vm.anonymousForm" class="step-form">
+        <div class="field">
+          <label>Correo electrónico (opcional)</label>
+          <input type="email" formControlName="email" />
+        </div>
+      </form>
+    }
+
+    <!-- ================= CONTACT ================= -->
+    @if (kind !== 'anonymous' && kind !== null) {
+      <form [formGroup]="vm.contactForm" class="step-form">
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="contactControls.address.invalid && contactControls.address.touched"
+          >
+            <label>Dirección *</label>
+            <input type="text" formControlName="address" />
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.address.invalid && contactControls.address.touched"
+            >
+              Campo requerido
+            </span>
+          </div>
+
+          <div
+            class="field"
+            [class.is-invalid]="contactControls.city.invalid && contactControls.city.touched"
+          >
+            <label>Ciudad *</label>
+            <input type="text" formControlName="city" />
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.city.invalid && contactControls.city.touched"
+            >
+              Campo requerido
+            </span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="contactControls.phone.invalid && contactControls.phone.touched"
+          >
+            <label>Teléfono *</label>
+            <input type="text" formControlName="phone" />
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.phone.invalid && contactControls.phone.touched"
+            >
+              Campo requerido
+            </span>
+          </div>
+
+          <div class="field">
+            <label>Fax</label>
+            <input type="text" formControlName="fax" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="contactControls.email.invalid && contactControls.email.touched"
+          >
+            <label>Correo electrónico *</label>
+            <input type="email" formControlName="email" />
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.email.invalid && contactControls.email.touched"
+            >
+              Campo requerido
+            </span>
+          </div>
+
+        </div>
+      </form>
+    }
   }
 </div>

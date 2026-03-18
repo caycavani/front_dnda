@@ -1,9 +1,10 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { FormBuilder, Validators } from '@angular/forms';
 import { ApplicantSummary } from '../../domain/entities/applicantSummary';
 import { Applicant, RequesterKind } from '../../domain/entities/applicant';
 import { ApplicantSearchQuery } from '../../domain/repositories/applicant-search.repository';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Injectable()
 export class StepApplicantViewModel {
@@ -14,7 +15,6 @@ export class StepApplicantViewModel {
   searching = signal(false);
   searchResults = signal<ApplicantSummary[]>([]);
   searchNotFound = signal(false);
-
   requesterKind = signal<RequesterKind | null>(null);
 
   naturalForm = this.fb.nonNullable.group({
@@ -40,12 +40,42 @@ export class StepApplicantViewModel {
     phone: ['', Validators.required],
     fax: [''],
     email: ['', Validators.required],
-    web: [''],
   });
 
+  private readonly naturalFormStatus = toSignal(this.naturalForm.statusChanges, {
+    initialValue: this.naturalForm.status,
+  });
+  private readonly legalFormStatus = toSignal(this.legalForm.statusChanges, {
+    initialValue: this.legalForm.status,
+  });
+  private readonly anonymousFormStatus = toSignal(this.anonymousForm.statusChanges, {
+    initialValue: this.anonymousForm.status,
+  });
+  private readonly contactFormStatus = toSignal(this.contactForm.statusChanges, {
+    initialValue: this.contactForm.status,
+  });
+
+  // Signal combinado que el template lee para forzar re-render
+  formsStatus = computed(() => ({
+    natural: this.naturalFormStatus(),
+    legal: this.legalFormStatus(),
+    anonymous: this.anonymousFormStatus(),
+    contact: this.contactFormStatus(),
+  }));
+
   setRequesterKind(kind: RequesterKind): void {
+    const previousKind = this.requesterKind();
+
+    if (previousKind !== kind) {
+      this.naturalForm.reset();
+      this.legalForm.reset();
+      this.anonymousForm.reset();
+      if (previousKind === 'anonymous') {
+        this.contactForm.reset();
+      }
+    }
+
     this.requesterKind.set(kind);
-    // Limpia resultados anteriores al cambiar tipo
     this.searchResults.set([]);
     this.searchNotFound.set(false);
   }
@@ -99,11 +129,7 @@ export class StepApplicantViewModel {
     if (!kind) return false;
 
     const specificFormValid =
-      kind === 'natural'
-        ? this.naturalForm.valid
-        : kind === 'legal'
-          ? this.legalForm.valid
-          : /* anonymous */ true;
+      kind === 'natural' ? this.naturalForm.valid : kind === 'legal' ? this.legalForm.valid : true;
 
     const contactValid = kind !== 'anonymous' ? this.contactForm.valid : true;
 
@@ -119,12 +145,8 @@ export class StepApplicantViewModel {
     const kind = this.requesterKind()!;
     const contact = this.contactForm.getRawValue();
 
-    if (kind === 'natural') {
-      return Applicant.createNatural(this.naturalForm.getRawValue(), contact);
-    }
-    if (kind === 'legal') {
-      return Applicant.createLegal(this.legalForm.getRawValue(), contact);
-    }
+    if (kind === 'natural') return Applicant.createNatural(this.naturalForm.getRawValue(), contact);
+    if (kind === 'legal') return Applicant.createLegal(this.legalForm.getRawValue(), contact);
     return Applicant.createAnonymous(this.anonymousForm.getRawValue());
   }
 }

@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  inject,
+  Injector,
+} from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -9,7 +15,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { StepApplicantViewModel } from 'app/features/correspondence/entries/application/view-models/step-applicant.viewmodel';
 import { ApplicantSearchDialogComponent } from '../../applicant-search-dialog/applicant-search-dialog.component';
 import { ApplicantSummary } from 'app/features/correspondence/entries/domain/entities/applicantSummary';
-import { firstValueFrom } from 'rxjs';
+import { firstValueFrom, merge, Subject, takeUntil } from 'rxjs';
 
 @Component({
   standalone: true,
@@ -29,6 +35,7 @@ import { firstValueFrom } from 'rxjs';
 export class StepApplicantComponent {
   readonly vm = inject(StepApplicantViewModel);
   private readonly matDialog = inject(MatDialog);
+  private readonly injector = inject(Injector);
 
   async openSearch(): Promise<void> {
     const dialogRef = this.matDialog.open(ApplicantSearchDialogComponent, {
@@ -36,11 +43,11 @@ export class StepApplicantComponent {
       minWidth: '560px',
       maxWidth: '800px',
       disableClose: true,
+      injector: this.injector,
     });
 
     const selected: ApplicantSummary | null = await firstValueFrom(dialogRef.afterClosed());
     if (!selected) return;
-
     await this.vm.loadAndPatch(selected.id);
   }
 }

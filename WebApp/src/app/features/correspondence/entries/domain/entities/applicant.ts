@@ -21,7 +21,6 @@ export interface ApplicantContact {
   phone: string;
   fax: string | null;
   email: string;
-  web: string;
 }
 
 export type RequesterKind = 'natural' | 'legal' | 'anonymous';
@@ -48,7 +47,7 @@ export class Applicant {
     return new Applicant(
       '',
       'anonymous',
-      { address: '', city: '', phone: '', fax: null, email: person.email ?? '', web: '' },
+      { address: '', city: '', phone: '', fax: null, email: person.email ?? '' },
       null,
       null,
       person,
