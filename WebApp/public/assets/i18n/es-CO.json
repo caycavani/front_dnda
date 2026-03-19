@@ -157,7 +157,8 @@
       "catalog": {
         "error": "Error al cargar los catálogos",
         "partial": "Algunos catálogos no pudieron cargarse",
-        "qualitiesError": "Error al cargar las calidades del solicitante"
+        "qualitiesError": "Error al cargar las calidades del solicitante",
+        "documentTypesError": "No se logro cargar los tipos de documentos"
       },
       "radication": {
         "title": "Radicación de correspondencia"

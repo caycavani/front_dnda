@@ -34,7 +34,12 @@
             "
           >
             <label>Tipo de documento *</label>
-            <input type="text" formControlName="documentType" />
+            <select formControlName="requesterType">
+              <option value="">Seleccione</option>
+              @for (item of vm.documentTypes(); track item.id) {
+                <option [value]="item.id">{{ item.code }}</option>
+              }
+            </select>
             <span
               class="error-slot"
               [class.visible]="
@@ -226,7 +231,6 @@
               Campo requerido
             </span>
           </div>
-
         </div>
       </form>
     }

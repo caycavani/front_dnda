@@ -5,11 +5,14 @@ import { ProcesTypeRef } from '../references/procesType-ref';
 import { RequesterTypeRef } from '../references/requester-type.ref';
 import { RepresentativeQualityRef } from '../references/representative-quality.ref';
 import { ReceptionMediumRef } from '../references/reception-medium.ref';
+import { DocumentTypeRef } from '../references/document-types';
 
 export abstract class CorrespondenceCatalogRepository {
   abstract getCustomers(): Promise<Page<CustomerRef>>;
 
   abstract getDependencies(): Promise<Page<DependencyRef>>;
+
+  abstract getDocumentTypes(): Promise<Page<DocumentTypeRef>>;
 
   abstract getProcessTypes(): Promise<Page<ProcesTypeRef>>;
 

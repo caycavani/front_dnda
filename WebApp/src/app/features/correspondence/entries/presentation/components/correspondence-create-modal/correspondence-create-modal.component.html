@@ -29,7 +29,13 @@
       <!-- STEP 2 -->
       <mat-step [completed]="step2Completed()">
         <ng-template matStepLabel>Datos del solicitante</ng-template>
-        <app-step-applicant />
+
+        @defer (on viewport(anchor)) {
+          <app-step-applicant />
+        } @placeholder {
+          <div #anchor></div>
+        }
+
         <div class="step-actions">
           <button class="btn-secondary" type="button" (click)="stepper.previous()">Atrás</button>
           <button

@@ -29,6 +29,9 @@ import { ProcesTypeRefMapper } from '../mappers/proces-type-ref.mapper';
 import { ReceptionMediumRefMapper } from '../mappers/reception-medium-ref.mapper';
 import { RepresentativeQualityRefMapper } from '../mappers/representative-quality-ref.mapper';
 import { RequesterTypeRefMapper } from '../mappers/requester-type-ref.mapper';
+import { DocumentTypeRef } from '../../domain/references/document-types';
+import { DocumentTypeRefMapper } from '../mappers/document-type-ref.mapper';
+import { DocumentTypeRefDto } from '../dto/document-type-ref.dto';
 
 @Injectable()
 export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalogRepository {
@@ -41,6 +44,15 @@ export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalo
     );
 
     return PageMapper.fromApiResult(response, CustomerRefMapper.toDomain);
+  }
+
+  async getDocumentTypes(): Promise<Page<DocumentTypeRef>> {
+    const response = await firstValueFrom(
+      this.http.get<ApiResult<PaginatedApiResult<DocumentTypeRefDto>>>(
+        `${this.baseUrl}/document-types`,
+      ),
+    );
+    return PageMapper.fromApiResult(response, DocumentTypeRefMapper.toDomain);
   }
 
   async getDependencies(): Promise<Page<DependencyRef>> {

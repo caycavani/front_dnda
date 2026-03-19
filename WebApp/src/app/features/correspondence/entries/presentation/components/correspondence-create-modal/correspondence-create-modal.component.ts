@@ -48,6 +48,7 @@ export class CorrespondenceModalComponent {
   submitting = signal(false);
   step1Completed = signal(false);
   step2Completed = signal(false);
+  stepApplicantVisible = signal(false);
 
   onRequesterTypeChange(kind: RequesterKind): void {
     this.stepApplicantVm.setRequesterKind(kind);
@@ -55,7 +56,10 @@ export class CorrespondenceModalComponent {
 
   canAdvanceFromStep1(): boolean {
     const valid = this.stepRequestVm.isValid();
-    if (valid) this.step1Completed.set(true);
+    if (valid) {
+      this.step1Completed.set(true);
+      this.stepApplicantVisible.set(true); 
+    }
     return valid;
   }
 

@@ -5,17 +5,22 @@ import { ApplicantSummary } from '../../domain/entities/applicantSummary';
 import { Applicant, RequesterKind } from '../../domain/entities/applicant';
 import { ApplicantSearchQuery } from '../../domain/repositories/applicant-search.repository';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { DocumentTypeRef } from '../../domain/references/document-types';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 
 @Injectable()
 export class StepApplicantViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
+  private readonly notificationService = inject(NotificationService);
 
   loading = signal(false);
   searching = signal(false);
   searchResults = signal<ApplicantSummary[]>([]);
   searchNotFound = signal(false);
   requesterKind = signal<RequesterKind | null>(null);
+  documentTypes = signal<DocumentTypeRef[]>([]);
 
   naturalForm = this.fb.nonNullable.group({
     documentType: ['', Validators.required],
@@ -148,5 +153,21 @@ export class StepApplicantViewModel {
     if (kind === 'natural') return Applicant.createNatural(this.naturalForm.getRawValue(), contact);
     if (kind === 'legal') return Applicant.createLegal(this.legalForm.getRawValue(), contact);
     return Applicant.createAnonymous(this.anonymousForm.getRawValue());
+  }
+
+  async loadDocumentTypes(): Promise<void> {
+    this.loading.set(true);
+    try {
+      const result = await this.facade.getCorrespondenceDoucmentTypes();
+      this.documentTypes.set(result.items);
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.catalog.documentTypesError',
+        detail: extractHttpError(error),
+      });
+    } finally {
+      this.loading.set(false);
+    }
   }
 }
