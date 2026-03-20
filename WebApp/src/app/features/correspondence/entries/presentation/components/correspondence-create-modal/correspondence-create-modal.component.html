@@ -30,10 +30,10 @@
       <mat-step [completed]="step2Completed()">
         <ng-template matStepLabel>Datos del solicitante</ng-template>
 
-        @defer (on viewport(anchor)) {
+        @defer (when stepApplicantVisible()) {
           <app-step-applicant />
         } @placeholder {
-          <div #anchor></div>
+          <div></div>
         }
 
         <div class="step-actions">

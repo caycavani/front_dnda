@@ -39,15 +39,6 @@ export class StepApplicantComponent {
   private readonly matDialog = inject(MatDialog);
   private readonly injector = inject(Injector);
 
-  constructor() {
-    effect(() => {
-      const kind = this.vm.requesterKind();
-      if (kind === 'natural') {
-        void this.vm.loadDocumentTypes();
-      }
-    });
-  }
-
   async openSearch(): Promise<void> {
     const dialogRef = this.matDialog.open(ApplicantSearchDialogComponent, {
       width: '90vw',

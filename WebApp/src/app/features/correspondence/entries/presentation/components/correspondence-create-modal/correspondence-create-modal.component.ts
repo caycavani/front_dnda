@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -50,6 +50,12 @@ export class CorrespondenceModalComponent {
   step2Completed = signal(false);
   stepApplicantVisible = signal(false);
 
+  constructor() {
+    effect(() => {
+      console.trace('stepApplicantVisible changed to:', this.stepApplicantVisible());
+    });
+  }
+
   onRequesterTypeChange(kind: RequesterKind): void {
     this.stepApplicantVm.setRequesterKind(kind);
   }
@@ -58,7 +64,12 @@ export class CorrespondenceModalComponent {
     const valid = this.stepRequestVm.isValid();
     if (valid) {
       this.step1Completed.set(true);
-      this.stepApplicantVisible.set(true); 
+      this.stepApplicantVisible.set(true);
+
+      const kind = this.stepApplicantVm.requesterKind();
+      if (kind === 'natural') {
+        void this.stepApplicantVm.loadDocumentTypes();
+      }
     }
     return valid;
   }

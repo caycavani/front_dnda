@@ -14,6 +14,7 @@ export class StepApplicantViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
   private readonly notificationService = inject(NotificationService);
+  private documentTypesLoaded = false;
 
   loading = signal(false);
   searching = signal(false);
@@ -75,6 +76,7 @@ export class StepApplicantViewModel {
       this.naturalForm.reset();
       this.legalForm.reset();
       this.anonymousForm.reset();
+      this.documentTypesLoaded = false;
       if (previousKind === 'anonymous') {
         this.contactForm.reset();
       }
@@ -156,10 +158,12 @@ export class StepApplicantViewModel {
   }
 
   async loadDocumentTypes(): Promise<void> {
+    if (this.documentTypesLoaded) return;
     this.loading.set(true);
     try {
       const result = await this.facade.getCorrespondenceDoucmentTypes();
       this.documentTypes.set(result.items);
+      this.documentTypesLoaded = true;
     } catch (error: any) {
       this.notificationService.show({
         type: 'error',

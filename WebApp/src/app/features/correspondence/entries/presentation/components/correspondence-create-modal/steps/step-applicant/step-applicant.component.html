@@ -34,7 +34,7 @@
             "
           >
             <label>Tipo de documento *</label>
-            <select formControlName="requesterType">
+            <select formControlName="documentType">
               <option value="">Seleccione</option>
               @for (item of vm.documentTypes(); track item.id) {
                 <option [value]="item.id">{{ item.code }}</option>
