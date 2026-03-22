@@ -16,9 +16,6 @@
         <label>Tipo de solicitante *</label>
         <select formControlName="requesterType" (change)="onRequesterTypeChange($event)">
           <option value="">Seleccione</option>
-          <option value="1">Natural</option>
-          <option value="2">Juridico</option>
-          <option value="3">Anonimo</option>
           @for (item of vm.requesterTypes(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
           }
@@ -40,9 +37,6 @@
         <label>Calidad del solicitante *</label>
         <select formControlName="representativeQuality">
           <option value="">Seleccione</option>
-          <option value="1">En calidad de menor</option>
-          <option value="2">En calidad de natural</option>
-          <option value="3">En calidad de juridico</option>
           @for (item of vm.representativeQualities(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
           }
@@ -112,7 +106,6 @@
         <label>Medio de correspondencia *</label>
         <select formControlName="receptionMedium">
           <option value="">Seleccione</option>
-          <option value="1">prueba</option>
           @for (item of vm.receptionMedia(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
           }

@@ -4,7 +4,7 @@ import { RequesterTypeRefDto } from '../dto/requester-type-ref.dto';
 export class RequesterTypeRefMapper {
   static toDomain(dto: RequesterTypeRefDto): RequesterTypeRef {
     return new RequesterTypeRef(
-      dto.RequesterTypeId,
+      dto.PersonTypeId,
       dto.Name,
       dto.Description,
       dto.State,

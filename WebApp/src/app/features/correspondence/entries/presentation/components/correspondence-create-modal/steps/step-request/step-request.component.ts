@@ -51,21 +51,10 @@ export class StepRequestComponent implements OnInit {
   onRequesterTypeChange(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
     this.notifyKindChange(value);
-    this.handleQualitiesLoad(value);
   }
 
   private notifyKindChange(value: string): void {
     const kind = this.KIND_MAP[value] ?? null;
     if (kind) this.requesterTypeChange.emit(kind);
-  }
-
-  private handleQualitiesLoad(value: string): void {
-    if (!value) {
-      this.vm.representativeQualities.set([]);
-      this.vm.form.controls.representativeQuality.setValue('');
-      this.vm.form.controls.representativeQuality.enable();
-      return;
-    }
-    void this.vm.loadRepresentativeQualities(Number(value), value === '3');
   }
 }

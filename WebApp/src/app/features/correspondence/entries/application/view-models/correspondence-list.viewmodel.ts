@@ -40,7 +40,7 @@ export class CorrespondenceListViewModel {
     } catch (error: any) {
       this.notificationService.show({
         type: 'error',
-        message: 'features.correspondence.create.error',
+        message: 'features.correspondence.load.error',
         detail: extractHttpError(error),
       });
     } finally {

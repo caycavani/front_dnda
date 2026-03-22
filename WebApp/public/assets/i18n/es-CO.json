@@ -146,6 +146,9 @@
     },
 
     "correspondence": {
+      "load": {
+        "error": "Error al cargar las correspondencias"
+      },
       "create": {
         "success": "Correspondencia creada correctamente",
         "error": "Error al crear la correspondencia"

@@ -22,7 +22,6 @@ import { GetApplicantByIdUseCase } from './use-cases/get-applicant-by-id.usecase
 import { StepApplicantViewModel } from './view-models/step-applicant.viewmodel';
 import { StepAttachmentsViewModel } from './view-models/step-attachments.viewmodel';
 import { StepRequestViewModel } from './view-models/step-request.viewmodel';
-import { GetRepresentativeQualitiesUseCase } from './use-cases/get-representative-qualities.usecase';
 import { GetCorrespondenceDoucmentTypesUseCase } from './use-cases/get-correspondences-document-type.use-case';
 
 export const ENTRY_PROVIDERS: Provider[] = [
@@ -42,7 +41,6 @@ export const ENTRY_PROVIDERS: Provider[] = [
   GetCorrespondenceByIdUseCase,
   SearchApplicantUseCase,
   GetApplicantByIdUseCase,
-  GetRepresentativeQualitiesUseCase,
   GetCorrespondenceDoucmentTypesUseCase,
 
   // Facade y ViewModel

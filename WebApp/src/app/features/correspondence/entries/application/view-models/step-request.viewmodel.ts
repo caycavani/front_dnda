@@ -17,7 +17,6 @@ export class StepRequestViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
   private readonly notificationService = inject(NotificationService);
-  
 
   loading = signal(false);
   loadingQualities = signal(false);
@@ -49,6 +48,7 @@ export class StepRequestViewModel {
     try {
       const catalogs = await this.facade.getCatalogs();
       this.requesterTypes.set(catalogs.requesterTypes.items);
+      this.representativeQualities.set(catalogs.representativeQualities.items);
       this.classificationTypes.set(catalogs.classificationTypes.items);
       this.dependencies.set(catalogs.dependencies.items);
       this.receptionMedia.set(catalogs.receptionMedia.items);
@@ -76,23 +76,11 @@ export class StepRequestViewModel {
     }
   }
 
-  async loadRepresentativeQualities(
-    requesterId: number,
-    isAnonymous: boolean = false,
-  ): Promise<void> {
+  async loadRepresentativeQualities(): Promise<void> {
     this.representativeQualities.set([]);
     this.form.controls.representativeQuality.setValue('');
     this.loadingQualities.set(true);
     try {
-      const result = await this.facade.getRepresentativeQualities(requesterId);
-      this.representativeQualities.set(result.items);
-
-      if (isAnonymous && result.items.length === 1) {
-        this.form.controls.representativeQuality.setValue(String(result.items[0].id));
-        this.form.controls.representativeQuality.disable();
-      } else {
-        this.form.controls.representativeQuality.enable();
-      }
     } catch (error: any) {
       this.notificationService.show({
         type: 'error',

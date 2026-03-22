@@ -1,6 +1,5 @@
 export interface ReceptionMediumRefDto {
-  ReceptionMediumId: number;
-  Name: string;
+  CorrespondenceMediumId: number;
   Description: string;
   State: number;
   StateName: string;

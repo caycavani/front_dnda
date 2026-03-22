@@ -1,5 +1,5 @@
 export interface RequesterTypeRefDto {
-  RequesterTypeId: number;
+  PersonTypeId: number;
   Name: string;
   Description: string;
   State: number;

@@ -76,15 +76,15 @@ export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalo
   async getRequesterTypes(): Promise<Page<RequesterTypeRef>> {
     const response = await firstValueFrom(
       this.http.get<ApiResult<PaginatedApiResult<RequesterTypeRefDto>>>(
-        `${this.baseUrl}/requester-types`,
+        `${this.baseUrl}/personType`,
       ),
     );
     return PageMapper.fromApiResult(response, RequesterTypeRefMapper.toDomain);
   }
-  async getRepresentativeQualities(idRequester: number): Promise<Page<RepresentativeQualityRef>> {
+  async getRepresentativeQualities(): Promise<Page<RepresentativeQualityRef>> {
     const response = await firstValueFrom(
       this.http.get<ApiResult<PaginatedApiResult<RepresentativeQualityRefDto>>>(
-        `${this.baseUrl}/representative-qualities/${idRequester}`,
+        `${this.baseUrl}/quality-of-representatives`,
       ),
     );
     return PageMapper.fromApiResult(response, RepresentativeQualityRefMapper.toDomain);
@@ -92,7 +92,7 @@ export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalo
   async getReceptionMedia(): Promise<Page<ReceptionMediumRef>> {
     const response = await firstValueFrom(
       this.http.get<ApiResult<PaginatedApiResult<ReceptionMediumRefDto>>>(
-        `${this.baseUrl}/reception-media`,
+        `${this.baseUrl}/correspondence-medium`,
       ),
     );
     return PageMapper.fromApiResult(response, ReceptionMediumRefMapper.toDomain);
