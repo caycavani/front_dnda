@@ -6,6 +6,7 @@ import { RequesterTypeRef } from '../references/requester-type.ref';
 import { RepresentativeQualityRef } from '../references/representative-quality.ref';
 import { ReceptionMediumRef } from '../references/reception-medium.ref';
 import { DocumentTypeRef } from '../references/document-types';
+import { CountryRef } from '../references/country-ref';
 
 export abstract class CorrespondenceCatalogRepository {
   abstract getCustomers(): Promise<Page<CustomerRef>>;
@@ -21,4 +22,6 @@ export abstract class CorrespondenceCatalogRepository {
   abstract getRepresentativeQualities(): Promise<Page<RepresentativeQualityRef>>;
 
   abstract getReceptionMedia(): Promise<Page<ReceptionMediumRef>>;
+
+  abstract getCountries(): Promise<Page<CountryRef>>;
 }

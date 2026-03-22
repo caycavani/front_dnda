@@ -186,7 +186,12 @@
             [class.is-invalid]="contactControls.city.invalid && contactControls.city.touched"
           >
             <label>Ciudad *</label>
-            <input type="text" formControlName="city" />
+            <select formControlName="documentType">
+              <option value="">Seleccione</option>
+              @for (item of vm.countries(); track item.id) {
+                <option [value]="item.id">{{ item.name }}</option>
+              }
+            </select>
             <span
               class="error-slot"
               [class.visible]="contactControls.city.invalid && contactControls.city.touched"

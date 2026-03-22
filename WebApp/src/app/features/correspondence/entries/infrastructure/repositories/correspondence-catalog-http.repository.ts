@@ -32,11 +32,22 @@ import { RequesterTypeRefMapper } from '../mappers/requester-type-ref.mapper';
 import { DocumentTypeRef } from '../../domain/references/document-types';
 import { DocumentTypeRefMapper } from '../mappers/document-type-ref.mapper';
 import { DocumentTypeRefDto } from '../dto/document-type-ref.dto';
+import { CountryRef } from '../../domain/references/country-ref';
+import { CountryRefMapper } from '../mappers/country-ref.mapper';
+import { CountryRefDto } from '../dto/country-ref.dto';
 
 @Injectable()
 export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalogRepository {
   private readonly http = inject(HttpClientService);
   private readonly baseUrl = `${environment.api.correspondenceManager}`;
+
+  async getCountries(): Promise<Page<CountryRef>> {
+    const response = await firstValueFrom(
+      this.http.get<ApiResult<PaginatedApiResult<CountryRefDto>>>(`${this.baseUrl}/Countries`),
+    );
+
+    return PageMapper.fromApiResult(response, CountryRefMapper.toDomain);
+  }
 
   async getCustomers(): Promise<Page<CustomerRef>> {
     const response = await firstValueFrom(

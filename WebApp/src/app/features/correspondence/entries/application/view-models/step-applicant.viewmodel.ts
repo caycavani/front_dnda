@@ -8,6 +8,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { DocumentTypeRef } from '../../domain/references/document-types';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
+import { CountryRef } from '../../domain/references/country-ref';
 
 @Injectable()
 export class StepApplicantViewModel {
@@ -15,6 +16,7 @@ export class StepApplicantViewModel {
   private readonly fb = inject(FormBuilder);
   private readonly notificationService = inject(NotificationService);
   private documentTypesLoaded = false;
+  private countriesLoaded = false;
 
   loading = signal(false);
   searching = signal(false);
@@ -22,6 +24,7 @@ export class StepApplicantViewModel {
   searchNotFound = signal(false);
   requesterKind = signal<RequesterKind | null>(null);
   documentTypes = signal<DocumentTypeRef[]>([]);
+  countries = signal<CountryRef[]>([]);
 
   naturalForm = this.fb.nonNullable.group({
     documentType: ['', Validators.required],
@@ -61,7 +64,6 @@ export class StepApplicantViewModel {
     initialValue: this.contactForm.status,
   });
 
-  // Signal combinado que el template lee para forzar re-render
   formsStatus = computed(() => ({
     natural: this.naturalFormStatus(),
     legal: this.legalFormStatus(),
@@ -85,6 +87,23 @@ export class StepApplicantViewModel {
     this.requesterKind.set(kind);
     this.searchResults.set([]);
     this.searchNotFound.set(false);
+  }
+
+  async loadInitialData(): Promise<void> {
+    if (this.countriesLoaded) return;
+    this.countriesLoaded = true;
+    this.loading.set(true);
+    try {
+      const result = await this.facade.getCorrespondenceCountryUseCase();
+      this.countries.set(result.items);
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.catalog.countriesError',
+      });
+    } finally {
+      this.loading.set(false);
+    }
   }
 
   async search(query: ApplicantSearchQuery): Promise<void> {

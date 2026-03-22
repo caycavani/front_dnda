@@ -65,6 +65,7 @@ export class CorrespondenceModalComponent {
     if (valid) {
       this.step1Completed.set(true);
       this.stepApplicantVisible.set(true);
+      void this.stepApplicantVm.loadInitialData();
 
       const kind = this.stepApplicantVm.requesterKind();
       if (kind === 'natural') {

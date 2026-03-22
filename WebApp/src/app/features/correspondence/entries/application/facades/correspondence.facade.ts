@@ -1,23 +1,24 @@
 import { Injectable, inject } from '@angular/core';
-import { GetCorrespondencesUseCase } from '../use-cases/get-correspondences.usecase';
-import { CreateCorrespondenceUseCase } from '../use-cases/create-correspondence.usecase';
-import { UpdateCorrespondenceUseCase } from '../use-cases/update-correspondence.usecase';
-import { DeleteCorrespondenceUseCase } from '../use-cases/delete-correspondence.usecase';
-import { Correspondence } from '../../domain/entities/correspondence.entity';
-import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
-import { GetCorrespondenceCatalogsUseCase } from '../use-cases/get-correspondences-catalogs.use-case';
-import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
-import { SearchMailboxUseCase } from '../use-cases/search-mailbox.usecase';
-import { GetCorrespondenceByStatusUseCase } from '../use-cases/get-correspondence-by-status.usecase';
 import { Page } from 'app/shared/domain/page';
-import { GetCorrespondenceByIdUseCase } from '../use-cases/get-correspondence-by-id.usecase';
-import { SearchApplicantUseCase } from '../use-cases/search-applicant.usecase';
-import { GetApplicantByIdUseCase } from '../use-cases/get-applicant-by-id.usecase';
-import { ApplicantSearchQuery } from '../../domain/repositories/applicant-search.repository';
+import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
-import { RepresentativeQualityRef } from '../../domain/references/representative-quality.ref';
-import { GetCorrespondenceDoucmentTypesUseCase } from '../use-cases/get-correspondences-document-type.use-case';
+import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { CountryRef } from '../../domain/references/country-ref';
 import { DocumentTypeRef } from '../../domain/references/document-types';
+import { ApplicantSearchQuery } from '../../domain/repositories/applicant-search.repository';
+import { UpsertCorrespondenceCommand } from '../commands/upsert-correspondence.command';
+import { CreateCorrespondenceUseCase } from '../use-cases/create-correspondence.usecase';
+import { DeleteCorrespondenceUseCase } from '../use-cases/delete-correspondence.usecase';
+import { GetApplicantByIdUseCase } from '../use-cases/get-applicant-by-id.usecase';
+import { GetCorrespondenceByIdUseCase } from '../use-cases/get-correspondence-by-id.usecase';
+import { GetCorrespondenceByStatusUseCase } from '../use-cases/get-correspondence-by-status.usecase';
+import { GetCorrespondenceCatalogsUseCase } from '../use-cases/get-correspondences-catalogs.use-case';
+import { GetCorrespondenceCountryUseCase } from '../use-cases/get-correspondences-country.use-case';
+import { GetCorrespondenceDoucmentTypesUseCase } from '../use-cases/get-correspondences-document-type.use-case';
+import { GetCorrespondencesUseCase } from '../use-cases/get-correspondences.usecase';
+import { SearchApplicantUseCase } from '../use-cases/search-applicant.usecase';
+import { SearchMailboxUseCase } from '../use-cases/search-mailbox.usecase';
+import { UpdateCorrespondenceUseCase } from '../use-cases/update-correspondence.usecase';
 
 @Injectable()
 export class CorrespondenceFacade {
@@ -30,10 +31,15 @@ export class CorrespondenceFacade {
   private readonly getByStatusUseCase = inject(GetCorrespondenceByStatusUseCase);
   private readonly getByIdUseCase = inject(GetCorrespondenceByIdUseCase);
   private readonly searchApplicant = inject(SearchApplicantUseCase);
+  private readonly getCorrespondenceCountriesUseCase = inject(GetCorrespondenceCountryUseCase);
   private readonly getApplicantById = inject(GetApplicantByIdUseCase);
   private readonly getCorrespondenceDoucmentTypesUseCase = inject(
     GetCorrespondenceDoucmentTypesUseCase,
   );
+
+  async getCorrespondenceCountryUseCase(): Promise<Page<CountryRef>> {
+    return this.getCorrespondenceCountriesUseCase.execute();
+  }
 
   async getCorrespondenceDoucmentTypes(): Promise<Page<DocumentTypeRef>> {
     return this.getCorrespondenceDoucmentTypesUseCase.execute();
@@ -75,7 +81,7 @@ export class CorrespondenceFacade {
     return this.getApplicantById.execute(id);
   }
 
-  getCatalogs() {
+  async getCatalogs() {
     return this.getCorrespondenceCatalogsUseCase.execute();
   }
 
