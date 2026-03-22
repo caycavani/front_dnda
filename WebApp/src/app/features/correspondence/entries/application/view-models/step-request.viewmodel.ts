@@ -76,21 +76,7 @@ export class StepRequestViewModel {
     }
   }
 
-  async loadRepresentativeQualities(): Promise<void> {
-    this.representativeQualities.set([]);
-    this.form.controls.representativeQuality.setValue('');
-    this.loadingQualities.set(true);
-    try {
-    } catch (error: any) {
-      this.notificationService.show({
-        type: 'error',
-        message: 'features.correspondence.catalog.qualitiesError',
-        detail: extractHttpError(error),
-      });
-    } finally {
-      this.loadingQualities.set(false);
-    }
-  }
+
 
   isValid(): boolean {
     if (this.form.invalid) {
