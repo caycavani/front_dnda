@@ -1,6 +1,8 @@
 <div class="modal-container">
   <div class="modal-header">
-    <h2 class="modal-title">Crear correspondencia</h2>
+    <h2 class="modal-title">
+      {{ mode === 'edit' ? 'Editar correspondencia' : 'Crear correspondencia' }}
+    </h2>
     <button class="close-btn" type="button" (click)="cancel()">✕</button>
   </div>
 

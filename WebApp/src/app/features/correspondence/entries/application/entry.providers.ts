@@ -25,6 +25,8 @@ import { StepRequestViewModel } from './view-models/step-request.viewmodel';
 import { GetCorrespondenceDoucmentTypesUseCase } from './use-cases/get-correspondences-document-type.use-case';
 import { GetCorrespondenceCountryUseCase } from './use-cases/get-correspondences-country.use-case';
 import { ApplicantSearchDialogViewModel } from './view-models/applicant-search-dialog.viewmodel';
+import { CorrespondenceModalViewModel } from './view-models/correspondence-modal.viewmodel';
+import { GetCorrespondenceEditUseCase } from './use-cases/get-correspondence-edit.usecase';
 
 export const ENTRY_PROVIDERS: Provider[] = [
   // Repositorios — solo los de este feature
@@ -45,14 +47,11 @@ export const ENTRY_PROVIDERS: Provider[] = [
   GetApplicantByIdUseCase,
   GetCorrespondenceDoucmentTypesUseCase,
   GetCorrespondenceCountryUseCase,
+  GetCorrespondenceEditUseCase,
 
   // Facade y ViewModel
   CorrespondenceFacade,
   CorrespondenceListViewModel,
   AreaMailboxViewModel,
   EntriesStatusViewModel,
-  StepApplicantViewModel,
-  StepAttachmentsViewModel,
-  StepRequestViewModel,
-  
 ];

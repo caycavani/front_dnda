@@ -19,6 +19,8 @@ import { GetCorrespondencesUseCase } from '../use-cases/get-correspondences.usec
 import { SearchApplicantUseCase } from '../use-cases/search-applicant.usecase';
 import { SearchMailboxUseCase } from '../use-cases/search-mailbox.usecase';
 import { UpdateCorrespondenceUseCase } from '../use-cases/update-correspondence.usecase';
+import { GetCorrespondenceEditUseCase } from '../use-cases/get-correspondence-edit.usecase';
+import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
 
 @Injectable()
 export class CorrespondenceFacade {
@@ -33,9 +35,14 @@ export class CorrespondenceFacade {
   private readonly searchApplicant = inject(SearchApplicantUseCase);
   private readonly getCorrespondenceCountriesUseCase = inject(GetCorrespondenceCountryUseCase);
   private readonly getApplicantById = inject(GetApplicantByIdUseCase);
+  private readonly getCorrespondenceEdit = inject(GetCorrespondenceEditUseCase);
   private readonly getCorrespondenceDoucmentTypesUseCase = inject(
     GetCorrespondenceDoucmentTypesUseCase,
   );
+
+  async getCorrespondencesEdit(id: number): Promise<CorrespondenceDetail> {
+    return this.getCorrespondenceEdit.execute(id);
+  }
 
   async getCorrespondenceCountryUseCase(): Promise<Page<CountryRef>> {
     return this.getCorrespondenceCountriesUseCase.execute();
@@ -65,8 +72,8 @@ export class CorrespondenceFacade {
     return this.createUseCase.executeTwo(request);
   }
 
-  async update(id: number, command: UpsertCorrespondenceCommand): Promise<void> {
-    await this.updateUseCase.execute(id, command);
+  async update(id: number, command: CorrespondenceRequest): Promise<void> {
+    await this.updateUseCase.executeTwo(id, command);
   }
 
   async delete(id: number): Promise<void> {

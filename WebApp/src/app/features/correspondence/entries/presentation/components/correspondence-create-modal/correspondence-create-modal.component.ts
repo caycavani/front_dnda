@@ -1,12 +1,7 @@
 import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  signal
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatStepperModule } from '@angular/material/stepper';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
@@ -19,6 +14,8 @@ import { CorrespondenceRequest } from '../../../domain/entities/correspondence-r
 import { StepApplicantComponent } from './steps/step-applicant/step-applicant.component';
 import { StepAttachmentsComponent } from './steps/step-attachments/step-attachments.component';
 import { StepRequestComponent } from './steps/step-request/step-request.component';
+import { CorrespondenceModalViewModel } from '../../../application/view-models/correspondence-modal.viewmodel';
+import { CorrespondenceDetail } from '../../../domain/entities/correspondence-detail';
 
 @Component({
   standalone: true,
@@ -40,21 +37,61 @@ import { StepRequestComponent } from './steps/step-request/step-request.componen
       provide: STEPPER_GLOBAL_OPTIONS,
       useValue: { showError: true },
     },
+    StepRequestViewModel, 
+    StepApplicantViewModel, 
+    StepAttachmentsViewModel,
+    CorrespondenceModalViewModel,
   ],
 })
-export class CorrespondenceModalComponent {
+export class CorrespondenceModalComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef<CorrespondenceModalComponent>);
   private readonly notificationService = inject(NotificationService);
+  private readonly data = inject(MAT_DIALOG_DATA);
+  readonly mode = this.data?.mode ?? 'create';
 
   readonly stepRequestVm = inject(StepRequestViewModel);
   readonly stepApplicantVm = inject(StepApplicantViewModel);
   readonly stepAttachmentsVm = inject(StepAttachmentsViewModel);
   readonly stepIcons = ['description', 'person', 'attach_file'];
+  readonly vm = inject(CorrespondenceModalViewModel);
 
   submitting = signal(false);
   step1Completed = signal(false);
   step2Completed = signal(false);
   stepApplicantVisible = signal(false);
+
+  async ngOnInit(): Promise<void> {
+    await this.stepRequestVm.initialize();
+
+    if (this.mode === 'edit') {
+      await this.loadForEdit(this.data.correspondence.id);
+    }
+  }
+
+  private async loadForEdit(id: number): Promise<void> {
+    await this.vm.loadDetail(id);
+    const detail = this.vm.detail();
+    if (!detail) return;
+
+    await this.prepareStep2Catalogs(detail);
+    this.patchAllSteps(detail);
+
+    this.step1Completed.set(true);
+    this.step2Completed.set(true);
+    this.stepApplicantVisible.set(true);
+  }
+
+  private async prepareStep2Catalogs(detail: CorrespondenceDetail): Promise<void> {
+    await this.stepApplicantVm.loadInitialData();
+    const isNatural = !!detail.applicant.naturalPerson;
+    if (isNatural) await this.stepApplicantVm.loadDocumentTypes();
+  }
+
+  private patchAllSteps(detail: CorrespondenceDetail): void {
+    this.stepRequestVm.patchFromDetail(detail);
+    this.stepApplicantVm.patchFromDetail(detail);
+    this.stepAttachmentsVm.patchFromDetail(detail);
+  }
 
   onRequesterTypeChange(kind: RequesterKind): void {
     this.stepApplicantVm.setRequesterKind(kind);
@@ -65,11 +102,13 @@ export class CorrespondenceModalComponent {
     if (valid) {
       this.step1Completed.set(true);
       this.stepApplicantVisible.set(true);
-      void this.stepApplicantVm.loadInitialData();
 
-      const kind = this.stepApplicantVm.requesterKind();
-      if (kind === 'natural') {
-        void this.stepApplicantVm.loadDocumentTypes();
+      if (this.mode === 'create') {
+        void this.stepApplicantVm.loadInitialData();
+        const kind = this.stepApplicantVm.requesterKind();
+        if (kind === 'natural') {
+          void this.stepApplicantVm.loadDocumentTypes();
+        }
       }
     }
     return valid;
@@ -87,24 +126,22 @@ export class CorrespondenceModalComponent {
 
     this.submitting.set(true);
     try {
-      const request = new CorrespondenceRequest(
-        this.stepRequestVm.getRequestData(),
-        this.stepApplicantVm.getApplicant(),
-        this.stepAttachmentsVm.getAttachments(),
-        this.stepAttachmentsVm.getObservations(),
-        this.stepAttachmentsVm.getPhysicalDocuments(),
-      );
-
-      await this.stepAttachmentsVm.submit(request);
+      await this.saveCorrespondence();
       this.notificationService.show({
         type: 'success',
-        message: 'features.correspondence.create.success',
+        message:
+          this.mode === 'edit'
+            ? 'features.correspondence.update.success'
+            : 'features.correspondence.create.success',
       });
       this.dialogRef.close(true);
     } catch (error: any) {
       this.notificationService.show({
         type: 'error',
-        message: 'features.correspondence.create.error',
+        message:
+          this.mode === 'edit'
+            ? 'features.correspondence.update.error'
+            : 'features.correspondence.create.error',
         detail: extractHttpError(error),
       });
     } finally {
@@ -112,6 +149,24 @@ export class CorrespondenceModalComponent {
     }
   }
 
+  private buildRequest(): CorrespondenceRequest {
+    return new CorrespondenceRequest(
+      this.stepRequestVm.getRequestData(),
+      this.stepApplicantVm.getApplicant(),
+      this.stepAttachmentsVm.getAttachments(),
+      this.stepAttachmentsVm.getObservations(),
+      this.stepAttachmentsVm.getPhysicalDocuments(),
+    );
+  }
+
+  private async saveCorrespondence(): Promise<void> {
+    const request = this.buildRequest();
+    if (this.mode === 'edit') {
+      await this.stepAttachmentsVm.update(this.data.correspondence.id, request);
+    } else {
+      await this.stepAttachmentsVm.submit(request);
+    }
+  }
   cancel(): void {
     this.dialogRef.close(null);
   }

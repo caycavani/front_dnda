@@ -82,12 +82,12 @@ export class CorrespondenceListPage implements OnInit {
         width: '90vw',
         minWidth: '600px',
         maxWidth: '900px',
+        disableClose: true,
       },
     );
 
     const result = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
-    await this.vm.update(entity.id!, result);
   }
 
   remove(id: number) {

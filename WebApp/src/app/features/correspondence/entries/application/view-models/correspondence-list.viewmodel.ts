@@ -4,6 +4,7 @@ import { NotificationService } from 'app/core/ui/notifications/notification.serv
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
+import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
 
 @Injectable()
 export class CorrespondenceListViewModel {
@@ -123,7 +124,7 @@ export class CorrespondenceListViewModel {
     return 'state-red';
   }
 
-  async update(id: number, correspondeceUpdate: Correspondence): Promise<void> {
+  async update(id: number, correspondeceUpdate: CorrespondenceRequest): Promise<void> {
     console.log(correspondeceUpdate);
     try {
       await this.facade.update(id, correspondeceUpdate);

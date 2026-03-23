@@ -9,6 +9,7 @@ import { DocumentTypeRef } from '../../domain/references/document-types';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { CountryRef } from '../../domain/references/country-ref';
+import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
 
 @Injectable()
 export class StepApplicantViewModel {
@@ -120,6 +121,33 @@ export class StepApplicantViewModel {
       });
     } finally {
       this.loading.set(false);
+    }
+  }
+
+  patchFromDetail(detail: CorrespondenceDetail): void {
+    const { applicant } = detail;
+
+    if (applicant.naturalPerson) {
+      this.requesterKind.set('natural');
+      this.naturalForm.patchValue({
+        ...applicant.naturalPerson,
+        secondLastName: applicant.naturalPerson.secondLastName ?? undefined,
+      });
+    } else if (applicant.legalPerson) {
+      this.requesterKind.set('legal');
+      this.legalForm.patchValue(applicant.legalPerson);
+    } else if (applicant.anonymous) {
+      this.requesterKind.set('anonymous');
+      this.anonymousForm.patchValue({
+        email: applicant.anonymous.email ?? undefined,
+      });
+    }
+
+    if (applicant.contact) {
+      this.contactForm.patchValue({
+        ...applicant.contact,
+        fax: applicant.contact.fax ?? undefined,
+      });
     }
   }
 

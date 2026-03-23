@@ -11,12 +11,14 @@ import { RequestData } from '../../domain/entities/correspondence-request';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
 
 @Injectable()
 export class StepRequestViewModel {
   private readonly facade = inject(CorrespondenceFacade);
   private readonly fb = inject(FormBuilder);
   private readonly notificationService = inject(NotificationService);
+  private catalogsLoaded = false;
 
   loading = signal(false);
   loadingQualities = signal(false);
@@ -61,6 +63,8 @@ export class StepRequestViewModel {
   );
 
   async initialize(): Promise<void> {
+    if (this.catalogsLoaded) return;
+    this.catalogsLoaded = true;
     this.loading.set(true);
     try {
       const catalogs = await this.facade.getCatalogs();
@@ -93,6 +97,19 @@ export class StepRequestViewModel {
     }
   }
 
+  patchFromDetail(detail: CorrespondenceDetail): void {
+    this.form.patchValue({
+      requesterType: detail.request.requesterType,
+      representativeQuality: detail.request.representativeQuality,
+      classificationType: detail.request.requesterType,
+      dependency: detail.request.dependency,
+      receptionMedium: detail.request.receptionMedium,
+      subject: detail.request.subject,
+      description: detail.request.description,
+      webPage: detail.request.webPage ?? '',
+    });
+  }
+
   isValid(): boolean {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -111,7 +128,7 @@ export class StepRequestViewModel {
       receptionMedium: v.receptionMedium,
       subject: v.subject,
       description: v.description,
-      webPage: v.webPage
+      webPage: v.webPage,
     };
   }
 }

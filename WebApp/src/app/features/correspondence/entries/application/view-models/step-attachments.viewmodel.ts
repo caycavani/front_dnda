@@ -5,6 +5,7 @@ import { CorrespondenceRequest } from '../../domain/entities/correspondence-requ
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { PhysicalDocument } from '../../domain/entities/physical-document';
+import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
 
 const ALLOWED_MIME_TYPES = [
   'application/pdf',
@@ -62,6 +63,14 @@ export class StepAttachmentsViewModel {
     this.attachments.update((list) => [...list, new Attachment(file, folios)]);
   }
 
+  patchFromDetail(detail: CorrespondenceDetail): void {
+    this.physicalDocuments.set(
+      detail.physicalDocuments.map((d) => new PhysicalDocument(d.type, d.quantity, d.description)),
+    );
+
+    this.form.patchValue({ observations: detail.observations ?? '' });
+  }
+
   removeFile(index: number): void {
     this.attachments.update((list) => list.filter((_, i) => i !== index));
   }
@@ -86,6 +95,15 @@ export class StepAttachmentsViewModel {
     this.loading.set(true);
     try {
       await this.facade.createCorrespondenceEntry(request);
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  async update(id: number, request: CorrespondenceRequest): Promise<void> {
+    this.loading.set(true);
+    try {
+      await this.facade.update(id, request);
     } finally {
       this.loading.set(false);
     }
