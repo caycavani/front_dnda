@@ -1,54 +1,56 @@
+@let f = vm.searchForm;
+@let controls = f.controls;
+@let documentNumber = 'documentNumber';
+@let fullName = 'fullName';
 <div class="modal-container">
   <!-- HEADER -->
   <div class="modal-header">
     <span class="modal-title">Seleccionar persona</span>
-
     <button class="close-btn" type="button" (click)="cancel()">✕</button>
   </div>
 
   <!-- BODY -->
   <div class="modal-body">
-    <form [formGroup]="searchForm" class="step-form">
+    <form [formGroup]="vm.searchForm" class="step-form">
       <!-- ROW 1 -->
       <div class="form-row">
         <div class="field">
           <label># Identificación</label>
-          <input type="text" formControlName="documentNumber" />
+          <input type="text" [formControlName]="documentNumber" />
+          <span
+            class="error-slot"
+            [class.visible]="controls.documentNumber.invalid && controls.documentNumber.touched"
+          >
+            {{ controls.documentNumber | formError }}
+          </span>
         </div>
 
         <div class="field">
           <label>Nombres</label>
-          <input type="text" formControlName="firstName" />
-        </div>
-      </div>
-
-      <!-- ROW 2 -->
-      <div class="form-row">
-        <div class="field">
-          <label>Primer apellido</label>
-          <input type="text" formControlName="firstLastName" />
-        </div>
-
-        <div class="field">
-          <label>Seudónimo</label>
-          <input type="text" formControlName="pseudonym" />
+          <input type="text" [formControlName]="fullName" />
+          <span
+            class="error-slot"
+            [class.visible]="controls.fullName.invalid && controls.fullName.touched"
+          >
+            {{ controls.fullName | formError }}
+          </span>
         </div>
       </div>
     </form>
 
     <!-- ACTIONS -->
     <div class="search-actions">
-      <button class="btn-primary" (click)="search()">Buscar</button>
-      <button class="btn-secondary" (click)="clear()">Limpiar</button>
+      <button class="btn-primary" (click)="vm.search()">Buscar</button>
+      <button class="btn-secondary" (click)="vm.clear()">Limpiar</button>
     </div>
 
-    <!-- RESULTADOS (igual que antes si quieres) -->
+    <!-- RESULTADOS -->
   </div>
 
   <!-- FOOTER -->
   <div class="modal-footer">
     <button class="btn-secondary" (click)="cancel()">Cancelar</button>
-    <button class="btn-primary" [disabled]="!selected()" (click)="confirm()">
+    <button class="btn-primary" [disabled]="!vm.selected()" (click)="confirm()">
       Seleccionar persona
     </button>
   </div>

@@ -1,5 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -7,8 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTableModule } from '@angular/material/table';
-import { StepApplicantViewModel } from 'app/features/correspondence/entries/application/view-models/step-applicant.viewmodel';
-import { ApplicantSummary } from 'app/features/correspondence/entries/domain/entities/applicantSummary';
+import { ApplicantSearchDialogViewModel } from 'app/features/correspondence/entries/application/view-models/applicant-search-dialog.viewmodel';
+import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 
 @Component({
   standalone: true,
@@ -25,48 +25,25 @@ import { ApplicantSummary } from 'app/features/correspondence/entries/domain/ent
     MatTableModule,
     MatProgressSpinnerModule,
     MatIconModule,
+    FormErrorPipe,
   ],
 })
 export class ApplicantSearchDialogComponent {
   private readonly dialogRef = inject(MatDialogRef<ApplicantSearchDialogComponent>);
-  readonly vm = inject(StepApplicantViewModel);
-  private readonly fb = inject(FormBuilder);
+  protected readonly vm = inject(ApplicantSearchDialogViewModel);
 
-  selected = signal<ApplicantSummary | null>(null);
-  displayedColumns = [
+  readonly displayedColumns = [
     'documentType',
-    'documentNumber',
+    'fullName',
     'firstName',
     'firstLastName',
     'secondLastName',
   ];
 
-  searchForm = this.fb.nonNullable.group({
-    documentNumber: [''],
-    firstName: [''],
-    firstLastName: [''],
-    pseudonym: [''],
-  });
-
-  async search(): Promise<void> {
-    await this.vm.search(this.searchForm.getRawValue());
-  }
-
-  clear(): void {
-    this.searchForm.reset();
-    this.vm.searchResults.set([]);
-    this.vm.searchNotFound.set(false);
-    this.selected.set(null);
-  }
-
-  select(summary: ApplicantSummary): void {
-    this.selected.set(summary);
-  }
-
   confirm(): void {
-    const s = this.selected();
-    if (!s) return;
-    this.dialogRef.close(s);
+    const selected = this.vm.selected();
+    if (!selected) return;
+    this.dialogRef.close(selected);
   }
 
   cancel(): void {

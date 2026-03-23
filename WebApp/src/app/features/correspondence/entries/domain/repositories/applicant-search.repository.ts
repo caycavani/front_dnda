@@ -3,7 +3,7 @@ import { ApplicantSummary } from '../entities/applicantSummary';
 
 export interface ApplicantSearchQuery {
   documentNumber?: string;
-  firstName?: string;
+  fullName?: string;
   firstLastName?: string;
   pseudonym?: string;
 }

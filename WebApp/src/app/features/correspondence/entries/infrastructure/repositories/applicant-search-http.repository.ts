@@ -23,7 +23,7 @@ export class ApplicantSearchHttpRepository implements ApplicantSearchRepository 
   async search(query: ApplicantSearchQuery): Promise<ApplicantSummary[]> {
     let params = new HttpParams();
     if (query.documentNumber) params = params.set('documentNumber', query.documentNumber);
-    if (query.firstName) params = params.set('firstName', query.firstName);
+    if (query.fullName) params = params.set('fullName', query.fullName);
     if (query.firstLastName) params = params.set('firstLastName', query.firstLastName);
     if (query.pseudonym) params = params.set('pseudonym', query.pseudonym);
 
