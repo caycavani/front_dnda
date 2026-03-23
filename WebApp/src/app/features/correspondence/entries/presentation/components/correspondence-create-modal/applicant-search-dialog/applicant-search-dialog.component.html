@@ -2,6 +2,7 @@
 @let controls = f.controls;
 @let documentNumber = 'documentNumber';
 @let fullName = 'fullName';
+
 <div class="modal-container">
   <!-- HEADER -->
   <div class="modal-header">
@@ -12,7 +13,6 @@
   <!-- BODY -->
   <div class="modal-body">
     <form [formGroup]="vm.searchForm" class="step-form">
-      <!-- ROW 1 -->
       <div class="form-row">
         <div class="field">
           <label># Identificación</label>
@@ -40,18 +40,57 @@
 
     <!-- ACTIONS -->
     <div class="search-actions">
-      <button class="btn-primary" (click)="vm.search()">Buscar</button>
+      <button class="btn-primary" [disabled]="vm.searching()" (click)="vm.search()">
+        @if (vm.searching()) {
+          <mat-spinner diameter="16" />
+        } @else {
+          Buscar
+        }
+      </button>
       <button class="btn-secondary" (click)="vm.clear()">Limpiar</button>
     </div>
 
     <!-- RESULTADOS -->
-  </div>
+    <div class="search-results">
+      @if (vm.searchNotFound()) {
+        <p class="search-results__empty">No se encontraron resultados.</p>
+      }
 
-  <!-- FOOTER -->
-  <div class="modal-footer">
-    <button class="btn-secondary" (click)="cancel()">Cancelar</button>
-    <button class="btn-primary" [disabled]="!vm.selected()" (click)="confirm()">
-      Seleccionar persona
-    </button>
+      @if (vm.searchResults().length > 0) {
+        <div class="search-results__table-wrapper">
+          <table class="search-results__table">
+            <thead>
+              <tr>
+                <th>Documento</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of vm.searchResults(); track row.id) {
+                <tr
+                  class="search-results__row"
+                  [class.search-results__row--selected]="vm.selected()?.id === row.id"
+                  (click)="vm.select(row)"
+                >
+                  <td>{{ row.kind === 'natural' ? row.documentNumber : row.nit }}</td>
+                  <td>{{ vm.getDisplayName(row) }}</td>
+                  <td>{{ row.email }}</td>
+                  <td>{{ row.phone }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+    <!-- FOOTER -->
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="cancel()">Cancelar</button>
+      <button class="btn-primary" [disabled]="!vm.selected()" (click)="confirm()">
+        Seleccionar persona
+      </button>
+    </div>
   </div>
 </div>

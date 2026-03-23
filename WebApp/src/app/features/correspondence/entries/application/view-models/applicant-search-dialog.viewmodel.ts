@@ -1,7 +1,7 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { FormBuilder, Validators } from '@angular/forms';
-import { ApplicantSummary } from '../../domain/entities/applicantSummary';
+import { ApplicantSummary, getDisplayName } from '../../domain/entities/applicantSummary';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { ApplicantSearchQuery } from '../../domain/repositories/applicant-search.repository';
@@ -32,6 +32,7 @@ export class ApplicantSearchDialogViewModel {
     this.searching.set(true);
     this.searchNotFound.set(false);
     this.searchResults.set([]);
+    console.log('form value:', this.searchForm.getRawValue());
     try {
       const results = await this.facade.searchApplicants(this.searchForm.getRawValue());
       if (results.length === 0) {
@@ -39,6 +40,7 @@ export class ApplicantSearchDialogViewModel {
         return;
       }
       this.searchResults.set(results);
+      console.log('result mock:', this.searchResults);
     } catch (error: any) {
       this.notificationService.show({
         type: 'error',
@@ -48,6 +50,10 @@ export class ApplicantSearchDialogViewModel {
     } finally {
       this.searching.set(false);
     }
+  }
+
+  getDisplayName(summary: ApplicantSummary): string {
+    return getDisplayName(summary); 
   }
 
   clear(): void {

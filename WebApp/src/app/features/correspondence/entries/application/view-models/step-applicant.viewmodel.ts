@@ -139,6 +139,50 @@ export class StepApplicantViewModel {
     }
   }
 
+  patchFromSummary(summary: ApplicantSummary): void {
+    if (!this.kindsMatch(summary.kind)) {
+      this.notificationService.show({
+        type: 'warning',
+        message: 'features.correspondence.applicant.kindMismatch',
+      });
+      return;
+    }
+    this.requesterKind.set(summary.kind);
+    this.patchContactForm(summary);
+    this.patchIdentityForm(summary);
+  }
+
+  private kindsMatch(incomingKind: RequesterKind): boolean {
+    return this.requesterKind() === incomingKind;
+  }
+
+  private patchContactForm(summary: ApplicantSummary): void {
+    this.contactForm.patchValue({
+      address: summary.address,
+      city: summary.city,
+      phone: summary.phone,
+      fax: summary.fax ?? '',
+      email: summary.email,
+    });
+  }
+
+  private patchIdentityForm(summary: ApplicantSummary): void {
+    if (summary.kind === 'natural') {
+      this.naturalForm.patchValue({
+        documentType: summary.documentType,
+        documentNumber: summary.documentNumber,
+        firstName: summary.firstName,
+        firstLastName: summary.firstLastName,
+        secondLastName: summary.secondLastName ?? '',
+      });
+    } else {
+      this.legalForm.patchValue({
+        nit: summary.nit,
+        companyName: summary.companyName,
+      });
+    }
+  }
+
   async loadAndPatch(id: string): Promise<void> {
     this.loading.set(true);
     try {

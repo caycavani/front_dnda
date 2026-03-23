@@ -52,6 +52,6 @@ export class StepApplicantComponent {
 
     const selected: ApplicantSummary | null = await firstValueFrom(dialogRef.afterClosed());
     if (!selected) return;
-    await this.vm.loadAndPatch(selected.id);
+    this.vm.patchFromSummary(selected);
   }
 }

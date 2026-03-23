@@ -184,6 +184,10 @@
       },
       "search":{
         "searchError": "No fue posible realizar la búsqueda. Intente nuevamente."
+      },
+      "applicant":{
+        "kindChanged": "El tipo de solicitante fue actualizado según la persona seleccionada.",
+        "kindMismatch": "El solicitante seleccionado no coincide con el tipo de persona del formulario."
       }
     }
   }

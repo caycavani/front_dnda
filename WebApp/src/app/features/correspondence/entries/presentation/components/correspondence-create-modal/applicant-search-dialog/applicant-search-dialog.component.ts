@@ -27,6 +27,7 @@ import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
     MatIconModule,
     FormErrorPipe,
   ],
+  providers: [ApplicantSearchDialogViewModel]
 })
 export class ApplicantSearchDialogComponent {
   private readonly dialogRef = inject(MatDialogRef<ApplicantSearchDialogComponent>);
@@ -40,8 +41,10 @@ export class ApplicantSearchDialogComponent {
     'secondLastName',
   ];
 
+
   confirm(): void {
     const selected = this.vm.selected();
+    console.log(selected);
     if (!selected) return;
     this.dialogRef.close(selected);
   }

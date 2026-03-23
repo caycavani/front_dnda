@@ -54,5 +54,5 @@ export const ENTRY_PROVIDERS: Provider[] = [
   StepApplicantViewModel,
   StepAttachmentsViewModel,
   StepRequestViewModel,
-  ApplicantSearchDialogViewModel,
+  
 ];
