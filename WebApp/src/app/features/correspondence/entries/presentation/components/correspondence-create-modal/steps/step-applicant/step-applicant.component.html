@@ -1,7 +1,21 @@
 @let naturalControls = vm.naturalForm.controls;
 @let legalControls = vm.legalForm.controls;
+@let anonymous = vm.anonymousForm.controls;
 @let contactControls = vm.contactForm.controls;
 @let kind = vm.requesterKind();
+@let documentType = 'documentType';
+@let documentNumber = 'documentNumber';
+@let firstName = 'firstName';
+@let firstLastName = 'firstLastName';
+@let secondLastName = 'secondLastName';
+@let nit = 'nit';
+@let companyName = 'companyName';
+@let emailAnonymous = 'email';
+@let address = 'address';
+@let city = 'city';
+@let phone = 'phone';
+@let fax = 'fax';
+@let email = 'email';
 
 <div class="step-applicant">
   @if (vm.loading()) {
@@ -34,7 +48,7 @@
             "
           >
             <label>Tipo de documento *</label>
-            <select formControlName="documentType">
+            <select [formControlName]="documentType">
               <option value="">Seleccione</option>
               @for (item of vm.documentTypes(); track item.id) {
                 <option [value]="item.id">{{ item.code }}</option>
@@ -46,7 +60,7 @@
                 naturalControls.documentType.invalid && naturalControls.documentType.touched
               "
             >
-              Campo requerido
+              {{ naturalControls.documentType | formError }}
             </span>
           </div>
 
@@ -57,14 +71,14 @@
             "
           >
             <label>Número de documento *</label>
-            <input type="text" formControlName="documentNumber" />
+            <input type="text" [formControlName]="documentNumber" />
             <span
               class="error-slot"
               [class.visible]="
                 naturalControls.documentNumber.invalid && naturalControls.documentNumber.touched
               "
             >
-              Campo requerido
+              {{ naturalControls.documentNumber | formError }}
             </span>
           </div>
         </div>
@@ -77,14 +91,14 @@
             "
           >
             <label>Nombres *</label>
-            <input type="text" formControlName="firstName" />
+            <input type="text" [formControlName]="firstName" />
             <span
               class="error-slot"
               [class.visible]="
                 naturalControls.firstName.invalid && naturalControls.firstName.touched
               "
             >
-              Campo requerido
+              {{ naturalControls.firstName | formError }}
             </span>
           </div>
 
@@ -95,21 +109,21 @@
             "
           >
             <label>Primer apellido *</label>
-            <input type="text" formControlName="firstLastName" />
+            <input type="text" [formControlName]="firstLastName" />
             <span
               class="error-slot"
               [class.visible]="
                 naturalControls.firstLastName.invalid && naturalControls.firstLastName.touched
               "
             >
-              Campo requerido
+              {{ naturalControls.firstLastName | formError }}
             </span>
           </div>
         </div>
 
         <div class="field">
           <label>Segundo apellido</label>
-          <input type="text" formControlName="secondLastName" />
+          <input type="text" [formControlName]="secondLastName" />
         </div>
       </form>
     }
@@ -123,12 +137,13 @@
             [class.is-invalid]="legalControls.nit.invalid && legalControls.nit.touched"
           >
             <label>NIT *</label>
-            <input type="text" formControlName="nit" />
+            <input type="text" [formControlName]="nit" />
+
             <span
               class="error-slot"
               [class.visible]="legalControls.nit.invalid && legalControls.nit.touched"
             >
-              Campo requerido
+              {{ legalControls.nit | formError }}
             </span>
           </div>
 
@@ -139,14 +154,14 @@
             "
           >
             <label>Razón social *</label>
-            <input type="text" formControlName="companyName" />
+            <input type="text" [formControlName]="companyName" />
             <span
               class="error-slot"
               [class.visible]="
                 legalControls.companyName.invalid && legalControls.companyName.touched
               "
             >
-              Campo requerido
+              {{ legalControls.companyName | formError }}
             </span>
           </div>
         </div>
@@ -158,7 +173,13 @@
       <form [formGroup]="vm.anonymousForm" class="step-form">
         <div class="field">
           <label>Correo electrónico (opcional)</label>
-          <input type="email" formControlName="email" />
+          <input type="email" [formControlName]="emailAnonymous" />
+          <span
+            class="error-slot"
+            [class.visible]="anonymous.email.invalid && anonymous.email.touched"
+          >
+            {{ anonymous.email | formError }}
+          </span>
         </div>
       </form>
     }
@@ -172,12 +193,12 @@
             [class.is-invalid]="contactControls.address.invalid && contactControls.address.touched"
           >
             <label>Dirección *</label>
-            <input type="text" formControlName="address" />
+            <input type="text" [formControlName]="address" />
             <span
               class="error-slot"
               [class.visible]="contactControls.address.invalid && contactControls.address.touched"
             >
-              Campo requerido
+              {{ contactControls.address | formError }}
             </span>
           </div>
 
@@ -186,7 +207,7 @@
             [class.is-invalid]="contactControls.city.invalid && contactControls.city.touched"
           >
             <label>Ciudad *</label>
-            <select formControlName="city">
+            <select [formControlName]="city">
               <option value="">Seleccione</option>
               @for (item of vm.countries(); track item.id) {
                 <option [value]="item.id">{{ item.name }}</option>
@@ -196,7 +217,7 @@
               class="error-slot"
               [class.visible]="contactControls.city.invalid && contactControls.city.touched"
             >
-              Campo requerido
+              {{ contactControls.city | formError }}
             </span>
           </div>
         </div>
@@ -207,18 +228,24 @@
             [class.is-invalid]="contactControls.phone.invalid && contactControls.phone.touched"
           >
             <label>Teléfono *</label>
-            <input type="text" formControlName="phone" />
+            <input type="text" [formControlName]="phone" />
             <span
               class="error-slot"
               [class.visible]="contactControls.phone.invalid && contactControls.phone.touched"
             >
-              Campo requerido
+              {{ contactControls.phone | formError }}
             </span>
           </div>
 
           <div class="field">
             <label>Fax</label>
-            <input type="text" formControlName="fax" />
+            <input type="text" [formControlName]="fax" />
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.fax.invalid && contactControls.fax.touched"
+            >
+              {{ contactControls.fax | formError }}
+            </span>
           </div>
         </div>
 
@@ -228,12 +255,12 @@
             [class.is-invalid]="contactControls.email.invalid && contactControls.email.touched"
           >
             <label>Correo electrónico *</label>
-            <input type="email" formControlName="email" />
+            <input type="email" [formControlName]="email" />
             <span
               class="error-slot"
               [class.visible]="contactControls.email.invalid && contactControls.email.touched"
             >
-              Campo requerido
+              {{ contactControls.email | formError }}
             </span>
           </div>
         </div>

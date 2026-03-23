@@ -6,25 +6,60 @@ export class CorrespondenceEntryMapper {
 
     const applicant = request.applicant;
 
-    const json = {
-      request: request.request,
-      applicant: {
-        naturalPerson: applicant.naturalPerson,
-        legalPerson: applicant.legalPerson,
-        anonymous: applicant.anonymous,
-        contact: applicant.contact,
-      },
-      attachments: request.attachments.map((attachment, index) => ({
-        fileIndex: index,
-        folios: attachment.folios,
-      })),
-      observations: request.observations,
-    };
+    formData.append('Request.RequesterType', String(Number(request.request.requesterType)));
+    formData.append(
+      'Request.RepresentativeQuality',
+      String(Number(request.request.representativeQuality)),
+    );
+    formData.append('Request.ProcessTypeId', String(Number(request.request.ProcessTypeId)));
+    formData.append('Request.CorrespondenceType', '0');
+    formData.append('Request.Dependency', String(Number(request.request.dependency)));
+    formData.append('Request.ReceptionMedium', request.request.receptionMedium);
+    formData.append('Request.Subject', request.request.subject.trim());
+    formData.append('Request.Description', request.request.description.trim());
+    formData.append('Request.WebPage', request.request.webPage?.trim() ?? '');
 
-    formData.append('data', JSON.stringify(json));
+    if (applicant.naturalPerson) {
+      formData.append(
+        'Applicant.NaturalPerson.DocumentType',
+        String(Number(applicant.naturalPerson.documentType)),
+      );
+      formData.append(
+        'Applicant.NaturalPerson.DocumentNumber',
+        applicant.naturalPerson.documentNumber,
+      );
+      formData.append(
+        'Applicant.NaturalPerson.FullName',
+        `${applicant.naturalPerson.firstName} ${applicant.naturalPerson.firstLastName} ${applicant.naturalPerson.secondLastName ?? ''}`.trim(),
+      );
+    }
 
-    request.attachments.forEach((attachment) => {
-      formData.append('files', attachment.file, attachment.name);
+    if (applicant.legalPerson) {
+      formData.append('Applicant.LegalPerson.Nit', applicant.legalPerson.nit.trim());
+      formData.append(
+        'Applicant.LegalPerson.CompanyName',
+        applicant.legalPerson.companyName.trim(),
+      );
+    }
+
+    if (applicant.anonymous) {
+      formData.append('Applicant.Anonymous.Email', applicant.anonymous.email ?? '');
+    }
+
+    if (applicant.contact) {
+      formData.append('Applicant.Contact.Address', applicant.contact.address.trim());
+      formData.append('Applicant.Contact.City', applicant.contact.city.trim());
+      formData.append('Applicant.Contact.Phone', applicant.contact.phone.trim());
+      formData.append('Applicant.Contact.Fax', applicant.contact.fax ?? '');
+      formData.append('Applicant.Contact.Email', applicant.contact.email.trim());
+    }
+
+    formData.append('Observations', request.observations.trim());
+
+    request.attachments.forEach((attachment, index) => {
+      formData.append(`FileDataDto[${index}].File`, attachment.file, attachment.name);
+      formData.append(`FileDataDto[${index}].DocumentName`, attachment.name);
+      formData.append(`FileDataDto[${index}].ContentType`, attachment.file.type);
     });
 
     return formData;

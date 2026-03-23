@@ -13,6 +13,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatTableModule } from '@angular/material/table';
 import { StepAttachmentsViewModel } from 'app/features/correspondence/entries/application/view-models/step-attachments.viewmodel';
+import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 
 @Component({
   standalone: true,
@@ -28,6 +29,7 @@ import { StepAttachmentsViewModel } from 'app/features/correspondence/entries/ap
     MatButtonModule,
     MatIconModule,
     DecimalPipe,
+    FormErrorPipe,
   ],
 })
 export class StepAttachmentsComponent {

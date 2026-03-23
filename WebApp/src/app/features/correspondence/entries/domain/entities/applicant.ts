@@ -47,7 +47,7 @@ export class Applicant {
     return new Applicant(
       '',
       'anonymous',
-      { address: '', city: '', phone: '', fax: null, email: person.email ?? '' },
+      { address: '', city: '', phone: '', fax: null, email: '' },
       null,
       null,
       person,

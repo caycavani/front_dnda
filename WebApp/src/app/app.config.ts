@@ -1,5 +1,8 @@
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
-import { ApplicationConfig, provideZonelessChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  provideZonelessChangeDetection
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import { DEFAULT_APP_CONFIG } from './core/config/app-config.default';
@@ -68,5 +71,6 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     { provide: APP_CONFIG, useValue: DEFAULT_APP_CONFIG },
     { provide: STORAGE, useValue: browserStorage },
+
   ],
 };

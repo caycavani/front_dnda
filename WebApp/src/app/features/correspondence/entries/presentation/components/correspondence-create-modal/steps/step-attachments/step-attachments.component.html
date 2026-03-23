@@ -1,3 +1,7 @@
+@let f = vm.form;
+@let controls = f.controls;
+@let observations = 'observations';
+
 <div class="step-attachments">
   <div class="upload-section">
     <h3>Anexos y Otros</h3>
@@ -57,7 +61,13 @@
   <form [formGroup]="vm.form" class="step-form">
     <div class="field full">
       <label>Observaciones (opcional)</label>
-      <textarea formControlName="observations" rows="4" [disabled]="vm.loading()"></textarea>
+      <textarea [formControlName]="observations" rows="4" [disabled]="vm.loading()"></textarea>
+      <span
+        class="error-slot"
+        [class.visible]="controls.observations.invalid && controls.observations.touched"
+      >
+        {{ controls.observations | formError }}
+      </span>
     </div>
   </form>
 </div>

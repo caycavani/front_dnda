@@ -1,5 +1,5 @@
 import { inject, Injectable, signal } from '@angular/core';
-import { FormBuilder } from '@angular/forms';
+import { FormBuilder, Validators } from '@angular/forms';
 import { Attachment } from '../../domain/entities/attachment';
 import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
@@ -26,7 +26,7 @@ export class StepAttachmentsViewModel {
   rejectedFile = signal<{ name: string; reason: 'size' | 'mime' } | null>(null);
 
   form = this.fb.nonNullable.group({
-    observations: [''],
+    observations: ['', [Validators.maxLength(1000), Validators.pattern(/^(?!\s*$).+/)]],
   });
 
   addFile(file: File, folios: number): void {

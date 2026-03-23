@@ -1,5 +1,13 @@
 @let f = vm.form;
 @let controls = f.controls;
+@let requesterType = 'requesterType';
+@let representativeQuality = 'representativeQuality';
+@let classificationType = 'classificationType';
+@let dependency = 'dependency';
+@let receptionMedium = 'receptionMedium';
+@let subject = 'subject';
+@let description = 'description';
+@let webPage = 'webPage';
 
 @if (vm.loading()) {
   <div class="step-loader">
@@ -14,7 +22,7 @@
         [class.is-invalid]="controls.requesterType.invalid && controls.requesterType.touched"
       >
         <label>Tipo de solicitante *</label>
-        <select formControlName="requesterType" (change)="onRequesterTypeChange($event)">
+        <select [formControlName]="requesterType" (change)="onRequesterTypeChange($event)">
           <option value="">Seleccione</option>
           @for (item of vm.requesterTypes(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
@@ -35,7 +43,7 @@
         "
       >
         <label>Calidad del solicitante *</label>
-        <select formControlName="representativeQuality">
+        <select [formControlName]="representativeQuality">
           <option value="">Seleccione</option>
           @for (item of vm.representativeQualities(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
@@ -61,7 +69,7 @@
         "
       >
         <label>Tipo de clasificación *</label>
-        <select formControlName="classificationType">
+        <select [formControlName]="classificationType">
           <option value="">Seleccione</option>
           @for (item of vm.classificationTypes(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
@@ -82,7 +90,7 @@
         [class.is-invalid]="controls.dependency.invalid && controls.dependency.touched"
       >
         <label>Dependencia *</label>
-        <select formControlName="dependency">
+        <select [formControlName]="dependency">
           <option value="">Seleccione</option>
           @for (item of vm.dependencies(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
@@ -104,7 +112,7 @@
         [class.is-invalid]="controls.receptionMedium.invalid && controls.receptionMedium.touched"
       >
         <label>Medio de correspondencia *</label>
-        <select formControlName="receptionMedium">
+        <select [formControlName]="receptionMedium">
           <option value="">Seleccione</option>
           @for (item of vm.receptionMedia(); track item.id) {
             <option [value]="item.id">{{ item.name }}</option>
@@ -120,12 +128,12 @@
 
       <div class="field" [class.is-invalid]="controls.subject.invalid && controls.subject.touched">
         <label>Asunto *</label>
-        <input type="text" formControlName="subject" />
+        <input type="text" [formControlName]="subject" />
         <span
           class="error-slot"
           [class.visible]="controls.subject.invalid && controls.subject.touched"
         >
-          Campo requerido
+          {{ controls.subject | formError }}
         </span>
       </div>
     </div>
@@ -136,19 +144,25 @@
       [class.is-invalid]="controls.description.invalid && controls.description.touched"
     >
       <label>Descripción *</label>
-      <textarea formControlName="description" rows="3"></textarea>
+      <textarea [formControlName]="description" rows="3"></textarea>
       <span
         class="error-slot"
         [class.visible]="controls.description.invalid && controls.description.touched"
       >
-        Campo requerido
+        {{ controls.description | formError }}
       </span>
     </div>
 
     <!-- WEB -->
     <div class="field">
       <label>Página web (opcional)</label>
-      <input type="text" formControlName="webPage" />
+      <input type="text" [formControlName]="webPage" />
+      <span
+        class="error-slot"
+        [class.visible]="controls.webPage.invalid && controls.webPage.touched"
+      >
+        {{ controls.webPage | formError }}
+      </span>
     </div>
   </form>
 }

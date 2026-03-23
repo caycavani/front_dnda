@@ -1,5 +1,5 @@
 export interface RepresentativeQualityRefDto {
-  RepresentativeQualityId: number;
+  QualityOfRepresentativeId: number;
   Name: string;
   Description: string;
   State: number;

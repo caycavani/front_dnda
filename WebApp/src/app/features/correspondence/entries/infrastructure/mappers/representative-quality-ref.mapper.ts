@@ -4,7 +4,7 @@ import { RepresentativeQualityRefDto } from '../dto/representative-quality-ref.d
 export class RepresentativeQualityRefMapper {
   static toDomain(dto: RepresentativeQualityRefDto): RepresentativeQualityRef {
     return new RepresentativeQualityRef(
-      dto.RepresentativeQualityId,
+      dto.QualityOfRepresentativeId,
       dto.Name,
       dto.Description,
       dto.State,

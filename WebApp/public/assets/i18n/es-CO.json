@@ -9,6 +9,17 @@
       "close": "Cerrar"
     }
   },
+  "validation": {
+    "required": "Campo requerido",
+    "minlength": "Mínimo {{ min }} caracteres",
+    "maxlength": "Máximo {{ max }} caracteres",
+    "email": "Correo electrónico inválido",
+    "pattern": "Formato inválido",
+    "invalid": "Campo inválido",
+    "phone": "Solo números, entre 10 y 11 dígitos",
+    "nit": "NIT inválido, debe tener entre 9 y 15 dígitos",
+    "documentNumber": "Número de documento inválido, entre 6 y 15 dígitos"
+  },
   "auth": {
     "login": {
       "title": "Iniciar sesión",
@@ -102,14 +113,6 @@
       "select": "Seleccione una opción",
       "search": "Ingrese texto para buscar"
     }
-  },
-
-  "validation": {
-    "required": "Este campo es obligatorio",
-    "email": "Correo electrónico inválido",
-    "minLength": "Debe tener al menos {{min}} caracteres",
-    "maxLength": "No puede superar {{max}} caracteres",
-    "pattern": "Formato inválido"
   },
 
   "table": {

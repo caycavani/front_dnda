@@ -14,6 +14,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSelectModule } from '@angular/material/select';
 import { StepRequestViewModel } from 'app/features/correspondence/entries/application/view-models/step-request.viewmodel';
 import { RequesterKind } from 'app/features/correspondence/entries/domain/entities/applicant';
+import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 
 @Component({
   standalone: true,
@@ -28,6 +29,7 @@ import { RequesterKind } from 'app/features/correspondence/entries/domain/entiti
     MatInputModule,
     MatProgressSpinnerModule,
     MatOptionModule,
+    FormErrorPipe,
   ],
 })
 export class StepRequestComponent implements OnInit {

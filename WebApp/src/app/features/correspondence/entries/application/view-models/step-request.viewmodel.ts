@@ -33,8 +33,25 @@ export class StepRequestViewModel {
     classificationType: ['', Validators.required],
     dependency: ['', Validators.required],
     receptionMedium: ['', Validators.required],
-    subject: ['', Validators.required],
-    description: ['', Validators.required],
+    subject: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(5),
+        Validators.maxLength(100),
+        Validators.pattern(/^(?!\s*$).+/),
+      ],
+    ],
+    description: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(20),
+        Validators.maxLength(1000),
+        Validators.pattern(/^(?!\s*$).+/),
+      ],
+    ],
+    webPage: ['', Validators.pattern(/^(https?:\/\/)?([\w-]+\.)+[\w-]{2,}(\/\S*)?$/)],
   });
 
   formStatus = toSignal(this.form.statusChanges, { initialValue: this.form.status });
@@ -76,8 +93,6 @@ export class StepRequestViewModel {
     }
   }
 
-
-
   isValid(): boolean {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -96,6 +111,7 @@ export class StepRequestViewModel {
       receptionMedium: v.receptionMedium,
       subject: v.subject,
       description: v.description,
+      webPage: v.webPage
     };
   }
 }

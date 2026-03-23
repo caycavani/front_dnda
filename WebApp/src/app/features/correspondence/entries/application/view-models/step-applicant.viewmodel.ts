@@ -28,27 +28,43 @@ export class StepApplicantViewModel {
 
   naturalForm = this.fb.nonNullable.group({
     documentType: ['', Validators.required],
-    documentNumber: ['', Validators.required],
-    firstName: ['', Validators.required],
-    firstLastName: ['', Validators.required],
-    secondLastName: [''],
+    documentNumber: ['', [Validators.required, Validators.pattern(/^\d{6,15}$/)]],
+    firstName: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]],
+    firstLastName: ['', [Validators.required, Validators.minLength(1), Validators.maxLength(50)]],
+    secondLastName: ['', Validators.maxLength(50)],
   });
 
   legalForm = this.fb.nonNullable.group({
-    nit: ['', Validators.required],
-    companyName: ['', Validators.required],
+    nit: ['', [Validators.required, Validators.pattern(/^\d{9,15}$/)]],
+    companyName: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(2),
+        Validators.maxLength(100),
+        Validators.pattern(/^(?!\s*$).+/),
+      ],
+    ],
   });
 
   anonymousForm = this.fb.nonNullable.group({
-    email: [''],
+    email: ['', [Validators.email, Validators.maxLength(100)]],
   });
 
   contactForm = this.fb.nonNullable.group({
-    address: ['', Validators.required],
+    address: [
+      '',
+      [
+        Validators.required,
+        Validators.minLength(5),
+        Validators.maxLength(100),
+        Validators.pattern(/^(?!\s*$).+/),
+      ],
+    ],
     city: ['', Validators.required],
-    phone: ['', Validators.required],
-    fax: [''],
-    email: ['', Validators.required],
+    phone: ['', [Validators.required, Validators.pattern(/^\d{10,11}$/)]],
+    fax: ['', Validators.pattern(/^\d{7,10}$/)],
+    email: ['', [Validators.required, Validators.email, Validators.maxLength(100)]],
   });
 
   private readonly naturalFormStatus = toSignal(this.naturalForm.statusChanges, {
@@ -100,6 +116,7 @@ export class StepApplicantViewModel {
       this.notificationService.show({
         type: 'error',
         message: 'features.correspondence.catalog.countriesError',
+        detail: extractHttpError(error),
       });
     } finally {
       this.loading.set(false);
