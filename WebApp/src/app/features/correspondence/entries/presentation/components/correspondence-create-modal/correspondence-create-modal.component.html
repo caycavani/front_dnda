@@ -6,6 +6,21 @@
 
   <div class="modal-body">
     <mat-stepper linear #stepper class="entry-stepper" color="primary">
+      <ng-template matStepperIcon="number" let-index="index">
+        <mat-icon>{{ stepIcons[index] }}</mat-icon>
+      </ng-template>
+
+      <ng-template matStepperIcon="edit" let-index="index">
+        <mat-icon>{{ stepIcons[index] }}</mat-icon>
+      </ng-template>
+
+      <ng-template matStepperIcon="done">
+        <mat-icon>check_circle</mat-icon>
+      </ng-template>
+
+      <ng-template matStepperIcon="error">
+        <mat-icon>error</mat-icon>
+      </ng-template>
       <!-- STEP 1 -->
       <mat-step
         [stepControl]="stepRequestVm.form"

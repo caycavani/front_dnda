@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
+import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  signal
+} from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,7 +19,6 @@ import { CorrespondenceRequest } from '../../../domain/entities/correspondence-r
 import { StepApplicantComponent } from './steps/step-applicant/step-applicant.component';
 import { StepAttachmentsComponent } from './steps/step-attachments/step-attachments.component';
 import { StepRequestComponent } from './steps/step-request/step-request.component';
-import { STEPPER_GLOBAL_OPTIONS } from '@angular/cdk/stepper';
 
 @Component({
   standalone: true,
@@ -44,6 +49,7 @@ export class CorrespondenceModalComponent {
   readonly stepRequestVm = inject(StepRequestViewModel);
   readonly stepApplicantVm = inject(StepApplicantViewModel);
   readonly stepAttachmentsVm = inject(StepAttachmentsViewModel);
+  readonly stepIcons = ['description', 'person', 'attach_file'];
 
   submitting = signal(false);
   step1Completed = signal(false);
