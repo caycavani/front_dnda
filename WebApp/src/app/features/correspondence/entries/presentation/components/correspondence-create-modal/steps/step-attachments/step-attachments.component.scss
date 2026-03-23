@@ -1,3 +1,7 @@
+// step-attachments.component.scss
+// Lo compartido viene de styles/_forms.scss (global)
+// Aquí solo lo exclusivo de anexos
+
 .step-attachments {
   display: flex;
   flex-direction: column;
@@ -5,7 +9,7 @@
 }
 
 /* ============================= */
-/* 🔹 HEADER (COLUMNA) */
+/* 🔹 UPLOAD — exclusivo de anexos */
 /* ============================= */
 
 .upload-section {
@@ -32,27 +36,7 @@
 }
 
 /* ============================= */
-/* 🔹 BOTÓN */
-/* ============================= */
-
-.btn-primary {
-  margin-top: 8px;
-  align-self: flex-start;
-
-  background: #3f51b5;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
-  cursor: pointer;
-
-  &:hover {
-    background: #334296;
-  }
-}
-
-/* ============================= */
-/* 🔹 TABLA */
+/* 🔹 TABLA DE ARCHIVOS — exclusivo de anexos */
 /* ============================= */
 
 .file-table {
@@ -89,45 +73,16 @@
   color: #6b7280;
 }
 
-.btn-icon {
-  border: none;
-  background: transparent;
-  cursor: pointer;
-
-  &.danger {
-    color: #e53935;
-  }
-}
-
-/* ============================= */
-/* 🔹 EMPTY */
-/* ============================= */
-
 .empty-files {
   text-align: center;
   color: #9ca3af;
+  padding: 20px;
 }
 
 /* ============================= */
-/* 🔹 TEXTAREA */
+/* 🔹 BARRA DE CARGA — exclusivo de anexos */
 /* ============================= */
 
-.field textarea {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #dcdfe6;
-  border-radius: 6px;
-}
-
-.file-input-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  pointer-events: none;
-}
 .file-loading {
   display: flex;
   flex-direction: column;

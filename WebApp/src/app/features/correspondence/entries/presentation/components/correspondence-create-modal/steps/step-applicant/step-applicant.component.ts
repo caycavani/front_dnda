@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, inject, Injector } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Injector,
+  ViewEncapsulation,
+} from '@angular/core';
 import { AbstractControl, ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
@@ -28,6 +34,7 @@ import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
     MatIconModule,
     FormErrorPipe,
   ],
+  encapsulation: ViewEncapsulation.None,
 })
 export class StepApplicantComponent {
   readonly vm = inject(StepApplicantViewModel);
