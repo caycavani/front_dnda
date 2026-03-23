@@ -1,7 +1,9 @@
 import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
 import {
   ApplicationConfig,
-  provideZonelessChangeDetection
+  inject,
+  provideAppInitializer,
+  provideZonelessChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
@@ -46,6 +48,8 @@ import { UserCatalogRepository } from './features/security/user/domain/repositor
 import { UserRepository } from './features/security/user/domain/repositories/user-repository';
 import { UserCatalogHttpRepository } from './features/security/user/infrastructure/repositories/user-catalog-http.repository';
 import { UserHttpRepository } from './features/security/user/infrastructure/repositories/user-http.repository';
+import { TranslocoService } from '@ngneat/transloco';
+import { firstValueFrom } from 'rxjs';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -71,6 +75,9 @@ export const appConfig: ApplicationConfig = {
     provideZonelessChangeDetection(),
     { provide: APP_CONFIG, useValue: DEFAULT_APP_CONFIG },
     { provide: STORAGE, useValue: browserStorage },
-
+    provideAppInitializer(() => {
+      const transloco = inject(TranslocoService);
+      return firstValueFrom(transloco.load('es-CO'));
+    }),
   ],
 };

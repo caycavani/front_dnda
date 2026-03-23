@@ -50,12 +50,6 @@ export class CorrespondenceModalComponent {
   step2Completed = signal(false);
   stepApplicantVisible = signal(false);
 
-  constructor() {
-    effect(() => {
-      console.trace('stepApplicantVisible changed to:', this.stepApplicantVisible());
-    });
-  }
-
   onRequesterTypeChange(kind: RequesterKind): void {
     this.stepApplicantVm.setRequesterKind(kind);
   }

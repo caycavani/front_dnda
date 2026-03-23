@@ -32,7 +32,7 @@
           class="error-slot"
           [class.visible]="controls.requesterType.invalid && controls.requesterType.touched"
         >
-          Campo requerido
+          {{ controls.requesterType | formError }}
         </span>
       </div>
 
@@ -55,7 +55,7 @@
             controls.representativeQuality.invalid && controls.representativeQuality.touched
           "
         >
-          Campo requerido
+          {{ controls.representativeQuality | formError }}
         </span>
       </div>
     </div>
@@ -81,7 +81,7 @@
             controls.classificationType.invalid && controls.classificationType.touched
           "
         >
-          Campo requerido
+          {{ controls.classificationType | formError }}
         </span>
       </div>
 
@@ -100,7 +100,7 @@
           class="error-slot"
           [class.visible]="controls.dependency.invalid && controls.dependency.touched"
         >
-          Campo requerido
+          {{ controls.dependency | formError }}
         </span>
       </div>
     </div>
@@ -122,7 +122,7 @@
           class="error-slot"
           [class.visible]="controls.receptionMedium.invalid && controls.receptionMedium.touched"
         >
-          Campo requerido
+          {{ controls.receptionMedium | formError }}
         </span>
       </div>
 

@@ -13,13 +13,19 @@ export class FormErrorPipe implements PipeTransform {
   transform(control: AbstractControl, customKey?: string): string {
     if (!control.errors || !control.touched) return '';
 
-    const key = customKey ?? this.getErrorKey(control);
-    const params = this.getParams(control);
-    // getTranslation devuelve el valor si ya está cargado, sino la clave
-    const translation = this.transloco.getTranslation('es-CO');
+    console.log('errors:', control.errors);
+    console.log('touched:', control.touched);
+    console.log('key:', customKey ?? this.getErrorKey(control));
+
+    const lang = this.transloco.getActiveLang();
+    console.log('activeLang:', lang);
+
+    const translation = this.transloco.getTranslation(lang);
+    console.log('translation keys:', Object.keys(translation).slice(0, 5));
+
     if (!translation || Object.keys(translation).length === 0) return '';
 
-    return this.transloco.translate(key, params);
+    return this.transloco.translate(this.getErrorKey(control), this.getParams(control));
   }
 
   private getErrorKey(control: AbstractControl): string {
