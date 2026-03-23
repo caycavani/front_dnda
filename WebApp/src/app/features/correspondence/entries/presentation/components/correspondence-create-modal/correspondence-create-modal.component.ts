@@ -92,6 +92,7 @@ export class CorrespondenceModalComponent {
         this.stepApplicantVm.getApplicant(),
         this.stepAttachmentsVm.getAttachments(),
         this.stepAttachmentsVm.getObservations(),
+        this.stepAttachmentsVm.getPhysicalDocuments(),
       );
 
       await this.stepAttachmentsVm.submit(request);

@@ -1,0 +1,59 @@
+@let controls = form.controls;
+@let type = 'type';
+@let quantity = 'quantity';
+@let description = 'description';
+
+<div class="physical-dialog__backdrop" (click)="onCancel()"></div>
+
+<div class="physical-dialog__panel">
+  <div class="physical-dialog__header">
+    <h3>Registrar documento físico</h3>
+    <button type="button" class="physical-dialog__close" (click)="onCancel()">✕</button>
+  </div>
+
+  <form [formGroup]="form" class="physical-dialog__body">
+    <div class="field">
+      <label>Tipo de documento <span class="required">*</span></label>
+      <select [formControlName]="type">
+        <option value="" disabled>Selecciona el tipo</option>
+        @for (t of documentTypes; track t) {
+          <option [value]="t">{{ t }}</option>
+        }
+      </select>
+      <span class="error-slot" [class.visible]="controls.type.invalid && controls.type.touched">
+        {{ controls.type | formError }}
+      </span>
+    </div>
+
+    <div class="field">
+      <label>Cantidad <span class="required">*</span></label>
+      <input type="number" [formControlName]="quantity" min="1" />
+      <span
+        class="error-slot"
+        [class.visible]="controls.quantity.invalid && controls.quantity.touched"
+      >
+        {{ controls.quantity | formError }}
+      </span>
+    </div>
+
+    <div class="field">
+      <label>Descripción <span class="required">*</span></label>
+      <textarea
+        [formControlName]="description"
+        rows="3"
+        placeholder="Cantidad de folios, título del libro o descripción breve..."
+      ></textarea>
+      <span
+        class="error-slot"
+        [class.visible]="controls.description.invalid && controls.description.touched"
+      >
+        {{ controls.description | formError }}
+      </span>
+    </div>
+  </form>
+
+  <div class="physical-dialog__footer">
+    <button type="button" class="btn-secondary" (click)="onCancel()">Cancelar</button>
+    <button type="button" class="btn-primary" (click)="onSave()">Guardar</button>
+  </div>
+</div>

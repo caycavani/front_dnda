@@ -1,5 +1,6 @@
 import { Applicant } from './applicant';
 import { Attachment } from './attachment';
+import { PhysicalDocument } from './physical-document';
 
 export interface RequestData {
   requesterType: string;
@@ -18,5 +19,6 @@ export class CorrespondenceRequest {
     public readonly applicant: Applicant,
     public readonly attachments: Attachment[],
     public readonly observations: string,
+    public readonly physicalDocuments: PhysicalDocument[],
   ) {}
 }

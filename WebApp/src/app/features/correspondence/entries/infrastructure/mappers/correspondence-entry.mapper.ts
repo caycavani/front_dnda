@@ -62,6 +62,12 @@ export class CorrespondenceEntryMapper {
       formData.append(`FileDataDto[${index}].ContentType`, attachment.file.type);
     });
 
+    request.physicalDocuments.forEach((doc, index) => {
+      formData.append(`PhysicalDocuments[${index}].Type`, doc.type);
+      formData.append(`PhysicalDocuments[${index}].Quantity`, String(doc.quantity));
+      formData.append(`PhysicalDocuments[${index}].Description`, doc.description.trim());
+    });
+
     return formData;
   }
 }

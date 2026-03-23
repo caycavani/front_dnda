@@ -4,6 +4,7 @@ import { Attachment } from '../../domain/entities/attachment';
 import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
 import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { PhysicalDocument } from '../../domain/entities/physical-document';
 
 const ALLOWED_MIME_TYPES = [
   'application/pdf',
@@ -21,6 +22,7 @@ export class StepAttachmentsViewModel {
   private readonly fb = inject(FormBuilder);
   private readonly notificationService = inject(NotificationService);
 
+  physicalDocuments = signal<PhysicalDocument[]>([]);
   loading = signal(false);
   attachments = signal<Attachment[]>([]);
   rejectedFile = signal<{ name: string; reason: 'size' | 'mime' } | null>(null);
@@ -28,6 +30,14 @@ export class StepAttachmentsViewModel {
   form = this.fb.nonNullable.group({
     observations: ['', [Validators.maxLength(1000), Validators.pattern(/^(?!\s*$).+/)]],
   });
+
+  addPhysicalDocument(doc: PhysicalDocument): void {
+    this.physicalDocuments.update((docs) => [...docs, doc]);
+  }
+
+  removePhysicalDocument(index: number): void {
+    this.physicalDocuments.update((docs) => docs.filter((_, i) => i !== index));
+  }
 
   addFile(file: File, folios: number): void {
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
@@ -62,6 +72,10 @@ export class StepAttachmentsViewModel {
 
   getAttachments(): Attachment[] {
     return this.attachments();
+  }
+
+  getPhysicalDocuments(): PhysicalDocument[] {
+    return this.physicalDocuments();
   }
 
   getObservations(): string {

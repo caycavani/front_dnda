@@ -58,6 +58,53 @@
     }
   }
 
+  <!-- DOCUMENTOS FÍSICOS -->
+  <div class="physical-section">
+    <h3>Documentos físicos</h3>
+    <p class="subtitle">
+      Registra documentos entregados en formato físico (folios, CD, USB, libros, etc.)
+    </p>
+
+    <button
+      type="button"
+      class="btn-primary btn-register"
+      (click)="openPhysicalDocumentDialog()"
+      [disabled]="vm.loading()"
+    >
+      Registrar documento físico
+    </button>
+
+    <div class="physical-section__layout">
+      @if (vm.physicalDocuments().length > 0) {
+        <div class="physical-table">
+          <div class="physical-row physical-row--header">
+            <div>Cantidad/Tipo</div>
+            <div>Descripción</div>
+            <div></div>
+          </div>
+          @for (doc of vm.physicalDocuments(); track $index) {
+            <div class="physical-row">
+              <div class="physical-row__type">
+                {{ doc.quantity }} <strong>{{ doc.type }}</strong>
+              </div>
+              <div class="physical-row__desc">"{{ doc.description }}"</div>
+              <div class="physical-row__actions">
+                <button
+                  type="button"
+                  class="btn-icon danger"
+                  (click)="vm.removePhysicalDocument($index)"
+                  [disabled]="vm.loading()"
+                >
+                  🗑
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+
   <form [formGroup]="vm.form" class="step-form">
     <div class="field full">
       <label>Observaciones (opcional)</label>

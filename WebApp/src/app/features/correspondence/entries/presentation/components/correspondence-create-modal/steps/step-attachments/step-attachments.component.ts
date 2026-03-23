@@ -4,16 +4,21 @@ import {
   ChangeDetectorRef,
   Component,
   inject,
+  Injector,
   signal,
 } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatTableModule } from '@angular/material/table';
 import { StepAttachmentsViewModel } from 'app/features/correspondence/entries/application/view-models/step-attachments.viewmodel';
+import { PhysicalDocument } from 'app/features/correspondence/entries/domain/entities/physical-document';
 import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
+import { PhysicalDocumentDialogComponent } from './physical-document-dialog/physical-document-dialog.component';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   standalone: true,
@@ -35,7 +40,10 @@ import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 export class StepAttachmentsComponent {
   readonly vm = inject(StepAttachmentsViewModel);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly matDialog = inject(MatDialog);
+  private readonly injector = inject(Injector);
   adding = signal(false);
+  showPhysicalDialog = signal(false);
 
   displayedColumns = ['name', 'size', 'actions'];
 
@@ -77,5 +85,22 @@ export class StepAttachmentsComponent {
 
   private clearInput(event: Event): void {
     (event.target as HTMLInputElement).value = '';
+  }
+
+  async openPhysicalDocumentDialog(): Promise<void> {
+    const dialogRef = this.matDialog.open(PhysicalDocumentDialogComponent, {
+      width: '480px',
+      disableClose: true,
+      injector: this.injector,
+    });
+
+    const result: PhysicalDocument | null = await firstValueFrom(dialogRef.afterClosed());
+    if (!result) return;
+    this.vm.addPhysicalDocument(result);
+  }
+
+  onPhysicalDocumentSaved(doc: PhysicalDocument): void {
+    this.vm.addPhysicalDocument(doc);
+    this.showPhysicalDialog.set(false);
   }
 }
