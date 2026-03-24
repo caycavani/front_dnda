@@ -15,8 +15,8 @@ export const SecurityRoutes: Routes = [
     path: 'Roles',
     loadChildren: () => import('./role/role.routes').then((m) => m.RoleRoutes),
   },
-  //   {
-  //     path: 'Permissions',
-  //     loadChildren: () => import('./permission/permission.routes').then((m) => m.PermissionRoutes),
-  //   },
+  {
+    path: 'Permissions',
+    loadChildren: () => import('./permission/permission.routes').then((m) => m.PermissionRoutes),
+  },
 ];

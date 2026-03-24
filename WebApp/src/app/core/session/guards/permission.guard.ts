@@ -18,5 +18,5 @@ export const permissionGuard: CanActivateFn = (route) => {
     return true;
   }
 
-  return permissionService.hasAny(required) ? true : router.parseUrl('/unauthorized');
+  return permissionService.hasAny(required) ? true : router.parseUrl('/not-found');
 };

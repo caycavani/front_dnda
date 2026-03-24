@@ -13,11 +13,11 @@ import { Permission } from 'app/features/security/domain/entities/permission';
 @Injectable({ providedIn: 'root' })
 export class PermissionHttpRepository implements PermissionRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url = `${environment.api.correspondenceManager}/Permissions`;
+  private readonly url = `${environment.api.auth}/permissions`;
 
   async getAll(page: number, size: number): Promise<Page<Permission>> {
     const response = await firstValueFrom(
-      this.http.get<PaginatedApiResult<PermissionDto>>(`${this.url}/PermissionList`, {
+      this.http.get<PaginatedApiResult<PermissionDto>>(`${this.url}`, {
         params: { page, size },
       }),
     );
@@ -26,19 +26,14 @@ export class PermissionHttpRepository implements PermissionRepository {
   }
 
   async getById(id: number): Promise<Permission> {
-    const dto = await firstValueFrom(
-      this.http.post<PermissionDto>(`${this.url}/GetPermissionByPermissionId`, id),
-    );
+    const dto = await firstValueFrom(this.http.get<PermissionDto>(`${this.url}/${id}`));
 
     return PermissionMapper.fromDto(dto);
   }
 
   async create(permission: Permission): Promise<Permission> {
     const dto = await firstValueFrom(
-      this.http.post<PermissionDto>(
-        `${this.url}/PermissionAdd`,
-        PermissionMapper.toDto(permission),
-      ),
+      this.http.post<PermissionDto>(`${this.url}`, PermissionMapper.toDto(permission)),
     );
 
     return PermissionMapper.fromDto(dto);
@@ -46,11 +41,11 @@ export class PermissionHttpRepository implements PermissionRepository {
 
   async update(permission: Permission): Promise<void> {
     await firstValueFrom(
-      this.http.put(`${this.url}/PermissionUpdt`, PermissionMapper.toDto(permission)),
+      this.http.put(`${this.url}/${permission.id}`, PermissionMapper.toDto(permission)),
     );
   }
 
   async delete(id: number): Promise<void> {
-    await firstValueFrom(this.http.delete(`${this.url}/PermissionDelete/${id}`));
+    await firstValueFrom(this.http.delete(`${this.url}/${id}`));
   }
 }

@@ -6,7 +6,7 @@ export const RoleRoutes: Routes = [
   {
     path: '',
     canActivate: [permissionGuard],
-    data: { permissions: [PERMISSIONS.SECURITY.VIEW_MODULES] },
+    data: { permissions: [PERMISSIONS.SECURITY.VIEW_ROLES] },
     loadComponent: () => import('./presentation/pages/role-list.page').then((m) => m.RoleListPage),
   },
 ];
