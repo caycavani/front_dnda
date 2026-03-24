@@ -1,16 +1,19 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { ModuleFacade } from '../facades/module.facade';
 import { Module } from '../../domain/entities/module';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 
 @Injectable({ providedIn: 'root' })
 export class ModuleListViewModel {
   private readonly facade = inject(ModuleFacade);
+  private readonly notificationService = inject(NotificationService);
+  readonly isSearchMode = signal(false);
 
   modules = signal<Module[]>([]);
   total = signal(0);
 
   loading = signal(false);
-  error = signal<string | null>(null);
 
   page = signal(0);
   size = signal(10);
@@ -20,10 +23,12 @@ export class ModuleListViewModel {
 
   async load() {
     this.loading.set(true);
-    this.error.set(null);
+
+    const hasFilter = !!this.filterField() && !!this.filterValue();
+    this.isSearchMode.set(hasFilter); 
 
     try {
-      if (!this.filterField() || !this.filterValue()) {
+      if (!hasFilter) {
         const result = await this.facade.getAll(this.page(), this.size());
         this.modules.set(result.items);
         this.total.set(result.total);
@@ -35,8 +40,12 @@ export class ModuleListViewModel {
         this.modules.set([module]);
         this.total.set(1);
       }
-    } catch {
-      this.error.set('MODULE.LOAD_ERROR');
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.module.load.error',
+        detail: extractHttpError(error),
+      });
     } finally {
       this.loading.set(false);
     }
@@ -48,8 +57,12 @@ export class ModuleListViewModel {
     try {
       await this.facade.delete(id);
       await this.load();
-    } catch {
-      this.error.set('MODULE.DELETE_ERROR');
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.module.delete.error',
+        detail: extractHttpError(error),
+      });
     } finally {
       this.loading.set(false);
     }

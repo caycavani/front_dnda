@@ -147,7 +147,15 @@
         "title": "Listado de permisos"
       }
     },
-
+    "module": {
+      "title": "Gestión de módulos",
+      "load": {
+        "error": "Error al cargar los módulos"
+      },
+      "delete": {
+        "error": "Error al eliminar el módulo"
+      }
+    },
     "correspondence": {
       "load": {
         "error": "Error al cargar las correspondencias"
@@ -182,10 +190,10 @@
         "invalidMime": "Formato de archivo no permitido",
         "invalidSize": "El archivo supera los 20MB permitidos"
       },
-      "search":{
+      "search": {
         "searchError": "No fue posible realizar la búsqueda. Intente nuevamente."
       },
-      "applicant":{
+      "applicant": {
         "kindChanged": "El tipo de solicitante fue actualizado según la persona seleccionada.",
         "kindMismatch": "El solicitante seleccionado no coincide con el tipo de persona del formulario."
       }

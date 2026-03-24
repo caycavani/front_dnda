@@ -7,13 +7,13 @@ export const SecurityRoutes: Routes = [
     path: 'Users',
     loadChildren: () => import('./user/user.routes').then((m) => m.UserRoutes),
   },
+  {
+    path: 'Modules',
+    loadChildren: () => import('./module/module.routes').then((m) => m.ModuleRoutes),
+  },
   //   {
   //     path: 'Roles',
   //     loadChildren: () => import('./role/role.routes').then((m) => m.RoleRoutes),
-  //   },
-  //   {
-  //     path: 'Modules',
-  //     loadChildren: () => import('./module/module.routes').then((m) => m.ModuleRoutes),
   //   },
   //   {
   //     path: 'Permissions',
