@@ -1,0 +1,78 @@
+@let f = vm.form;
+@let controls = f.controls;
+@let name = 'name';
+@let state = 'state';
+@let description = 'description';
+
+<div class="modal-container">
+  <div class="modal-header">
+    <h2 class="modal-title">{{ mode === 'edit' ? 'Editar rol' : 'Crear rol' }}</h2>
+    <button class="close-btn" type="button" (click)="cancel()">✕</button>
+  </div>
+
+  <div class="modal-body">
+    @if (vm.loading()) {
+      <div class="step-loader">
+        <div class="spinner"></div>
+      </div>
+    } @else {
+      <form [formGroup]="f" class="step-form">
+        <div class="form-row">
+          <div class="field" [class.is-invalid]="controls[name].invalid && controls[name].touched">
+            <label>Nombre *</label>
+            <input type="text" [formControlName]="name" />
+            <span
+              class="error-slot"
+              [class.visible]="controls[name].invalid && controls[name].touched"
+            >
+              {{ controls[name] | formError }}
+            </span>
+          </div>
+
+          <div
+            class="field"
+            [class.is-invalid]="controls[state].invalid && controls[state].touched"
+          >
+            <label>Estado *</label>
+            <select [formControlName]="state">
+              <option [ngValue]="null">Seleccione...</option>
+              <option [ngValue]="true">Activo</option>
+              <option [ngValue]="false">Inactivo</option>
+            </select>
+            <span
+              class="error-slot"
+              [class.visible]="controls[state].invalid && controls[state].touched"
+            >
+              {{ controls[state] | formError }}
+            </span>
+          </div>
+        </div>
+
+        <div
+          class="field full"
+          [class.is-invalid]="controls[description].invalid && controls[description].touched"
+        >
+          <label>Descripción *</label>
+          <textarea [formControlName]="description" rows="3"></textarea>
+          <span
+            class="error-slot"
+            [class.visible]="controls[description].invalid && controls[description].touched"
+          >
+            {{ controls[description] | formError }}
+          </span>
+        </div>
+      </form>
+    }
+  </div>
+
+  <div class="modal-footer">
+    <button class="btn-secondary" type="button" (click)="cancel()">Cancelar</button>
+    <button class="btn-primary" type="button" [disabled]="vm.loading()" (click)="submit()">
+      @if (vm.loading()) {
+        Guardando...
+      } @else {
+        {{ mode === 'edit' ? 'Actualizar' : 'Crear' }}
+      }
+    </button>
+  </div>
+</div>

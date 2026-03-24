@@ -32,6 +32,8 @@ import { PasswordResetConfirmHttpRepository } from './features/identity/password
 import { PasswordResetRepository } from './features/identity/password-reset-request/domain/repositories/password-reset.repository';
 import { PasswordResetHttpRepository } from './features/identity/password-reset-request/infrastructure/repositories/password-reset-http.repository';
 // Repositories - Security
+import { TranslocoService } from '@ngneat/transloco';
+import { firstValueFrom } from 'rxjs';
 import { DashboardRepository } from './features/correspondence/dashboard/domain/repositories/dashboard.repository';
 import { DashboardHttpRepository } from './features/correspondence/dashboard/infrastructure/repositories/dashboard-http.repository';
 import { DepartamentRepository } from './features/geography/departament/domain/repositories/departament-repository';
@@ -39,17 +41,13 @@ import { DepartamentHttpRepository } from './features/geography/departament/infr
 import { MunicipalityRepository } from './features/geography/municipality/domain/repositories/municipality-repository';
 import { MunicipalityHttpRepository } from './features/geography/municipality/infrastructure/repositories/municipality-http.repository';
 import { PermissionRepository } from './features/security/domain/repositories/permission-repository';
-import { RoleRepository } from './features/security/domain/repositories/role.repository';
 import { ModuleRepository } from './features/security/module/domain/repositories/module-repository';
 import { ModuleHttpRepository } from './features/security/module/infrastructure/repositories/module-http.repository';
 import { PermissionHttpRepository } from './features/security/permission/infrastructure/repositories/permission-http.repository';
-import { RoleHttpRepository } from './features/security/role/infrastructure/repositories/role-http.repository';
 import { UserCatalogRepository } from './features/security/user/domain/repositories/user-catalog.repository';
 import { UserRepository } from './features/security/user/domain/repositories/user-repository';
 import { UserCatalogHttpRepository } from './features/security/user/infrastructure/repositories/user-catalog-http.repository';
 import { UserHttpRepository } from './features/security/user/infrastructure/repositories/user-http.repository';
-import { TranslocoService } from '@ngneat/transloco';
-import { firstValueFrom } from 'rxjs';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -67,7 +65,6 @@ export const appConfig: ApplicationConfig = {
     { provide: AuthRepository, useClass: AuthHttpRepository },
     { provide: PasswordResetConfirmRepository, useClass: PasswordResetConfirmHttpRepository },
     { provide: PasswordResetRepository, useClass: PasswordResetHttpRepository },
-    { provide: RoleRepository, useClass: RoleHttpRepository },
     { provide: UserCatalogRepository, useClass: UserCatalogHttpRepository },
     provideI18n(),
     provideRouter(routes),

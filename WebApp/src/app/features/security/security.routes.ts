@@ -11,10 +11,10 @@ export const SecurityRoutes: Routes = [
     path: 'Modules',
     loadChildren: () => import('./module/module.routes').then((m) => m.ModuleRoutes),
   },
-  //   {
-  //     path: 'Roles',
-  //     loadChildren: () => import('./role/role.routes').then((m) => m.RoleRoutes),
-  //   },
+  {
+    path: 'Roles',
+    loadChildren: () => import('./role/role.routes').then((m) => m.RoleRoutes),
+  },
   //   {
   //     path: 'Permissions',
   //     loadChildren: () => import('./permission/permission.routes').then((m) => m.PermissionRoutes),

@@ -21,7 +21,7 @@ export class UserHttpRepository implements UserRepository {
 
   async getAll(page: number, size: number): Promise<Page<User>> {
     const response = await firstValueFrom(
-      this.http.get<PaginatedApiResult<UserDto>>(`${this.urlUser}/UserList`, {
+      this.http.get<PaginatedApiResult<UserDto>>(`${this.urlUser}`, {
         params: { page, size },
       }),
     );
@@ -30,14 +30,14 @@ export class UserHttpRepository implements UserRepository {
   }
 
   async getById(id: number): Promise<User> {
-    const dto = await firstValueFrom(this.http.post<UserDto>(`${this.urlUser}/GetUserById`, id));
+    const dto = await firstValueFrom(this.http.get<UserDto>(`${this.urlUser}/${id}`, ));
 
     return UserMapper.fromDto(dto);
   }
 
   async create(command: UpsertUserCommand): Promise<User> {
     const dto = await firstValueFrom(
-      this.http.post<UserDto>(`${this.urlUser}/CreateUser`, UserMapper.commandToUpsertDto(command)),
+      this.http.post<UserDto>(`${this.urlUser}`, UserMapper.commandToUpsertDto(command)),
     );
 
     return UserMapper.fromDto(dto);
@@ -45,12 +45,12 @@ export class UserHttpRepository implements UserRepository {
 
   async update(id: number, command: UpsertUserCommand): Promise<void> {
     await firstValueFrom(
-      this.http.put(`${this.urlUser}/UpdateUser/${id}`, UserMapper.commandToUpsertDto(command)),
+      this.http.put(`${this.urlUser}/${id}`, UserMapper.commandToUpsertDto(command)),
     );
   }
 
   async delete(id: number): Promise<void> {
-    await firstValueFrom(this.http.delete(`${this.urlUser}/DeleteUser/${id}`));
+    await firstValueFrom(this.http.delete(`${this.urlUser}/${id}`));
   }
 
   async assignRole(userRoleId: number, command: AssignRoleToUserCommand): Promise<string> {

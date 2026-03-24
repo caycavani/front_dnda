@@ -43,7 +43,7 @@ export class ModuleListViewModel {
     } catch (error: any) {
       this.notificationService.show({
         type: 'error',
-        message: 'features.module.load.error',
+        message: 'features.security.module.load.error',
         detail: extractHttpError(error),
       });
     } finally {
@@ -60,7 +60,7 @@ export class ModuleListViewModel {
     } catch (error: any) {
       this.notificationService.show({
         type: 'error',
-        message: 'features.module.delete.error',
+        message: 'features.security.module.delete.error',
         detail: extractHttpError(error),
       });
     } finally {

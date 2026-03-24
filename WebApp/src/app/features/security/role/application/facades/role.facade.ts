@@ -7,7 +7,7 @@ import { UpdateRoleUseCase } from '../use-cases/update-role.usecase';
 import { DeleteRoleUseCase } from '../use-cases/delete-role.usecase';
 import { Role } from 'app/features/security/domain/entities/role';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class RoleFacade {
   private readonly getRoles = inject(GetRolesUseCase);
   private readonly getRole = inject(GetRoleUseCase);

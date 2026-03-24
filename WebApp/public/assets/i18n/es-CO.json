@@ -141,19 +141,33 @@
         "edit": "Editar usuario"
       },
       "roles": {
-        "title": "Gestión de roles"
+        "title": "Gestión de roles",
+        "load": {
+          "error": "Error al cargar los roles"
+        },
+        "delete": {
+          "error": "Error al eliminar el rol"
+        },
+        "create": {
+          "success": "Rol creado correctamente",
+          "error": "Error al crear el rol"
+        },
+        "update": {
+          "success": "Rol actualizado correctamente",
+          "error": "Error al actualizar el rol"
+        }
       },
       "permissions": {
         "title": "Listado de permisos"
-      }
-    },
-    "module": {
-      "title": "Gestión de módulos",
-      "load": {
-        "error": "Error al cargar los módulos"
       },
-      "delete": {
-        "error": "Error al eliminar el módulo"
+      "module": {
+        "title": "Gestión de módulos",
+        "load": {
+          "error": "Error al cargar los módulos"
+        },
+        "delete": {
+          "error": "Error al eliminar el módulo"
+        }
       }
     },
     "correspondence": {

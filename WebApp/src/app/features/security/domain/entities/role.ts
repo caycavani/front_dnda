@@ -6,6 +6,5 @@ export class Role {
     public readonly name: string,
     public readonly description: string,
     public readonly active: boolean,
-    public readonly permissions: Permission[] = [],
   ) {}
 }
