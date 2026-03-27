@@ -22,6 +22,7 @@ import { UpdateCorrespondenceUseCase } from './use-cases/update-correspondence.u
 import { AreaMailboxViewModel } from './view-models/area-mailbox.viewmodel';
 import { CorrespondenceListViewModel } from './view-models/correspondence-list.viewmodel';
 import { EntriesStatusViewModel } from './view-models/entries-status.viewmodel';
+import { GetCorrespondenceProcessTypesUseCase } from './use-cases/get-correspondence-processType.usecase';
 
 export const ENTRY_PROVIDERS: Provider[] = [
   // Repositorios — solo los de este feature
@@ -43,6 +44,7 @@ export const ENTRY_PROVIDERS: Provider[] = [
   GetCorrespondenceDoucmentTypesUseCase,
   GetCorrespondenceCountryUseCase,
   GetCorrespondenceEditUseCase,
+  GetCorrespondenceProcessTypesUseCase,
 
   // Facade y ViewModel
   CorrespondenceFacade,

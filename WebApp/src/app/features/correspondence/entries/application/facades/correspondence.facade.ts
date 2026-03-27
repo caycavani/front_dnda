@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Page } from 'app/shared/domain/page';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
+import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
 import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CountryRef } from '../../domain/references/country-ref';
@@ -12,6 +13,8 @@ import { DeleteCorrespondenceUseCase } from '../use-cases/delete-correspondence.
 import { GetApplicantByIdUseCase } from '../use-cases/get-applicant-by-id.usecase';
 import { GetCorrespondenceByIdUseCase } from '../use-cases/get-correspondence-by-id.usecase';
 import { GetCorrespondenceByStatusUseCase } from '../use-cases/get-correspondence-by-status.usecase';
+import { GetCorrespondenceEditUseCase } from '../use-cases/get-correspondence-edit.usecase';
+import { GetCorrespondenceProcessTypesUseCase } from '../use-cases/get-correspondence-processType.usecase';
 import { GetCorrespondenceCatalogsUseCase } from '../use-cases/get-correspondences-catalogs.use-case';
 import { GetCorrespondenceCountryUseCase } from '../use-cases/get-correspondences-country.use-case';
 import { GetCorrespondenceDoucmentTypesUseCase } from '../use-cases/get-correspondences-document-type.use-case';
@@ -19,8 +22,7 @@ import { GetCorrespondencesUseCase } from '../use-cases/get-correspondences.usec
 import { SearchApplicantUseCase } from '../use-cases/search-applicant.usecase';
 import { SearchMailboxUseCase } from '../use-cases/search-mailbox.usecase';
 import { UpdateCorrespondenceUseCase } from '../use-cases/update-correspondence.usecase';
-import { GetCorrespondenceEditUseCase } from '../use-cases/get-correspondence-edit.usecase';
-import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
+import { ProcessTypeRef } from '../../domain/references/procesType-ref';
 
 @Injectable()
 export class CorrespondenceFacade {
@@ -35,10 +37,15 @@ export class CorrespondenceFacade {
   private readonly searchApplicant = inject(SearchApplicantUseCase);
   private readonly getCorrespondenceCountriesUseCase = inject(GetCorrespondenceCountryUseCase);
   private readonly getApplicantById = inject(GetApplicantByIdUseCase);
+  private readonly getCorrespondenceProcessTypes = inject(GetCorrespondenceProcessTypesUseCase);
   private readonly getCorrespondenceEdit = inject(GetCorrespondenceEditUseCase);
   private readonly getCorrespondenceDoucmentTypesUseCase = inject(
     GetCorrespondenceDoucmentTypesUseCase,
   );
+
+  async getCorrespondenceProcessType(idDepedency: number): Promise<ProcessTypeRef[]> {
+    return this.getCorrespondenceProcessTypes.execute(idDepedency);
+  }
 
   async getCorrespondencesEdit(id: number): Promise<CorrespondenceDetail> {
     return this.getCorrespondenceEdit.execute(id);

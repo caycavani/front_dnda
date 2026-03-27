@@ -50,6 +50,16 @@ export class StepRequestComponent implements OnInit {
     this.vm.form.statusChanges.subscribe(() => this.cdr.markForCheck());
   }
 
+  onDependencyChange(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    if (value) {
+      void this.vm.loadProcessTypes(Number(value));
+    } else {
+      this.vm.processTypes.set([]);
+      this.vm.form.controls.classificationType.setValue('');
+    }
+  }
+
   onRequesterTypeChange(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
     this.notifyKindChange(value);

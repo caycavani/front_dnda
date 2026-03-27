@@ -65,33 +65,10 @@
       <div class="form-row">
         <div
           class="field"
-          [class.is-invalid]="
-            controls.classificationType.invalid && controls.classificationType.touched
-          "
-        >
-          <label>Tipo de clasificación *</label>
-          <select [formControlName]="classificationType">
-            <option value="">Seleccione</option>
-            @for (item of vm.classificationTypes(); track item.id) {
-              <option [value]="item.id">{{ item.name }}</option>
-            }
-          </select>
-          <span
-            class="error-slot"
-            [class.visible]="
-              controls.classificationType.invalid && controls.classificationType.touched
-            "
-          >
-            {{ controls.classificationType | formError }}
-          </span>
-        </div>
-
-        <div
-          class="field"
           [class.is-invalid]="controls.dependency.invalid && controls.dependency.touched"
         >
           <label>Dependencia *</label>
-          <select [formControlName]="dependency">
+          <select [formControlName]="dependency" (change)="onDependencyChange($event)">
             <option value="">Seleccione</option>
             @for (item of vm.dependencies(); track item.id) {
               <option [value]="item.id">{{ item.name }}</option>
@@ -102,6 +79,28 @@
             [class.visible]="controls.dependency.invalid && controls.dependency.touched"
           >
             {{ controls.dependency | formError }}
+          </span>
+        </div>
+        <div
+          class="field"
+          [class.is-invalid]="
+            controls.classificationType.invalid && controls.classificationType.touched
+          "
+        >
+          <label>Tipo de clasificación *</label>
+          <select [formControlName]="classificationType">
+            <option value="">Seleccione</option>
+            @for (item of vm.processTypes(); track item.id) {
+              <option [value]="item.id">{{ item.name }}</option>
+            }
+          </select>
+          <span
+            class="error-slot"
+            [class.visible]="
+              controls.classificationType.invalid && controls.classificationType.touched
+            "
+          >
+            {{ controls.classificationType | formError }}
           </span>
         </div>
       </div>

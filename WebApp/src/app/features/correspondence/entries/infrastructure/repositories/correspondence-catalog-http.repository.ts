@@ -8,33 +8,34 @@ import { DependencyRef } from '../../domain/references/dependency-ref';
 
 import { CustomerRefDto } from '../dto/customer-ref.dto';
 import { DependencyRefDto } from '../dto/dependency-ref.dto';
-import { ProcesTypeRefDto } from '../dto/proces-type-ref.dto';
 
 import { ApiResult } from 'app/core/api/contracts/api-result';
 import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
 import { HttpClientService } from 'app/core/api/http-client.service';
 import { Page } from 'app/shared/domain/page';
+import { ApiResultMapper } from 'app/shared/infrastructure/mappers/api.mapper';
 import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
 import { environment } from 'environments/environment';
-import { ProcesTypeRef } from '../../domain/references/procesType-ref';
+import { CountryRef } from '../../domain/references/country-ref';
+import { DocumentTypeRef } from '../../domain/references/document-types';
 import { ReceptionMediumRef } from '../../domain/references/reception-medium.ref';
 import { RepresentativeQualityRef } from '../../domain/references/representative-quality.ref';
 import { RequesterTypeRef } from '../../domain/references/requester-type.ref';
+import { CountryRefDto } from '../dto/country-ref.dto';
+import { DocumentTypeRefDto } from '../dto/document-type-ref.dto';
+import { ProcessTypeDependencyResponseDto } from '../dto/process-type-dependency-response.dto';
 import { ReceptionMediumRefDto } from '../dto/reception-medium-ref.dto';
 import { RepresentativeQualityRefDto } from '../dto/representative-quality-ref.dto';
 import { RequesterTypeRefDto } from '../dto/requester-type-ref.dto';
+import { CountryRefMapper } from '../mappers/country-ref.mapper';
 import { CustomerRefMapper } from '../mappers/customer-ref.mapper';
 import { DependencyRefMapper } from '../mappers/dependency-ref.mapper';
-import { ProcesTypeRefMapper } from '../mappers/proces-type-ref.mapper';
+import { DocumentTypeRefMapper } from '../mappers/document-type-ref.mapper';
+import { ProcessTypeDependencyResponseMapper } from '../mappers/process-type-dependency-response.mapper';
 import { ReceptionMediumRefMapper } from '../mappers/reception-medium-ref.mapper';
 import { RepresentativeQualityRefMapper } from '../mappers/representative-quality-ref.mapper';
 import { RequesterTypeRefMapper } from '../mappers/requester-type-ref.mapper';
-import { DocumentTypeRef } from '../../domain/references/document-types';
-import { DocumentTypeRefMapper } from '../mappers/document-type-ref.mapper';
-import { DocumentTypeRefDto } from '../dto/document-type-ref.dto';
-import { CountryRef } from '../../domain/references/country-ref';
-import { CountryRefMapper } from '../mappers/country-ref.mapper';
-import { CountryRefDto } from '../dto/country-ref.dto';
+import { ProcessTypeRef } from '../../domain/references/procesType-ref';
 
 @Injectable()
 export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalogRepository {
@@ -75,13 +76,17 @@ export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalo
     return PageMapper.fromApiResult(response, DependencyRefMapper.toDomain);
   }
 
-  async getProcessTypes(): Promise<Page<ProcesTypeRef>> {
+  async getProcessTypesList(idDependency: number): Promise<ProcessTypeRef[]> {
     const response = await firstValueFrom(
-      this.http.get<ApiResult<PaginatedApiResult<ProcesTypeRefDto>>>(
-        `${this.baseUrl}/process-types`,
+      this.http.get<ApiResult<ProcessTypeDependencyResponseDto>>(
+        `${this.baseUrl}/process-type-dependencies/filter?idDependency=${idDependency}`,
       ),
     );
-    return PageMapper.fromApiResult(response, ProcesTypeRefMapper.toDomain);
+
+    return ApiResultMapper.getData(
+      response,
+      ProcessTypeDependencyResponseMapper.processTypeListToDomain,
+    );
   }
 
   async getRequesterTypes(): Promise<Page<RequesterTypeRef>> {
