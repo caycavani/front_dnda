@@ -54,7 +54,7 @@ export class CorrespondenceEntryMapper {
       formData.append('Applicant.Contact.Email', applicant.contact.email.trim());
     }
 
-    formData.append('Observations', request.observations.trim());
+    formData.append('Observations', request.observations.trim()); 
 
     request.attachments.forEach((attachment, index) => {
       formData.append(`FileDataDto[${index}].File`, attachment.file, attachment.name);
