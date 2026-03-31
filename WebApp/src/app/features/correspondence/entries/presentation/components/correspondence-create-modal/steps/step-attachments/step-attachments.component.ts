@@ -17,8 +17,8 @@ import { MatTableModule } from '@angular/material/table';
 import { StepAttachmentsViewModel } from 'app/features/correspondence/entries/application/view-models/step-attachments.viewmodel';
 import { PhysicalDocument } from 'app/features/correspondence/entries/domain/entities/physical-document';
 import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
-import { PhysicalDocumentDialogComponent } from './physical-document-dialog/physical-document-dialog.component';
 import { firstValueFrom } from 'rxjs';
+import { AttachmentDialogComponent } from './attachment-dialog/attachment-dialog.component';
 
 @Component({
   standalone: true,
@@ -88,8 +88,13 @@ export class StepAttachmentsComponent {
   }
 
   async openPhysicalDocumentDialog(): Promise<void> {
-    const dialogRef = this.matDialog.open(PhysicalDocumentDialogComponent, {
-      width: '480px',
+    const dialogRef = this.matDialog.open(AttachmentDialogComponent, {
+      width: '90vw',
+      maxWidth: '700px',
+
+      maxHeight: '85vh',
+      panelClass: 'custom-dialog',
+
       disableClose: true,
       injector: this.injector,
     });

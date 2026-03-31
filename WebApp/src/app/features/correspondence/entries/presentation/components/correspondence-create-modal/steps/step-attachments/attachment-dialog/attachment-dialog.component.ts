@@ -8,15 +8,16 @@ import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
   selector: 'app-physical-document-dialog',
   standalone: true,
   imports: [ReactiveFormsModule, FormErrorPipe],
-  templateUrl: './physical-document-dialog.component.html',
-  styleUrl: './physical-document-dialog.component.scss',
+  templateUrl: './attachment-dialog.component.html',
+  styleUrl: './attachment-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class PhysicalDocumentDialogComponent {
-  private readonly dialogRef = inject(MatDialogRef<PhysicalDocumentDialogComponent>);
+export class AttachmentDialogComponent {
+  private readonly dialogRef = inject(MatDialogRef<AttachmentDialogComponent>);
   private readonly fb = inject(FormBuilder);
 
   readonly documentTypes = ['USB', 'CD/DVD', 'Carpeta', 'Libro', 'Hojas sueltas', 'Otro'];
+  mode: 'digital' | 'physical' = 'digital';
 
   form = this.fb.nonNullable.group({
     type: ['', Validators.required],

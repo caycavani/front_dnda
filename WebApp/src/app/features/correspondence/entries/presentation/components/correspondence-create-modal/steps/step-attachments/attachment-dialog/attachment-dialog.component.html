@@ -1,0 +1,128 @@
+<div class="attach-dialog__panel">
+  <!-- HEADER -->
+  <div class="attach-dialog__header">
+    <h3>Agregar Adjunto</h3>
+    <button class="close" (click)="onCancel()">✕</button>
+  </div>
+
+  <!-- BODY -->
+  <div class="attach-dialog__body">
+    <!-- TOGGLE -->
+    <div class="toggle">
+      <button
+        type="button"
+        class="toggle__option"
+        [class.active]="mode === 'digital'"
+        (click)="mode = 'digital'"
+      >
+        <span class="icon">📄</span>
+        Documento Electrónico
+      </button>
+
+      <button
+        type="button"
+        class="toggle__option"
+        [class.active]="mode === 'physical'"
+        (click)="mode = 'physical'"
+      >
+        <span class="icon">📁</span>
+        Documento Físico
+      </button>
+    </div>
+
+    <!-- SELECT -->
+    <div class="field">
+      <label>Tipo de documento</label>
+      <select>
+        <option value="" disabled selected>Seleccione...</option>
+        <option>Contrato</option>
+        <option>Informe</option>
+      </select>
+    </div>
+
+    <!-- DIGITAL -->
+    @if (mode === 'digital') {
+      <div class="upload-area">
+        <div class="upload-area__content">
+          <div class="icon">⬆</div>
+          <p>
+            Arrastra y suelta tu archivo aquí<br />
+            <span>o haz clic para seleccionar</span>
+          </p>
+          <small>PDF, DOCX, XLSX, JPG, PNG · Máx 25MB</small>
+        </div>
+        <input type="file" />
+      </div>
+
+      <!-- TABLA DIGITAL -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Clasificación</th>
+              <th>Detalle</th>
+              <th>Tamaño</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Contrato</td>
+              <td>
+                <div class="file">
+                  <span class="file__icon">📄</span>
+                  archivo.pdf
+                </div>
+              </td>
+              <td>1.2 MB</td>
+              <td><button class="delete">🗑</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    }
+
+    <!-- PHYSICAL -->
+    @if (mode === 'physical') {
+      <div class="physical-form">
+        <div class="field">
+          <label>Cantidad</label>
+          <input type="number" min="1" />
+        </div>
+
+        <div class="field">
+          <label>Observaciones</label>
+          <textarea rows="2"></textarea>
+        </div>
+      </div>
+
+      <!-- TABLA FÍSICA -->
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Clasificación</th>
+              <th>Detalle</th>
+              <th>Cantidad</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Libro</td>
+              <td>Documento físico</td>
+              <td>3</td>
+              <td><button class="delete">🗑</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+
+  <!-- FOOTER -->
+  <div class="attach-dialog__footer">
+    <button class="btn-secondary" (click)="onCancel()">Cancelar</button>
+    <button class="btn-primary">Adjuntar</button>
+  </div>
+</div>
