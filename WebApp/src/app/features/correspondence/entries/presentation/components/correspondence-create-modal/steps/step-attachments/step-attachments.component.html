@@ -2,115 +2,70 @@
 @let controls = f.controls;
 @let observations = 'observations';
 
-<div class="step-attachments">
-  <div class="upload-section">
-    <h3>Anexos y Otros</h3>
-    <p class="subtitle">Adjuntar archivos</p>
-    <p class="hint">Tipos de archivo permitidos: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG</p>
+<div class="attachments">
+  <!-- HEADER -->
+  <div class="attachments__header">
+    <h2>Anexos y Otros</h2>
+    <p>Adjunta documentos físicos o electrónicos a tu solicitud.</p>
 
-    <button type="button" class="btn-primary" (click)="fileInput.click()" [disabled]="vm.loading()">
-      📎 Seleccionar archivos
-    </button>
-    <input #fileInput type="file" class="file-input-hidden" (change)="onFileSelected($event)" />
+    <button type="button" class="btn-primary">📎 Agregar adjunto</button>
   </div>
-  @if (adding()) {
-    <div class="file-loading">
-      <div class="file-loading__info">
-        <span class="file-loading__icon">📄</span>
-        <span class="file-loading__text">Procesando archivo...</span>
-      </div>
-      <div class="file-loading__bar">
-        <div class="file-loading__fill"></div>
-      </div>
-    </div>
-  }
 
-  @if (vm.attachments().length > 0) {
-    <div class="file-table" [class.disabled]="vm.loading()">
-      <div class="file-row header">
-        <div>Nombre</div>
-        <div>Tamaño</div>
-        <div></div>
-      </div>
-      @for (item of vm.attachments(); track $index) {
-        <div class="file-row">
-          <div class="file-name">📄 {{ item.name }}</div>
-          <div class="file-size">{{ item.sizeInMB | number: '1.2-2' }} MB</div>
-          <div class="file-actions">
-            <button
-              type="button"
-              class="btn-icon danger"
-              (click)="vm.removeFile($index)"
-              [disabled]="vm.loading()"
-            >
-              🗑
-            </button>
-          </div>
-        </div>
-      }
-    </div>
-  } @else {
-    @if (!vm.loading()) {
-      <div class="empty-files">
-        📂
-        <p>No hay archivos adjuntos</p>
-      </div>
-    }
-  }
+  <!-- TABLA -->
+  <div class="attachments__table">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Clasificacion</th>
+          <th>Detalle</th>
+          <th>Tamaño/Cantidad</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
 
-  <!-- DOCUMENTOS FÍSICOS -->
-  <div class="physical-section">
-    <h3>Documentos físicos</h3>
-    <p class="subtitle">
-      Registra documentos entregados en formato físico (folios, CD, USB, libros, etc.)
-    </p>
-
-    <button
-      type="button"
-      class="btn-primary btn-register"
-      (click)="openPhysicalDocumentDialog()"
-      [disabled]="vm.loading()"
-    >
-      Registrar documento físico
-    </button>
-
-    <div class="physical-section__layout">
-      @if (vm.physicalDocuments().length > 0) {
-        <div class="physical-table">
-          <div class="physical-row physical-row--header">
-            <div>Cantidad/Tipo</div>
-            <div>Descripción</div>
-            <div></div>
-          </div>
-          @for (doc of vm.physicalDocuments(); track $index) {
-            <div class="physical-row">
-              <div class="physical-row__type">
-                {{ doc.quantity }} <strong>{{ doc.type }}</strong>
-              </div>
-              <div class="physical-row__desc">"{{ doc.description }}"</div>
-              <div class="physical-row__actions">
-                <button
-                  type="button"
-                  class="btn-icon danger"
-                  (click)="vm.removePhysicalDocument($index)"
-                  [disabled]="vm.loading()"
-                >
-                  🗑
-                </button>
-              </div>
-            </div>
+      <tbody>
+        @if (vm.attachments().length > 0) {
+          @for (item of vm.attachments(); track $index) {
+            <tr>
+              <td>Archivo</td>
+              <td>{{ item.name }}</td>
+              <td>-</td>
+              <td>{{ item.sizeInMB | number: '1.2-2' }} MB</td>
+              <td class="actions">🗑</td>
+            </tr>
           }
-        </div>
-      }
-    </div>
+        } @else {
+          <!-- MOCK DATA -->
+          <tr>
+            <td>Archivo</td>
+            <td>Contrato firmado</td>
+            <td>documento-ejemplo.pdf</td>
+            <td>1.25 MB</td>
+            <td class="actions">🗑</td>
+          </tr>
+
+          <tr>
+            <td>Archivo</td>
+            <td>Soporte visual</td>
+            <td>imagen-evidencia.png</td>
+            <td>0.85 MB</td>
+            <td class="actions">🗑</td>
+          </tr>
+        }
+      </tbody>
+    </table>
   </div>
 
-  <form [formGroup]="vm.form" class="step-form">
+  <!-- OBSERVACIONES -->
+  <form [formGroup]="vm.form" class="attachments__form">
     <div class="field full">
       <label>Observaciones (opcional)</label>
-      <textarea [formControlName]="observations" rows="4" [disabled]="vm.loading()"></textarea>
+
+      <textarea [formControlName]="observations" rows="4"></textarea>
+
       <span
-        class="error-slot"
+        class="error"
         [class.visible]="controls.observations.invalid && controls.observations.touched"
       >
         {{ controls.observations | formError }}
