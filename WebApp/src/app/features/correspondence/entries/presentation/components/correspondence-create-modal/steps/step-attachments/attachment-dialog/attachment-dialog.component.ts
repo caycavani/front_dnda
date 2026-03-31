@@ -5,21 +5,24 @@ import {
   Component,
   computed,
   inject,
-  signal
+  signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Attachment } from 'app/features/correspondence/entries/domain/entities/attachment';
 import { PhysicalDocument } from 'app/features/correspondence/entries/domain/entities/physical-document';
 import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
-import { ALLOWED_EXTENSIONS, ALLOWED_MIME_TYPES, MAX_SIZE_MB } from '../../../../../../domain/constants/attachment.constants';
+import {
+  ALLOWED_EXTENSIONS,
+  ALLOWED_MIME_TYPES,
+  MAX_SIZE_MB,
+} from '../../../../../../domain/constants/attachment.constants';
 
 export interface AttachmentDialogResult {
   attachments: Attachment[];
   attachmentClassifications: string[];
   physicalDocuments: PhysicalDocument[];
 }
-
 
 @Component({
   selector: 'app-physical-document-dialog',
@@ -44,15 +47,15 @@ export class AttachmentDialogComponent {
   fileLoadingProgress = signal(0);
   fileError = signal<string | null>(null);
 
-  physicalForm = this.fb.nonNullable.group({
+  sharedForm = this.fb.nonNullable.group({
     type: ['', Validators.required],
     quantity: [1, [Validators.required, Validators.min(1)]],
     description: [''],
   });
 
-  digitalForm = this.fb.nonNullable.group({
-    type: ['', Validators.required],
-  });
+  get typeControl() {
+    return this.sharedForm.controls.type;
+  }
 
   hasItems = computed(
     () => this.pendingAttachments().length > 0 || this.pendingPhysicalDocs().length > 0,
@@ -81,8 +84,8 @@ export class AttachmentDialogComponent {
       return;
     }
 
-    if (this.digitalForm.controls.type.invalid) {
-      this.digitalForm.markAllAsTouched();
+    if (this.sharedForm.controls.type.invalid) {
+      this.sharedForm.markAllAsTouched();
       this.fileError.set('Selecciona el tipo de documento antes de adjuntar el archivo.');
       return;
     }
@@ -95,8 +98,7 @@ export class AttachmentDialogComponent {
 
     await this.simulateProgress();
 
-    const classification = this.digitalForm.controls.type.value;
-
+    const classification = this.sharedForm.controls.type.value;
     this.pendingAttachments.update((list) => [
       ...list,
       { attachment: new Attachment(file, 0), classification },
@@ -123,16 +125,17 @@ export class AttachmentDialogComponent {
   }
 
   addPhysicalDocument(): void {
-    if (this.physicalForm.invalid) {
-      this.physicalForm.markAllAsTouched();
+    if (this.sharedForm.controls.type.invalid || this.sharedForm.controls.quantity.invalid) {
+      this.sharedForm.markAllAsTouched();
       return;
     }
-    const { type, quantity, description } = this.physicalForm.getRawValue();
+    const { type, quantity, description } = this.sharedForm.getRawValue();
     this.pendingPhysicalDocs.update((docs) => [
       ...docs,
       new PhysicalDocument(type, quantity, description),
     ]);
-    this.physicalForm.reset({ type: '', quantity: 1, description: '' });
+    // Solo resetea cantidad y descripción, no el tipo
+    this.sharedForm.patchValue({ quantity: 1, description: '' });
   }
 
   removePhysical(index: number): void {

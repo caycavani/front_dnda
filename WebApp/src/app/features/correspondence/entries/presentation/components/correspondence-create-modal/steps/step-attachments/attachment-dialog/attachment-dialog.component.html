@@ -1,11 +1,9 @@
 <div class="attach-dialog__panel">
-  <!-- HEADER -->
   <div class="attach-dialog__header">
     <h3>Agregar Adjunto</h3>
     <button class="close" type="button" (click)="onCancel()">✕</button>
   </div>
 
-  <!-- BODY -->
   <div class="attach-dialog__body">
     <!-- TOGGLE -->
     <div class="toggle">
@@ -15,8 +13,7 @@
         [class.active]="mode === 'digital'"
         (click)="mode = 'digital'"
       >
-        <span class="icon">📄</span>
-        Documento Electrónico
+        <span class="icon">📄</span> Documento Electrónico
       </button>
       <button
         type="button"
@@ -24,28 +21,29 @@
         [class.active]="mode === 'physical'"
         (click)="mode = 'physical'"
       >
-        <span class="icon">📁</span>
-        Documento Físico
+        <span class="icon">📁</span> Documento Físico
       </button>
+    </div>
+
+    <!-- SELECT COMPARTIDO -->
+    <div class="field" [formGroup]="sharedForm">
+      <label>Tipo de documento</label>
+      <select formControlName="type">
+        <option value="" disabled>Seleccione...</option>
+        <option value="Contrato">Contrato</option>
+        <option value="Informe">Informe</option>
+        <option value="Libro">Libro</option>
+        <option value="Carpeta">Carpeta</option>
+        <option value="Sobre">Sobre</option>
+        <option value="Soporte visual">Soporte visual</option>
+      </select>
+      @if (sharedForm.controls.type.invalid && sharedForm.controls.type.touched) {
+        <span class="error">Selecciona un tipo de documento.</span>
+      }
     </div>
 
     <!-- ══════════════ DIGITAL ══════════════ -->
     @if (mode === 'digital') {
-      <!-- Clasificación -->
-      <div class="field" [formGroup]="digitalForm">
-        <label>Tipo de documento</label>
-        <select formControlName="type">
-          <option value="" disabled>Seleccione...</option>
-          <option value="Contrato">Contrato</option>
-          <option value="Informe">Informe</option>
-          <option value="Soporte visual">Soporte visual</option>
-        </select>
-        @if (digitalForm.controls.type.invalid && digitalForm.controls.type.touched) {
-          <span class="error">Selecciona un tipo de documento.</span>
-        }
-      </div>
-
-      <!-- Zona de carga -->
       <div
         class="upload-area"
         (dragover)="onDragOver($event)"
@@ -54,10 +52,7 @@
       >
         <div class="upload-area__content">
           <div class="icon">⬆</div>
-          <p>
-            Arrastra y suelta tu archivo aquí<br />
-            <span>o haz clic para seleccionar</span>
-          </p>
+          <p>Arrastra y suelta tu archivo aquí<br /><span>o haz clic para seleccionar</span></p>
           <small>{{ allowedExtensions }} · Máx {{ maxSizeMB }}MB</small>
         </div>
         <input
@@ -70,15 +65,10 @@
         />
       </div>
 
-      <!-- Error de archivo -->
       @if (fileError()) {
-        <div class="file-error">
-          <span class="file-error__icon">⚠</span>
-          {{ fileError() }}
-        </div>
+        <div class="file-error"><span class="file-error__icon">⚠</span> {{ fileError() }}</div>
       }
 
-      <!-- Loader de procesamiento -->
       @if (fileLoading()) {
         <div class="file-loading">
           <div class="file-loading__info">
@@ -92,7 +82,6 @@
         </div>
       }
 
-      <!-- Tabla digital -->
       @if (pendingAttachments().length > 0) {
         <div class="table-container">
           <table>
@@ -128,31 +117,15 @@
 
     <!-- ══════════════ FÍSICO ══════════════ -->
     @if (mode === 'physical') {
-      <div class="physical-form" [formGroup]="physicalForm">
-        <!-- Tipo -->
-        <div class="field">
-          <label>Tipo de documento</label>
-          <select formControlName="type">
-            <option value="" disabled>Seleccione...</option>
-            <option value="Libro">Libro</option>
-            <option value="Carpeta">Carpeta</option>
-            <option value="Sobre">Sobre</option>
-          </select>
-          @if (physicalForm.controls.type.invalid && physicalForm.controls.type.touched) {
-            <span class="error">Selecciona un tipo.</span>
-          }
-        </div>
-
-        <!-- Cantidad -->
+      <div class="physical-form" [formGroup]="sharedForm">
         <div class="field">
           <label>Cantidad</label>
           <input type="number" min="1" formControlName="quantity" />
-          @if (physicalForm.controls.quantity.invalid && physicalForm.controls.quantity.touched) {
+          @if (sharedForm.controls.quantity.invalid && sharedForm.controls.quantity.touched) {
             <span class="error">Ingresa una cantidad válida.</span>
           }
         </div>
 
-        <!-- Observaciones -->
         <div class="field">
           <label>Observaciones</label>
           <textarea rows="2" formControlName="description"></textarea>
@@ -163,7 +136,6 @@
         </button>
       </div>
 
-      <!-- Tabla física -->
       @if (pendingPhysicalDocs().length > 0) {
         <div class="table-container">
           <table>
@@ -195,7 +167,6 @@
     }
   </div>
 
-  <!-- FOOTER -->
   <div class="attach-dialog__footer">
     <button class="btn-secondary" type="button" (click)="onCancel()">Cancelar</button>
     <button class="btn-primary" type="button" [disabled]="!hasItems()" (click)="onAttach()">

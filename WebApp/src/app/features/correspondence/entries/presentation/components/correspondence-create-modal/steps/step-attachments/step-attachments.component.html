@@ -29,20 +29,20 @@
         @for (item of vm.attachments(); track $index) {
           <tr>
             <td>Archivo</td>
-            <td>—</td>
+            <td>{{ item.classification }}</td>
+            <!-- ← antes tenía — hardcodeado -->
             <td>
               <div class="file-cell">
                 <span>📄</span>
-                {{ item.attachment.name }}
+                {{ item.attachment.file.name }}
               </div>
             </td>
-            <td>{{ item.attachment.sizeInMB| number: '1.2-2' }} MB</td>
+            <td>{{ item.attachment.sizeInMB | number: '1.2-2' }} MB</td>
             <td class="actions">
               <button type="button" (click)="vm.removeFile($index)">🗑</button>
             </td>
           </tr>
         }
-
         <!-- Documentos físicos -->
         @for (doc of vm.physicalDocuments(); track $index) {
           <tr>
