@@ -28,12 +28,17 @@
         <!-- Archivos digitales -->
         @for (item of vm.attachments(); track $index) {
           <tr>
-            <td>Archivo</td>
-            <td>{{ item.classification }}</td>
-            <!-- ← antes tenía — hardcodeado -->
+            <td>
+              <span class="type-badge type-badge--electronic">
+                <span class="icon">📄</span>
+                Electrónico
+              </span>
+            </td>
+            <td>
+              {{ item.classification }}
+            </td>
             <td>
               <div class="file-cell">
-                <span>📄</span>
                 {{ item.attachment.file.name }}
               </div>
             </td>
@@ -46,8 +51,15 @@
         <!-- Documentos físicos -->
         @for (doc of vm.physicalDocuments(); track $index) {
           <tr>
-            <td>Físico</td>
-            <td>{{ doc.type }}</td>
+            <td>
+              <span class="type-badge type-badge--physical">
+                <span class="icon">📁</span>
+                Físico
+              </span>
+            </td>
+            <td>
+              {{ doc.type }}
+            </td>
             <td>{{ doc.description || 'Documento físico' }}</td>
             <td>{{ doc.quantity }}</td>
             <td class="actions">
