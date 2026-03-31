@@ -1,13 +1,30 @@
-import { ChangeDetectionStrategy, Component, inject, output } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  ChangeDetectorRef,
+  Component,
+  computed,
+  inject,
+  signal
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
+import { Attachment } from 'app/features/correspondence/entries/domain/entities/attachment';
 import { PhysicalDocument } from 'app/features/correspondence/entries/domain/entities/physical-document';
 import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
+import { ALLOWED_EXTENSIONS, ALLOWED_MIME_TYPES, MAX_SIZE_MB } from '../../../../../../domain/constants/attachment.constants';
+
+export interface AttachmentDialogResult {
+  attachments: Attachment[];
+  attachmentClassifications: string[];
+  physicalDocuments: PhysicalDocument[];
+}
+
 
 @Component({
   selector: 'app-physical-document-dialog',
   standalone: true,
-  imports: [ReactiveFormsModule, FormErrorPipe],
+  imports: [ReactiveFormsModule, FormErrorPipe, DecimalPipe],
   templateUrl: './attachment-dialog.component.html',
   styleUrl: './attachment-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -15,26 +32,144 @@ import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 export class AttachmentDialogComponent {
   private readonly dialogRef = inject(MatDialogRef<AttachmentDialogComponent>);
   private readonly fb = inject(FormBuilder);
+  private readonly cdr = inject(ChangeDetectorRef);
 
-  readonly documentTypes = ['USB', 'CD/DVD', 'Carpeta', 'Libro', 'Hojas sueltas', 'Otro'];
   mode: 'digital' | 'physical' = 'digital';
 
-  form = this.fb.nonNullable.group({
+  pendingAttachments = signal<{ attachment: Attachment; classification: string }[]>([]);
+  pendingPhysicalDocs = signal<PhysicalDocument[]>([]);
+
+  fileLoading = signal(false);
+  fileLoadingName = signal('');
+  fileLoadingProgress = signal(0);
+  fileError = signal<string | null>(null);
+
+  physicalForm = this.fb.nonNullable.group({
     type: ['', Validators.required],
     quantity: [1, [Validators.required, Validators.min(1)]],
-    description: ['', [Validators.required, Validators.maxLength(500)]],
+    description: [''],
   });
 
-  onSave(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
+  digitalForm = this.fb.nonNullable.group({
+    type: ['', Validators.required],
+  });
+
+  hasItems = computed(
+    () => this.pendingAttachments().length > 0 || this.pendingPhysicalDocs().length > 0,
+  );
+
+  readonly allowedExtensions = ALLOWED_EXTENSIONS;
+  readonly maxSizeMB = MAX_SIZE_MB;
+
+  // ── Carga de archivo ─────────────────────────────────────────────
+  async onFileSelected(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+
+    if (!ALLOWED_MIME_TYPES.includes(file.type)) {
+      this.fileError.set(`Formato no permitido: ${file.name}. Usa ${ALLOWED_EXTENSIONS}.`);
       return;
     }
-    const { type, quantity, description } = this.form.getRawValue();
-    this.dialogRef.close(new PhysicalDocument(type, quantity, description));
+
+    const sizeInMB = file.size / (1024 * 1024);
+    if (sizeInMB > MAX_SIZE_MB) {
+      this.fileError.set(
+        `El archivo "${file.name}" supera el límite de ${MAX_SIZE_MB}MB (${sizeInMB.toFixed(1)}MB).`,
+      );
+      return;
+    }
+
+    if (this.digitalForm.controls.type.invalid) {
+      this.digitalForm.markAllAsTouched();
+      this.fileError.set('Selecciona el tipo de documento antes de adjuntar el archivo.');
+      return;
+    }
+
+    this.fileError.set(null);
+    this.fileLoading.set(true);
+    this.fileLoadingName.set(file.name);
+    this.fileLoadingProgress.set(0);
+    this.cdr.detectChanges(); // loader aparece inmediatamente
+
+    await this.simulateProgress();
+
+    const classification = this.digitalForm.controls.type.value;
+
+    this.pendingAttachments.update((list) => [
+      ...list,
+      { attachment: new Attachment(file, 0), classification },
+    ]);
+
+    this.fileLoading.set(false);
+    this.fileLoadingProgress.set(0);
   }
 
+  onDropFile(event: DragEvent): void {
+    event.preventDefault();
+    const file = event.dataTransfer?.files?.[0];
+    if (!file) return;
+    const fakeInput = { files: event.dataTransfer.files } as HTMLInputElement;
+    this.onFileSelected({ target: fakeInput } as unknown as Event);
+  }
+
+  onDragOver(event: DragEvent): void {
+    event.preventDefault();
+  }
+
+  removeDigital(index: number): void {
+    this.pendingAttachments.update((list) => list.filter((_, i) => i !== index));
+  }
+
+  addPhysicalDocument(): void {
+    if (this.physicalForm.invalid) {
+      this.physicalForm.markAllAsTouched();
+      return;
+    }
+    const { type, quantity, description } = this.physicalForm.getRawValue();
+    this.pendingPhysicalDocs.update((docs) => [
+      ...docs,
+      new PhysicalDocument(type, quantity, description),
+    ]);
+    this.physicalForm.reset({ type: '', quantity: 1, description: '' });
+  }
+
+  removePhysical(index: number): void {
+    this.pendingPhysicalDocs.update((docs) => docs.filter((_, i) => i !== index));
+  }
+
+  onAttach(): void {
+    const result: AttachmentDialogResult = {
+      // Ahora devolvemos objetos con clasificación
+      attachments: this.pendingAttachments().map((p) => p.attachment),
+      attachmentClassifications: this.pendingAttachments().map((p) => p.classification),
+      physicalDocuments: this.pendingPhysicalDocs(),
+    };
+    this.dialogRef.close(result);
+  }
   onCancel(): void {
     this.dialogRef.close(null);
+  }
+
+  formatSize(file: File): string {
+    return (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  private simulateProgress(): Promise<void> {
+    return new Promise((resolve) => {
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += Math.random() * 25 + 10;
+        if (progress >= 100) {
+          this.fileLoadingProgress.set(100);
+          clearInterval(interval);
+          setTimeout(resolve, 200);
+        } else {
+          this.fileLoadingProgress.set(Math.min(progress, 95));
+        }
+        this.cdr.markForCheck();
+      }, 150);
+    });
   }
 }

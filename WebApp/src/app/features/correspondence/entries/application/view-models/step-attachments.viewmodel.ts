@@ -6,16 +6,11 @@ import { CorrespondenceFacade } from '../facades/correspondence.facade';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { PhysicalDocument } from '../../domain/entities/physical-document';
 import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
-
-const ALLOWED_MIME_TYPES = [
-  'application/pdf',
-  'image/jpeg',
-  'image/png',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-];
-
-const MAX_SIZE_MB = 20;
+import {
+  ALLOWED_MIME_TYPES,
+  ALLOWED_EXTENSIONS,
+  MAX_SIZE_MB,
+} from '../../domain/constants/attachment.constants';
 
 @Injectable()
 export class StepAttachmentsViewModel {
@@ -25,7 +20,7 @@ export class StepAttachmentsViewModel {
 
   physicalDocuments = signal<PhysicalDocument[]>([]);
   loading = signal(false);
-  attachments = signal<Attachment[]>([]);
+  attachments = signal<{ attachment: Attachment; classification: string }[]>([]);
   rejectedFile = signal<{ name: string; reason: 'size' | 'mime' } | null>(null);
 
   form = this.fb.nonNullable.group({
@@ -60,15 +55,21 @@ export class StepAttachmentsViewModel {
       return;
     }
 
-    this.attachments.update((list) => [...list, new Attachment(file, folios)]);
+    this.attachments.update((list) => [
+      ...list,
+      { attachment: new Attachment(file, folios), classification: '—' },
+    ]);
   }
-
   patchFromDetail(detail: CorrespondenceDetail): void {
     this.physicalDocuments.set(
       detail.physicalDocuments.map((d) => new PhysicalDocument(d.type, d.quantity, d.description)),
     );
 
     this.form.patchValue({ observations: detail.observations ?? '' });
+  }
+
+  addAttachment(attachment: Attachment, classification: string): void {
+    this.attachments.update((list) => [...list, { attachment, classification }]);
   }
 
   removeFile(index: number): void {
@@ -80,7 +81,7 @@ export class StepAttachmentsViewModel {
   }
 
   getAttachments(): Attachment[] {
-    return this.attachments();
+    return this.attachments().map((a) => a.attachment);
   }
 
   getPhysicalDocuments(): PhysicalDocument[] {

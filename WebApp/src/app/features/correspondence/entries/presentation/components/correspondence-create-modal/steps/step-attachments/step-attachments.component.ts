@@ -18,7 +18,11 @@ import { StepAttachmentsViewModel } from 'app/features/correspondence/entries/ap
 import { PhysicalDocument } from 'app/features/correspondence/entries/domain/entities/physical-document';
 import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 import { firstValueFrom } from 'rxjs';
-import { AttachmentDialogComponent } from './attachment-dialog/attachment-dialog.component';
+import {
+  AttachmentDialogComponent,
+  AttachmentDialogResult,
+} from './attachment-dialog/attachment-dialog.component';
+
 
 @Component({
   standalone: true,
@@ -91,17 +95,25 @@ export class StepAttachmentsComponent {
     const dialogRef = this.matDialog.open(AttachmentDialogComponent, {
       width: '90vw',
       maxWidth: '700px',
-
       maxHeight: '85vh',
       panelClass: 'custom-dialog',
-
       disableClose: true,
       injector: this.injector,
     });
 
-    const result: PhysicalDocument | null = await firstValueFrom(dialogRef.afterClosed());
+    const result: AttachmentDialogResult | null = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
-    this.vm.addPhysicalDocument(result);
+
+    // Archivos digitales — guardamos con clasificación
+    result.attachments.forEach((attachment, i) => {
+      const classification = result.attachmentClassifications[i] ?? '—';
+      this.vm.addAttachment(attachment, classification);
+    });
+
+    // Documentos físicos
+    result.physicalDocuments.forEach((doc) => {
+      this.vm.addPhysicalDocument(doc);
+    });
   }
 
   onPhysicalDocumentSaved(doc: PhysicalDocument): void {
