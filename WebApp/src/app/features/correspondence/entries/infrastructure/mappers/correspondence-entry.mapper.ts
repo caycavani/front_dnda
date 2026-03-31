@@ -29,8 +29,16 @@ export class CorrespondenceEntryMapper {
         applicant.naturalPerson.documentNumber,
       );
       formData.append(
-        'Applicant.NaturalPerson.FullName',
-        `${applicant.naturalPerson.firstName} ${applicant.naturalPerson.firstLastName} ${applicant.naturalPerson.secondLastName ?? ''}`.trim(),
+        'Applicant.NaturalPerson.FirstName',
+        `${applicant.naturalPerson.firstName}`.trim(),
+      );
+      formData.append(
+        'Applicant.NaturalPerson.LastName',
+        `${applicant.naturalPerson.firstLastName}`.trim(),
+      );
+      formData.append(
+        'Applicant.NaturalPerson.SecondLastName',
+        `${applicant.naturalPerson.secondLastName ?? ''}`.trim(),
       );
     }
 
@@ -43,7 +51,7 @@ export class CorrespondenceEntryMapper {
     }
 
     if (applicant.anonymous) {
-      formData.append('Applicant.Anonymous.Email', applicant.anonymous.email ?? '');
+      formData.append('Applicant.Anonymous.Email', applicant.anonymous.email?.trim() ?? '');
     }
 
     if (applicant.contact) {
@@ -54,16 +62,18 @@ export class CorrespondenceEntryMapper {
       formData.append('Applicant.Contact.Email', applicant.contact.email.trim());
     }
 
-    formData.append('Observations', request.observations.trim()); 
+    formData.append('Observations', request.observations.trim());
 
     request.attachments.forEach((attachment, index) => {
       formData.append(`FileDataDto[${index}].File`, attachment.file, attachment.name);
       formData.append(`FileDataDto[${index}].DocumentName`, attachment.name);
       formData.append(`FileDataDto[${index}].ContentType`, attachment.file.type);
+
+      formData.append(`Attachments[${index}].Folios`, String(attachment.folios));
     });
 
     request.physicalDocuments.forEach((doc, index) => {
-      formData.append(`PhysicalDocuments[${index}].Type`, doc.type);
+      formData.append(`PhysicalDocuments[${index}].DocumentType`, doc.type);
       formData.append(`PhysicalDocuments[${index}].Quantity`, String(doc.quantity));
       formData.append(`PhysicalDocuments[${index}].Description`, doc.description.trim());
     });
