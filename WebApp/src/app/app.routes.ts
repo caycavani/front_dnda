@@ -6,6 +6,7 @@ import { PasswordResetRequestPage } from './features/identity/password-reset-req
 import { PasswordResetConfirmPage } from './features/identity/password-reset-confirm/presentation/pages/password-reset-confirm.page';
 import { DashboardPage } from './features/correspondence/dashboard/presentation/pages/dashboard.page';
 import { AppShellComponent } from './shell/layout/app-shell/app-shell.layout';
+import { Forbidden } from './shared/ui/layout/forbidden/forbidden';
 
 export const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
@@ -14,6 +15,7 @@ export const routes: Routes = [
   { path: 'forgot-password', component: PasswordResetRequestPage },
   { path: 'reset-password', component: PasswordResetConfirmPage },
   { path: 'not-found', component: NotFound },
+  { path: 'unauthorized', component: Forbidden },
 
   {
     path: 'DNDA',
@@ -33,7 +35,9 @@ export const routes: Routes = [
       {
         path: 'Correspondence',
         loadChildren: () =>
-          import('./features/correspondence/correspondece.route').then((m) => m.CorrespondeceRoutes),
+          import('./features/correspondence/correspondece.route').then(
+            (m) => m.CorrespondeceRoutes,
+          ),
       },
     ],
   },

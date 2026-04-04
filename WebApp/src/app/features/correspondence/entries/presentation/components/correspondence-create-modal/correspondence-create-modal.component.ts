@@ -167,6 +167,7 @@ export class CorrespondenceModalComponent implements OnInit {
       await this.stepAttachmentsVm.submit(request);
     }
   }
+  
   cancel(): void {
     this.dialogRef.close(null);
   }

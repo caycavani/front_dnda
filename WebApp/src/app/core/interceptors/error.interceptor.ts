@@ -5,12 +5,14 @@ import { catchError, throwError } from 'rxjs';
 import { LoggerService } from '../logger/logger.service';
 import { SessionService } from '../session/application/session.service';
 import { TokenStorage } from '../session/infrastructure/storage/token-storage.service';
+import { MatDialog } from '@angular/material/dialog';
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const session = inject(SessionService);
   const logger = inject(LoggerService);
   const tokenStorage = inject(TokenStorage);
+  const dialog = inject(MatDialog); // ← agrega esto
 
   return next(req).pipe(
     catchError((error: HttpErrorResponse) => {
@@ -21,13 +23,12 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       });
 
       if (error.status === 401 && !req.url.includes('/login')) {
-        const token = tokenStorage.getToken();
-        if (!token) {
-          session.clear();
-          router.navigate(['/login']);
-        } else {
-          router.navigate(['/not-found']);
-        }
+        dialog.closeAll(); 
+        session.clear();
+        tokenStorage.clear();
+        router.navigate(['/login'], {
+          queryParams: { reason: 'session-expired' }
+        });
       }
 
       if (error.status === 403) {
