@@ -103,10 +103,16 @@
                   <td>
                     <div class="file">
                       <span class="file__icon">📄</span>
-                      {{ item.attachment.file.name }}
+                      {{ item.attachment.file?.name ?? item.attachment.documentName }}
                     </div>
                   </td>
-                  <td>{{ formatSize(item.attachment.file) }}</td>
+                  <td>
+                    {{
+                      item.attachment.file
+                        ? formatSize(item.attachment.file)
+                        : (item.attachment.size ?? '—')
+                    }}
+                  </td>
                   <td>
                     <button class="delete" type="button" (click)="removeDigital($index)">🗑</button>
                   </td>

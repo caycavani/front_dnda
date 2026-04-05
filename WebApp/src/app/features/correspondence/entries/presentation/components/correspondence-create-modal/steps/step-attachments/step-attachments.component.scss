@@ -127,11 +127,66 @@
   }
 }
 /* ACCIONES */
+/* ACCIONES */
 .actions {
-  text-align: center;
-  cursor: pointer;
-  color: #ef4444;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+/* BOTÓN BASE */
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 32px;
+  height: 32px;
+
+  border: none;
+  border-radius: 8px;
+
   font-size: 16px;
+  cursor: pointer;
+
+  background: #f3f4f6;
+  color: #374151;
+
+  transition: all 0.2s ease;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  &:hover {
+    transform: translateY(-1px) scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+/* BOTÓN VER */
+.action-btn.view {
+  &:hover {
+    background: #e0ecff;
+    color: #3b5bdb;
+  }
+}
+
+/* BOTÓN ELIMINAR */
+.action-btn.delete {
+  &:hover {
+    background: #fee2e2;
+    color: #ef4444;
+  }
+}
+
+/* OPCIONAL: estado deshabilitado */
+.action-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
 /* FORM */

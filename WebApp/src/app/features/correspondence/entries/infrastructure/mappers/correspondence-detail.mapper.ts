@@ -60,7 +60,16 @@ export class CorrespondenceDetailMapper {
       },
       applicant,
       dto.FileData.map(
-        (f) => new Attachment(undefined, undefined, f.DocumentType, f.ContentType, f.DocumentName),
+        (f) =>
+          new Attachment(
+            undefined,
+            undefined,
+            f.DocumentType,
+            f.ContentType,
+            f.DocumentName,
+            f.Size,
+            f.Url,
+          ),
       ),
       dto.PhysicalDocuments.map(
         (d) => new PhysicalDocument(d.DocumentType, d.Quantity, d.Description),

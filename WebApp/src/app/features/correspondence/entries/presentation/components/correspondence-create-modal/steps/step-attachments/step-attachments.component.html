@@ -44,11 +44,20 @@
             </td>
             <td>
               {{
-                item.attachment.file ? (item.attachment.sizeInMB | number: '1.2-2') + ' MB' : '—'
+                item.attachment.file
+                  ? (item.attachment.sizeInMB | number: '1.2-2')
+                  : item.attachment.size
+                    ? mapInMBSizeFile(item.attachment.size)
+                    : '—'
               }}
             </td>
             <td class="actions">
-              <button type="button" (click)="vm.removeFile($index)">🗑</button>
+              <button type="button" class="action-btn view" (click)="viewFile(item.attachment)">
+                👁
+              </button>
+              <button type="button" class="action-btn delete" (click)="vm.removeFile($index)">
+                🗑
+              </button>
             </td>
           </tr>
         }
@@ -67,7 +76,7 @@
             <td>{{ doc.description || 'Documento físico' }}</td>
             <td>{{ doc.quantity }}</td>
             <td class="actions">
-              <button type="button" (click)="vm.removePhysicalDocument($index)">🗑</button>
+              <button type="button" class="action-btn delete" (click)="vm.removePhysicalDocument($index)">🗑</button>
             </td>
           </tr>
         }

@@ -108,11 +108,15 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
             DocumentType: '1',
             ContentType: 'application/pdf',
             DocumentName: 'documento.pdf',
+            Size: '2000000',
+            Url: 'https://archiv.dnda',
           },
           {
             DocumentType: '2',
             ContentType: 'application/pdf',
             DocumentName: 'documento.pdf',
+            Size: '3000000',
+            Url: 'https://archiv.dnda2',
           },
         ],
         PhysicalDocuments: [

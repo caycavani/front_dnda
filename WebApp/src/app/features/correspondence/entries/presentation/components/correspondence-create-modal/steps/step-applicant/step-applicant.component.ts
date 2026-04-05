@@ -5,19 +5,18 @@ import {
   Injector,
   ViewEncapsulation,
 } from '@angular/core';
-import { AbstractControl, ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
-import { TranslocoService } from '@ngneat/transloco';
 import { StepApplicantViewModel } from 'app/features/correspondence/entries/application/view-models/step-applicant.viewmodel';
 import { ApplicantSummary } from 'app/features/correspondence/entries/domain/entities/applicantSummary';
+import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 import { firstValueFrom } from 'rxjs';
 import { ApplicantSearchDialogComponent } from '../../applicant-search-dialog/applicant-search-dialog.component';
-import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 
 @Component({
   standalone: true,

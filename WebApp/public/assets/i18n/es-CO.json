@@ -189,7 +189,7 @@
         "documentTypesError": "No se logro cargar los tipos de documentos",
         "countriesError": "No se logro cargar las ciudades",
         "processTypes": {
-          "error" : "No se logro cargar los tipos de clasificación en base a ese dependencia"
+          "error": "No se logro cargar los tipos de clasificación en base a ese dependencia"
         }
       },
       "radication": {
@@ -205,7 +205,10 @@
       },
       "attachments": {
         "invalidMime": "Formato de archivo no permitido",
-        "invalidSize": "El archivo supera el limite permitido."
+        "invalidSize": "El archivo supera el limite permitido.",
+        "notAvailable": "No hay archivo disponible para visualizar.",
+        "openError": "No fue posible abrir el archivo.",
+        "downloadError": "No fue posible descargar el archivo."
       },
       "search": {
         "searchError": "No fue posible realizar la búsqueda. Intente nuevamente."

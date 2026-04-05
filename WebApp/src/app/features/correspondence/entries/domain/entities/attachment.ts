@@ -5,6 +5,8 @@ export class Attachment {
     public readonly documentType?: string,
     public readonly contentType?: string,
     public readonly documentName?: string,
+    public readonly size?: string,
+    public readonly url?: string,
   ) {}
 
   get name(): string | undefined {

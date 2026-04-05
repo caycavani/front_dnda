@@ -61,6 +61,7 @@ export class StepAttachmentsViewModel {
       { attachment: new Attachment(file, folios), classification: '—' },
     ]);
   }
+
   patchFromDetail(detail: CorrespondenceDetail): void {
     this.attachments.set(
       detail.attachments.map((d) => ({
@@ -70,6 +71,8 @@ export class StepAttachmentsViewModel {
           d.documentType,
           d.contentType,
           d.documentName,
+          d.size,
+          d.url,
         ),
         classification: d.documentType ?? '',
       })),
@@ -80,6 +83,11 @@ export class StepAttachmentsViewModel {
     );
 
     this.form.patchValue({ observations: detail.observations ?? '' });
+  }
+
+  mapInMBSizeFile(size: number): string {
+    const sizeInMB = (size / (1024 * 1024)).toFixed(2) + ' MB';
+    return sizeInMB;
   }
 
   addAttachment(attachment: Attachment, classification: string): void {

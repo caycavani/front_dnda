@@ -22,7 +22,8 @@ import {
   AttachmentDialogComponent,
   AttachmentDialogResult,
 } from './attachment-dialog/attachment-dialog.component';
-
+import { Attachment } from 'app/features/correspondence/entries/domain/entities/attachment';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 
 @Component({
   standalone: true,
@@ -46,6 +47,8 @@ export class StepAttachmentsComponent {
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly matDialog = inject(MatDialog);
   private readonly injector = inject(Injector);
+  private readonly notificationService = inject(NotificationService);
+
   adding = signal(false);
   showPhysicalDialog = signal(false);
 
@@ -113,6 +116,37 @@ export class StepAttachmentsComponent {
     // Documentos físicos
     result.physicalDocuments.forEach((doc) => {
       this.vm.addPhysicalDocument(doc);
+    });
+  }
+
+  mapInMBSizeFile(size: string) {
+    if (!size) return '—';
+
+    const numeric = Number(size);
+
+    if (isNaN(numeric)) return size;
+
+    return this.vm.mapInMBSizeFile(numeric);
+  }
+
+  viewFile(attachment: Attachment) {
+    if (attachment.file) {
+      const url = URL.createObjectURL(attachment.file);
+      window.open(url, '_blank');
+
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      return;
+    }
+
+    if (attachment.url) {
+      window.open(attachment.url, '_blank');
+      return;
+    }
+
+    this.notificationService.show({
+      type: 'warning',
+      message: 'correspondence.attachments.notAvailable',
+      detail: `No fue posible abrir el archivo: ${attachment.url}`,
     });
   }
 
