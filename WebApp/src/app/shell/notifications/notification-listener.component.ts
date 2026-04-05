@@ -27,7 +27,7 @@ export class NotificationListenerComponent {
         .subscribe((message) => {
           this.snackBar.openFromComponent(NotificationSnackComponent, {
             data: { message, detail: n.detail ?? null },
-            duration: 5000,
+            duration: n.duration ?? 5000,
             horizontalPosition: n.horizontal ?? 'right',
             verticalPosition: n.vertical ?? 'top',
             panelClass: [`snack-${n.type}`],

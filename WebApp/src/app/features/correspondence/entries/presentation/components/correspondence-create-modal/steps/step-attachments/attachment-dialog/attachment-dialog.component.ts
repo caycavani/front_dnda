@@ -6,6 +6,7 @@ import {
   computed,
   inject,
   signal,
+  ViewEncapsulation,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
@@ -17,6 +18,7 @@ import {
   ALLOWED_MIME_TYPES,
   MAX_SIZE_MB,
 } from '../../../../../../domain/constants/attachment.constants';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 
 export interface AttachmentDialogResult {
   attachments: Attachment[];
@@ -31,11 +33,13 @@ export interface AttachmentDialogResult {
   templateUrl: './attachment-dialog.component.html',
   styleUrl: './attachment-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  encapsulation: ViewEncapsulation.None,
 })
 export class AttachmentDialogComponent {
   private readonly dialogRef = inject(MatDialogRef<AttachmentDialogComponent>);
   private readonly fb = inject(FormBuilder);
   private readonly cdr = inject(ChangeDetectorRef);
+  private readonly notificationService = inject(NotificationService);
 
   mode: 'digital' | 'physical' = 'digital';
 
@@ -72,15 +76,22 @@ export class AttachmentDialogComponent {
     if (!file) return;
 
     if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      this.fileError.set(`Formato no permitido: ${file.name}. Usa ${ALLOWED_EXTENSIONS}.`);
+      this.notificationService.show({
+        type: 'warning',
+        message: 'features.correspondence.attachments.invalidMime',
+        detail: `El archivo con nombre: ${file.name}, no cumple con los tipos de extensión permitido: ${ALLOWED_EXTENSIONS}`,
+        duration: 6000,
+      });
       return;
     }
 
     const sizeInMB = file.size / (1024 * 1024);
     if (sizeInMB > MAX_SIZE_MB) {
-      this.fileError.set(
-        `El archivo "${file.name}" supera el límite de ${MAX_SIZE_MB}MB (${sizeInMB.toFixed(1)}MB).`,
-      );
+      this.notificationService.show({
+        type: 'warning',
+        message: 'features.correspondence.attachments.invalidSize',
+        detail: `El archivo "${file.name} supera el límite de ${MAX_SIZE_MB}MB (${sizeInMB.toFixed(1)}MB).`,
+      });
       return;
     }
 

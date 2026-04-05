@@ -205,7 +205,7 @@
       },
       "attachments": {
         "invalidMime": "Formato de archivo no permitido",
-        "invalidSize": "El archivo supera los 20MB permitidos"
+        "invalidSize": "El archivo supera el limite permitido."
       },
       "search": {
         "searchError": "No fue posible realizar la búsqueda. Intente nuevamente."

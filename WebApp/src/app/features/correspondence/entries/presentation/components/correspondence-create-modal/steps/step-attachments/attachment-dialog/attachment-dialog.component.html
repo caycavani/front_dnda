@@ -26,7 +26,11 @@
     </div>
 
     <!-- SELECT COMPARTIDO -->
-    <div class="field" [formGroup]="sharedForm">
+    <div
+      class="field"
+      [class.is-invalid]="sharedForm.controls.type.invalid && sharedForm.controls.type.touched"
+      [formGroup]="sharedForm"
+    >
       <label>Clasificación de documento</label>
       <select formControlName="type">
         <option value="" disabled>Seleccione...</option>
@@ -37,9 +41,12 @@
         <option value="Sobre">Sobre</option>
         <option value="Soporte visual">Soporte visual</option>
       </select>
-      @if (sharedForm.controls.type.invalid && sharedForm.controls.type.touched) {
-        <span class="error">Selecciona un tipo de documento.</span>
-      }
+      <span
+        class="error-slot"
+        [class.visible]="sharedForm.controls.type.invalid && sharedForm.controls.type.touched"
+      >
+        {{ sharedForm.controls.type | formError }}
+      </span>
     </div>
 
     <!-- ══════════════ DIGITAL ══════════════ -->
@@ -64,10 +71,6 @@
           (change)="onFileSelected($event)"
         />
       </div>
-
-      @if (fileError()) {
-        <div class="file-error"><span class="file-error__icon">⚠</span> {{ fileError() }}</div>
-      }
 
       @if (fileLoading()) {
         <div class="file-loading">
