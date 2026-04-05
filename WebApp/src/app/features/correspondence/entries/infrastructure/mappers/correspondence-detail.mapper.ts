@@ -1,77 +1,72 @@
 import { Applicant, ApplicantContact } from '../../domain/entities/applicant';
+import { Attachment } from '../../domain/entities/attachment';
 import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
+import { FileData } from '../../domain/entities/fileData';
 import { PhysicalDocument } from '../../domain/entities/physical-document';
 import { CorrespondenceDetailDto } from '../dto/correspondence-detail.dto';
 
 export class CorrespondenceDetailMapper {
   static fromDto(dto: CorrespondenceDetailDto): CorrespondenceDetail {
-    const { naturalPerson, legalPerson, anonymous, contact } = dto.applicant;
+    const { NaturalPerson, LegalPerson, Anonymous, Contact } = dto.Applicant;
 
-    const applicantContact: ApplicantContact | null = contact
+    const applicantContact: ApplicantContact | null = Contact
       ? {
-          address: contact.address,
-          city: contact.city,
-          phone: contact.phone,
-          fax: contact.fax ?? null,
-          email: contact.email,
+          address: Contact.Address,
+          city: Contact.City,
+          phone: Contact.Phone,
+          fax: Contact.Fax ?? null,
+          email: Contact.Email,
         }
       : null;
 
     let applicant: Applicant;
 
-    if (naturalPerson) {
-      applicant = new Applicant(
-        '',
-        'natural',
-        applicantContact,
+    if (NaturalPerson) {
+      applicant = Applicant.createNatural(
         {
-          documentType: naturalPerson.documentType,
-          documentNumber: naturalPerson.documentNumber,
-          firstName: naturalPerson.firstName,
-          firstLastName: naturalPerson.firstLastName,
-          secondLastName: naturalPerson.secondLastName ?? "",
+          documentType: NaturalPerson.DocumentType,
+          documentNumber: NaturalPerson.DocumentNumber,
+          firstName: NaturalPerson.FirstName,
+          firstLastName: NaturalPerson.LastName,
+          secondLastName: NaturalPerson.SecondLastName ?? null,
         },
-        null,
-        null,
+        applicantContact!,
       );
-    } else if (legalPerson) {
-      applicant = new Applicant(
-        '',
-        'legal',
-        applicantContact,
-        null,
+    } else if (LegalPerson) {
+      applicant = Applicant.createLegal(
         {
-          nit: legalPerson.nit,
-          companyName: legalPerson.companyName,
+          nit: LegalPerson.Nit,
+          companyName: LegalPerson.CompanyName,
         },
-        null,
+        applicantContact!,
       );
     } else {
-      applicant = new Applicant(
-        '',
-        'anonymous',
-        { address: '', city: '', phone: '', fax: null, email: '' },
-        null,
-        null,
-        { email: anonymous?.email ?? null },
-      );
+      applicant = Applicant.createAnonymous({
+        email: Anonymous?.Email ?? null,
+      });
     }
 
     return new CorrespondenceDetail(
-      String(dto.id),
+      String(dto.Id),
       {
-        requesterType: dto.request.requesterType,
-        representativeQuality: dto.request.representativeQuality,
-        ProcessTypeId: dto.request.classificationType,
-        dependency: dto.request.dependency,
-        receptionMedium: dto.request.receptionMedium,
-        subject: dto.request.subject,
-        description: dto.request.description,
-        webPage: dto.request.webPage ?? '',
+        requesterType: dto.Request.RequesterType,
+        representativeQuality: dto.Request.RepresentativeQuality,
+        ProcessTypeId: dto.Request.ProcessTypeId,
+        dependency: dto.Request.Dependency,
+        receptionMedium: dto.Request.ReceptionMedium,
+        subject: dto.Request.Subject,
+        description: dto.Request.Description,
+        webPage: dto.Request.WebPage ?? '',
       },
       applicant,
-      dto.physicalDocuments.map((d) => new PhysicalDocument(d.type, d.quantity, d.description)),
-      dto.observations,
+      dto.FileData.map(
+        (f) => new Attachment(undefined, undefined, f.DocumentType, f.ContentType, f.DocumentName),
+      ),
+      dto.PhysicalDocuments.map(
+        (d) => new PhysicalDocument(d.DocumentType, d.Quantity, d.Description),
+      ),
+      dto.Observations,
+      dto.Request.WebPage ?? '',
     );
   }
 }

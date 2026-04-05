@@ -65,11 +65,16 @@ export class CorrespondenceEntryMapper {
     formData.append('Observations', request.observations.trim());
 
     request.attachments.forEach((attachment, index) => {
-      formData.append(`FileDataDto[${index}].File`, attachment.file, attachment.name);
-      formData.append(`FileDataDto[${index}].DocumentName`, attachment.name);
-      formData.append(`FileDataDto[${index}].ContentType`, attachment.file.type);
+      const { file } = attachment;
+      if (!file) return;
 
-      formData.append(`Attachments[${index}].Folios`, String(attachment.folios));
+      formData.append(`FileDataDto[${index}].File`, file, file.name);
+      formData.append(`FileDataDto[${index}].DocumentName`, file.name);
+      formData.append(`FileDataDto[${index}].ContentType`, file.type);
+      formData.append(`Attachments[${index}].Folios`, String(attachment.folios ?? 0));
+      formData.append(`Attachments[${index}].DocumentType`, attachment.contentType ?? '');
+      formData.append(`Attachments[${index}].ContentType`, attachment.contentType ?? '');
+      formData.append(`Attachments[${index}].DocumentName`, attachment.documentName ?? '');
     });
 
     request.physicalDocuments.forEach((doc, index) => {

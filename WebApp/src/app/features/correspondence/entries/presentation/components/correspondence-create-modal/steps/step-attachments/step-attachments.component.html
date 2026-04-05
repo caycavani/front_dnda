@@ -39,10 +39,14 @@
             </td>
             <td>
               <div class="file-cell">
-                {{ item.attachment.file.name }}
+                {{ item.attachment.file?.name ?? item.attachment.documentName }}
               </div>
             </td>
-            <td>{{ item.attachment.sizeInMB | number: '1.2-2' }} MB</td>
+            <td>
+              {{
+                item.attachment.file ? (item.attachment.sizeInMB | number: '1.2-2') + ' MB' : '—'
+              }}
+            </td>
             <td class="actions">
               <button type="button" (click)="vm.removeFile($index)">🗑</button>
             </td>

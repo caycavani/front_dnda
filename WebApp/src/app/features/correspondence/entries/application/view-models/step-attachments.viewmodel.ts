@@ -11,6 +11,7 @@ import {
   ALLOWED_EXTENSIONS,
   MAX_SIZE_MB,
 } from '../../domain/constants/attachment.constants';
+import { FileData } from '../../domain/entities/fileData';
 
 @Injectable()
 export class StepAttachmentsViewModel {
@@ -61,6 +62,19 @@ export class StepAttachmentsViewModel {
     ]);
   }
   patchFromDetail(detail: CorrespondenceDetail): void {
+    this.attachments.set(
+      detail.attachments.map((d) => ({
+        attachment: new Attachment(
+          undefined,
+          undefined,
+          d.documentType,
+          d.contentType,
+          d.documentName,
+        ),
+        classification: d.documentType ?? '',
+      })),
+    );
+
     this.physicalDocuments.set(
       detail.physicalDocuments.map((d) => new PhysicalDocument(d.type, d.quantity, d.description)),
     );

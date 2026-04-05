@@ -1,39 +1,41 @@
 export interface CorrespondenceDetailDto {
-  id: number;
-  request: {
-    requesterType: string;
-    representativeQuality: string;
-    classificationType: string;
-    dependency: string;
-    receptionMedium: string;
-    subject: string;
-    description: string;
-    webPage?: string;
+  Id: number;
+  Request: {
+    RequesterType: string;
+    RepresentativeQuality: string;
+    ProcessTypeId: string;
+    CorrespondenceType: string; 
+    Dependency: string;
+    ReceptionMedium: string;
+    RadicationCode: string;
+    Subject: string;
+    Description: string;
+    WebPage?: string;
   };
-  applicant: {
-    naturalPerson: {
-      documentType: string;
-      documentNumber: string;
-      firstName: string;
-      firstLastName: string;
-      secondLastName?: string;
+  Applicant: {
+    NaturalPerson: {
+      DocumentType: string;
+      DocumentNumber: string;
+      FirstName: string;
+      LastName: string;
+      SecondLastName?: string;
     } | null;
-    legalPerson: {
-      nit: string;
-      companyName: string;
+    LegalPerson: {
+      Nit: string;
+      CompanyName: string;
     } | null;
-    anonymous: {
-      email?: string;
+    Anonymous: {
+      Email?: string;
     } | null;
-    contact: {
-      address: string;
-      city: string;
-      phone: string;
-      fax?: string;
-      email: string;
+    Contact: {
+      Address: string;
+      City: string;
+      Phone: string;
+      Fax?: string;
+      Email: string;
     } | null;
   };
-  attachments: { fileIndex: number; folios: number }[];
-  physicalDocuments: { type: string; quantity: number; description: string }[];
-  observations: string;
+  FileData: { DocumentType: string; ContentType: string; DocumentName: string }[];
+  PhysicalDocuments: { DocumentType: string; Quantity: number; Description: string }[];
+  Observations: string;
 }
