@@ -4,7 +4,7 @@ export interface CorrespondenceDetailDto {
     RequesterType: string;
     RepresentativeQuality: string;
     ProcessTypeId: string;
-    CorrespondenceType: string; 
+    CorrespondenceType: string;
     Dependency: string;
     ReceptionMedium: string;
     RadicationCode: string;
@@ -35,7 +35,17 @@ export interface CorrespondenceDetailDto {
       Email: string;
     } | null;
   };
-  FileData: { DocumentType: string; ContentType: string; DocumentName: string; Size: string; Url: string }[];
-  PhysicalDocuments: { DocumentType: string; Quantity: number; Description: string }[];
+  FileData: {
+    DocumentType: { Id: number; Name: string };
+    ContentType: string;
+    DocumentName: string;
+    Size: string;
+    Url: string;
+  }[];
+  PhysicalDocuments: {
+    DocumentType: { Id: number; Name: string }; 
+    Quantity: number;
+    Description: string;
+  }[];
   Observations: string;
 }

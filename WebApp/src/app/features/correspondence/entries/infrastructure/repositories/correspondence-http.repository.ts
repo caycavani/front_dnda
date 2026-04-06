@@ -105,14 +105,20 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
         },
         FileData: [
           {
-            DocumentType: '1',
+            DocumentType: {
+              Id: 1,
+              Name: 'PDF',
+            },
             ContentType: 'application/pdf',
             DocumentName: 'documento.pdf',
             Size: '2000000',
             Url: 'https://archiv.dnda',
           },
           {
-            DocumentType: '2',
+            DocumentType: {
+              Id: 2,
+              Name: 'Informe',
+            },
             ContentType: 'application/pdf',
             DocumentName: 'documento.pdf',
             Size: '3000000',
@@ -121,12 +127,18 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
         ],
         PhysicalDocuments: [
           {
-            DocumentType: '2',
+            DocumentType: {
+              Id: 1,
+              Name: 'PDF',
+            },
             Quantity: 9,
             Description: 'Carta requisitoria de finanzas',
           },
           {
-            DocumentType: '1',
+            DocumentType: {
+              Id: 1,
+              Name: 'PDF',
+            },
             Quantity: 1,
             Description: 'Fotos del Proyecto',
           },

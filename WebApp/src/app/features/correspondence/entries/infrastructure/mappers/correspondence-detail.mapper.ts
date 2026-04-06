@@ -64,7 +64,7 @@ export class CorrespondenceDetailMapper {
           new Attachment(
             undefined,
             undefined,
-            f.DocumentType,
+            f.DocumentType.Name,
             f.ContentType,
             f.DocumentName,
             f.Size,
@@ -72,7 +72,7 @@ export class CorrespondenceDetailMapper {
           ),
       ),
       dto.PhysicalDocuments.map(
-        (d) => new PhysicalDocument(d.DocumentType, d.Quantity, d.Description),
+        (d) => new PhysicalDocument(d.DocumentType.Name, d.Quantity, d.Description),
       ),
       dto.Observations,
       dto.Request.WebPage ?? '',
