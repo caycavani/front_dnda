@@ -117,13 +117,15 @@ export class StepRequestViewModel {
     this.form.patchValue({
       requesterType: detail.request.requesterType,
       representativeQuality: detail.request.representativeQuality,
-      classificationType: detail.request.requesterType,
       dependency: detail.request.dependency,
+      classificationType: detail.request.requesterType,
       receptionMedium: detail.request.receptionMedium,
       subject: detail.request.subject,
       description: detail.request.description,
       webPage: detail.request.webPage ?? '',
     });
+
+    this.form.markAllAsTouched();
   }
 
   isValid(): boolean {

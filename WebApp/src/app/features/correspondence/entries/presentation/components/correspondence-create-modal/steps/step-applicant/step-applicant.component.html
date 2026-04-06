@@ -206,7 +206,7 @@
             class="field"
             [class.is-invalid]="contactControls.city.invalid && contactControls.city.touched"
           >
-            <label>Ciudad *</label>
+            <label>País *</label>
             <select [formControlName]="city">
               <option value="">Seleccione</option>
               @for (item of vm.countries(); track item.id) {

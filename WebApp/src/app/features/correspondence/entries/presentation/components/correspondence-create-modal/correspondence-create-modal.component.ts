@@ -37,8 +37,8 @@ import { CorrespondenceDetail } from '../../../domain/entities/correspondence-de
       provide: STEPPER_GLOBAL_OPTIONS,
       useValue: { showError: true },
     },
-    StepRequestViewModel, 
-    StepApplicantViewModel, 
+    StepRequestViewModel,
+    StepApplicantViewModel,
     StepAttachmentsViewModel,
     CorrespondenceModalViewModel,
   ],
@@ -74,6 +74,11 @@ export class CorrespondenceModalComponent implements OnInit {
     if (!detail) return;
 
     await this.prepareStep2Catalogs(detail);
+
+    if (detail.request.dependency) {
+      await this.stepRequestVm.loadProcessTypes(Number(detail.request.dependency));
+    }
+
     this.patchAllSteps(detail);
 
     this.step1Completed.set(true);
@@ -167,7 +172,7 @@ export class CorrespondenceModalComponent implements OnInit {
       await this.stepAttachmentsVm.submit(request);
     }
   }
-  
+
   cancel(): void {
     this.dialogRef.close(null);
   }
