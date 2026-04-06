@@ -2,10 +2,9 @@ import { Applicant } from '../entities/applicant';
 import { ApplicantSummary } from '../entities/applicantSummary';
 
 export interface ApplicantSearchQuery {
+  documentType?: string;
   documentNumber?: string;
   fullName?: string;
-  firstLastName?: string;
-  pseudonym?: string;
 }
 
 export abstract class ApplicantSearchRepository {

@@ -3,32 +3,36 @@ import { ApplicantSummaryDto } from '../dto/applicant-summary.dto';
 
 export class ApplicantSummaryMapper {
   static fromDto(dto: ApplicantSummaryDto): ApplicantSummary {
+    const { Customer, CustomerData } = dto;
+
     const base = {
-      id: dto.ApplicantId,
-      address: dto.Address,
-      city: dto.City,
-      phone: dto.Phone,
-      fax: dto.Fax,
-      email: dto.Email,
+      id: String(Customer.CustomerId),
+      address: CustomerData.Address,
+      city: CustomerData.City,
+      phone: CustomerData.Phone,
+      fax: null, // La API no retorna Fax, se mantiene null
+      email: CustomerData.Email,
     };
 
-    if (dto.Kind === 'natural') {
+    const isLegal = CustomerData.BusinessName !== null;
+
+    if (isLegal) {
       return {
         ...base,
-        kind: 'natural',
-        documentType: dto.DocumentType,
-        documentNumber: dto.DocumentNumber,
-        firstName: dto.FirstName,
-        firstLastName: dto.FirstLastName,
-        secondLastName: dto.SecondLastName,
+        kind: 'legal',
+        nit: Customer.DocumentNumber,
+        companyName: CustomerData.BusinessName!,
       };
     }
 
     return {
       ...base,
-      kind: 'legal',
-      nit: dto.Nit,
-      companyName: dto.CompanyName,
+      kind: 'natural',
+      documentType: String(Customer.DocumentType),
+      documentNumber: Customer.DocumentNumber,
+      firstName: CustomerData.FirstName ?? '',
+      firstLastName: CustomerData.LastName ?? '',
+      secondLastName: CustomerData.SecondLastName,
     };
   }
 

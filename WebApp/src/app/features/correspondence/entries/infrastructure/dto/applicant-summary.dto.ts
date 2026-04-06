@@ -1,27 +1,24 @@
-// infrastructure/dto/applicant-summary.dto.ts
-
-interface ApplicantSummaryBaseDto {
-  ApplicantId: string;
-  Address: string;
-  City: string;
-  Phone: string;
-  Fax: string | null;
-  Email: string;
+export interface ApplicantSummaryDto {
+  Customer: {
+    CustomerId: number;
+    DocumentType: number;
+    DocumentNumber: string;
+    Username: string;
+    Password: string;
+    FailedLoginAttempts: number;
+  };
+  CustomerData: {
+    CustomerDataId: number;
+    CustomerId: number;
+    PersonType: number;
+    FirstName: string | null;
+    LastName: string | null;
+    SecondLastName: string | null;
+    BusinessName: string | null;
+    Address: string;
+    City: string;
+    Phone: string;
+    Email: string;
+    State: number;
+  };
 }
-
-export interface NaturalApplicantSummaryDto extends ApplicantSummaryBaseDto {
-  Kind: 'natural';
-  DocumentType: string;
-  DocumentNumber: string;
-  FirstName: string;
-  FirstLastName: string;
-  SecondLastName: string | null;
-}
-
-export interface LegalApplicantSummaryDto extends ApplicantSummaryBaseDto {
-  Kind: 'legal';
-  Nit: string;
-  CompanyName: string;
-}
-
-export type ApplicantSummaryDto = NaturalApplicantSummaryDto | LegalApplicantSummaryDto;
