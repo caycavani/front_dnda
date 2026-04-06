@@ -5,7 +5,6 @@ import {
   Component,
   computed,
   inject,
-  input,
   OnInit,
   signal,
   ViewEncapsulation,
@@ -39,27 +38,37 @@ export interface AttachmentDialogResult {
   encapsulation: ViewEncapsulation.None,
 })
 export class AttachmentDialogComponent implements OnInit {
+  // ── Injectables ────────────────────────────────────────────────
   private readonly dialogRef = inject(MatDialogRef<AttachmentDialogComponent>);
   private readonly fb = inject(FormBuilder);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly notificationService = inject(NotificationService);
-  readonly processTypeId = input.required<number>();
   private readonly data = inject(MAT_DIALOG_DATA);
-  readonly allowedExtensions = ALLOWED_EXTENSIONS;
-  readonly maxSizeMB = MAX_SIZE_MB;
+
   readonly vm = inject(StepAttachmentsViewModel);
 
+  // ── Constantes ─────────────────────────────────────────────────
+  readonly allowedExtensions = ALLOWED_EXTENSIONS;
+  readonly maxSizeMB = MAX_SIZE_MB;
+
+  // ── Estado UI ──────────────────────────────────────────────────
   mode: 'digital' | 'physical' = 'digital';
 
-  pendingAttachments = signal<{ attachment: Attachment; classification: string }[]>([]);
-  pendingPhysicalDocs = signal<PhysicalDocument[]>([]);
+  readonly fileLoading = signal(false);
+  readonly fileLoadingName = signal('');
+  readonly fileLoadingProgress = signal(0);
+  readonly fileError = signal<string | null>(null);
 
-  fileLoading = signal(false);
-  fileLoadingName = signal('');
-  fileLoadingProgress = signal(0);
-  fileError = signal<string | null>(null);
+  readonly pendingAttachments = signal<{ attachment: Attachment; classification: string }[]>([]);
+  readonly pendingPhysicalDocs = signal<PhysicalDocument[]>([]);
 
-  sharedForm = this.fb.nonNullable.group({
+  // ── Estado derivado ────────────────────────────────────────────
+  readonly hasItems = computed(
+    () => this.pendingAttachments().length > 0 || this.pendingPhysicalDocs().length > 0,
+  );
+
+  // ── Formulario ─────────────────────────────────────────────────
+  readonly sharedForm = this.fb.nonNullable.group({
     type: ['', Validators.required],
     quantity: [1, [Validators.required, Validators.min(1)]],
     description: [''],
@@ -69,15 +78,12 @@ export class AttachmentDialogComponent implements OnInit {
     return this.sharedForm.controls.type;
   }
 
-  hasItems = computed(
-    () => this.pendingAttachments().length > 0 || this.pendingPhysicalDocs().length > 0,
-  );
-
+  // ── Ciclo de vida ──────────────────────────────────────────────
   ngOnInit(): void {
     void this.vm.loadAttachmentTypes(this.data.processTypeId);
   }
 
-  // ── Carga de archivo ─────────────────────────────────────────────
+  // ── Archivo digital ────────────────────────────────────────────
   async onFileSelected(event: Event): Promise<void> {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
@@ -99,7 +105,7 @@ export class AttachmentDialogComponent implements OnInit {
       this.notificationService.show({
         type: 'warning',
         message: 'features.correspondence.attachments.invalidSize',
-        detail: `El archivo "${file.name} supera el límite de ${MAX_SIZE_MB}MB (${sizeInMB.toFixed(1)}MB).`,
+        detail: `El archivo "${file.name}" supera el límite de ${MAX_SIZE_MB}MB (${sizeInMB.toFixed(1)}MB).`,
       });
       return;
     }
@@ -114,7 +120,7 @@ export class AttachmentDialogComponent implements OnInit {
     this.fileLoading.set(true);
     this.fileLoadingName.set(file.name);
     this.fileLoadingProgress.set(0);
-    this.cdr.detectChanges(); // loader aparece inmediatamente
+    this.cdr.detectChanges();
 
     await this.simulateProgress();
 
@@ -144,17 +150,19 @@ export class AttachmentDialogComponent implements OnInit {
     this.pendingAttachments.update((list) => list.filter((_, i) => i !== index));
   }
 
+  // ── Documento físico ───────────────────────────────────────────
   addPhysicalDocument(): void {
     if (this.sharedForm.controls.type.invalid || this.sharedForm.controls.quantity.invalid) {
       this.sharedForm.markAllAsTouched();
       return;
     }
+
     const { type, quantity, description } = this.sharedForm.getRawValue();
     this.pendingPhysicalDocs.update((docs) => [
       ...docs,
       new PhysicalDocument(type, quantity, description),
     ]);
-    // Solo resetea cantidad y descripción, no el tipo
+
     this.sharedForm.patchValue({ quantity: 1, description: '' });
   }
 
@@ -162,19 +170,21 @@ export class AttachmentDialogComponent implements OnInit {
     this.pendingPhysicalDocs.update((docs) => docs.filter((_, i) => i !== index));
   }
 
+  // ── Acciones del dialog ────────────────────────────────────────
   onAttach(): void {
     const result: AttachmentDialogResult = {
-      // Ahora devolvemos objetos con clasificación
       attachments: this.pendingAttachments().map((p) => p.attachment),
       attachmentClassifications: this.pendingAttachments().map((p) => p.classification),
       physicalDocuments: this.pendingPhysicalDocs(),
     };
     this.dialogRef.close(result);
   }
+
   onCancel(): void {
     this.dialogRef.close(null);
   }
 
+  // ── Utilidades ─────────────────────────────────────────────────
   formatSize(file: File): string {
     return (file.size / (1024 * 1024)).toFixed(2) + ' MB';
   }
