@@ -23,6 +23,8 @@ import { SearchApplicantUseCase } from '../use-cases/search-applicant.usecase';
 import { SearchMailboxUseCase } from '../use-cases/search-mailbox.usecase';
 import { UpdateCorrespondenceUseCase } from '../use-cases/update-correspondence.usecase';
 import { ProcessTypeRef } from '../../domain/references/procesType-ref';
+import { GetAttachmentTypesByProcessTypeUseCase } from '../use-cases/get-attachment-types-by-process-type.usecase';
+import { AttachmentType } from '../../domain/entities/attachment-type';
 
 @Injectable()
 export class CorrespondenceFacade {
@@ -39,9 +41,16 @@ export class CorrespondenceFacade {
   private readonly getApplicantById = inject(GetApplicantByIdUseCase);
   private readonly getCorrespondenceProcessTypes = inject(GetCorrespondenceProcessTypesUseCase);
   private readonly getCorrespondenceEdit = inject(GetCorrespondenceEditUseCase);
+  private readonly getAttachmentTypesByProcessTypeUseCase = inject(
+    GetAttachmentTypesByProcessTypeUseCase,
+  );
   private readonly getCorrespondenceDoucmentTypesUseCase = inject(
     GetCorrespondenceDoucmentTypesUseCase,
   );
+
+  async getAttachmentTypesByProcessType(processTypeId: number): Promise<AttachmentType[]> {
+    return this.getAttachmentTypesByProcessTypeUseCase.execute(processTypeId);
+  }
 
   async getCorrespondenceProcessType(idDepedency: number): Promise<ProcessTypeRef[]> {
     return this.getCorrespondenceProcessTypes.execute(idDepedency);

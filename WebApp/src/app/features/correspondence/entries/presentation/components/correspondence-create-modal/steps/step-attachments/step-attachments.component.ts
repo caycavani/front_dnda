@@ -24,6 +24,7 @@ import {
 } from './attachment-dialog/attachment-dialog.component';
 import { Attachment } from 'app/features/correspondence/entries/domain/entities/attachment';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { StepRequestViewModel } from 'app/features/correspondence/entries/application/view-models/step-request.viewmodel';
 
 @Component({
   standalone: true,
@@ -48,6 +49,7 @@ export class StepAttachmentsComponent {
   private readonly matDialog = inject(MatDialog);
   private readonly injector = inject(Injector);
   private readonly notificationService = inject(NotificationService);
+  private readonly stepRequestVm = inject(StepRequestViewModel);
 
   adding = signal(false);
   showPhysicalDialog = signal(false);
@@ -95,6 +97,10 @@ export class StepAttachmentsComponent {
   }
 
   async openPhysicalDocumentDialog(): Promise<void> {
+    const raw = this.stepRequestVm.form.controls.classificationType.value;
+    const processTypeId = raw ? Number(raw) : null;
+
+    console.log('processTypeId que se pasa al dialog:', processTypeId);
     const dialogRef = this.matDialog.open(AttachmentDialogComponent, {
       width: '90vw',
       maxWidth: '700px',
@@ -102,6 +108,7 @@ export class StepAttachmentsComponent {
       panelClass: 'custom-dialog',
       disableClose: true,
       injector: this.injector,
+      data: { processTypeId },
     });
 
     const result: AttachmentDialogResult | null = await firstValueFrom(dialogRef.afterClosed());

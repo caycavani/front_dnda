@@ -171,6 +171,9 @@
       }
     },
     "correspondence": {
+      "attachmentTypes": {
+        "error": "No fue posible cargar los tipos de adjunto."
+      },
       "load": {
         "error": "Error al cargar las correspondencias"
       },

@@ -1,17 +1,14 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
-import { Attachment } from '../../domain/entities/attachment';
-import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
-import { CorrespondenceFacade } from '../facades/correspondence.facade';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
-import { PhysicalDocument } from '../../domain/entities/physical-document';
+import { ALLOWED_MIME_TYPES, MAX_SIZE_MB } from '../../domain/constants/attachment.constants';
+import { Attachment } from '../../domain/entities/attachment';
+import { AttachmentType } from '../../domain/entities/attachment-type';
 import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
-import {
-  ALLOWED_MIME_TYPES,
-  ALLOWED_EXTENSIONS,
-  MAX_SIZE_MB,
-} from '../../domain/constants/attachment.constants';
-import { FileData } from '../../domain/entities/fileData';
+import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
+import { PhysicalDocument } from '../../domain/entities/physical-document';
+import { CorrespondenceFacade } from '../facades/correspondence.facade';
 
 @Injectable()
 export class StepAttachmentsViewModel {
@@ -27,6 +24,27 @@ export class StepAttachmentsViewModel {
   form = this.fb.nonNullable.group({
     observations: ['', [Validators.maxLength(1000), Validators.pattern(/^(?!\s*$).+/)]],
   });
+
+  attachmentTypes = signal<AttachmentType[]>([]);
+  loadingAttachmentTypes = signal(false);
+
+  async loadAttachmentTypes(processTypeId: number): Promise<void> {
+    this.attachmentTypes.set([]);
+    this.loadingAttachmentTypes.set(true);
+
+    try {
+      const result = await this.facade.getAttachmentTypesByProcessType(processTypeId);
+      this.attachmentTypes.set(result);
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.attachmentTypes.error',
+        detail: extractHttpError(error),
+      });
+    } finally {
+      this.loadingAttachmentTypes.set(false);
+    }
+  }
 
   addPhysicalDocument(doc: PhysicalDocument): void {
     this.physicalDocuments.update((docs) => [...docs, doc]);

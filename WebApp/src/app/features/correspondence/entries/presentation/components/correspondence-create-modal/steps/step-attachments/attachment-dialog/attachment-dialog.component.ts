@@ -5,11 +5,13 @@ import {
   Component,
   computed,
   inject,
+  input,
+  OnInit,
   signal,
   ViewEncapsulation,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { Attachment } from 'app/features/correspondence/entries/domain/entities/attachment';
 import { PhysicalDocument } from 'app/features/correspondence/entries/domain/entities/physical-document';
 import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
@@ -19,6 +21,7 @@ import {
   MAX_SIZE_MB,
 } from '../../../../../../domain/constants/attachment.constants';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { StepAttachmentsViewModel } from 'app/features/correspondence/entries/application/view-models/step-attachments.viewmodel';
 
 export interface AttachmentDialogResult {
   attachments: Attachment[];
@@ -35,11 +38,16 @@ export interface AttachmentDialogResult {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
 })
-export class AttachmentDialogComponent {
+export class AttachmentDialogComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef<AttachmentDialogComponent>);
   private readonly fb = inject(FormBuilder);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly notificationService = inject(NotificationService);
+  readonly processTypeId = input.required<number>();
+  private readonly data = inject(MAT_DIALOG_DATA);
+  readonly allowedExtensions = ALLOWED_EXTENSIONS;
+  readonly maxSizeMB = MAX_SIZE_MB;
+  readonly vm = inject(StepAttachmentsViewModel);
 
   mode: 'digital' | 'physical' = 'digital';
 
@@ -65,8 +73,9 @@ export class AttachmentDialogComponent {
     () => this.pendingAttachments().length > 0 || this.pendingPhysicalDocs().length > 0,
   );
 
-  readonly allowedExtensions = ALLOWED_EXTENSIONS;
-  readonly maxSizeMB = MAX_SIZE_MB;
+  ngOnInit(): void {
+    void this.vm.loadAttachmentTypes(this.data.processTypeId);
+  }
 
   // ── Carga de archivo ─────────────────────────────────────────────
   async onFileSelected(event: Event): Promise<void> {

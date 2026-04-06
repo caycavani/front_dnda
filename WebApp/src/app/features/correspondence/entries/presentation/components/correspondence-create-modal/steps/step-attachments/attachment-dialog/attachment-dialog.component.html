@@ -26,21 +26,28 @@
     </div>
 
     <!-- SELECT COMPARTIDO -->
+    <!-- SELECT COMPARTIDO -->
     <div
       class="field"
       [class.is-invalid]="sharedForm.controls.type.invalid && sharedForm.controls.type.touched"
       [formGroup]="sharedForm"
     >
       <label>Clasificación de documento</label>
-      <select formControlName="type">
-        <option value="" disabled>Seleccione...</option>
-        <option value="Contrato">Contrato</option>
-        <option value="Informe">Informe</option>
-        <option value="Libro">Libro</option>
-        <option value="Carpeta">Carpeta</option>
-        <option value="Sobre">Sobre</option>
-        <option value="Soporte visual">Soporte visual</option>
-      </select>
+
+      @if (vm.loadingAttachmentTypes()) {
+        <div class="field-loading">
+          <div class="spinner"></div>
+          <span>Cargando clasificaciones...</span>
+        </div>
+      } @else {
+        <select formControlName="type">
+          <option value="" disabled>Seleccione...</option>
+          @for (item of vm.attachmentTypes(); track item.id) {
+            <option [value]="item.id">{{ item.name }}</option>
+          }
+        </select>
+      }
+
       <span
         class="error-slot"
         [class.visible]="sharedForm.controls.type.invalid && sharedForm.controls.type.touched"

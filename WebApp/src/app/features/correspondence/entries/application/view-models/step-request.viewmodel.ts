@@ -63,6 +63,11 @@ export class StepRequestViewModel {
     () => this.form.controls.requesterType.value as RequesterKind | '',
   );
 
+  classificationTypeId = computed(() => {
+    const val = this.form.controls.classificationType.value;
+    return val ? Number(val) : null;
+  });
+
   async initialize(): Promise<void> {
     if (this.catalogsLoaded) return;
     this.catalogsLoaded = true;
