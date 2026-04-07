@@ -1,5 +1,12 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, inject, Injector, OnInit } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Injector,
+  OnInit,
+  signal,
+} from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { firstValueFrom } from 'rxjs';
@@ -20,15 +27,72 @@ import { CorrespondenceModalComponent } from '../components/correspondence-creat
 })
 export class CorrespondenceListPage implements OnInit {
   private readonly injector = inject(Injector);
+  private readonly matDialog = inject(MatDialog);
+  selectedIds = signal<Set<number>>(new Set());
+  expandedIds = signal<Set<number>>(new Set());
 
   vm = inject(CorrespondenceListViewModel);
   data = this.vm.correspondences;
-  private readonly matDialog = inject(MatDialog);
 
   selectedField: CorrespondenceFilterField | null = null;
 
   ngOnInit(): void {
     this.vm.load();
+  }
+
+  toggleAll(event: Event): void {
+    const checked = (event.target as HTMLInputElement).checked;
+
+    if (checked) {
+      const allIds = this.data()
+        .map((item) => item.id)
+        .filter((id): id is number => id !== null);
+
+      this.selectedIds.set(new Set(allIds));
+    } else {
+      this.selectedIds.set(new Set());
+    }
+  }
+
+  toggleItem(id: number): void {
+    const set = new Set(this.selectedIds());
+
+    if (set.has(id)) {
+      set.delete(id);
+    } else {
+      set.add(id);
+    }
+
+    this.selectedIds.set(set);
+  }
+
+  toggleExpand(id: number): void {
+    const set = new Set(this.expandedIds());
+
+    set.has(id) ? set.delete(id) : set.add(id);
+
+    this.expandedIds.set(set);
+  }
+
+  isSelected(id: number): boolean {
+    return this.selectedIds().has(id);
+  }
+
+  isExpanded(id: number): boolean {
+    return this.expandedIds().has(id);
+  }
+
+  isAllSelected(): boolean {
+    const data = this.data();
+
+    return data.length > 0 && data.every((i) => i.id !== null && this.selectedIds().has(i.id));
+  }
+
+  isIndeterminate(): boolean {
+    const selected = this.selectedIds().size;
+    const total = this.data().length;
+
+    return selected > 0 && selected < total;
   }
 
   onSearch(): void {

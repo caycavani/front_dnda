@@ -2,93 +2,159 @@
   <h1 class="page-title">Radicación de Documentos</h1>
 </div>
 
-<div class="toolbar-item create-button">
-  <button class="btn-create" (click)="openCreateModal()">Crear correspondencia ➕</button>
-</div>
-
 <div class="user-admin-container">
-  <div class="toolbar">
-    <div class="toolbar-left">
-      <div class="toolbar-item search-box">
+  <!-- HEADER -->
+  <div class="header-actions">
+    <button class="btn-create" (click)="openCreateModal()">Crear correspondencia ➕</button>
+
+    <div class="toolbar">
+      <div class="search-group">
         <input
           type="text"
           class="search-input"
           placeholder="Buscar..."
           (input)="onFilterChange($event)"
         />
-        <span class="search-icon" title="Buscar" (click)="onSearch()">🔍</span>
-      </div>
 
-      <div class="toolbar-item search-filter">
         <select class="filter-select" (change)="setFilterFieldEvent($event)">
-          <option value="">Buscar por...</option>
+          <option value="">Seleccionar</option>
           <option value="id">ID</option>
-          <option value="code">Codigo</option>
+          <option value="code">Código</option>
         </select>
-      </div>
-    </div>
 
-    <div class="toolbar-right">
+        <button class="btn-search" (click)="onSearch()">🔍</button>
+      </div>
+
       <button class="btn-excel" (click)="vm.exportExcel()">
         Exportar
-        <img class="icon-excel" src="./assets/svg/excel.svg" alt="Excel" />
+        <img src="./assets/svg/excel.svg" class="icon-excel" />
       </button>
     </div>
   </div>
 
+  <!-- TABLA -->
   <div class="table-container">
     <table class="user-table">
       <thead>
         <tr>
-          <th>ID</th>
-          <th>Tipo</th>
-          <th>Remitente</th>
-          <th>Destino</th>
-          <th>Tipo Proceso</th>
-          <th>Codigo</th>
+          <th>
+            <input
+              type="checkbox"
+              [checked]="isAllSelected()"
+              [indeterminate]="isIndeterminate()"
+              (change)="toggleAll($event)"
+            />
+          </th>
+          <th>Radicado</th>
+          <th>SLA</th>
+          <th>Fecha Radicación</th>
+          <th>Asignado a</th>
           <th>Estado</th>
-          <th>Estado en Dias</th>
           <th>Acciones</th>
         </tr>
       </thead>
 
       <tbody>
         @for (item of data(); track item.id) {
-          <tr>
-            <td>{{ item.id }}</td>
-            <td>{{ item.correspondenceTypeName }}</td>
-            <td>{{ item.remitterName }}</td>
-            <td>{{ item.destinationDependencyName }}</td>
-            <td>{{ item.processTypeName }}</td>
-            <td>{{ item.radicationCode }}</td>
-            <td>{{ item.stateName }}</td>
+          <!-- FILA PRINCIPAL -->
+          <tr
+            class="main-row"
+            [class.row-selected]="isSelected(item.id!)"
+            (click)="toggleExpand(item.id!)"
+          >
+            <!-- CHECK -->
+            <td (click)="$event.stopPropagation()">
+              <input
+                type="checkbox"
+                [checked]="isSelected(item.id!)"
+                (change)="toggleItem(item.id!)"
+              />
+            </td>
+
+            <!-- RADICADO -->
+            <td class="code">
+              {{ item.radicationCode }}
+            </td>
+
+            <!-- SLA -->
             <td>
-              <span
-                class="state-badge"
-                [ngClass]="vm.getStateClass(item.stateInDays)"
-                [title]="vm.getStatePercentage(item.stateInDays) + '% consumido'"
-              >
+              <span class="sla-badge">
                 {{ item.stateInDays }}
               </span>
             </td>
-            <td class="action-buttons">
-              <button class="btn-edit" title="Editar" (click)="openEditModal(item)">✏️</button>
-              <button class="btn-edit" title="Cambiar etapa">🔁</button>
-              <button class="btn-edit" title="Ver documento">📄</button>
+
+            <!-- FECHA -->
+            <td>
+              {{ item.expirationDate | date: 'dd/MM/yyyy HH:mm' }}
+            </td>
+
+            <!-- ASIGNADO -->
+            <td>
+              {{ item.destinationDependencyName }}
+            </td>
+
+            <!-- ESTADO -->
+            <td>
+              <span class="status-badge">
+                {{ item.stateName }}
+              </span>
+            </td>
+
+            <!-- ACCIONES -->
+            <td class="action-buttons" (click)="$event.stopPropagation()">
+              <button class="action-btn btn-edit" title="Editar" (click)="openEditModal(item)">
+                ✏️
+              </button>
+
+              <button class="action-btn btn-mail" title="Enviar correo">✉️</button>
+
+              <button class="action-btn btn-delete" title="Eliminar" (click)="remove(item.id!)">
+                🗑️
+              </button>
             </td>
           </tr>
+
+          <!-- FILA EXPANDIBLE -->
+          @if (isExpanded(item.id!)) {
+            <tr class="detail-row">
+              <td colspan="7">
+                <div class="detail-content">
+                  <div>
+                    <strong>Remitente:</strong>
+                    {{ item.remitterName }}
+                  </div>
+
+                  <div>
+                    <strong>Asunto:</strong>
+                    {{ item.remitterName }}
+                  </div>
+
+                  <div>
+                    <strong>Dependencia:</strong>
+                    {{ item.remitterName }}
+                  </div>
+
+                  <div>
+                    <strong>Clasificación:</strong>
+                    {{ item.correspondenceTypeName }}
+                  </div>
+                </div>
+              </td>
+            </tr>
+          }
         }
       </tbody>
     </table>
-
-    @if (!vm.isSearchMode()) {
-      <mat-paginator
-        [length]="vm.total()"
-        [pageSize]="vm.size()"
-        [pageIndex]="vm.page()"
-        [pageSizeOptions]="[5, 10, 20, 50]"
-        (page)="onPageChange($event)"
-      />
-    }
+    <div class="paginator-container">
+      @if (!vm.isSearchMode()) {
+        <mat-paginator
+          [length]="vm.total()"
+          [pageSize]="vm.size()"
+          [pageIndex]="vm.page()"
+          [pageSizeOptions]="[5, 10, 20, 50]"
+          (page)="onPageChange($event)"
+        />
+      }
+    </div>
   </div>
 </div>
