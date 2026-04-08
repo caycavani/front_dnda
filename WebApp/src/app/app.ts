@@ -1,25 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { SessionService } from './core/auth/session/session.service';
-import { NavigationService } from './shell/navigation/navigation.service';
+import { SessionFacade } from './core/session/application/session.facade';
+import { NotificationListenerComponent } from "./shell/notifications/notification-listener.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, NotificationListenerComponent],
   templateUrl: './app.html',
   styleUrl: './app.scss',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App implements OnInit {
+export class App {
   protected readonly title = signal('Correspondencia DNDA');
-
-  private session = inject(SessionService);
-  private navigation = inject(NavigationService);
-
-  ngOnInit(): void {
-    this.session.restoreFromStorage();
-
-    this.navigation.rebuild();
-  }
 }

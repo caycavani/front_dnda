@@ -1,0 +1,67 @@
+import { APP_ROUTES } from 'app/core/config/app-routes.constants';
+import { PERMISSIONS } from 'app/core/session/domain/authorization/permission-catalog';
+
+export interface NavCatalogItem {
+  label: string;
+  icon: string;
+  route?: string;
+  permission?: string;
+  children?: NavCatalogItem[];
+}
+
+export const NAV_CATALOG: NavCatalogItem[] = [
+  {
+    label: 'Seguridad',
+    icon: 'fa fa-lock',
+    children: [
+      {
+        label: 'Usuarios',
+        icon: 'fa fa-users',
+        route: APP_ROUTES.SECURITY.USERS,
+        permission: PERMISSIONS.SECURITY.VIEW_USERS,
+      },
+      {
+        label: 'Roles',
+        icon: 'fa fa-shield',
+        route: APP_ROUTES.SECURITY.ROLES,
+        permission: PERMISSIONS.SECURITY.VIEW_ROLES,
+      },
+      {
+        label: 'Módulos',
+        icon: 'fa fa-cubes',
+        route: APP_ROUTES.SECURITY.MODULES,
+        permission: PERMISSIONS.SECURITY.VIEW_MODULES,
+      },
+      {
+        label: 'Permisos',
+        icon: 'fa fa-key',
+        route: APP_ROUTES.SECURITY.PERMISSIONS,
+        permission: PERMISSIONS.SECURITY.VIEW_PERMISSIONS,
+      },
+    ],
+  },
+  {
+    label: 'Correspondencia',
+    icon: 'fa fa-envelope',
+    children: [
+      {
+        label: 'Entradas',
+        icon: 'fa fa-file',
+        route: APP_ROUTES.CORRESPONDENCE.ENTRY,
+        permission: PERMISSIONS.CORRESPONDENCE.VIEW,
+      },
+      {
+        label: 'Buzón',
+        icon: 'fa fa-file',
+        route: APP_ROUTES.CORRESPONDENCE.AREAMAILBOX,
+        permission: PERMISSIONS.CORRESPONDENCE.VIEW,
+      },
+      {
+        label: 'Radicación',
+        icon: 'fa fa-file',
+        route: APP_ROUTES.CORRESPONDENCE.STATUS,
+        permission: PERMISSIONS.CORRESPONDENCE.VIEW,
+      },
+    ],
+  },
+];

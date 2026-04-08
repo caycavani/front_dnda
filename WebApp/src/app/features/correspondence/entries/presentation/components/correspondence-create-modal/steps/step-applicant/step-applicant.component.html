@@ -1,0 +1,270 @@
+@let naturalControls = vm.naturalForm.controls;
+@let legalControls = vm.legalForm.controls;
+@let anonymous = vm.anonymousForm.controls;
+@let contactControls = vm.contactForm.controls;
+@let kind = vm.requesterKind();
+@let documentType = 'documentType';
+@let documentNumber = 'documentNumber';
+@let firstName = 'firstName';
+@let firstLastName = 'firstLastName';
+@let secondLastName = 'secondLastName';
+@let nit = 'nit';
+@let companyName = 'companyName';
+@let emailAnonymous = 'email';
+@let address = 'address';
+@let city = 'city';
+@let phone = 'phone';
+@let fax = 'fax';
+@let email = 'email';
+
+<div class="step-applicant">
+  @if (vm.loading()) {
+    <div class="step-loader">
+      <div class="spinner"></div>
+    </div>
+  } @else {
+    @if (kind === null) {
+      <div class="step-empty">
+        <p>Seleccione el tipo de solicitante en el paso anterior para continuar.</p>
+      </div>
+    }
+
+    @if (kind !== 'anonymous' && kind !== null) {
+      <div class="search-bar">
+        <button type="button" class="btn-secondary" (click)="openSearch()">
+          Buscar solicitante existente
+        </button>
+      </div>
+    }
+
+    <!-- ================= NATURAL ================= -->
+    @if (kind === 'natural') {
+      <form [formGroup]="vm.naturalForm" class="step-form">
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="
+              naturalControls.documentType.invalid && naturalControls.documentType.touched
+            "
+          >
+            <label>Tipo de documento *</label>
+            <select [formControlName]="documentType">
+              <option value="">Seleccione</option>
+              @for (item of vm.documentTypes(); track item.id) {
+                <option [value]="item.id">{{ item.code }}</option>
+              }
+            </select>
+            <span
+              class="error-slot"
+              [class.visible]="
+                naturalControls.documentType.invalid && naturalControls.documentType.touched
+              "
+            >
+              {{ naturalControls.documentType | formError }}
+            </span>
+          </div>
+
+          <div
+            class="field"
+            [class.is-invalid]="
+              naturalControls.documentNumber.invalid && naturalControls.documentNumber.touched
+            "
+          >
+            <label>Número de documento *</label>
+            <input type="text" [formControlName]="documentNumber" />
+            <span
+              class="error-slot"
+              [class.visible]="
+                naturalControls.documentNumber.invalid && naturalControls.documentNumber.touched
+              "
+            >
+              {{ naturalControls.documentNumber | formError }}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="
+              naturalControls.firstName.invalid && naturalControls.firstName.touched
+            "
+          >
+            <label>Nombres *</label>
+            <input type="text" [formControlName]="firstName" />
+            <span
+              class="error-slot"
+              [class.visible]="
+                naturalControls.firstName.invalid && naturalControls.firstName.touched
+              "
+            >
+              {{ naturalControls.firstName | formError }}
+            </span>
+          </div>
+
+          <div
+            class="field"
+            [class.is-invalid]="
+              naturalControls.firstLastName.invalid && naturalControls.firstLastName.touched
+            "
+          >
+            <label>Primer apellido *</label>
+            <input type="text" [formControlName]="firstLastName" />
+            <span
+              class="error-slot"
+              [class.visible]="
+                naturalControls.firstLastName.invalid && naturalControls.firstLastName.touched
+              "
+            >
+              {{ naturalControls.firstLastName | formError }}
+            </span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Segundo apellido</label>
+          <input type="text" [formControlName]="secondLastName" />
+        </div>
+      </form>
+    }
+
+    <!-- ================= LEGAL ================= -->
+    @if (kind === 'legal') {
+      <form [formGroup]="vm.legalForm" class="step-form">
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="legalControls.nit.invalid && legalControls.nit.touched"
+          >
+            <label>NIT *</label>
+            <input type="text" [formControlName]="nit" />
+
+            <span
+              class="error-slot"
+              [class.visible]="legalControls.nit.invalid && legalControls.nit.touched"
+            >
+              {{ legalControls.nit | formError }}
+            </span>
+          </div>
+
+          <div
+            class="field"
+            [class.is-invalid]="
+              legalControls.companyName.invalid && legalControls.companyName.touched
+            "
+          >
+            <label>Razón social *</label>
+            <input type="text" [formControlName]="companyName" />
+            <span
+              class="error-slot"
+              [class.visible]="
+                legalControls.companyName.invalid && legalControls.companyName.touched
+              "
+            >
+              {{ legalControls.companyName | formError }}
+            </span>
+          </div>
+        </div>
+      </form>
+    }
+
+    <!-- ================= ANONYMOUS ================= -->
+    @if (kind === 'anonymous') {
+      <form [formGroup]="vm.anonymousForm" class="step-form">
+        <div class="field">
+          <label>Correo electrónico (opcional)</label>
+          <input type="email" [formControlName]="emailAnonymous" />
+          <span
+            class="error-slot"
+            [class.visible]="anonymous.email.invalid && anonymous.email.touched"
+          >
+            {{ anonymous.email | formError }}
+          </span>
+        </div>
+      </form>
+    }
+
+    <!-- ================= CONTACT ================= -->
+    @if (kind !== 'anonymous' && kind !== null) {
+      <form [formGroup]="vm.contactForm" class="step-form">
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="contactControls.address.invalid && contactControls.address.touched"
+          >
+            <label>Dirección *</label>
+            <input type="text" [formControlName]="address" />
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.address.invalid && contactControls.address.touched"
+            >
+              {{ contactControls.address | formError }}
+            </span>
+          </div>
+
+          <div
+            class="field"
+            [class.is-invalid]="contactControls.city.invalid && contactControls.city.touched"
+          >
+            <label>País *</label>
+            <select [formControlName]="city">
+              <option value="">Seleccione</option>
+              @for (item of vm.countries(); track item.id) {
+                <option [value]="item.id">{{ item.name }}</option>
+              }
+            </select>
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.city.invalid && contactControls.city.touched"
+            >
+              {{ contactControls.city | formError }}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="contactControls.phone.invalid && contactControls.phone.touched"
+          >
+            <label>Teléfono *</label>
+            <input type="text" [formControlName]="phone" />
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.phone.invalid && contactControls.phone.touched"
+            >
+              {{ contactControls.phone | formError }}
+            </span>
+          </div>
+
+          <div class="field">
+            <label>Fax</label>
+            <input type="text" [formControlName]="fax" />
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.fax.invalid && contactControls.fax.touched"
+            >
+              {{ contactControls.fax | formError }}
+            </span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div
+            class="field"
+            [class.is-invalid]="contactControls.email.invalid && contactControls.email.touched"
+          >
+            <label>Correo electrónico *</label>
+            <input type="email" [formControlName]="email" />
+            <span
+              class="error-slot"
+              [class.visible]="contactControls.email.invalid && contactControls.email.touched"
+            >
+              {{ contactControls.email | formError }}
+            </span>
+          </div>
+        </div>
+      </form>
+    }
+  }
+</div>

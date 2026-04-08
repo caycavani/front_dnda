@@ -1,0 +1,37 @@
+<div class="modal-container">
+  <h2 class="modal-title">Configuración de Usuario</h2>
+
+  <form [formGroup]="form" class="modal-body">
+    <div class="field">
+      <label for="dependencia">Dependencia</label>
+      <select id="dependencia" formControlName="dependencyId">
+        <option value="">Seleccione dependencia...</option>
+        @for (d of vm.dependencies(); track d.id) {
+          <option [value]="d.id">
+            {{ d.name }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="rol">Rol</label>
+      <select id="rol" formControlName="roleId">
+        <option value="">Seleccione rol...</option>
+        @for (r of vm.roles(); track r.id) {
+          <option [value]="r.id">
+            {{ r.name }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancelar</button>
+
+      <button type="button" class="btn btn-primary" (click)="submit()" [disabled]="isSubmitting()">
+        {{ isSubmitting() ? 'Guardando...' : 'Guardar cambios' }}
+      </button>
+    </div>
+  </form>
+</div>

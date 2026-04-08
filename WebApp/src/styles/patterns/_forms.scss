@@ -1,0 +1,285 @@
+.custom-dialog .mat-mdc-dialog-surface {
+  border-radius: 20px !important;
+  overflow: hidden;
+}
+
+/* ============================= */
+/* 🔹 FORMULARIO */
+/* ============================= */
+
+.step-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+
+  .field {
+    flex: 1;
+  }
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: 13px;
+    color: #555;
+    font-weight: 500;
+  }
+
+  input,
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dcdfe6;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.2s ease;
+    background: #fff;
+
+    &:focus {
+      border-color: #3f51b5;
+      box-shadow: 0 0 0 2px rgba(63, 81, 181, 0.1);
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 80px;
+    padding: 10px 12px;
+  }
+
+  &.full {
+    width: 100%;
+  }
+
+  &.is-invalid {
+    label {
+      color: #e53935;
+    }
+
+    input,
+    select,
+    textarea {
+      border-color: #e53935;
+      background: #fff8f8;
+
+      &:focus {
+        border-color: #e53935;
+        box-shadow: 0 0 0 2px rgba(229, 57, 53, 0.1);
+      }
+    }
+  }
+}
+
+/* ============================= */
+/* 🔹 ERRORES */
+/* ============================= */
+
+.error-slot {
+  min-height: 18px;
+  font-size: 12px;
+  color: #e53935;
+  display: block;
+  visibility: hidden;
+
+  &.visible {
+    visibility: visible;
+  }
+}
+
+/* ============================= */
+/* 🔹 MODAL */
+/* ============================= */
+
+.modal-container {
+  width: 720px;
+  max-width: 95dvw;
+  max-height: 90dvh;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #374151;
+}
+
+.close-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid #d1d5db;
+  background: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+
+  &:hover {
+    background: #f3f4f6;
+  }
+}
+
+.modal-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 6px;
+  }
+}
+
+.modal-footer {
+  display: flex;
+  gap: 10px;
+  padding: 18px 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+/* ============================= */
+/* 🔹 BOTONES */
+/* ============================= */
+
+.btn-primary {
+  background: #3f51b5;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #334296;
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.btn-secondary {
+  background: #f9fafb;
+  border: 1px solid #dcdfe6;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: #f3f4f6;
+  }
+}
+
+.btn-icon {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  &.danger {
+    color: #e53935;
+  }
+}
+
+/* ============================= */
+/* 🔹 ACCIONES DEL STEP */
+/* ============================= */
+
+.step-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+}
+
+/* ============================= */
+/* 🔹 LOADER */
+/* ============================= */
+
+.step-loader {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+
+  .spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #ccc;
+    border-top-color: #3f51b5;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================= */
+/* 🔹 MISCELÁNEOS */
+/* ============================= */
+
+.step-empty {
+  text-align: center;
+  color: #888;
+}
+
+.search-bar {
+  margin-bottom: 10px;
+}
+
+.search-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+}
+
+.file-input-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  pointer-events: none;
+}

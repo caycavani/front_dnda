@@ -1,0 +1,84 @@
+.search-results {
+  margin-top: 16px;
+
+  &__empty {
+    text-align: center;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    padding: 20px 0;
+  }
+
+  &__table-wrapper {
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-surface);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: separate; // 👈 importante para sombras en filas
+    border-spacing: 0;
+
+    thead tr {
+      position: sticky;
+      top: 0;
+      background-color: var(--color-surface);
+      z-index: 2;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--color-text-secondary);
+      padding: 12px;
+      border-bottom: 1px solid var(--color-border);
+      letter-spacing: 0.3px;
+    }
+
+    td {
+      font-size: 13px;
+      color: var(--color-text-primary);
+      padding: 12px;
+      border-bottom: 1px solid var(--color-border);
+      transition: color 0.2s ease;
+    }
+  }
+
+  &__row {
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+
+    &:hover {
+      background-color: var(--color-hover);
+    }
+
+    // 💡 efecto sutil de separación entre filas
+    &:not(:last-child) {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+    }
+
+    &--selected {
+      background-color: var(--color-primary-light);
+      transform: scale(1.01); // 👈 leve elevación
+      z-index: 1;
+
+      // 💥 sombra para destacar
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+
+      td {
+        color: var(--color-primary);
+        font-weight: 500;
+      }
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+}

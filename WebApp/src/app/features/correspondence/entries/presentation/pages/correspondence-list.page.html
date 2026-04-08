@@ -1,0 +1,170 @@
+<div class="container-title">
+  <h1 class="page-title">Radicación de Documentos</h1>
+</div>
+
+<!-- ================= HEADER ================= -->
+<div class="header-actions">
+  <div class="header-top-row">
+    <div class="header-left">
+      <button class="btn-create" (click)="openCreateModal()">+ Crear correspondencia</button>
+      <button class="btn-filter" [class.active]="showFilters()" (click)="toggleAdvancedFilters()">
+        ☰ Filtros avanzados
+      </button>
+    </div>
+
+    <button class="btn-excel" (click)="vm.exportExcel()">
+      Exportar
+      <img src="./assets/svg/excel.svg" class="icon-excel" />
+    </button>
+  </div>
+
+  <!-- ================= PANEL FILTROS ================= -->
+  <div class="filters-container" [class.open]="showFilters()">
+    <div class="filters-card">
+      <!-- GRID -->
+      <div class="filters-grid">
+        <input type="text" placeholder="N° Radicado" />
+        <input type="text" placeholder="Asunto" />
+        <select>
+          <option>Clasificación</option>
+        </select>
+        <input type="text" placeholder="Solicitante / Entidad" />
+
+        <select>
+          <option>Dependencia</option>
+        </select>
+        <select>
+          <option>Estado respuesta</option>
+        </select>
+
+        <div class="date-range">
+          <input type="date" />
+          <span>→</span>
+          <input type="date" />
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="filters-actions">
+        <button class="btn-search" (click)="onSearch()">🔍 Buscar</button>
+        <button class="btn-clear" (click)="clearSearch()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="user-admin-container">
+  <!-- TABLA -->
+  <div class="table-container">
+    <table class="user-table">
+      <thead>
+        <tr>
+          <th>
+            <input
+              type="checkbox"
+              [checked]="isAllSelected()"
+              [indeterminate]="isIndeterminate()"
+              (change)="toggleAll($event)"
+            />
+          </th>
+          <th>Radicado</th>
+          <th>SLA</th>
+          <th>Fecha Radicación</th>
+          <th>Asignado a</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of data(); track item.id) {
+          <tr
+            class="main-row"
+            [class.row-selected]="isSelected(item.id!)"
+            (click)="toggleExpand(item.id!)"
+          >
+            <td (click)="$event.stopPropagation()">
+              <input
+                type="checkbox"
+                [checked]="isSelected(item.id!)"
+                (change)="toggleItem(item.id!)"
+              />
+            </td>
+
+            <td class="code">
+              {{ item.radicationCode }}
+            </td>
+
+            <td>
+              <span class="sla-badge">
+                {{ item.stateInDays }}
+              </span>
+            </td>
+
+            <td>
+              {{ item.expirationDate | date: 'dd/MM/yyyy HH:mm' }}
+            </td>
+
+            <td>
+              {{ item.destinationDependencyName }}
+            </td>
+
+            <td>
+              <span class="status-badge">
+                {{ item.stateName }}
+              </span>
+            </td>
+
+            <td class="action-buttons" (click)="$event.stopPropagation()">
+              <button class="action-btn btn-edit" (click)="openEditModal(item)">✏️</button>
+
+              <button class="action-btn btn-mail">✉️</button>
+
+              <button class="action-btn btn-delete" (click)="remove(item.id!)">🗑️</button>
+            </td>
+          </tr>
+
+          @if (isExpanded(item.id!)) {
+            <tr class="detail-row">
+              <td colspan="7">
+                <div class="detail-content">
+                  <div>
+                    <strong>Remitente:</strong>
+                    {{ item.remitterName }}
+                  </div>
+
+                  <div>
+                    <strong>Dependencia:</strong>
+                    {{ item.remitterName }}
+                  </div>
+
+                  <div>
+                    <strong>Clasificación:</strong>
+                    {{ item.correspondenceTypeName }}
+                  </div>
+
+                  <div>
+                    <strong>Asunto:</strong>
+                    {{ item.remitterName }}
+                  </div>
+                </div>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+
+    <div class="paginator-container">
+      @if (!vm.isSearchMode()) {
+        <mat-paginator
+          [length]="vm.total()"
+          [pageSize]="vm.size()"
+          [pageIndex]="vm.page()"
+          [pageSizeOptions]="[5, 10, 20, 50]"
+          (page)="onPageChange($event)"
+        />
+      }
+    </div>
+  </div>
+</div>

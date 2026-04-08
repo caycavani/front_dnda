@@ -1,0 +1,9 @@
+<div class="snack-wrapper">
+  <div class="snack-content">
+    <span class="snack-message">{{ data.message }}</span>
+    @if (data.detail) {
+      <span class="snack-detail">Detalle: {{ data.detail }}</span>
+    }
+  </div>
+  <button mat-button (click)="dismiss()">X</button>
+</div>

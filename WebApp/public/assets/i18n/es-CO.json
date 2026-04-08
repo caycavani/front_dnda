@@ -9,22 +9,64 @@
       "close": "Cerrar"
     }
   },
-
+  "validation": {
+    "required": "Campo requerido",
+    "minlength": "Mínimo {{ min }} caracteres",
+    "maxlength": "Máximo {{ max }} caracteres",
+    "email": "Correo electrónico inválido",
+    "pattern": "Formato inválido",
+    "invalid": "Campo inválido",
+    "phone": "Solo números, entre 10 y 11 dígitos",
+    "nit": "NIT inválido, debe tener entre 9 y 15 dígitos",
+    "documentNumber": "Número de documento inválido, entre 6 y 15 dígitos"
+  },
   "auth": {
     "login": {
       "title": "Iniciar sesión",
       "username": "Usuario",
       "password": "Contraseña",
       "submit": "Ingresar",
-      "forgotPassword": "¿Olvidó su contraseña?"
+      "forgotPassword": "¿Olvidó su contraseña?",
+      "invalid_credentials": "Ocurrio un error al tratar de ingresar."
     },
     "errors": {
       "invalidCredentials": "Usuario o contraseña incorrectos",
       "locked": "El usuario se encuentra bloqueado",
       "expired": "La sesión ha expirado"
+    },
+    "validation": {
+      "firstName": {
+        "required": "El nombre completo es requerido",
+        "minlength": "Mínimo {{requiredLength}} caracteres para el nombre completo",
+        "maxlength": "Nombre demasiado largo"
+      },
+      "lastName": {
+        "required": "El primer apellido es requerido",
+        "minlength": "Mínimo {{requiredLength}} caracteres para el primer apellido",
+        "maxlength": "Apellido demasiado largo"
+      },
+      "userName": {
+        "required": "El nombre de usuario es requerido",
+        "minlength": "Mínimo {{requiredLength}} caracteres para el usuario",
+        "maxlength": "Usuario demasiado largo"
+      },
+      "password": {
+        "required": "La contraseña es requerida",
+        "minlength": "La contraseña debe tener al menos {{requiredLength}} caracteres",
+        "pattern": "Debe contener letras y números"
+      },
+      "countryId": {
+        "required": "El país es requerido"
+      },
+      "dependencyId": {
+        "required": "La dependencia es requerida"
+      },
+      "email": {
+        "required": "El correo electrónico es requerido",
+        "email": "Debe ingresar un correo electrónico válido"
+      }
     }
   },
-
   "navigation": {
     "dashboard": "Panel principal",
     "security": "Seguridad",
@@ -73,14 +115,6 @@
     }
   },
 
-  "validation": {
-    "required": "Este campo es obligatorio",
-    "email": "Correo electrónico inválido",
-    "minLength": "Debe tener al menos {{min}} caracteres",
-    "maxLength": "No puede superar {{max}} caracteres",
-    "pattern": "Formato inválido"
-  },
-
   "table": {
     "empty": "No hay registros para mostrar",
     "total": "Total registros: {{total}}"
@@ -107,19 +141,84 @@
         "edit": "Editar usuario"
       },
       "roles": {
-        "title": "Gestión de roles"
+        "title": "Gestión de roles",
+        "load": {
+          "error": "Error al cargar los roles"
+        },
+        "delete": {
+          "error": "Error al eliminar el rol"
+        },
+        "create": {
+          "success": "Rol creado correctamente",
+          "error": "Error al crear el rol"
+        },
+        "update": {
+          "success": "Rol actualizado correctamente",
+          "error": "Error al actualizar el rol"
+        }
       },
       "permissions": {
         "title": "Listado de permisos"
+      },
+      "module": {
+        "title": "Gestión de módulos",
+        "load": {
+          "error": "Error al cargar los módulos"
+        },
+        "delete": {
+          "error": "Error al eliminar el módulo"
+        }
       }
     },
-
     "correspondence": {
+      "attachmentTypes": {
+        "error": "No fue posible cargar los tipos de adjunto."
+      },
+      "load": {
+        "error": "Error al cargar las correspondencias"
+      },
+      "create": {
+        "success": "Correspondencia creada correctamente",
+        "error": "Error al crear la correspondencia"
+      },
+      "update": {
+        "success": "Correspondencia actualizada correctamente",
+        "error": "Error al actualizar la correspondencia"
+      },
+      "catalog": {
+        "error": "Error al cargar los catálogos",
+        "partial": "Algunos catálogos no pudieron cargarse",
+        "qualitiesError": "Error al cargar las calidades del solicitante",
+        "documentTypesError": "No se logro cargar los tipos de documentos",
+        "countriesError": "No se logro cargar las ciudades",
+        "processTypes": {
+          "error": "No se logro cargar los tipos de clasificación en base a ese dependencia"
+        }
+      },
       "radication": {
         "title": "Radicación de correspondencia"
       },
       "mailbox": {
         "title": "Buzón de correspondencia"
+      },
+      "list": {
+        "search": {
+          "error": "No se logro realizar la busqueda por el parametro seleccionado"
+        }
+      },
+      "attachments": {
+        "invalidMime": "Formato de archivo no permitido",
+        "invalidSize": "El archivo supera el limite permitido.",
+        "notAvailable": "No hay archivo disponible para visualizar.",
+        "openError": "No fue posible abrir el archivo.",
+        "downloadError": "No fue posible descargar el archivo."
+      },
+      "search": {
+        "searchError": "No fue posible realizar la búsqueda. Intente nuevamente."
+      },
+      "applicant": {
+        "kindChanged": "El tipo de solicitante fue actualizado según la persona seleccionada.",
+        "kindMismatch": "El solicitante seleccionado no coincide con el tipo de persona del formulario."
       }
     }
   }

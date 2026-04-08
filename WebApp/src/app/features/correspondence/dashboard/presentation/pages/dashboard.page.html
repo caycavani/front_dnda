@@ -1,0 +1,58 @@
+<section class="content">
+  @if (vm.loading()) {
+    <p>Cargando dashboard...</p>
+  }
+
+  @if (vm.report(); as report) {
+    <div class="row">
+      <div class="col-lg-3 col-xs-6 cursor" (click)="onRadicateFilter('active')">
+        <div class="small-box bg-green">
+          <div class="inner">
+            <h3>
+              {{ report.totalActivesPercentage }}
+              <sup>%</sup>
+            </h3>
+
+            <p>Activos {{ report.totalActives }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-xs-6 cursor" (click)="onRadicateFilter('inactive')">
+        <div class="small-box bg-yellow">
+          <div class="inner">
+            <h3>
+              {{ report.totalFinishedPercentage }}
+              <sup>%</sup>
+            </h3>
+
+            <p>Prontos a vencer {{ report.totalFinished }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-xs-6 cursor" (click)="onRadicateFilter('expired')">
+        <div class="small-box bg-red">
+          <div class="inner">
+            <h3>
+              {{ report.totalExpiredPercentage }}
+              <sup>%</sup>
+            </h3>
+
+            <p>Vencidos {{ report.totalExpired }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-xs-6">
+        <div class="small-box bg-aqua">
+          <div class="inner">
+            <h3>{{ report.total }}</h3>
+
+            <p>Total Documentos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</section>

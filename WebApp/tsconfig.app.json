@@ -10,19 +10,10 @@
       "core/*": ["app/core/*"],
       "shared/*": ["app/shared/*"],
 
-      "pages/*": ["app/Pages/*"],
-      "pages-shared/*": ["app/Pages/Shared/*"],
-
-      "auth/*": ["app/Pages/Auth/*"],
-      "correspondence/*": ["app/Pages/Correspondence/*"],
-      "security/*": ["app/Pages/Security/*"],
-      "admin/*": ["app/Pages/Admin/*"]
+      "features/*": ["app/features/*"],
+      "shell/*": ["app/shell/*"]
     }
   },
-  "include": [
-    "src/**/*.ts"
-  ],
-  "exclude": [
-    "src/**/*.spec.ts"
-  ]
+  "include": ["src/**/*.ts"],
+  "exclude": ["src/**/*.spec.ts"]
 }

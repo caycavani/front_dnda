@@ -1,0 +1,141 @@
+import { inject, Injectable, signal } from '@angular/core';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { Correspondence } from '../../domain/entities/correspondence.entity';
+import { CorrespondenceFacade } from '../facades/correspondence.facade';
+import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
+import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
+
+@Injectable()
+export class CorrespondenceListViewModel {
+  private readonly facade = inject(CorrespondenceFacade);
+  private readonly notificationService = inject(NotificationService);
+  readonly isSearchMode = signal(false);
+
+  correspondences = signal<Correspondence[]>([]);
+  page = signal(0);
+  size = signal(10);
+  total = signal(0);
+  loading = signal(false);
+
+  filters = {
+    filterValue: signal(''),
+    filterField: signal<CorrespondenceFilterField | ''>(''),
+
+    setValue(value: string) {
+      this.filterValue.set(value);
+    },
+
+    setField(value: CorrespondenceFilterField | '') {
+      this.filterField.set(value);
+    },
+  };
+
+  async load(): Promise<void> {
+    this.loading.set(true);
+    this.isSearchMode.set(false);
+    try {
+      const result = await this.facade.getAll(this.page(), this.size());
+      this.correspondences.set(result.items);
+      this.total.set(result.total);
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.load.error',
+        detail: extractHttpError(error),
+      });
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  addToList(item: Correspondence): void {
+    this.correspondences.update((current) => {
+      const updated = [item, ...current];
+      updated.pop();
+      return updated;
+    });
+    this.total.update((t) => t + 1);
+  }
+
+  changePage(pageIndex: number, pageSize: number): void {
+    this.page.set(pageIndex);
+    this.size.set(pageSize);
+    this.load();
+  }
+
+  async search(): Promise<void> {
+    const filterValue = this.filters.filterValue();
+    const filterField = this.filters.filterField();
+
+    if (!filterValue || filterField === '') {
+      await this.load();
+      return;
+    }
+
+    this.isSearchMode.set(true);
+    this.loading.set(true);
+
+    try {
+      const result = await this.facade.searchMailbox(filterField, filterValue);
+      this.correspondences.set(result);
+      this.total.set(result.length);
+    } catch (error: any) {
+      this.notificationService.show({
+        type: 'error',
+        message: 'features.correspondence.list.search.error',
+        detail: extractHttpError(error),
+      });
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  updateFilter(value: string): void {
+    this.filters.setValue(value);
+  }
+
+  exportExcel(): void {
+    this.notificationService.show({
+      type: 'success',
+      message: 'correspondence.export.success',
+    });
+  }
+
+  setFilterFieldEvent(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.filters.setField(value as CorrespondenceFilterField);
+  }
+
+  getStatePercentage(stateInDays: string): number {
+    if (!stateInDays) return 0;
+
+    const [used, total] = stateInDays.split('/').map(Number);
+    if (!total) return 0;
+
+    return Number(Math.min((used / total) * 100, 100).toFixed(2));
+  }
+
+  getStateClass(stateInDays: string): string {
+    const p = this.getStatePercentage(stateInDays);
+
+    if (p <= 40) return 'state-green';
+    if (p <= 80) return 'state-yellow';
+    return 'state-red';
+  }
+
+  async update(id: number, correspondeceUpdate: CorrespondenceRequest): Promise<void> {
+    console.log(correspondeceUpdate);
+    try {
+      await this.facade.update(id, correspondeceUpdate);
+      await this.load();
+    } catch {}
+  }
+
+  async remove(id: number): Promise<void> {
+    try {
+      await this.facade.delete(id);
+      await this.load();
+    } catch {}
+  }
+}

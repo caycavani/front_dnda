@@ -1,0 +1,19 @@
+<h2>municipalityos</h2>
+
+@if (vm.loading()) {
+  <p>Cargando...</p>
+}
+
+@if (vm.error()) {
+  <p class="error">{{ vm.error() }}</p>
+}
+
+<ul>
+  @for (municipality of vm.municipalitys(); track municipality.id) {
+    <li>
+      {{ municipality.name }}
+
+      <button (click)="vm.remove(municipality.id)">Eliminar</button>
+    </li>
+  }
+</ul>

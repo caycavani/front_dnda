@@ -1,4 +1,32 @@
-/* You can add global styles to this file, and also import other style files */
-@use 'sass:color';
+@use './styles/index.scss';
 
-@use 'ngx-toastr/toastr';
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+.snack-success .mdc-snackbar__surface,
+.snack-success.mdc-snackbar__surface {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.snack-error .mdc-snackbar__surface,
+.snack-error.mdc-snackbar__surface {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.snack-warning .mdc-snackbar__surface,
+.snack-warning.mdc-snackbar__surface {
+  background-color: #ff9800 !important;
+  color: white !important;
+}
+
+.snack-info .mdc-snackbar__surface,
+.snack-info.mdc-snackbar__surface {
+  background-color: #2196f3 !important;
+  color: white !important;
+}
+
+.cdk-overlay-container,
+.mat-mdc-snack-bar-container {
+  z-index: 99999 !important;
+}
