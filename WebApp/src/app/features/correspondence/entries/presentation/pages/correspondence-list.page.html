@@ -2,36 +2,58 @@
   <h1 class="page-title">Radicación de Documentos</h1>
 </div>
 
-<div class="user-admin-container">
-  <!-- HEADER -->
-  <div class="header-actions">
-    <button class="btn-create" (click)="openCreateModal()">Crear correspondencia ➕</button>
-
-    <div class="toolbar">
-      <div class="search-group">
-        <input
-          type="text"
-          class="search-input"
-          placeholder="Buscar..."
-          (input)="onFilterChange($event)"
-        />
-
-        <select class="filter-select" (change)="setFilterFieldEvent($event)">
-          <option value="">Seleccionar</option>
-          <option value="id">ID</option>
-          <option value="code">Código</option>
-        </select>
-
-        <button class="btn-search" (click)="onSearch()">🔍</button>
-      </div>
-
-      <button class="btn-excel" (click)="vm.exportExcel()">
-        Exportar
-        <img src="./assets/svg/excel.svg" class="icon-excel" />
+<!-- ================= HEADER ================= -->
+<div class="header-actions">
+  <div class="header-top-row">
+    <div class="header-left">
+      <button class="btn-create" (click)="openCreateModal()">+ Crear correspondencia</button>
+      <button class="btn-filter" [class.active]="showFilters()" (click)="toggleAdvancedFilters()">
+        ☰ Filtros avanzados
       </button>
     </div>
+
+    <button class="btn-excel" (click)="vm.exportExcel()">
+      Exportar
+      <img src="./assets/svg/excel.svg" class="icon-excel" />
+    </button>
   </div>
 
+  <!-- ================= PANEL FILTROS ================= -->
+  <div class="filters-container" [class.open]="showFilters()">
+    <div class="filters-card">
+      <!-- GRID -->
+      <div class="filters-grid">
+        <input type="text" placeholder="N° Radicado" />
+        <input type="text" placeholder="Asunto" />
+        <select>
+          <option>Clasificación</option>
+        </select>
+        <input type="text" placeholder="Solicitante / Entidad" />
+
+        <select>
+          <option>Dependencia</option>
+        </select>
+        <select>
+          <option>Estado respuesta</option>
+        </select>
+
+        <div class="date-range">
+          <input type="date" />
+          <span>→</span>
+          <input type="date" />
+        </div>
+      </div>
+
+      <!-- ACTIONS -->
+      <div class="filters-actions">
+        <button class="btn-search" (click)="onSearch()">🔍 Buscar</button>
+        <button class="btn-clear" (click)="clearSearch()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="user-admin-container">
   <!-- TABLA -->
   <div class="table-container">
     <table class="user-table">
@@ -56,13 +78,11 @@
 
       <tbody>
         @for (item of data(); track item.id) {
-          <!-- FILA PRINCIPAL -->
           <tr
             class="main-row"
             [class.row-selected]="isSelected(item.id!)"
             (click)="toggleExpand(item.id!)"
           >
-            <!-- CHECK -->
             <td (click)="$event.stopPropagation()">
               <input
                 type="checkbox"
@@ -71,50 +91,39 @@
               />
             </td>
 
-            <!-- RADICADO -->
             <td class="code">
               {{ item.radicationCode }}
             </td>
 
-            <!-- SLA -->
             <td>
               <span class="sla-badge">
                 {{ item.stateInDays }}
               </span>
             </td>
 
-            <!-- FECHA -->
             <td>
               {{ item.expirationDate | date: 'dd/MM/yyyy HH:mm' }}
             </td>
 
-            <!-- ASIGNADO -->
             <td>
               {{ item.destinationDependencyName }}
             </td>
 
-            <!-- ESTADO -->
             <td>
               <span class="status-badge">
                 {{ item.stateName }}
               </span>
             </td>
 
-            <!-- ACCIONES -->
             <td class="action-buttons" (click)="$event.stopPropagation()">
-              <button class="action-btn btn-edit" title="Editar" (click)="openEditModal(item)">
-                ✏️
-              </button>
+              <button class="action-btn btn-edit" (click)="openEditModal(item)">✏️</button>
 
-              <button class="action-btn btn-mail" title="Enviar correo">✉️</button>
+              <button class="action-btn btn-mail">✉️</button>
 
-              <button class="action-btn btn-delete" title="Eliminar" (click)="remove(item.id!)">
-                🗑️
-              </button>
+              <button class="action-btn btn-delete" (click)="remove(item.id!)">🗑️</button>
             </td>
           </tr>
 
-          <!-- FILA EXPANDIBLE -->
           @if (isExpanded(item.id!)) {
             <tr class="detail-row">
               <td colspan="7">
@@ -145,6 +154,7 @@
         }
       </tbody>
     </table>
+
     <div class="paginator-container">
       @if (!vm.isSearchMode()) {
         <mat-paginator

@@ -30,7 +30,7 @@ export class CorrespondenceListPage implements OnInit {
   private readonly matDialog = inject(MatDialog);
   selectedIds = signal<Set<number>>(new Set());
   expandedIds = signal<Set<number>>(new Set());
-
+  showFilters = signal(false);
   vm = inject(CorrespondenceListViewModel);
   data = this.vm.correspondences;
 
@@ -38,6 +38,14 @@ export class CorrespondenceListPage implements OnInit {
 
   ngOnInit(): void {
     this.vm.load();
+  }
+
+  toggleAdvancedFilters() {
+    this.showFilters.update((v) => !v);
+  }
+
+  clearSearch() {
+    this.vm.updateFilter('');
   }
 
   toggleAll(event: Event): void {
