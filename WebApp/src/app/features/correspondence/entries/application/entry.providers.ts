@@ -22,7 +22,6 @@ import { GetCorrespondencesUseCase } from './use-cases/get-correspondences.useca
 import { SearchApplicantUseCase } from './use-cases/search-applicant.usecase';
 import { SearchMailboxUseCase } from './use-cases/search-mailbox.usecase';
 import { UpdateCorrespondenceUseCase } from './use-cases/update-correspondence.usecase';
-import { AreaMailboxViewModel } from './view-models/area-mailbox.viewmodel';
 import { CorrespondenceListViewModel } from './view-models/correspondence-list.viewmodel';
 import { EntriesStatusViewModel } from './view-models/entries-status.viewmodel';
 import { GetAttachmentTypesByProcessTypeUseCase } from './use-cases/get-attachment-types-by-process-type.usecase';
@@ -54,6 +53,5 @@ export const ENTRY_PROVIDERS: Provider[] = [
   // Facade y ViewModel
   CorrespondenceFacade,
   CorrespondenceListViewModel,
-  AreaMailboxViewModel,
   EntriesStatusViewModel,
 ];
