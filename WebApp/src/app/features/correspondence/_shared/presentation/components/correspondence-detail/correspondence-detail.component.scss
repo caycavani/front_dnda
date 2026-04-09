@@ -1,0 +1,36 @@
+.correspondence-detail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 12px 16px;
+  font-size: 1.5rem;
+  color: #6b7280;
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  &__label {
+    font-weight: 600;
+    color: #374151;
+    font-size: 1.3rem;
+  }
+
+  &__value {
+    color: #6b7280;
+  }
+}
+
+@media (max-width: 768px) {
+  .correspondence-detail {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .correspondence-detail {
+    grid-template-columns: 1fr;
+  }
+}

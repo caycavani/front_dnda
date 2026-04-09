@@ -1,7 +1,1 @@
-export class ProcessTypeRef {
-  constructor(
-    public readonly id: number,
-    public readonly name: string,
-    public readonly description: string,
-  ) {}
-}
+export * from 'app/features/correspondence/_shared/domain/references/procesType-ref';

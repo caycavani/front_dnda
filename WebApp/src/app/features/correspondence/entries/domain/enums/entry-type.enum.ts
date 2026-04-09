@@ -1,7 +1,1 @@
-export const ENTRY_TYPE = {
-  Internal: 1,
-  External: 2,
-} as const;
-
-export type EntryType =
-  typeof ENTRY_TYPE[keyof typeof ENTRY_TYPE];
+export * from 'app/features/correspondence/_shared/domain/enums/entry-type.enum';

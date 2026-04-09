@@ -1,7 +1,1 @@
-export const CORRESPONDENCE_STATE = {
-  Active: 1,
-  Expired: 2,
-  Finished: 3,
-} as const;
-
-export type CorrespondenceState = (typeof CORRESPONDENCE_STATE)[keyof typeof CORRESPONDENCE_STATE];
+export * from 'app/features/correspondence/_shared/domain/enums/correspondence-state.enum';
