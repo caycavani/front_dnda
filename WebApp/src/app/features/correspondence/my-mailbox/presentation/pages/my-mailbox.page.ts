@@ -7,6 +7,8 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
+import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
+import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
 import {
   ExpandField,
@@ -27,7 +29,7 @@ import {
   templateUrl: './my-mailbox.page.html',
   styleUrl: './my-mailbox.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [MY_MAILBOX_PROVIDERS],
+  providers: [MY_MAILBOX_PROVIDERS, CORRESPONDENCE_MODAL_PROVIDERS],
 })
 export class MyMailboxPage implements OnInit {
   private readonly matDialog = inject(MatDialog);
@@ -44,8 +46,9 @@ export class MyMailboxPage implements OnInit {
       { key: 'stateInDays', label: 'SLA', type: 'sla' },
     ],
     actions: [
-      { label: 'Dar salida', icon: '📤', handler: (item) => this.openGiveOutputDialog([item.id!]) },
-      { label: 'Transferir', icon: '🔀', handler: (item) => this.vm.transfer(item.id!) },
+      { label: 'Ver',        icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },
+      { label: 'Dar salida', icon: '📤',                      handler: (item) => this.openGiveOutputDialog([item.id!]) },
+      { label: 'Transferir', icon: '🔀',                      handler: (item) => this.vm.transfer(item.id!) },
     ],
     headerActions: [
       {
@@ -65,6 +68,17 @@ export class MyMailboxPage implements OnInit {
       { label: 'Asunto', value: item.subject ?? '' },
     ],
   };
+
+  openViewModal(item: Correspondence): void {
+    this.matDialog.open(CorrespondenceModalComponent, {
+      data: { mode: 'view', correspondence: item },
+      injector: this.injector,
+      width: '90vw',
+      minWidth: '600px',
+      maxWidth: '900px',
+      disableClose: true,
+    });
+  }
 
   ngOnInit(): void {
     this.vm.load();

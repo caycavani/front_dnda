@@ -7,6 +7,8 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
+import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
+import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
 import { TableConfig } from 'app/features/correspondence/_shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
@@ -24,7 +26,7 @@ import {
   templateUrl: './assignment.page.html',
   styleUrl: './assignment.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [ASSIGNMENT_PROVIDERS],
+  providers: [ASSIGNMENT_PROVIDERS, CORRESPONDENCE_MODAL_PROVIDERS],
 })
 export class AssignmentPage implements OnInit {
   private readonly matDialog = inject(MatDialog);
@@ -40,7 +42,9 @@ export class AssignmentPage implements OnInit {
       { key: 'destinationDependencyName', label: 'Asignado a' },
       { key: 'stateName', label: 'Estado', type: 'badge', badgeClass: (item) => item.stateName.toLowerCase() },
     ],
-    actions: [],
+    actions: [
+      { label: 'Ver', icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },
+    ],
     headerActions: [
       {
         label: 'Asignar seleccionados',
@@ -53,6 +57,17 @@ export class AssignmentPage implements OnInit {
     showCheckbox: true,
     showExpand: false,
   };
+
+  openViewModal(item: Correspondence): void {
+    this.matDialog.open(CorrespondenceModalComponent, {
+      data: { mode: 'view', correspondence: item },
+      injector: this.injector,
+      width: '90vw',
+      minWidth: '600px',
+      maxWidth: '900px',
+      disableClose: true,
+    });
+  }
 
   ngOnInit(): void {
     this.vm.load();

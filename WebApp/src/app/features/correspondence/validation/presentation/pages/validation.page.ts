@@ -7,6 +7,8 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
+import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
+import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
 import {
   ExpandField,
@@ -24,7 +26,7 @@ import { RejectReasonDialogComponent } from '../components/reject-reason-dialog/
   templateUrl: './validation.page.html',
   styleUrl: './validation.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  providers: [VALIDATION_PROVIDERS],
+  providers: [VALIDATION_PROVIDERS, CORRESPONDENCE_MODAL_PROVIDERS],
 })
 export class ValidationPage implements OnInit {
   private readonly matDialog = inject(MatDialog);
@@ -41,9 +43,9 @@ export class ValidationPage implements OnInit {
       { key: 'stateName', label: 'Estado', type: 'badge', badgeClass: (item) => item.stateName.toLowerCase() },
     ],
     actions: [
-      { label: 'Ver', icon: '👁️', handler: (item) => this.onView(item) },
-      { label: 'Aceptar', icon: '✅', handler: (item) => this.vm.accept(item.id!) },
-      { label: 'Rechazar', icon: '❌', handler: (item) => this.onReject(item) },
+      { label: 'Ver',      icon: '👁️', actionType: 'view',   handler: (item) => this.onView(item) },
+      { label: 'Aceptar',  icon: '✅',                        handler: (item) => this.vm.accept(item.id!) },
+      { label: 'Rechazar', icon: '❌', actionType: 'delete',  handler: (item) => this.onReject(item) },
     ],
     headerActions: [],
     showCheckbox: false,
@@ -59,8 +61,15 @@ export class ValidationPage implements OnInit {
     this.vm.load();
   }
 
-  onView(_item: Correspondence): void {
-    // TODO: abrir dialog de detalle
+  onView(item: Correspondence): void {
+    this.matDialog.open(CorrespondenceModalComponent, {
+      data: { mode: 'view', correspondence: item },
+      injector: this.injector,
+      width: '90vw',
+      minWidth: '600px',
+      maxWidth: '900px',
+      disableClose: true,
+    });
   }
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).

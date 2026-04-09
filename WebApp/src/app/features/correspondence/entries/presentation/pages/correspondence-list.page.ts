@@ -47,9 +47,10 @@ export class CorrespondenceListPage implements OnInit {
         badgeClass: (item) => item.stateName.toLowerCase() },
     ],
     actions: [
-      { label: 'Editar',   icon: '✏️', handler: (item) => this.openEditModal(item) },
-      { label: 'Correo',   icon: '✉️', handler: (_item) => {} },
-      { label: 'Eliminar', icon: '🗑️', handler: (item) => this.vm.remove(item.id!) },
+      { label: 'Ver',      icon: '👁️', actionType: 'view',   handler: (item) => this.openViewModal(item) },
+      { label: 'Editar',   icon: '✏️', actionType: 'edit',   handler: (item) => this.openEditModal(item) },
+      { label: 'Correo',   icon: '✉️',                       handler: (_item) => {} },
+      { label: 'Eliminar', icon: '🗑️', actionType: 'delete', handler: (item) => this.vm.remove(item.id!) },
     ],
     headerActions: [
       {
@@ -116,6 +117,17 @@ export class CorrespondenceListPage implements OnInit {
     const result = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
     this.vm.addToList(result);
+  }
+
+  openViewModal(entity: Correspondence): void {
+    this.matDialog.open(CorrespondenceModalComponent, {
+      data: { mode: 'view', correspondence: entity },
+      injector: this.injector,
+      width: '90vw',
+      minWidth: '600px',
+      maxWidth: '900px',
+      disableClose: true,
+    });
   }
 
   async openEditModal(entity: Correspondence): Promise<void> {
