@@ -17,7 +17,7 @@ import {
   TableConfig,
 } from 'app/features/correspondence/_shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
-import { CorrespondenceModalComponent } from '../components/correspondence-create-modal/correspondence-create-modal.component';
+import { CorrespondenceModalComponent } from '../components/correspondence-modal/correspondence-modal.component';
 
 @Component({
   standalone: true,

@@ -1,6 +1,7 @@
 export interface TableAction<T = any> {
   label: string;
   icon: string;
+  actionType?: 'view' | 'edit' | 'delete';
   handler: (item: T) => void;
   visible?: (item: T) => boolean;
   disabled?: (item: T) => boolean;

@@ -15,6 +15,7 @@ $badge-padding-x: 12px;
 $primary:    #2563eb;
 $success:    #4dbd74;
 $danger:     #e74c3c;
+$warning:    #f59e0b;
 $bg-card:    #ffffff;
 $border:     #dce3eb;
 $text:       #2c3e50;
@@ -192,6 +193,24 @@ $transition: 0.2s ease;
   // ── Action buttons ───────────────────────────────────────
   &__action-btn {
     @include action-btn(#f1f5f9, $text);
+
+    &--view {
+      background: #eff6ff;
+      color: $primary;
+      &:hover { background: color.adjust(#eff6ff, $lightness: -6%); }
+    }
+
+    &--edit {
+      background: #fffbeb;
+      color: $warning;
+      &:hover { background: color.adjust(#fffbeb, $lightness: -6%); }
+    }
+
+    &--delete {
+      background: #fef2f2;
+      color: $danger;
+      &:hover { background: color.adjust(#fef2f2, $lightness: -6%); }
+    }
   }
 
   // ── Paginator ────────────────────────────────────────────

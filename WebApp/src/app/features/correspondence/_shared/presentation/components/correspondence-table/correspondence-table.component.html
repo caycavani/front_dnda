@@ -94,7 +94,7 @@
               @for (action of config().actions; track action.label) {
                 @if (!action.visible || action.visible(item)) {
                   <button
-                    class="correspondence-table__action-btn"
+                    [ngClass]="['correspondence-table__action-btn', action.actionType ? 'correspondence-table__action-btn--' + action.actionType : '']"
                     [disabled]="action.disabled?.(item) ?? false"
                     (click)="action.handler(item)"
                     [title]="action.label">

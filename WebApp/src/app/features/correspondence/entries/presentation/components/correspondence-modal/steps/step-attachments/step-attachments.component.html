@@ -1,0 +1,113 @@
+@let f = vm.form;
+@let controls = f.controls;
+@let observations = 'observations';
+
+<div class="attachments">
+  <!-- HEADER -->
+  <div class="attachments__header">
+    <h2>Anexos y Otros</h2>
+    <p>Adjunta documentos físicos o electrónicos a tu solicitud.</p>
+    <button type="button" class="btn-primary" (click)="openPhysicalDocumentDialog()">
+      📎 Agregar adjunto
+    </button>
+  </div>
+
+  <!-- TABLA -->
+  <div class="attachments__table">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Clasificación</th>
+          <th>Detalle</th>
+          <th>Tamaño / Cantidad</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Archivos digitales -->
+        @for (item of vm.attachments(); track $index) {
+          <tr>
+            <td>
+              <span class="type-badge type-badge--electronic">
+                <span class="icon">📄</span>
+                Electrónico
+              </span>
+            </td>
+            <td>
+              {{ item.classification }}
+            </td>
+            <td>
+              <div class="file-cell">
+                {{ item.attachment.file?.name ?? item.attachment.documentName }}
+              </div>
+            </td>
+            <td>
+              {{
+                item.attachment.file
+                  ? (item.attachment.sizeInMB | number: '1.2-2') + ' MB'
+                  : item.attachment.size
+                    ? mapInMBSizeFile(item.attachment.size)
+                    : '—'
+              }}
+            </td>
+            <td class="actions">
+              <button type="button" class="action-btn view" (click)="viewFile(item.attachment)">
+                👁
+              </button>
+              <button type="button" class="action-btn delete" (click)="vm.removeFile($index)">
+                🗑
+              </button>
+            </td>
+          </tr>
+        }
+        <!-- Documentos físicos -->
+        @for (doc of vm.physicalDocuments(); track $index) {
+          <tr>
+            <td>
+              <span class="type-badge type-badge--physical">
+                <span class="icon">📁</span>
+                Físico
+              </span>
+            </td>
+            <td>
+              {{ doc.type }}
+            </td>
+            <td>{{ doc.description || 'Documento físico' }}</td>
+            <td>{{ doc.quantity }}</td>
+            <td class="actions">
+              <button
+                type="button"
+                class="action-btn delete"
+                (click)="vm.removePhysicalDocument($index)"
+              >
+                🗑
+              </button>
+            </td>
+          </tr>
+        }
+
+        <!-- Estado vacío -->
+        @if (vm.attachments().length === 0 && vm.physicalDocuments().length === 0) {
+          <tr>
+            <td colspan="5" class="empty">No hay documentos adjuntos aún.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- OBSERVACIONES -->
+  <form [formGroup]="vm.form" class="attachments__form">
+    <div class="field full">
+      <label>Observaciones (opcional)</label>
+      <textarea [formControlName]="observations" rows="4"></textarea>
+      <span
+        class="error"
+        [class.visible]="controls.observations.invalid && controls.observations.touched"
+      >
+        {{ controls.observations | formError }}
+      </span>
+    </div>
+  </form>
+</div>

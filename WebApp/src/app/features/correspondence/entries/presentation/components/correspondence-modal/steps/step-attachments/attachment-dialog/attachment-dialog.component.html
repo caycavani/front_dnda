@@ -1,0 +1,192 @@
+<div class="attach-dialog__panel">
+  <div class="attach-dialog__header">
+    <h3>Agregar Adjunto</h3>
+    <button class="close" type="button" (click)="onCancel()">✕</button>
+  </div>
+
+  <div class="attach-dialog__body">
+    <!-- TOGGLE -->
+    <div class="toggle">
+      <button
+        type="button"
+        class="toggle__option"
+        [class.active]="mode === 'digital'"
+        (click)="mode = 'digital'"
+      >
+        <span class="icon">📄</span> Documento Electrónico
+      </button>
+      <button
+        type="button"
+        class="toggle__option"
+        [class.active]="mode === 'physical'"
+        (click)="mode = 'physical'"
+      >
+        <span class="icon">📁</span> Documento Físico
+      </button>
+    </div>
+
+    <!-- SELECT COMPARTIDO -->
+    <!-- SELECT COMPARTIDO -->
+    <div
+      class="field"
+      [class.is-invalid]="sharedForm.controls.type.invalid && sharedForm.controls.type.touched"
+      [formGroup]="sharedForm"
+    >
+      <label>Clasificación de documento</label>
+
+      @if (vm.loadingAttachmentTypes()) {
+        <div class="field-loading">
+          <div class="spinner"></div>
+          <span>Cargando clasificaciones...</span>
+        </div>
+      } @else {
+        <select formControlName="type">
+          <option value="" disabled>Seleccione...</option>
+          @for (item of vm.attachmentTypes(); track item.id) {
+            <option [value]="item.id">{{ item.name }}</option>
+          }
+        </select>
+      }
+
+      <span
+        class="error-slot"
+        [class.visible]="sharedForm.controls.type.invalid && sharedForm.controls.type.touched"
+      >
+        {{ sharedForm.controls.type | formError }}
+      </span>
+    </div>
+
+    <!-- ══════════════ DIGITAL ══════════════ -->
+    @if (mode === 'digital') {
+      <div
+        class="upload-area"
+        (dragover)="onDragOver($event)"
+        (drop)="onDropFile($event)"
+        (click)="fileInput.click()"
+      >
+        <div class="upload-area__content">
+          <div class="icon">⬆</div>
+          <p>Arrastra y suelta tu archivo aquí<br /><span>o haz clic para seleccionar</span></p>
+          <small>{{ allowedExtensions }} · Máx {{ maxSizeMB }}MB</small>
+        </div>
+        <input
+          #fileInput
+          type="file"
+          hidden
+          accept=".pdf,.docx,.doc,.jpg,.jpeg,.png"
+          (click)="$event.stopPropagation()"
+          (change)="onFileSelected($event)"
+        />
+      </div>
+
+      @if (fileLoading()) {
+        <div class="file-loading">
+          <div class="file-loading__info">
+            <span class="file-loading__icon">📄</span>
+            <span class="file-loading__name">{{ fileLoadingName() }}</span>
+            <span class="file-loading__pct">{{ fileLoadingProgress() | number: '1.0-0' }}%</span>
+          </div>
+          <div class="file-loading__bar">
+            <div class="file-loading__fill" [style.width.%]="fileLoadingProgress()"></div>
+          </div>
+        </div>
+      }
+
+      @if (pendingAttachments().length > 0) {
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Clasificación</th>
+                <th>Detalle</th>
+                <th>Tamaño</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of pendingAttachments(); track $index) {
+                <tr>
+                  <td>{{ item.classification }}</td>
+                  <td>
+                    <div class="file">
+                      <span class="file__icon">📄</span>
+                      {{ item.attachment.file?.name ?? item.attachment.documentName }}
+                    </div>
+                  </td>
+                  <td>
+                    {{
+                      item.attachment.file
+                        ? formatSize(item.attachment.file)
+                        : (item.attachment.size ?? '—')
+                    }}
+                  </td>
+                  <td>
+                    <button class="delete" type="button" (click)="removeDigital($index)">🗑</button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+
+    <!-- ══════════════ FÍSICO ══════════════ -->
+    @if (mode === 'physical') {
+      <div class="physical-form" [formGroup]="sharedForm">
+        <div class="field">
+          <label>Cantidad</label>
+          <input type="number" min="1" formControlName="quantity" />
+          @if (sharedForm.controls.quantity.invalid && sharedForm.controls.quantity.touched) {
+            <span class="error">Ingresa una cantidad válida.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label>Observaciones</label>
+          <textarea rows="2" formControlName="description"></textarea>
+        </div>
+
+        <button type="button" class="btn-secondary btn-add" (click)="addPhysicalDocument()">
+          + Agregar a la lista
+        </button>
+      </div>
+
+      @if (pendingPhysicalDocs().length > 0) {
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Clasificación</th>
+                <th>Detalle</th>
+                <th>Cantidad</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (doc of pendingPhysicalDocs(); track $index) {
+                <tr>
+                  <td>{{ doc.type }}</td>
+                  <td>{{ doc.description || 'Documento físico' }}</td>
+                  <td>{{ doc.quantity }}</td>
+                  <td>
+                    <button class="delete" type="button" (click)="removePhysical($index)">
+                      🗑
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    }
+  </div>
+
+  <div class="attach-dialog__footer">
+    <button class="btn-secondary" type="button" (click)="onCancel()">Cancelar</button>
+    <button class="btn-primary" type="button" [disabled]="!hasItems()" (click)="onAttach()">
+      Adjuntar
+    </button>
+  </div>
+</div>

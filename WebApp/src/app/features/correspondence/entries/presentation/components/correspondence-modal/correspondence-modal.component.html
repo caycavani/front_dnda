@@ -1,0 +1,85 @@
+<div class="modal-container">
+  <div class="modal-header">
+    <h2 class="modal-title">
+      {{ mode === 'edit' ? 'Editar correspondencia' : 'Crear correspondencia' }}
+    </h2>
+    <button class="close-btn" type="button" (click)="cancel()">✕</button>
+  </div>
+
+  <div class="modal-body">
+    <mat-stepper linear #stepper class="entry-stepper" color="primary">
+      <ng-template matStepperIcon="number" let-index="index">
+        <mat-icon>{{ stepIcons[index] }}</mat-icon>
+      </ng-template>
+
+      <ng-template matStepperIcon="edit" let-index="index">
+        <mat-icon>{{ stepIcons[index] }}</mat-icon>
+      </ng-template>
+
+      <ng-template matStepperIcon="done">
+        <mat-icon>check_circle</mat-icon>
+      </ng-template>
+
+      <ng-template matStepperIcon="error">
+        <mat-icon>error</mat-icon>
+      </ng-template>
+      <!-- STEP 1 -->
+      <mat-step
+        [stepControl]="stepRequestVm.form"
+        [completed]="step1Completed()"
+        errorMessage="Complete los campos requeridos."
+      >
+        <ng-template matStepLabel>Datos de la solicitud</ng-template>
+        <app-step-request (requesterTypeChange)="onRequesterTypeChange($event)" />
+        <div class="step-actions">
+          <button class="btn-secondary" type="button" (click)="cancel()">Cancelar</button>
+          <button
+            class="btn-primary"
+            type="button"
+            (click)="canAdvanceFromStep1() && stepper.next()"
+          >
+            Siguiente
+          </button>
+        </div>
+      </mat-step>
+
+      <!-- STEP 2 -->
+      <mat-step [completed]="step2Completed()"   [editable]="step1Completed()">
+        <ng-template matStepLabel>Datos del solicitante</ng-template>
+
+        @defer (when stepApplicantVisible()) {
+          <app-step-applicant />
+        } @placeholder {
+          <div></div>
+        }
+
+        <div class="step-actions">
+          <button class="btn-secondary" type="button" (click)="stepper.previous()">Atrás</button>
+          <button
+            class="btn-primary"
+            type="button"
+            (click)="canAdvanceFromStep2() && stepper.next()"
+          >
+            Siguiente
+          </button>
+        </div>
+      </mat-step>
+
+      <!-- STEP 3 -->
+      <mat-step [editable]="step2Completed()">
+        <ng-template matStepLabel>Anexos</ng-template>
+        <app-step-attachments />
+        <div class="step-actions">
+          <button class="btn-secondary" type="button" (click)="stepper.previous()">Atrás</button>
+          <button class="btn-primary" type="button" [disabled]="submitting()" (click)="submit()">
+            @if (submitting()) {
+              Enviando...
+            } @else {
+              Finalizar
+            }
+          </button>
+        </div>
+      </mat-step>
+    </mat-stepper>
+  </div>
+</div>
