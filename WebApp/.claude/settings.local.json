@@ -10,7 +10,14 @@
       "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/references\")",
       "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/repositories\")",
       "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/enums\")",
-      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/constants\")"
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/constants\")",
+      "Bash(mv correspondence-create-modal:*)",
+      "Bash(mv correspondence-modal/correspondence-create-modal.component.ts correspondence-modal/correspondence-modal.component.ts)",
+      "Bash(mv correspondence-modal/correspondence-create-modal.component.html correspondence-modal/correspondence-modal.component.html)",
+      "Bash(mv correspondence-modal/correspondence-create-modal.component.scss correspondence-modal/correspondence-modal.component.scss)",
+      "Bash(mv correspondence-create-modal.component.ts correspondence-modal.component.ts)",
+      "Bash(mv correspondence-create-modal.component.html correspondence-modal.component.html)",
+      "Bash(mv correspondence-create-modal.component.scss correspondence-modal.component.scss)"
     ]
   }
 }
