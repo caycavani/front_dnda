@@ -11,16 +11,14 @@ import { CorrespondenceDto } from 'app/features/correspondence/_shared/infrastru
 import { CorrespondenceMapper } from 'app/features/correspondence/_shared/infrastructure/mappers/correspondence.mapper';
 import { ValidationRepository } from '../../domain/repositories/validation.repository';
 
-// TODO: confirmar endpoints con backend
 @Injectable()
 export class ValidationHttpRepository implements ValidationRepository {
   private readonly http = inject(HttpClientService);
   private readonly baseUrl = `${environment.api.correspondenceManager}/correspondence`;
 
-  async getAll(page = 0, size = 10): Promise<Page<Correspondence>> {
-    // TODO: confirmar endpoint con backend
+  async getAll(page: number, size: number): Promise<Page<Correspondence>> {
     const response = await firstValueFrom(
-      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>>>(`${this.baseUrl}/validation`, {
+      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>>>(`${this.baseUrl}/pending`, {
         params: { page, size },
       }),
     );

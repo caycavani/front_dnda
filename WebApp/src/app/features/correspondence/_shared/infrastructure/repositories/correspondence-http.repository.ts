@@ -146,7 +146,7 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
 
   async searchMailbox(field: CorrespondenceFilterField, value: string): Promise<Correspondence[]> {
     const response = await firstValueFrom(
-      this.http.get<CorrespondenceDto[]>(`${this.url}/mailbox`, {
+      this.http.get<CorrespondenceDto[]>(`${this.url}/boxAssigned`, {
         params: { field, value },
       }),
     );
