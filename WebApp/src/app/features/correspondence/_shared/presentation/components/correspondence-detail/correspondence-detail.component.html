@@ -1,0 +1,8 @@
+<div class="correspondence-detail">
+  @for (field of fields(); track field.label) {
+    <div class="correspondence-detail__field">
+      <span class="correspondence-detail__label">{{ field.label }}:</span>
+      <span class="correspondence-detail__value">{{ field.value }}</span>
+    </div>
+  }
+</div>

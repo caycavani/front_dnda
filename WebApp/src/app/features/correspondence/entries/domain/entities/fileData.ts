@@ -1,7 +1,1 @@
-export class FileData {
-  constructor(
-    public readonly documentType: string,
-    public readonly contentType: string,
-    public readonly documentName: string,
-  ) {}
-}
+export * from 'app/features/correspondence/_shared/domain/entities/fileData';

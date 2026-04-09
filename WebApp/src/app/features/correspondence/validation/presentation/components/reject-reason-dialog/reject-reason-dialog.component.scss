@@ -1,0 +1,20 @@
+.reject-reason-dialog {
+  &__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  &__content {
+    padding: 8px 0;
+    min-width: 360px;
+  }
+
+  &__field {
+    width: 100%;
+  }
+
+  &__actions {
+    gap: 8px;
+    padding: 8px 0 0;
+  }
+}

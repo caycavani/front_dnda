@@ -1,0 +1,19 @@
+<div class="validation-page__header">
+  <h1 class="validation-page__title">Bandeja de Validación</h1>
+</div>
+
+<div class="validation-page__content">
+  @if (vm.loading()) {
+    <div class="validation-page__loader">Cargando...</div>
+  }
+
+  <app-correspondence-table
+    [items]="vm.correspondences()"
+    [config]="tableConfig"
+    [total]="vm.total()"
+    [pageSize]="vm.size()"
+    [pageIndex]="vm.page()"
+    [isSearchMode]="vm.isSearchMode()"
+    (pageChange)="vm.changePage($event.pageIndex, $event.pageSize)"
+  />
+</div>

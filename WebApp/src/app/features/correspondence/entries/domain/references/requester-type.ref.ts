@@ -1,9 +1,1 @@
-export class RequesterTypeRef {
-  constructor(
-    public readonly id: number,
-    public readonly name: string,
-    public readonly description: string,
-    public readonly state: number,
-    public readonly stateName: string,
-  ) {}
-}
+export * from 'app/features/correspondence/_shared/domain/references/requester-type.ref';

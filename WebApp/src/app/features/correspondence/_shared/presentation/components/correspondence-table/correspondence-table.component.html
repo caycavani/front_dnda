@@ -1,0 +1,133 @@
+<!-- ===== HEADER ACTIONS ===== -->
+@if (config().headerActions.length) {
+  <div class="correspondence-table__header">
+    @for (action of config().headerActions; track action.label) {
+      @if (!action.visible || action.visible()) {
+        <button
+          [ngClass]="['correspondence-table__header-btn', 'correspondence-table__header-btn--' + action.type]"
+          (click)="action.handler()">
+          @if (action.icon && isIconPath(action.icon)) {
+            {{ action.label }}
+            <img [src]="action.icon" class="correspondence-table__header-icon" alt="" />
+          } @else {
+            @if (action.icon) {
+              <span>{{ action.icon }}</span>
+            }
+            {{ action.label }}
+          }
+        </button>
+      }
+    }
+  </div>
+}
+
+<!-- ===== TABLE ===== -->
+<div class="correspondence-table__wrapper">
+  <table class="correspondence-table__table">
+    <thead>
+      <tr>
+        @if (config().showCheckbox) {
+          <th class="correspondence-table__th correspondence-table__th--checkbox">
+            <input
+              type="checkbox"
+              [checked]="isAllSelected()"
+              [indeterminate]="isIndeterminate()"
+              (change)="toggleAll($event)"
+            />
+          </th>
+        }
+        @for (col of config().columns; track col.key) {
+          <th class="correspondence-table__th">{{ col.label }}</th>
+        }
+        @if (config().actions.length) {
+          <th class="correspondence-table__th">Acciones</th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of items(); track item.id) {
+        <!-- Main row -->
+        <tr
+          class="correspondence-table__row"
+          [class.correspondence-table__row--selected]="isSelected(item.id!)"
+          [class.correspondence-table__row--expandable]="config().showExpand"
+          (click)="config().showExpand ? toggleExpand(item.id!) : null">
+
+          @if (config().showCheckbox) {
+            <td class="correspondence-table__td" (click)="$event.stopPropagation()">
+              <input
+                type="checkbox"
+                [checked]="isSelected(item.id!)"
+                (change)="toggleItem(item.id!)"
+              />
+            </td>
+          }
+
+          @for (col of config().columns; track col.key) {
+            <td class="correspondence-table__td">
+              @if (col.type === 'date') {
+                {{ getValue(item, col) | date: (col.dateFormat ?? 'dd/MM/yyyy') }}
+              } @else if (col.type === 'badge') {
+                <span
+                  [ngClass]="['correspondence-table__badge', col.badgeClass?.(item) ?? '']">
+                  {{ getValue(item, col) }}
+                </span>
+              } @else if (col.type === 'sla') {
+                <span class="correspondence-table__sla-badge">
+                  {{ getValue(item, col) }}
+                </span>
+              } @else if (col.type === 'code') {
+                <span class="correspondence-table__code">
+                  {{ getValue(item, col) }}
+                </span>
+              } @else {
+                {{ getValue(item, col) }}
+              }
+            </td>
+          }
+
+          @if (config().actions.length) {
+            <td
+              class="correspondence-table__td correspondence-table__td--actions"
+              (click)="$event.stopPropagation()">
+              @for (action of config().actions; track action.label) {
+                @if (!action.visible || action.visible(item)) {
+                  <button
+                    [ngClass]="['correspondence-table__action-btn', action.actionType ? 'correspondence-table__action-btn--' + action.actionType : '']"
+                    [disabled]="action.disabled?.(item) ?? false"
+                    (click)="action.handler(item)"
+                    [title]="action.label">
+                    {{ action.icon }}
+                  </button>
+                }
+              }
+            </td>
+          }
+        </tr>
+
+        <!-- Expand row -->
+        @if (config().showExpand && isExpanded(item.id!)) {
+          <tr class="correspondence-table__expand-row">
+            <td [attr.colspan]="getColspan()">
+              <app-correspondence-detail [fields]="getExpandFields(item)" />
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+
+  <!-- ===== PAGINATOR ===== -->
+  <div class="correspondence-table__paginator">
+    @if (!isSearchMode()) {
+      <mat-paginator
+        [length]="total()"
+        [pageSize]="pageSize()"
+        [pageIndex]="pageIndex()"
+        [pageSizeOptions]="[5, 10, 20, 50]"
+        (page)="pageChange.emit($event)"
+      />
+    }
+  </div>
+</div>

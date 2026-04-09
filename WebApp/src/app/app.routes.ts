@@ -35,8 +35,8 @@ export const routes: Routes = [
       {
         path: 'Correspondence',
         loadChildren: () =>
-          import('./features/correspondence/correspondece.route').then(
-            (m) => m.CorrespondeceRoutes,
+          import('./features/correspondence/correspondence.route').then(
+            (m) => m.CorrespondenceRoutes,
           ),
       },
     ],

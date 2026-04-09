@@ -1,0 +1,31 @@
+<h2 mat-dialog-title class="give-output-dialog__title">
+  Dar salida
+  @if (data.count > 1) {
+    <span class="give-output-dialog__count">({{ data.count }} correspondencias)</span>
+  }
+</h2>
+
+<mat-dialog-content class="give-output-dialog__content">
+  <mat-form-field appearance="outline" class="give-output-dialog__field">
+    <mat-label>Observaciones</mat-label>
+    <textarea
+      matInput
+      rows="5"
+      placeholder="Describe las observaciones de la salida..."
+      [ngModel]="observations()"
+      (ngModelChange)="observations.set($event)"
+    ></textarea>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions class="give-output-dialog__actions" align="end">
+  <button mat-button (click)="cancel()">Cancelar</button>
+  <button
+    mat-flat-button
+    color="primary"
+    [disabled]="!observations().trim()"
+    (click)="confirm()"
+  >
+    Confirmar salida
+  </button>
+</mat-dialog-actions>
