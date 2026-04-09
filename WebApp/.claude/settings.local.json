@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain\")",
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/infrastructure/dto\")",
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/infrastructure/mappers\")",
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/infrastructure/repositories\")",
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/application\")",
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/entities\")",
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/references\")",
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/repositories\")",
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/enums\")",
+      "Bash(mkdir -p \"d:/deivi/Documents/Trabajos/DNDA/Proyectos/Front_DNDA/WebApp/src/app/features/correspondence/_shared/domain/constants\")"
+    ]
+  }
+}

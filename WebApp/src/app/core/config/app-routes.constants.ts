@@ -7,7 +7,9 @@ export const APP_ROUTES = {
   },
   CORRESPONDENCE: {
     ENTRY: '/DNDA/Correspondence/entries',
-    AREAMAILBOX: '/DNDA/Correspondence/entries/area-mailbox',
     STATUS: '/DNDA/Correspondence/entries/status',
+    VALIDATION: '/DNDA/Correspondence/validation',
+    ASSIGNMENT: '/DNDA/Correspondence/assignment',
+    MY_MAILBOX: '/DNDA/Correspondence/my-mailbox',
   },
 } as const;
