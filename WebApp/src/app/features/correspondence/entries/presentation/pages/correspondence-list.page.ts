@@ -41,7 +41,7 @@ export class CorrespondenceListPage implements OnInit {
     columns: [
       { key: 'radicationCode',          label: 'Radicado',         type: 'code' },
       { key: 'stateInDays',             label: 'SLA',              type: 'sla' },
-      { key: 'expirationDate',          label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
+      { key: 'createdDate',              label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
       { key: 'destinationDependencyName', label: 'Asignado a' },
       { key: 'stateName',               label: 'Estado',           type: 'badge',
         badgeClass: (item) => item.stateName.toLowerCase() },
@@ -68,10 +68,10 @@ export class CorrespondenceListPage implements OnInit {
     showCheckbox: true,
     showExpand: true,
     expandContent: (item): ExpandField[] => [
-      { label: 'Remitente',     value: item.remitterName },
-      { label: 'Dependencia',   value: item.destinationDependencyName },
-      { label: 'Clasificación', value: item.correspondenceTypeName },
-      { label: 'Asunto',        value: item.subject },
+      { label: 'Remitente',   value: item.remitterName },
+      { label: 'Dependencia', value: item.destinationDependencyName },
+      { label: 'Proceso',     value: item.processTypeName },
+      { label: 'Asunto',      value: item.subject ?? '' },
     ],
   };
 

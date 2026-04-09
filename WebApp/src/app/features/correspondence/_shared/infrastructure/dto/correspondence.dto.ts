@@ -1,24 +1,20 @@
 export interface CorrespondenceDto {
   CorrespondenceId: number;
-  CorrespondenceType: number;
-  CorrespondenceTypeName: string;
-  RemitterId: number;
-  RemitterName: string;
-  DestinationDependencyId: number;
-  DestinationDependencyName: string;
-  ProcessTypeId: number;
-  ProcessTypeName: string;
   RadicationCode: string;
-  FoliosNumber: number;
-  AnnexesNumber: number;
-  ExpirationDate: string;
-  Subject: string;
-  Observations: string;
-  HasExtensionDays: boolean;
-  ExtensionDays: number;
+  StateInDays: string;
+  AssignedToId: number | null;
+  AssignedToIdName: string;
   State: number;
   StateName: string;
-  TypeEntryDocument: number;
-  TypeEntryDocumentName: string;
-  StateInDays: string;
+  RemitterId: number;
+  RemitterIdName: string;
+  Subject: string | null;
+  DestinationDependencyId: number;
+  DestinationDependencyIdName: string;
+  ProcessTypeId: number;
+  ProcessTypeIdName: string;
+  CreatedDate: string;
+  CreatedUser: number;
+  UpdatedDate: string | null;
+  UpdatedUser: number | null;
 }

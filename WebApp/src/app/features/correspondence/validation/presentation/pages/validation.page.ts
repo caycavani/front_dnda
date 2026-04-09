@@ -35,7 +35,7 @@ export class ValidationPage implements OnInit {
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
       { key: 'radicationCode', label: 'Radicado', type: 'code' },
-      { key: 'expirationDate', label: 'Fecha', type: 'date', dateFormat: 'dd/MM/yyyy' },
+      { key: 'createdDate', label: 'Fecha', type: 'date', dateFormat: 'dd/MM/yyyy' },
       { key: 'remitterName', label: 'Remitente' },
       { key: 'destinationDependencyName', label: 'Dependencia' },
       { key: 'stateName', label: 'Estado', type: 'badge', badgeClass: (item) => item.stateName.toLowerCase() },
@@ -49,9 +49,8 @@ export class ValidationPage implements OnInit {
     showCheckbox: false,
     showExpand: true,
     expandContent: (item): ExpandField[] => [
-      { label: 'Tipo', value: item.correspondenceTypeName },
       { label: 'Proceso', value: item.processTypeName },
-      { label: 'Asunto', value: item.subject },
+      { label: 'Asunto', value: item.subject ?? '' },
       { label: 'SLA', value: item.stateInDays },
     ],
   };

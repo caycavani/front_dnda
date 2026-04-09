@@ -35,7 +35,7 @@ export class AssignmentPage implements OnInit {
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
       { key: 'radicationCode', label: 'Radicado', type: 'code' },
-      { key: 'expirationDate', label: 'Fecha', type: 'date', dateFormat: 'dd/MM/yyyy' },
+      { key: 'createdDate', label: 'Fecha', type: 'date', dateFormat: 'dd/MM/yyyy' },
       { key: 'remitterName', label: 'Remitente' },
       { key: 'destinationDependencyName', label: 'Asignado a' },
       { key: 'stateName', label: 'Estado', type: 'badge', badgeClass: (item) => item.stateName.toLowerCase() },
