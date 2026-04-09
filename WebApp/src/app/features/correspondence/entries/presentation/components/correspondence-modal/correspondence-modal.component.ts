@@ -3,7 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@ang
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { MatStepperModule } from '@angular/material/stepper';
+import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { StepApplicantViewModel } from '../../../application/view-models/step-applicant.viewmodel';
@@ -65,6 +65,8 @@ export class CorrespondenceModalComponent implements OnInit {
 
     if (this.mode === 'edit') {
       await this.loadForEdit(this.data.correspondence.id);
+    } else if (this.mode === 'view') {
+      await this.loadForView(this.data.correspondence.id);
     }
   }
 
@@ -84,6 +86,20 @@ export class CorrespondenceModalComponent implements OnInit {
     this.step1Completed.set(true);
     this.step2Completed.set(true);
     this.stepApplicantVisible.set(true);
+  }
+
+  private async loadForView(id: number): Promise<void> {
+    await this.loadForEdit(id);
+    this.disableAllForms();
+  }
+
+  private disableAllForms(): void {
+    this.stepRequestVm.form.disable();
+    this.stepApplicantVm.naturalForm.disable();
+    this.stepApplicantVm.legalForm.disable();
+    this.stepApplicantVm.anonymousForm.disable();
+    this.stepApplicantVm.contactForm.disable();
+    this.stepAttachmentsVm.form.disable();
   }
 
   private async prepareStep2Catalogs(detail: CorrespondenceDetail): Promise<void> {
@@ -171,6 +187,22 @@ export class CorrespondenceModalComponent implements OnInit {
     } else {
       await this.stepAttachmentsVm.submit(request);
     }
+  }
+
+  navigateFromStep1(stepper: MatStepper): void {
+    if (this.mode === 'view') {
+      stepper.next();
+      return;
+    }
+    if (this.canAdvanceFromStep1()) stepper.next();
+  }
+
+  navigateFromStep2(stepper: MatStepper): void {
+    if (this.mode === 'view') {
+      stepper.next();
+      return;
+    }
+    if (this.canAdvanceFromStep2()) stepper.next();
   }
 
   cancel(): void {

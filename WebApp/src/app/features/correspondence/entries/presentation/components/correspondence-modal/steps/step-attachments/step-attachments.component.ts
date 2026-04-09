@@ -4,6 +4,7 @@ import {
   ChangeDetectorRef,
   Component,
   inject,
+  input,
   Injector,
   signal,
 } from '@angular/core';
@@ -50,6 +51,8 @@ export class StepAttachmentsComponent {
   private readonly injector = inject(Injector);
   private readonly notificationService = inject(NotificationService);
   private readonly stepRequestVm = inject(StepRequestViewModel);
+
+  viewMode = input<boolean>(false);
 
   adding = signal(false);
   showPhysicalDialog = signal(false);

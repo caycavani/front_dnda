@@ -7,9 +7,11 @@
   <div class="attachments__header">
     <h2>Anexos y Otros</h2>
     <p>Adjunta documentos físicos o electrónicos a tu solicitud.</p>
-    <button type="button" class="btn-primary" (click)="openPhysicalDocumentDialog()">
-      📎 Agregar adjunto
-    </button>
+    @if (!viewMode()) {
+      <button type="button" class="btn-primary" (click)="openPhysicalDocumentDialog()">
+        📎 Agregar adjunto
+      </button>
+    }
   </div>
 
   <!-- TABLA -->
@@ -21,7 +23,11 @@
           <th>Clasificación</th>
           <th>Detalle</th>
           <th>Tamaño / Cantidad</th>
-          <th>Acciones</th>
+          @if (!viewMode()) {
+            <th>Acciones</th>
+          } @else {
+            <th>Ver</th>
+          }
         </tr>
       </thead>
       <tbody>
@@ -55,9 +61,11 @@
               <button type="button" class="action-btn view" (click)="viewFile(item.attachment)">
                 👁
               </button>
-              <button type="button" class="action-btn delete" (click)="vm.removeFile($index)">
-                🗑
-              </button>
+              @if (!viewMode()) {
+                <button type="button" class="action-btn delete" (click)="vm.removeFile($index)">
+                  🗑
+                </button>
+              }
             </td>
           </tr>
         }
@@ -76,13 +84,15 @@
             <td>{{ doc.description || 'Documento físico' }}</td>
             <td>{{ doc.quantity }}</td>
             <td class="actions">
-              <button
-                type="button"
-                class="action-btn delete"
-                (click)="vm.removePhysicalDocument($index)"
-              >
-                🗑
-              </button>
+              @if (!viewMode()) {
+                <button
+                  type="button"
+                  class="action-btn delete"
+                  (click)="vm.removePhysicalDocument($index)"
+                >
+                  🗑
+                </button>
+              }
             </td>
           </tr>
         }

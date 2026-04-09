@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  input,
   Injector,
   ViewEncapsulation,
 } from '@angular/core';
@@ -39,6 +40,8 @@ export class StepApplicantComponent {
   readonly vm = inject(StepApplicantViewModel);
   private readonly matDialog = inject(MatDialog);
   private readonly injector = inject(Injector);
+
+  viewMode = input<boolean>(false);
 
   async openSearch(): Promise<void> {
     const dialogRef = this.matDialog.open(ApplicantSearchDialogComponent, {

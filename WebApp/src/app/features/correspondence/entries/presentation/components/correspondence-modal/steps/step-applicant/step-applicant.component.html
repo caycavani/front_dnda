@@ -29,7 +29,7 @@
       </div>
     }
 
-    @if (kind !== 'anonymous' && kind !== null) {
+    @if (kind !== 'anonymous' && kind !== null && !viewMode()) {
       <div class="search-bar">
         <button type="button" class="btn-secondary" (click)="openSearch()">
           Buscar solicitante existente
