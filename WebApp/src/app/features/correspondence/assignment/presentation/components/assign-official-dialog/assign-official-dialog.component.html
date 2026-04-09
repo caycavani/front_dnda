@@ -1,0 +1,33 @@
+<h2 mat-dialog-title class="assign-dialog__title">Asignar funcionario</h2>
+
+<mat-dialog-content class="assign-dialog__content">
+  @if (data.officials.length === 0) {
+    <p class="assign-dialog__empty">No hay funcionarios disponibles.</p>
+  } @else {
+    <mat-radio-group
+      class="assign-dialog__list"
+      [ngModel]="selectedOfficialId()"
+      (ngModelChange)="selectedOfficialId.set($event)"
+    >
+      @for (official of data.officials; track official.id) {
+        <mat-radio-button class="assign-dialog__option" [value]="official.id">
+          <span class="assign-dialog__name">{{ official.name }}</span>
+          <span class="assign-dialog__meta">{{ official.position }} — {{ official.dependencyName }}</span>
+        </mat-radio-button>
+      }
+    </mat-radio-group>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions class="assign-dialog__actions" align="end">
+  <button mat-button class="assign-dialog__btn-cancel" (click)="cancel()">Cancelar</button>
+  <button
+    mat-flat-button
+    color="primary"
+    class="assign-dialog__btn-confirm"
+    [disabled]="selectedOfficialId() === null"
+    (click)="confirm()"
+  >
+    Asignar
+  </button>
+</mat-dialog-actions>

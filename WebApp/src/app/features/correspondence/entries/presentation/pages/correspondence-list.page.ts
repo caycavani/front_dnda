@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,12 +7,16 @@ import {
   signal,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { firstValueFrom } from 'rxjs';
 import { ENTRY_PROVIDERS } from '../../application/entry.providers';
 import { CorrespondenceListViewModel } from '../../application/view-models/correspondence-list.viewmodel';
 import { CorrespondenceFilterField } from '../../constants/correspondence.constants';
 import { Correspondence } from '../../domain/entities/correspondence.entity';
+import {
+  ExpandField,
+  TableConfig,
+} from 'app/features/correspondence/_shared/domain/table-config';
+import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { CorrespondenceModalComponent } from '../components/correspondence-create-modal/correspondence-create-modal.component';
 
 @Component({
@@ -22,85 +25,67 @@ import { CorrespondenceModalComponent } from '../components/correspondence-creat
   templateUrl: './correspondence-list.page.html',
   styleUrl: './correspondence-list.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [CommonModule, MatPaginatorModule],
+  imports: [CorrespondenceTableComponent],
   providers: [ENTRY_PROVIDERS],
 })
 export class CorrespondenceListPage implements OnInit {
   private readonly injector = inject(Injector);
   private readonly matDialog = inject(MatDialog);
-  selectedIds = signal<Set<number>>(new Set());
-  expandedIds = signal<Set<number>>(new Set());
-  showFilters = signal(false);
-  vm = inject(CorrespondenceListViewModel);
-  data = this.vm.correspondences;
 
-  selectedField: CorrespondenceFilterField | null = null;
+  protected readonly vm = inject(CorrespondenceListViewModel);
+  protected readonly showFilters = signal(false);
+
+  // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
+  // firstValueFrom used here as the only viable bridge. See handbook §4.4.
+  readonly tableConfig: TableConfig<Correspondence> = {
+    columns: [
+      { key: 'radicationCode',          label: 'Radicado',         type: 'code' },
+      { key: 'stateInDays',             label: 'SLA',              type: 'sla' },
+      { key: 'expirationDate',          label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
+      { key: 'destinationDependencyName', label: 'Asignado a' },
+      { key: 'stateName',               label: 'Estado',           type: 'badge',
+        badgeClass: (item) => item.stateName.toLowerCase() },
+    ],
+    actions: [
+      { label: 'Editar',   icon: '✏️', handler: (item) => this.openEditModal(item) },
+      { label: 'Correo',   icon: '✉️', handler: (_item) => {} },
+      { label: 'Eliminar', icon: '🗑️', handler: (item) => this.vm.remove(item.id!) },
+    ],
+    headerActions: [
+      {
+        label: 'Crear correspondencia',
+        icon: '➕',
+        type: 'primary',
+        handler: () => this.openCreateModal(),
+      },
+      {
+        label: 'Exportar Excel',
+        icon: 'assets/svg/excel.svg',
+        type: 'success',
+        handler: () => this.vm.exportExcel(),
+      },
+    ],
+    showCheckbox: true,
+    showExpand: true,
+    expandContent: (item): ExpandField[] => [
+      { label: 'Remitente',     value: item.remitterName },
+      { label: 'Dependencia',   value: item.destinationDependencyName },
+      { label: 'Clasificación', value: item.correspondenceTypeName },
+      { label: 'Asunto',        value: item.subject },
+    ],
+  };
 
   ngOnInit(): void {
     this.vm.load();
   }
 
-  toggleAdvancedFilters() {
+  toggleAdvancedFilters(): void {
     this.showFilters.update((v) => !v);
   }
 
-  clearSearch() {
+  clearSearch(): void {
     this.vm.updateFilter('');
-  }
-
-  toggleAll(event: Event): void {
-    const checked = (event.target as HTMLInputElement).checked;
-
-    if (checked) {
-      const allIds = this.data()
-        .map((item) => item.id)
-        .filter((id): id is number => id !== null);
-
-      this.selectedIds.set(new Set(allIds));
-    } else {
-      this.selectedIds.set(new Set());
-    }
-  }
-
-  toggleItem(id: number): void {
-    const set = new Set(this.selectedIds());
-
-    if (set.has(id)) {
-      set.delete(id);
-    } else {
-      set.add(id);
-    }
-
-    this.selectedIds.set(set);
-  }
-
-  toggleExpand(id: number): void {
-    const set = new Set(this.expandedIds());
-
-    set.has(id) ? set.delete(id) : set.add(id);
-
-    this.expandedIds.set(set);
-  }
-
-  isSelected(id: number): boolean {
-    return this.selectedIds().has(id);
-  }
-
-  isExpanded(id: number): boolean {
-    return this.expandedIds().has(id);
-  }
-
-  isAllSelected(): boolean {
-    const data = this.data();
-
-    return data.length > 0 && data.every((i) => i.id !== null && this.selectedIds().has(i.id));
-  }
-
-  isIndeterminate(): boolean {
-    const selected = this.selectedIds().size;
-    const total = this.data().length;
-
-    return selected > 0 && selected < total;
+    this.vm.load();
   }
 
   onSearch(): void {
@@ -112,37 +97,25 @@ export class CorrespondenceListPage implements OnInit {
     this.vm.updateFilter(value);
   }
 
-  onPageChange(event: PageEvent): void {
-    this.vm.changePage(event.pageIndex, event.pageSize);
-  }
-
-  onFieldChange(event: Event) {
+  setFilterFieldEvent(event: Event): void {
     const value = (event.target as HTMLSelectElement).value;
-    this.selectedField = value ? (value as CorrespondenceFilterField) : null;
+    this.vm.filters.setField(value as CorrespondenceFilterField | '');
   }
 
   async openCreateModal(): Promise<void> {
     const dialogRef = this.matDialog.open(CorrespondenceModalComponent, {
       data: { mode: 'create' },
       injector: this.injector,
-
       width: '90vw',
       maxWidth: '900px',
-
       maxHeight: '85vh',
       panelClass: 'custom-dialog',
-
       disableClose: true,
     });
 
     const result = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
     this.vm.addToList(result);
-  }
-
-  setFilterFieldEvent(event: Event): void {
-    const value = (event.target as HTMLSelectElement).value;
-    this.vm.filters.setField(value as CorrespondenceFilterField | '');
   }
 
   async openEditModal(entity: Correspondence): Promise<void> {
@@ -160,9 +133,5 @@ export class CorrespondenceListPage implements OnInit {
 
     const result = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
-  }
-
-  remove(id: number) {
-    this.vm.remove(id);
   }
 }

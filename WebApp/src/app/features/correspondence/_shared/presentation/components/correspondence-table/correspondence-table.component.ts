@@ -32,6 +32,7 @@ export class CorrespondenceTableComponent {
   isSearchMode = input<boolean>(false);
 
   pageChange = output<PageEvent>();
+  selectionChange = output<number[]>();
 
   // Internal UI state — purely visual, not domain state
   private selectedIds = signal<Set<number>>(new Set());
@@ -84,8 +85,10 @@ export class CorrespondenceTableComponent {
         .map((i) => i.id)
         .filter((id): id is number => id !== null);
       this.selectedIds.set(new Set(allIds));
+      this.selectionChange.emit(allIds);
     } else {
       this.selectedIds.set(new Set());
+      this.selectionChange.emit([]);
     }
   }
 
@@ -93,6 +96,7 @@ export class CorrespondenceTableComponent {
     const set = new Set(this.selectedIds());
     set.has(id) ? set.delete(id) : set.add(id);
     this.selectedIds.set(set);
+    this.selectionChange.emit([...set]);
   }
 
   toggleExpand(id: number): void {

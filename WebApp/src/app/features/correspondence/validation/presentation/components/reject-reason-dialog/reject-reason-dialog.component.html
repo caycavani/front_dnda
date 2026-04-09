@@ -1,0 +1,29 @@
+<h2 mat-dialog-title class="reject-reason-dialog__title">Rechazar correspondencia</h2>
+
+<mat-dialog-content class="reject-reason-dialog__content">
+  <mat-form-field appearance="outline" class="reject-reason-dialog__field">
+    <mat-label>Motivo del rechazo</mat-label>
+    <textarea
+      matInput
+      rows="4"
+      placeholder="Describe el motivo del rechazo..."
+      [ngModel]="reason()"
+      (ngModelChange)="reason.set($event)"
+    ></textarea>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions class="reject-reason-dialog__actions" align="end">
+  <button mat-button class="reject-reason-dialog__btn-cancel" (click)="cancel()">
+    Cancelar
+  </button>
+  <button
+    mat-flat-button
+    color="warn"
+    class="reject-reason-dialog__btn-confirm"
+    [disabled]="!reason().trim()"
+    (click)="confirm()"
+  >
+    Rechazar
+  </button>
+</mat-dialog-actions>

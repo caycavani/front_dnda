@@ -1,0 +1,81 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  Injector,
+  OnInit,
+} from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { firstValueFrom } from 'rxjs';
+import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
+import {
+  ExpandField,
+  TableConfig,
+} from 'app/features/correspondence/_shared/domain/table-config';
+import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
+import { VALIDATION_PROVIDERS } from '../../application/validation.providers';
+import { ValidationViewModel } from '../../application/view-models/validation.viewmodel';
+import { RejectReasonDialogComponent } from '../components/reject-reason-dialog/reject-reason-dialog.component';
+
+@Component({
+  selector: 'app-validation',
+  standalone: true,
+  imports: [CorrespondenceTableComponent],
+  templateUrl: './validation.page.html',
+  styleUrl: './validation.page.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  providers: [VALIDATION_PROVIDERS],
+})
+export class ValidationPage implements OnInit {
+  private readonly matDialog = inject(MatDialog);
+  private readonly injector = inject(Injector);
+
+  protected readonly vm = inject(ValidationViewModel);
+
+  readonly tableConfig: TableConfig<Correspondence> = {
+    columns: [
+      { key: 'radicationCode', label: 'Radicado', type: 'code' },
+      { key: 'expirationDate', label: 'Fecha', type: 'date', dateFormat: 'dd/MM/yyyy' },
+      { key: 'remitterName', label: 'Remitente' },
+      { key: 'destinationDependencyName', label: 'Dependencia' },
+      { key: 'stateName', label: 'Estado', type: 'badge', badgeClass: (item) => item.stateName.toLowerCase() },
+    ],
+    actions: [
+      { label: 'Ver', icon: '👁️', handler: (item) => this.onView(item) },
+      { label: 'Aceptar', icon: '✅', handler: (item) => this.vm.accept(item.id!) },
+      { label: 'Rechazar', icon: '❌', handler: (item) => this.onReject(item) },
+    ],
+    headerActions: [],
+    showCheckbox: false,
+    showExpand: true,
+    expandContent: (item): ExpandField[] => [
+      { label: 'Tipo', value: item.correspondenceTypeName },
+      { label: 'Proceso', value: item.processTypeName },
+      { label: 'Asunto', value: item.subject },
+      { label: 'SLA', value: item.stateInDays },
+    ],
+  };
+
+  ngOnInit(): void {
+    this.vm.load();
+  }
+
+  onView(_item: Correspondence): void {
+    // TODO: abrir dialog de detalle
+  }
+
+  // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
+  // firstValueFrom used here as the only viable bridge. See handbook §4.4.
+  async onReject(item: Correspondence): Promise<void> {
+    const dialogRef = this.matDialog.open(RejectReasonDialogComponent, {
+      injector: this.injector,
+      width: '440px',
+      disableClose: true,
+    });
+
+    const reason = await firstValueFrom(dialogRef.afterClosed());
+    if (!reason) return;
+
+    this.vm.reject(item.id!, reason);
+  }
+}
