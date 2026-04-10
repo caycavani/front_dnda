@@ -38,11 +38,12 @@ export class AssignmentPage implements OnInit {
 
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
-      { key: 'radicationCode', label: 'Radicado', type: 'code' },
-      { key: 'createdDate', label: 'Fecha', type: 'date', dateFormat: 'dd/MM/yyyy' },
-      { key: 'remitterName', label: 'Remitente' },
+      { key: 'radicationCode',            label: 'Radicado',         type: 'code' },
+      { key: 'stateInDays',               label: 'SLA',              type: 'sla' },
+      { key: 'createdDate',               label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
       { key: 'destinationDependencyName', label: 'Asignado a' },
-      { key: 'stateName', label: 'Estado', type: 'badge', badgeClass: (item) => item.stateName.toLowerCase() },
+      { key: 'stateName',                 label: 'Estado',           type: 'badge',
+        badgeClass: (item) => item.stateName.toLowerCase() },
     ],
     actions: [
       { label: 'Ver', icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },

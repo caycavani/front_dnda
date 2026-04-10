@@ -38,11 +38,12 @@ export class ValidationPage implements OnInit {
 
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
-      { key: 'radicationCode', label: 'Radicado', type: 'code' },
-      { key: 'createdDate', label: 'Fecha', type: 'date', dateFormat: 'dd/MM/yyyy' },
-      { key: 'remitterName', label: 'Remitente' },
-      { key: 'destinationDependencyName', label: 'Dependencia' },
-      { key: 'stateName', label: 'Estado', type: 'badge', badgeClass: (item) => item.stateName.toLowerCase() },
+      { key: 'radicationCode',            label: 'Radicado',         type: 'code' },
+      { key: 'stateInDays',               label: 'SLA',              type: 'sla' },
+      { key: 'createdDate',               label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
+      { key: 'destinationDependencyName', label: 'Asignado a' },
+      { key: 'stateName',                 label: 'Estado',           type: 'badge',
+        badgeClass: (item) => item.stateName.toLowerCase() },
     ],
     actions: [
       { label: 'Ver',      icon: '👁️', actionType: 'view',   handler: (item) => this.onView(item) },
@@ -57,7 +58,7 @@ export class ValidationPage implements OnInit {
         handler: () => this.vm.exportExcel(),
       },
     ],
-    showCheckbox: false,
+    showCheckbox: true,
     showExpand: true,
     expandContent: (item): ExpandField[] => [
       { label: 'Remitente',   value: item.remitterName },
