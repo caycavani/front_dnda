@@ -1,20 +1,109 @@
+@use 'styles/patterns/dashbord-common' as *;
+
 .reject-reason-dialog {
   &__title {
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: $text;
+    padding-bottom: 4px;
+    border-bottom: 1px solid $border;
   }
 
   &__content {
-    padding: 8px 0;
-    min-width: 360px;
+    padding: 16px 0 8px;
+    min-width: 380px;
   }
 
-  &__field {
+  &__label {
+    display: block;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $text;
+    margin-bottom: 6px;
+  }
+
+  &__textarea {
     width: 100%;
+    min-height: 110px;
+    border-radius: $radius-sm;
+    border: 1px solid #cbd5e1;
+    padding: 10px 12px;
+    font-size: $font-size-sm;
+    color: $text;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    resize: vertical;
+    box-sizing: border-box;
+    transition: $transition;
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 2px rgba($primary, 0.15);
+      outline: none;
+    }
+
+    .is-invalid & {
+      border-color: $danger;
+
+      &:focus {
+        box-shadow: 0 0 0 2px rgba($danger, 0.15);
+      }
+    }
   }
 
   &__actions {
-    gap: 8px;
-    padding: 8px 0 0;
+    gap: 10px;
+    padding: 12px 0 0;
+    border-top: 1px solid $border;
+    margin-top: 4px;
+  }
+
+  &__btn-cancel {
+    height: $button-height;
+    padding: 0 16px;
+    border-radius: $radius-sm;
+    border: 1px solid $border;
+    background: transparent;
+    color: $text-light;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    cursor: pointer;
+    transition: $transition;
+
+    &:hover {
+      background: #f1f5f9;
+    }
+  }
+
+  &__btn-confirm {
+    @include button($danger);
+
+    &[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+  }
+}
+
+// Patrón error-slot (consistente con _form-common.scss y step-request)
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.error-slot {
+  min-height: 1.25rem;
+  margin-top: 0.25rem;
+  font-size: 1.3rem;
+  line-height: 1.2;
+  color: $danger;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.15s ease-in;
+
+  &.visible {
+    visibility: visible;
+    opacity: 1;
   }
 }

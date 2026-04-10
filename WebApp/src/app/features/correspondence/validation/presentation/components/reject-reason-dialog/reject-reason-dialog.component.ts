@@ -1,14 +1,13 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
+import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 
 @Component({
   selector: 'app-reject-reason-dialog',
   standalone: true,
-  imports: [MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, FormsModule],
+  imports: [MatDialogModule, MatButtonModule, ReactiveFormsModule, FormErrorPipe],
   templateUrl: './reject-reason-dialog.component.html',
   styleUrl: './reject-reason-dialog.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -16,12 +15,15 @@ import { MatInputModule } from '@angular/material/input';
 export class RejectReasonDialogComponent {
   private readonly dialogRef = inject(MatDialogRef<RejectReasonDialogComponent>);
 
-  protected readonly reason = signal('');
+  protected readonly reason = new FormControl('', [
+    Validators.required,
+    Validators.minLength(10),
+  ]);
 
   confirm(): void {
-    const value = this.reason().trim();
-    if (!value) return;
-    this.dialogRef.close(value);
+    this.reason.markAsTouched();
+    if (this.reason.invalid) return;
+    this.dialogRef.close(this.reason.value!.trim());
   }
 
   cancel(): void {
