@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { HttpClientService } from 'app/core/api/http-client.service';
+import { ApiResult } from 'app/core/api/contracts/api-result';
 import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
 import { Page } from 'app/shared/domain/page';
 import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
@@ -20,9 +21,9 @@ export class UserHttpRepository implements UserRepository {
 
   async getAll(page: number, size: number): Promise<Page<User>> {
     const response = await firstValueFrom(
-      this.http.get<PaginatedApiResult<UserDto>>(this.urlUser, { params: { page, size } }),
+      this.http.get<ApiResult<PaginatedApiResult<UserDto>>>(this.urlUser, { params: { page, size } }),
     );
-    return PageMapper.fromApi(response, UserMapper.fromDto);
+    return PageMapper.fromApiResult(response, UserMapper.fromDto);
   }
 
   async getById(id: number): Promise<User> {

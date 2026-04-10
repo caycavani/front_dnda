@@ -135,6 +135,10 @@ export class UserListViewModel {
     await this.load();
   }
 
+  prependUser(user: User): void {
+    this.users.update((list) => [user, ...list]);
+  }
+
   setFilter(field: UserFilterField, value: string): void {
     this.filterField.set(field);
     this.filterValue.set(value);
