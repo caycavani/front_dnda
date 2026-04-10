@@ -3,6 +3,7 @@ import { firstValueFrom } from 'rxjs';
 import { ApiResult } from 'app/core/api/contracts/api-result';
 import { PaginatedApiResult } from 'app/core/api/contracts/paginated-api-result';
 import { HttpClientService } from 'app/core/api/http-client.service';
+import { SessionService } from 'app/core/session/application/session.service';
 import { Page } from 'app/shared/domain/page';
 import { PageMapper } from 'app/shared/infrastructure/mappers/page.mapper';
 import { environment } from 'environments/environment';
@@ -13,7 +14,8 @@ import { ValidationRepository } from '../../domain/repositories/validation.repos
 
 @Injectable()
 export class ValidationHttpRepository implements ValidationRepository {
-  private readonly http = inject(HttpClientService);
+  private readonly http    = inject(HttpClientService);
+  private readonly session = inject(SessionService);
   private readonly baseUrl = `${environment.api.correspondenceManager}/correspondence`;
   private readonly boxUrl  = `${environment.api.correspondenceManager}/correspondenceBox`;
 
@@ -90,9 +92,15 @@ export class ValidationHttpRepository implements ValidationRepository {
   }
 
   async accept(id: number): Promise<void> {
-    // TODO: confirmar endpoint con backend
+    const userId = parseInt(this.session.user()!.id, 10);
     await firstValueFrom(
-      this.http.post<ApiResult<void>>(`${this.baseUrl}/${id}/accept`, {}),
+      this.http.post<ApiResult<void>>(this.boxUrl, {
+        Decision: 2, // EnumCorrespondenceStateAceptReject.Accepted
+        CorrespondenceId: id,
+        IsAccepted: true,
+        Description: `Aceptado el ${new Date().toLocaleString()}`,
+        UserId: userId,
+      }),
     );
   }
 
