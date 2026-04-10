@@ -86,7 +86,6 @@ export class AssignmentPage implements OnInit {
 
   ngOnInit(): void {
     this.vm.load();
-    this.vm.loadOfficials();
   }
 
   toggleAdvancedFilters(): void {

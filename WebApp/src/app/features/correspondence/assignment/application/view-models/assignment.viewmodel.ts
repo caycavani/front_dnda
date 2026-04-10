@@ -65,8 +65,8 @@ export class AssignmentViewModel {
     // TODO: implementar exportación
   }
 
-  async loadOfficials(): Promise<void> {
-    const result = await this.facade.getOfficials();
+  async loadOfficials(dependencyId: number): Promise<void> {
+    const result = await this.facade.getOfficials(dependencyId);
 
     if (result.ok) {
       this.officials.set(result.value);

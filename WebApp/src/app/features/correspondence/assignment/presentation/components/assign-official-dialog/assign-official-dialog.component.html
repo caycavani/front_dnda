@@ -11,8 +11,8 @@
     >
       @for (official of data.officials; track official.id) {
         <mat-radio-button class="assign-dialog__option" [value]="official.id">
-          <span class="assign-dialog__name">{{ official.name }}</span>
-          <span class="assign-dialog__meta">{{ official.position }} — {{ official.dependencyName }}</span>
+          <span class="assign-dialog__name">{{ official.fullName }}</span>
+          <span class="assign-dialog__meta">{{ official.position.name }}</span>
         </mat-radio-button>
       }
     </mat-radio-group>

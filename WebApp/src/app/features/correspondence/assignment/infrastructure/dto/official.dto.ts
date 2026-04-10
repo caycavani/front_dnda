@@ -1,6 +1,5 @@
 export interface OfficialDto {
   Id: number;
-  Name: string;
-  Position: string;
-  DependencyName: string;
+  FullName: string;
+  Position: { Id: number; Name: string };
 }

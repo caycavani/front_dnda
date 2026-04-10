@@ -18,8 +18,8 @@ export class AssignmentFacade {
     return this.getMailboxUseCase.execute(page, size);
   }
 
-  getOfficials(): Promise<Result<Official[], AppError>> {
-    return this.getOfficialsUseCase.execute();
+  getOfficials(dependencyId: number): Promise<Result<Official[], AppError>> {
+    return this.getOfficialsUseCase.execute(dependencyId);
   }
 
   assign(correspondenceIds: number[], officialId: number): Promise<Result<void, AppError>> {
