@@ -2,7 +2,7 @@ import { inject, Injectable } from '@angular/core';
 import { User } from '../../domain/entities/user';
 import { UserRepository } from '../../domain/repositories/user-repository';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class GetUserByIdUseCase {
   private readonly repo = inject(UserRepository);
 

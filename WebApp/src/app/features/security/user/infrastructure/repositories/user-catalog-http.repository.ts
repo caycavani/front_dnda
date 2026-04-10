@@ -1,11 +1,11 @@
 import { inject, Injectable } from '@angular/core';
-import { UserCatalogRepository } from '../../domain/repositories/user-catalog.repository';
 import { CatalogApi } from 'app/core/api/catalog.api';
 import { CountryRef } from '../../domain/references/country-ref';
 import { DependencyRef } from '../../domain/references/dependency-ref';
 import { RoleRef } from '../../domain/references/role-ref';
+import { UserCatalogRepository } from '../../domain/repositories/user-catalog.repository';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class UserCatalogHttpRepository implements UserCatalogRepository {
   private readonly api = inject(CatalogApi);
 

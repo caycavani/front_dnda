@@ -3,7 +3,7 @@ import { Page } from 'app/shared/domain/page';
 import { UserRepository } from '../../domain/repositories/user-repository';
 import { User } from '../../domain/entities/user';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class GetUsersUseCase {
   private readonly repo = inject(UserRepository);
 

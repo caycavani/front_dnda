@@ -8,7 +8,7 @@ import { UpsertUserCommand } from '../commands/upsert-user.command';
 import { UserStatus } from '../../domain/enums/user-status';
 import { AUTH_VALIDATION_KEYS } from 'app/features/identity/login/presentation/validation/auth-validation.keys';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class UserFormViewModel {
   private readonly facade = inject(UserFacade);
 
