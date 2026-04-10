@@ -17,6 +17,7 @@ import { ASSIGNMENT_PROVIDERS } from '../../application/assignment.providers';
 import { AssignmentViewModel } from '../../application/view-models/assignment.viewmodel';
 import {
   AssignDialogData,
+  AssignDialogResult,
   AssignOfficialDialogComponent,
 } from '../components/assign-official-dialog/assign-official-dialog.component';
 
@@ -46,21 +47,22 @@ export class AssignmentPage implements OnInit {
         badgeClass: (item) => item.stateName.toLowerCase() },
     ],
     actions: [
-      { label: 'Ver', icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },
+      { label: 'Ver',          icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },
+      { label: 'Hacer reparto', icon: '👤', actionType: 'edit', handler: (item) => this.openAssignDialog([item.id!]) },
     ],
     headerActions: [
-      {
-        label: 'Asignar seleccionados',
-        icon: '👤',
-        type: 'primary',
-        handler: () => this.openAssignDialog(),
-        visible: () => this.vm.selectedIds().length > 0,
-      },
       {
         label: 'Exportar Excel',
         icon: 'assets/svg/excel.svg',
         type: 'success',
         handler: () => this.vm.exportExcel(),
+      },
+      {
+        label: 'Hacer reparto',
+        icon: '👥',
+        type: 'primary',
+        handler: () => this.openAssignDialog(this.vm.selectedIds()),
+        visible: () => this.vm.selectedIds().length > 0,
       },
     ],
     showCheckbox: true,
@@ -103,8 +105,18 @@ export class AssignmentPage implements OnInit {
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
   // firstValueFrom used here as the only viable bridge. See handbook §4.4.
-  async openAssignDialog(): Promise<void> {
-    const dialogData: AssignDialogData = { officials: this.vm.officials() };
+  async openAssignDialog(ids: number[]): Promise<void> {
+    const dependencyId = this.vm.correspondences()
+      .find((c) => ids.includes(c.id!))?.destinationDependencyId;
+
+    if (!dependencyId) return;
+
+    await this.vm.loadOfficials(dependencyId);
+
+    const dialogData: AssignDialogData = {
+      correspondenceIds: ids,
+      officials: this.vm.officials(),
+    };
 
     const dialogRef = this.matDialog.open(AssignOfficialDialogComponent, {
       data: dialogData,
@@ -113,9 +125,9 @@ export class AssignmentPage implements OnInit {
       disableClose: true,
     });
 
-    const officialId = await firstValueFrom(dialogRef.afterClosed());
-    if (officialId === null || officialId === undefined) return;
+    const result: AssignDialogResult | null = await firstValueFrom(dialogRef.afterClosed());
+    if (!result) return;
 
-    this.vm.assign(this.vm.selectedIds(), officialId);
+    await this.vm.assign(ids, result.officialId, result.observation);
   }
 }
