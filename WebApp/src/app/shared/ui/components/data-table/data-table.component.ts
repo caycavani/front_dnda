@@ -36,7 +36,9 @@ export class AppDataTableComponent {
   private expandedIds = signal<Set<number>>(new Set());
 
   getValue(item: any, col: TableColumn): any {
-    return item[col.key];
+    const raw = item[col.key];
+    if (col.valueMap) return col.valueMap[String(raw)] ?? raw;
+    return raw;
   }
 
   getExpandFields(item: any): ExpandField[] {

@@ -13,6 +13,7 @@ export interface TableColumn<T = any> {
   type?: 'text' | 'date' | 'badge' | 'sla' | 'code';
   dateFormat?: string;
   badgeClass?: (item: T) => string;
+  valueMap?: Record<string, string>;
 }
 
 export interface HeaderAction {
