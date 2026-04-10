@@ -15,7 +15,7 @@ import { AssignRoleToUserCommand } from '../../application/commands/assign-role-
 @Injectable({ providedIn: 'root' })
 export class UserHttpRepository implements UserRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url = `${environment.api.correspondenceManager}`;
+  private readonly url = `${environment.api.auth}`;
   private readonly urlUser = `${this.url}/users`;
   private readonly urlUserRole = `${this.url}/user-roles`;
 
