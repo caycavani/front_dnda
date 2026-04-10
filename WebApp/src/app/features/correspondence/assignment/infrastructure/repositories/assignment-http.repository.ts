@@ -88,10 +88,14 @@ export class AssignmentHttpRepository implements AssignmentRepository {
     return PageMapper.fromApiResult(mock, CorrespondenceMapper.toDomain);
   }
 
-  async assign(correspondenceIds: number[], officialId: number): Promise<void> {
+  async assign(correspondenceIds: number[], officialId: number, observation: string): Promise<void> {
     // TODO: confirmar endpoint con backend
     await firstValueFrom(
-      this.http.post<ApiResult<void>>(`${this.baseUrl}/assign`, { correspondenceIds, officialId }),
+      this.http.post<ApiResult<void>>(`${this.baseUrl}/assign`, {
+        correspondenceIds,
+        officialId,
+        observation,
+      }),
     );
   }
 }

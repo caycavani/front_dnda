@@ -3,5 +3,5 @@ import { Correspondence } from 'app/features/correspondence/_shared/domain/entit
 
 export abstract class AssignmentRepository {
   abstract getAll(page?: number, size?: number): Promise<Page<Correspondence>>;
-  abstract assign(correspondenceIds: number[], officialId: number): Promise<void>;
+  abstract assign(correspondenceIds: number[], officialId: number, observation: string): Promise<void>;
 }

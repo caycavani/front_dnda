@@ -22,7 +22,7 @@ export class AssignmentFacade {
     return this.getOfficialsUseCase.execute(dependencyId);
   }
 
-  assign(correspondenceIds: number[], officialId: number): Promise<Result<void, AppError>> {
-    return this.assignUseCase.execute(correspondenceIds, officialId);
+  assign(correspondenceIds: number[], officialId: number, observation: string): Promise<Result<void, AppError>> {
+    return this.assignUseCase.execute(correspondenceIds, officialId, observation);
   }
 }
