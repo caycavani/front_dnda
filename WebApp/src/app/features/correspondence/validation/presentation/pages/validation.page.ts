@@ -4,6 +4,7 @@ import {
   inject,
   Injector,
   OnInit,
+  signal,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
@@ -33,6 +34,7 @@ export class ValidationPage implements OnInit {
   private readonly injector = inject(Injector);
 
   protected readonly vm = inject(ValidationViewModel);
+  protected readonly showFilters = signal(false);
 
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
@@ -47,7 +49,14 @@ export class ValidationPage implements OnInit {
       { label: 'Aceptar',  icon: '✅',                        handler: (item) => this.vm.accept(item.id!) },
       { label: 'Rechazar', icon: '❌', actionType: 'delete',  handler: (item) => this.onReject(item) },
     ],
-    headerActions: [],
+    headerActions: [
+      {
+        label: 'Exportar Excel',
+        icon: 'assets/svg/excel.svg',
+        type: 'success',
+        handler: () => this.vm.exportExcel(),
+      },
+    ],
     showCheckbox: false,
     showExpand: true,
     expandContent: (item): ExpandField[] => [
@@ -59,6 +68,19 @@ export class ValidationPage implements OnInit {
 
   ngOnInit(): void {
     this.vm.load();
+  }
+
+  toggleAdvancedFilters(): void {
+    this.showFilters.update((v) => !v);
+  }
+
+  onSearch(): void {
+    this.vm.search();
+  }
+
+  clearSearch(): void {
+    this.vm.clearFilters();
+    this.showFilters.set(false);
   }
 
   onView(item: Correspondence): void {

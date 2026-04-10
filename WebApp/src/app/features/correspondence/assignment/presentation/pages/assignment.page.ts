@@ -4,6 +4,7 @@ import {
   inject,
   Injector,
   OnInit,
+  signal,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
@@ -33,6 +34,7 @@ export class AssignmentPage implements OnInit {
   private readonly injector = inject(Injector);
 
   protected readonly vm = inject(AssignmentViewModel);
+  protected readonly showFilters = signal(false);
 
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
@@ -53,6 +55,12 @@ export class AssignmentPage implements OnInit {
         handler: () => this.openAssignDialog(),
         visible: () => this.vm.selectedIds().length > 0,
       },
+      {
+        label: 'Exportar Excel',
+        icon: 'assets/svg/excel.svg',
+        type: 'success',
+        handler: () => this.vm.exportExcel(),
+      },
     ],
     showCheckbox: true,
     showExpand: false,
@@ -72,6 +80,19 @@ export class AssignmentPage implements OnInit {
   ngOnInit(): void {
     this.vm.load();
     this.vm.loadOfficials();
+  }
+
+  toggleAdvancedFilters(): void {
+    this.showFilters.update((v) => !v);
+  }
+
+  onSearch(): void {
+    this.vm.search();
+  }
+
+  clearSearch(): void {
+    this.vm.clearFilters();
+    this.showFilters.set(false);
   }
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).

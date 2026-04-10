@@ -18,6 +18,20 @@ export class AssignmentViewModel {
   readonly total = signal(0);
   readonly isSearchMode = signal(false);
 
+  filters = {
+    filterRadicado: signal(''),
+    filterRemitente: signal(''),
+    filterDependency: signal(''),
+    filterDateFrom: signal(''),
+    filterDateTo: signal(''),
+
+    setRadicado(value: string) { this.filterRadicado.set(value); },
+    setRemitente(value: string) { this.filterRemitente.set(value); },
+    setDependency(value: string) { this.filterDependency.set(value); },
+    setDateFrom(value: string) { this.filterDateFrom.set(value); },
+    setDateTo(value: string) { this.filterDateTo.set(value); },
+  };
+
   async load(): Promise<void> {
     this.loading.set(true);
     const result = await this.facade.getAll(this.page(), this.size());
@@ -29,6 +43,26 @@ export class AssignmentViewModel {
     } else {
       this.notificationService.show({ type: 'error', message: result.error.message });
     }
+  }
+
+  async search(): Promise<void> {
+    // TODO: conectar búsqueda con filtros al facade
+    this.isSearchMode.set(true);
+    await this.load();
+  }
+
+  clearFilters(): void {
+    this.filters.setRadicado('');
+    this.filters.setRemitente('');
+    this.filters.setDependency('');
+    this.filters.setDateFrom('');
+    this.filters.setDateTo('');
+    this.isSearchMode.set(false);
+    this.load();
+  }
+
+  exportExcel(): void {
+    // TODO: implementar exportación
   }
 
   async loadOfficials(): Promise<void> {
