@@ -60,9 +60,10 @@ export class ValidationPage implements OnInit {
     showCheckbox: false,
     showExpand: true,
     expandContent: (item): ExpandField[] => [
-      { label: 'Proceso', value: item.processTypeName },
-      { label: 'Asunto', value: item.subject ?? '' },
-      { label: 'SLA', value: item.stateInDays },
+      { label: 'Remitente',   value: item.remitterName },
+      { label: 'Dependencia', value: item.destinationDependencyName },
+      { label: 'Proceso',     value: item.processTypeName },
+      { label: 'Asunto',      value: item.subject ?? '' },
     ],
   };
 
