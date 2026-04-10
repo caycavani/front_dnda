@@ -1,69 +1,170 @@
-@use 'styles/patterns/dashbord-common' as *;
+@use 'sass:color';
 
+/* ============================================================
+   VARIABLES LOCALES (alineadas a tu sistema)
+   ============================================================ */
+$font-size-base: 1.8rem;
+$font-size-sm: 1.5rem;
+$font-size-xs: 1.3rem;
+
+$primary: #2563eb;
+$danger: #e74c3c;
+
+$bg-card: #ffffff;
+$border: #dce3eb;
+
+$text: #2c3e50;
+$text-light: #6b7280;
+
+$radius-sm: 8px;
+$radius-lg: 16px;
+
+$button-height: 46px;
+
+$shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.08);
+$transition: 0.2s ease;
+
+/* ============================================================
+   MIXIN BUTTON (igual a tu sistema)
+   ============================================================ */
+@mixin button($bg, $color: #fff) {
+  height: $button-height;
+  padding: 0 16px;
+  border: none;
+  border-radius: $radius-sm;
+  background: $bg;
+  color: $color;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  transition: $transition;
+
+  &:hover {
+    background: color.adjust($bg, $lightness: -8%);
+    transform: translateY(-1px);
+    box-shadow: $shadow-sm;
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+/* ============================================================
+   DIALOG
+   ============================================================ */
 .reject-reason-dialog {
-  &__title {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: $text;
-    padding-bottom: 4px;
+  width: 100%;
+  max-width: 520px;
+  background: $bg-card;
+  border-radius: $radius-lg;
+  box-shadow: $shadow-sm;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  /* HEADER */
+  &__header {
+    padding: 20px 24px;
     border-bottom: 1px solid $border;
   }
 
+  &__title {
+    font-size: $font-size-base;
+    font-weight: 700;
+    margin: 0;
+    color: $text;
+  }
+
+  /* CONTENT */
   &__content {
-    padding: 16px 0 8px;
-    min-width: 380px;
+    padding: 20px 24px;
   }
 
-  &__label {
-    display: block;
-    font-size: $font-size-sm;
-    font-weight: 600;
-    color: $text;
-    margin-bottom: 6px;
+  /* ACTIONS */
+  &__actions {
+    padding: 16px 24px;
+    border-top: 1px solid $border;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
   }
 
-  &__textarea {
-    width: 100%;
-    min-height: 110px;
-    border-radius: $radius-sm;
-    border: 1px solid #cbd5e1;
-    padding: 10px 12px;
-    font-size: $font-size-sm;
-    color: $text;
-    font-family: 'Segoe UI', Roboto, sans-serif;
-    resize: vertical;
-    box-sizing: border-box;
-    transition: $transition;
+  /* ========================================================
+     FIELD
+     ======================================================== */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 
-    &:focus {
-      border-color: $primary;
-      box-shadow: 0 0 0 2px rgba($primary, 0.15);
-      outline: none;
-    }
-
-    .is-invalid & {
-      border-color: $danger;
-
-      &:focus {
+    &.is-invalid {
+      .reject-reason-dialog__textarea {
+        border-color: $danger;
         box-shadow: 0 0 0 2px rgba($danger, 0.15);
       }
     }
   }
 
-  &__actions {
-    gap: 10px;
-    padding: 12px 0 0;
-    border-top: 1px solid $border;
-    margin-top: 4px;
+  &__label {
+    font-size: $font-size-sm;
+    font-weight: 600;
+    color: $text;
   }
 
+  /* TEXTAREA */
+  &__textarea {
+    width: 100%;
+    min-height: 110px;
+    resize: vertical;
+
+    border-radius: $radius-sm;
+    border: 1px solid #cbd5e1;
+    padding: 12px 14px;
+    font-size: $font-size-sm;
+    font-family: inherit;
+    color: $text;
+    background: white;
+    transition: $transition;
+
+    &::placeholder {
+      color: $text-light;
+    }
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 2px rgba($primary, 0.15);
+    }
+  }
+
+  /* ERROR */
+  .error-slot {
+    font-size: $font-size-xs;
+    color: $danger;
+    opacity: 0;
+    transform: translateY(-2px);
+    transition: $transition;
+
+    &.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ========================================================
+     BUTTONS
+     ======================================================== */
   &__btn-cancel {
     height: $button-height;
     padding: 0 16px;
     border-radius: $radius-sm;
     border: 1px solid $border;
-    background: transparent;
-    color: $text-light;
+    background: $bg-card;
+    color: $text;
     font-size: $font-size-sm;
     font-weight: 600;
     cursor: pointer;
@@ -77,33 +178,12 @@
   &__btn-confirm {
     @include button($danger);
 
-    &[disabled] {
-      opacity: 0.45;
+    &:disabled {
+      background: #e5e7eb;
+      color: #9ca3af;
       cursor: not-allowed;
-      transform: none !important;
-      box-shadow: none !important;
+      transform: none;
+      box-shadow: none;
     }
-  }
-}
-
-// Patrón error-slot (consistente con _form-common.scss y step-request)
-.field {
-  display: flex;
-  flex-direction: column;
-}
-
-.error-slot {
-  min-height: 1.25rem;
-  margin-top: 0.25rem;
-  font-size: 1.3rem;
-  line-height: 1.2;
-  color: $danger;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 0.15s ease-in;
-
-  &.visible {
-    visibility: visible;
-    opacity: 1;
   }
 }

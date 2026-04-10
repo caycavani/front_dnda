@@ -51,12 +51,6 @@ export const NAV_CATALOG: NavCatalogItem[] = [
         permission: PERMISSIONS.CORRESPONDENCE.VIEW,
       },
       {
-        label: 'Radicación',
-        icon: 'fa fa-file',
-        route: APP_ROUTES.CORRESPONDENCE.STATUS,
-        permission: PERMISSIONS.CORRESPONDENCE.VIEW,
-      },
-      {
         label: 'Validación',
         icon: 'fa fa-check-circle',
         route: APP_ROUTES.CORRESPONDENCE.VALIDATION,

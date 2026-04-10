@@ -40,7 +40,7 @@ export class ValidationHttpRepository implements ValidationRepository {
           {
             CorrespondenceId: 1,
             RadicationCode: 'RAD-2026-0001',
-            StateInDays: '3',
+            StateInDays: '3/10',
             AssignedToId: null,
             AssignedToIdName: '',
             State: 1,
@@ -60,7 +60,7 @@ export class ValidationHttpRepository implements ValidationRepository {
           {
             CorrespondenceId: 2,
             RadicationCode: 'RAD-2026-0002',
-            StateInDays: '7',
+            StateInDays: '7/10',
             AssignedToId: null,
             AssignedToIdName: '',
             State: 1,

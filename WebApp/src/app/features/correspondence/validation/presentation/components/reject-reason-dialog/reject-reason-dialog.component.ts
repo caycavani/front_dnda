@@ -15,10 +15,7 @@ import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 export class RejectReasonDialogComponent {
   private readonly dialogRef = inject(MatDialogRef<RejectReasonDialogComponent>);
 
-  protected readonly reason = new FormControl('', [
-    Validators.required,
-    Validators.minLength(10),
-  ]);
+  protected readonly reason = new FormControl('', [Validators.required, Validators.minLength(10)]);
 
   confirm(): void {
     this.reason.markAsTouched();
