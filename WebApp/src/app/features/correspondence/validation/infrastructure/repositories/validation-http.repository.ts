@@ -105,9 +105,12 @@ export class ValidationHttpRepository implements ValidationRepository {
   }
 
   async reject(id: number, reason: string): Promise<void> {
-    // TODO: confirmar endpoint con backend
     await firstValueFrom(
-      this.http.post<ApiResult<void>>(`${this.baseUrl}/${id}/reject`, { reason }),
+      this.http.post<ApiResult<void>>(this.boxUrl, {
+        CorrespondenceId: id,
+        IsAccepted: false,
+        Description: reason,
+      }),
     );
   }
 }
