@@ -7,7 +7,7 @@ import { User } from '../../domain/entities/user';
 export class GetUsersUseCase {
   private readonly repo = inject(UserRepository);
 
-  execute(page: number, size: number): Promise<Page<User>> {
-    return this.repo.getAll(page, size);
+  execute(page: number, size: number, username?: string): Promise<Page<User>> {
+    return this.repo.getAll(page, size, username);
   }
 }

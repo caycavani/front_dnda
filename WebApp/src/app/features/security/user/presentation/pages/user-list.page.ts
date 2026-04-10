@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, Injector, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Injector, OnInit, signal } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { firstValueFrom } from 'rxjs';
@@ -25,10 +25,10 @@ import { UserRolesModalComponent } from '../components/user-roles-modal/user-rol
 })
 export class UserListPage implements OnInit {
   protected readonly vm      = inject(UserListViewModel);
-  private readonly dialog   = inject(MatDialog);
-  private readonly injector = inject(Injector);
+  private readonly dialog    = inject(MatDialog);
+  private readonly injector  = inject(Injector);
 
-  selectedField: 'id' | 'username' | null = null;
+  protected readonly showFilters = signal(false);
 
   readonly tableConfig: TableConfig<UserTableRow> = {
     columns: [
@@ -63,18 +63,33 @@ export class UserListPage implements OnInit {
     this.vm.load();
   }
 
-  onSearch(value: string): void {
-    this.vm.setFilter(this.selectedField, value);
+  toggleFilters(): void {
+    this.showFilters.update((v) => !v);
+  }
+
+  onSearch(): void {
+    this.vm.page.set(0);
     this.vm.load();
   }
 
-  onFieldChange(event: Event): void {
-    const value = (event.target as HTMLSelectElement).value;
-    this.selectedField = value ? (value as any) : null;
+  onClear(): void {
+    this.vm.clearFilters();
+    this.vm.page.set(0);
+    this.vm.load();
   }
 
   onPageChange(event: PageEvent): void {
     this.vm.changePage(event.pageIndex, event.pageSize);
+  }
+
+  onEdit(row: UserTableRow): void {
+    const user = this.vm.users().find((u) => u.id === row.id);
+    if (user) this.openEditModal(user);
+  }
+
+  onManageRoles(row: UserTableRow): void {
+    const user = this.vm.users().find((u) => u.id === row.id);
+    if (user) this.openManageRolesModal(user);
   }
 
   async onInactivate(row: UserTableRow): Promise<void> {
@@ -93,16 +108,6 @@ export class UserListPage implements OnInit {
     const confirmed = await firstValueFrom(dialogRef.afterClosed());
     if (!confirmed) return;
     await this.vm.inactivate(row.id!);
-  }
-
-  onEdit(row: UserTableRow): void {
-    const user = this.vm.users().find((u) => u.id === row.id);
-    if (user) this.openEditModal(user);
-  }
-
-  onManageRoles(row: UserTableRow): void {
-    const user = this.vm.users().find((u) => u.id === row.id);
-    if (user) this.openManageRolesModal(user);
   }
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).

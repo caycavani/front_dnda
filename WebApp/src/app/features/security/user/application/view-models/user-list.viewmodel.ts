@@ -7,7 +7,10 @@ import { UserFacade } from '../facades/user.facade';
 import { User } from '../../domain/entities/user';
 import { UserSecurityChangesResult } from '../results/user-security-changes.result';
 
-export type UserFilterField = 'id' | 'username' | null;
+export interface UserFilters {
+  id:       string;
+  username: string;
+}
 
 export interface UserTableRow {
   id: number | null;
@@ -32,8 +35,7 @@ export class UserListViewModel {
   page    = signal(0);
   size    = signal(10);
 
-  filterField = signal<UserFilterField>(null);
-  filterValue = signal('');
+  filters = signal<UserFilters>({ id: '', username: '' });
 
   tableRows = computed<UserTableRow[]>(() =>
     this.users().map((u) => ({
@@ -52,26 +54,39 @@ export class UserListViewModel {
   async load(): Promise<void> {
     this.loading.set(true);
     try {
-      if (!this.filterField() || !this.filterValue()) {
-        const result = await this.facade.getAll(this.page(), this.size());
-        this.users.set(result.items);
-        this.total.set(result.total);
-        return;
-      }
-      if (this.filterField() === 'id') {
-        const user = await this.facade.getById(Number(this.filterValue()));
+      const { id, username } = this.filters();
+
+      if (id) {
+        const user = await this.facade.getById(Number(id));
         this.users.set([user]);
         this.total.set(1);
+        return;
       }
+
+      const result = await this.facade.getAll(
+        this.page(),
+        this.size(),
+        username || undefined,
+      );
+      this.users.set(result.items);
+      this.total.set(result.total);
     } catch (error: any) {
       this.notificationService.show({
-        type: 'error',
+        type:    'error',
         message: 'Error al cargar los usuarios',
-        detail: extractHttpError(error),
+        detail:  extractHttpError(error),
       });
     } finally {
       this.loading.set(false);
     }
+  }
+
+  setFilters(partial: Partial<UserFilters>): void {
+    this.filters.update((f) => ({ ...f, ...partial }));
+  }
+
+  clearFilters(): void {
+    this.filters.set({ id: '', username: '' });
   }
 
   async inactivate(id: number): Promise<void> {
@@ -84,29 +99,10 @@ export class UserListViewModel {
       this.notificationService.show({ type: 'success', message: 'Usuario inactivado correctamente' });
     } catch (error: any) {
       this.notificationService.show({
-        type: 'error',
+        type:    'error',
         message: 'Error al inactivar el usuario',
-        detail: extractHttpError(error),
+        detail:  extractHttpError(error),
       });
-    } finally {
-      this.loading.set(false);
-    }
-  }
-
-  async create(command: UpsertUserCommand): Promise<User | null> {
-    this.loading.set(true);
-    try {
-      const user = await this.facade.create(command);
-      this.users.update((list) => [user, ...list]);
-      this.notificationService.show({ type: 'success', message: 'Usuario creado correctamente' });
-      return user;
-    } catch (error: any) {
-      this.notificationService.show({
-        type: 'error',
-        message: 'Error al crear el usuario',
-        detail: extractHttpError(error),
-      });
-      return null;
     } finally {
       this.loading.set(false);
     }
@@ -120,9 +116,9 @@ export class UserListViewModel {
       this.notificationService.show({ type: 'success', message: 'Usuario actualizado correctamente' });
     } catch (error: any) {
       this.notificationService.show({
-        type: 'error',
+        type:    'error',
         message: 'Error al actualizar el usuario',
-        detail: extractHttpError(error),
+        detail:  extractHttpError(error),
       });
     } finally {
       this.loading.set(false);
@@ -137,11 +133,6 @@ export class UserListViewModel {
 
   prependUser(user: User): void {
     this.users.update((list) => [user, ...list]);
-  }
-
-  setFilter(field: UserFilterField, value: string): void {
-    this.filterField.set(field);
-    this.filterValue.set(value);
   }
 
   async applySecurityChanges(user: User, changes: UserSecurityChangesResult): Promise<void> {
@@ -169,9 +160,9 @@ export class UserListViewModel {
       this.notificationService.show({ type: 'success', message: 'Cambios aplicados correctamente' });
     } catch (error: any) {
       this.notificationService.show({
-        type: 'error',
+        type:    'error',
         message: 'Error al aplicar los cambios',
-        detail: extractHttpError(error),
+        detail:  extractHttpError(error),
       });
     } finally {
       this.loading.set(false);

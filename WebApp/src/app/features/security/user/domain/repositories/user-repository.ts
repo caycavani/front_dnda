@@ -4,7 +4,7 @@ import { UpsertUserCommand } from '../../application/commands/upsert-user.comman
 import { User } from '../entities/user';
 
 export abstract class UserRepository {
-  abstract getAll(page: number, size: number): Promise<Page<User>>;
+  abstract getAll(page: number, size: number, username?: string): Promise<Page<User>>;
   abstract getById(id: number): Promise<User>;
   abstract create(command: UpsertUserCommand): Promise<User>;
   abstract update(id: number, command: UpsertUserCommand): Promise<void>;

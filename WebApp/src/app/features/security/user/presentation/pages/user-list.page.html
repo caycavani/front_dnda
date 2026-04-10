@@ -2,33 +2,46 @@
   <h1 class="page-title">Administración de Usuarios</h1>
 </div>
 
+<!-- ================= HEADER ================= -->
 <div class="header-actions">
   <div class="header-top-row">
     <div class="header-left">
-      <div class="user-list__search-box">
+      <button class="btn-filter" [class.active]="showFilters()" (click)="toggleFilters()">
+        ☰ Filtros avanzados
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= PANEL FILTROS ================= -->
+  <div class="filters-container" [class.open]="showFilters()">
+    <div class="filters-card">
+      <div class="filters-grid">
+
+        <input
+          type="number"
+          placeholder="ID"
+          [value]="vm.filters().id"
+          (input)="vm.setFilters({ id: $any($event.target).value })"
+        />
+
         <input
           type="text"
-          class="user-list__search-input"
-          placeholder="Buscar..."
-          #search
+          placeholder="Usuario"
+          [value]="vm.filters().username"
+          (input)="vm.setFilters({ username: $any($event.target).value })"
         />
-        <span
-          class="user-list__search-icon"
-          title="Buscar"
-          (click)="onSearch(search.value)">
-          🔍
-        </span>
+
       </div>
 
-      <select class="user-list__filter-select" (change)="onFieldChange($event)">
-        <option value="">Buscar por...</option>
-        <option value="id">ID</option>
-        <option value="username">Usuario</option>
-      </select>
+      <div class="filters-actions">
+        <button class="btn-search" (click)="onSearch()">🔍 Buscar</button>
+        <button class="btn-clear"  (click)="onClear()">Limpiar</button>
+      </div>
     </div>
   </div>
 </div>
 
+<!-- ================= TABLA ================= -->
 <div class="user-admin-container">
   @if (vm.loading()) {
     <p class="user-list__loading">Cargando...</p>

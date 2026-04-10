@@ -19,7 +19,7 @@ export class UserFacade {
   private readonly getCatalogsUseCase = inject(GetUserCatalogsUseCase);
   private readonly assignRoleUseCase  = inject(AssignRoleToUserUseCase);
 
-  getAll(page: number, size: number)               { return this.getUsersUseCase.execute(page, size); }
+  getAll(page: number, size: number, username?: string) { return this.getUsersUseCase.execute(page, size, username); }
   getById(id: number)                              { return this.getUserByIdUseCase.execute(id); }
   create(user: UpsertUserCommand)                  { return this.createUserUseCase.execute(user); }
   update(id: number, user: UpsertUserCommand)      { return this.updateUserUseCase.execute(id, user); }

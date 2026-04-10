@@ -19,9 +19,11 @@ export class UserHttpRepository implements UserRepository {
   private readonly urlUser     = `${environment.api.auth}/users`;
   private readonly urlUserRole = `${environment.api.auth}/user-roles`;
 
-  async getAll(page: number, size: number): Promise<Page<User>> {
+  async getAll(page: number, size: number, username?: string): Promise<Page<User>> {
+    const params: Record<string, any> = { page, size };
+    if (username) params['username'] = username;
     const response = await firstValueFrom(
-      this.http.get<ApiResult<PaginatedApiResult<UserDto>>>(this.urlUser, { params: { page, size } }),
+      this.http.get<ApiResult<PaginatedApiResult<UserDto>>>(this.urlUser, { params }),
     );
     return PageMapper.fromApiResult(response, UserMapper.fromDto);
   }
