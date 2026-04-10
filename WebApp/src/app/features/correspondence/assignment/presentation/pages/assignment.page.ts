@@ -8,6 +8,7 @@ import {
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
 import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
@@ -33,6 +34,7 @@ import {
 export class AssignmentPage implements OnInit {
   private readonly matDialog = inject(MatDialog);
   private readonly injector = inject(Injector);
+  private readonly notificationService = inject(NotificationService);
 
   protected readonly vm = inject(AssignmentViewModel);
   protected readonly showFilters = signal(false);
@@ -62,7 +64,6 @@ export class AssignmentPage implements OnInit {
         icon: '👥',
         type: 'primary',
         handler: () => this.openAssignDialog(this.vm.selectedIds()),
-        visible: () => this.vm.selectedIds().length > 0,
       },
     ],
     showCheckbox: true,
@@ -106,6 +107,14 @@ export class AssignmentPage implements OnInit {
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
   // firstValueFrom used here as the only viable bridge. See handbook §4.4.
   async openAssignDialog(ids: number[]): Promise<void> {
+    if (ids.length === 0) {
+      this.notificationService.show({
+        type: 'warning',
+        message: 'Selecciona al menos un radicado para hacer el reparto',
+      });
+      return;
+    }
+
     const dependencyId = this.vm.correspondences()
       .find((c) => ids.includes(c.id!))?.destinationDependencyId;
 
