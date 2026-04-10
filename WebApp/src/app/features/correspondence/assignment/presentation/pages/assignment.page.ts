@@ -11,7 +11,7 @@ import { firstValueFrom } from 'rxjs';
 import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
 import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
-import { TableConfig } from 'app/features/correspondence/_shared/domain/table-config';
+import { ExpandField, TableConfig } from 'app/features/correspondence/_shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { ASSIGNMENT_PROVIDERS } from '../../application/assignment.providers';
 import { AssignmentViewModel } from '../../application/view-models/assignment.viewmodel';
@@ -63,7 +63,13 @@ export class AssignmentPage implements OnInit {
       },
     ],
     showCheckbox: true,
-    showExpand: false,
+    showExpand: true,
+    expandContent: (item): ExpandField[] => [
+      { label: 'Remitente',   value: item.remitterName },
+      { label: 'Dependencia', value: item.destinationDependencyName },
+      { label: 'Proceso',     value: item.processTypeName },
+      { label: 'Asunto',      value: item.subject ?? '' },
+    ],
   };
 
   openViewModal(item: Correspondence): void {
