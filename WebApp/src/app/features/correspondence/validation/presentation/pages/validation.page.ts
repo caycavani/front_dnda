@@ -14,7 +14,7 @@ import { Correspondence } from 'app/features/correspondence/_shared/domain/entit
 import {
   ExpandField,
   TableConfig,
-} from 'app/features/correspondence/_shared/domain/table-config';
+} from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { VALIDATION_PROVIDERS } from '../../application/validation.providers';
 import { ValidationViewModel } from '../../application/view-models/validation.viewmodel';

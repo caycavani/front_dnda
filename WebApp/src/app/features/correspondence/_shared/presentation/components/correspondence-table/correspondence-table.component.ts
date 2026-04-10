@@ -12,7 +12,7 @@ import {
   ExpandField,
   TableColumn,
   TableConfig,
-} from 'app/features/correspondence/_shared/domain/table-config';
+} from 'app/shared/domain/table-config';
 import { CorrespondenceDetailComponent } from '../correspondence-detail/correspondence-detail.component';
 
 @Component({

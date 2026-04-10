@@ -12,7 +12,7 @@ import { NotificationService } from 'app/core/ui/notifications/notification.serv
 import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
 import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
-import { ExpandField, TableConfig } from 'app/features/correspondence/_shared/domain/table-config';
+import { ExpandField, TableConfig } from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { ASSIGNMENT_PROVIDERS } from '../../application/assignment.providers';
 import { AssignmentViewModel } from '../../application/view-models/assignment.viewmodel';

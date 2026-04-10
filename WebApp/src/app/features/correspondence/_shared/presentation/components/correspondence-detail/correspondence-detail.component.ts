@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
-import { ExpandField } from 'app/features/correspondence/_shared/domain/table-config';
+import { ExpandField } from 'app/shared/domain/table-config';
 
 @Component({
   selector: 'app-correspondence-detail',

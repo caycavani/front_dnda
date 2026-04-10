@@ -14,7 +14,7 @@ import { Correspondence } from 'app/features/correspondence/_shared/domain/entit
 import {
   ExpandField,
   TableConfig,
-} from 'app/features/correspondence/_shared/domain/table-config';
+} from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { MY_MAILBOX_PROVIDERS } from '../../application/my-mailbox.providers';
 import { MyMailboxViewModel } from '../../application/view-models/my-mailbox.viewmodel';
