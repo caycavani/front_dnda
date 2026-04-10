@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { AssignRoleToUserCommand } from '../commands/assign-role-to-user.command';
@@ -8,6 +8,18 @@ import { User } from '../../domain/entities/user';
 import { UserSecurityChangesResult } from '../results/user-security-changes.result';
 
 export type UserFilterField = 'id' | 'username' | null;
+
+export interface UserTableRow {
+  id: number | null;
+  fullName: string;
+  username: string;
+  email: string;
+  dependency: string;
+  status: string;
+  country: { id: number; name: string };
+  role: { id: number; name: string | null } | null;
+  position: { id: number; name: string | null } | null;
+}
 
 @Injectable()
 export class UserListViewModel {
@@ -20,8 +32,22 @@ export class UserListViewModel {
   page    = signal(0);
   size    = signal(10);
 
-  filterField  = signal<UserFilterField>(null);
-  filterValue  = signal('');
+  filterField = signal<UserFilterField>(null);
+  filterValue = signal('');
+
+  tableRows = computed<UserTableRow[]>(() =>
+    this.users().map((u) => ({
+      id:         u.id,
+      fullName:   [u.fullName, u.lastName, u.secondLastName].filter(Boolean).join(' '),
+      username:   u.username,
+      email:      u.email,
+      dependency: u.dependency.name ?? 'Sin dependencia',
+      status:     u.status,
+      country:    u.country,
+      role:       u.role,
+      position:   u.position,
+    }))
+  );
 
   async load(): Promise<void> {
     this.loading.set(true);
@@ -119,14 +145,14 @@ export class UserListViewModel {
     try {
       if (changes.dependencyId !== undefined) {
         const cmd: UpsertUserCommand = {
-          fullName: user.fullName,
-          lastName: user.lastName,
+          fullName:       user.fullName,
+          lastName:       user.lastName,
           secondLastName: user.secondLastName,
-          username: user.username,
-          email: user.email,
-          countryId: user.country?.id ?? null,
-          dependencyId: changes.dependencyId,
-          status: user.status,
+          username:       user.username,
+          email:          user.email,
+          countryId:      user.country?.id ?? null,
+          dependencyId:   changes.dependencyId,
+          status:         user.status,
           expirationDate: null,
         };
         await this.facade.update(user.id!, cmd);

@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
+import { PageEvent } from '@angular/material/paginator';
 import { firstValueFrom } from 'rxjs';
+import { ExpandField, TableConfig } from 'app/shared/domain/table-config';
+import { AppDataTableComponent } from 'app/shared/ui/components/data-table/data-table.component';
 import { USER_PROVIDERS } from '../../application/user.providers';
-import { UserListViewModel } from '../../application/view-models/user-list.viewmodel';
+import { UserListViewModel, UserTableRow } from '../../application/view-models/user-list.viewmodel';
 import { UpsertUserCommand } from '../../application/commands/upsert-user.command';
 import { UserSecurityChangesResult } from '../../application/results/user-security-changes.result';
 import { User } from '../../domain/entities/user';
@@ -18,13 +20,42 @@ import { UserRolesModalComponent } from '../components/user-roles-modal/user-rol
   styleUrl: './user-list.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [USER_PROVIDERS],
-  imports: [MatPaginator],
+  imports: [AppDataTableComponent],
 })
 export class UserListPage implements OnInit {
-  protected readonly vm     = inject(UserListViewModel);
-  private readonly dialog   = inject(MatDialog);
+  protected readonly vm   = inject(UserListViewModel);
+  private readonly dialog = inject(MatDialog);
 
   selectedField: 'id' | 'username' | null = null;
+
+  readonly tableConfig: TableConfig<UserTableRow> = {
+    columns: [
+      { key: 'id',         label: 'ID' },
+      { key: 'fullName',   label: 'Nombre completo' },
+      { key: 'username',   label: 'Usuario' },
+      { key: 'email',      label: 'Email' },
+      { key: 'dependency', label: 'Dependencia' },
+      {
+        key: 'status', label: 'Estado', type: 'badge',
+        badgeClass: (item) => item.status.toLowerCase(),
+      },
+    ],
+    actions: [
+      { label: 'Editar',    icon: '✏️', actionType: 'edit',   handler: (item) => this.onEdit(item) },
+      { label: 'Inactivar', icon: '🗑️', actionType: 'delete', handler: (item) => this.onInactivate(item) },
+      { label: 'Roles',     icon: '⚙️',                       handler: (item) => this.onManageRoles(item) },
+    ],
+    headerActions: [
+      { label: 'Crear usuario', icon: '➕', type: 'primary', handler: () => this.openCreateModal() },
+    ],
+    showCheckbox: false,
+    showExpand: true,
+    expandContent: (item): ExpandField[] => [
+      { label: 'País',  value: item.country?.name  ?? '' },
+      { label: 'Rol',   value: item.role?.name     ?? 'Sin rol' },
+      { label: 'Cargo', value: item.position?.name ?? 'Sin cargo' },
+    ],
+  };
 
   ngOnInit(): void {
     this.vm.load();
@@ -44,8 +75,18 @@ export class UserListPage implements OnInit {
     this.vm.changePage(event.pageIndex, event.pageSize);
   }
 
-  onInactivate(id: number): void {
-    this.vm.inactivate(id);
+  onInactivate(row: UserTableRow): void {
+    this.vm.inactivate(row.id!);
+  }
+
+  onEdit(row: UserTableRow): void {
+    const user = this.vm.users().find((u) => u.id === row.id);
+    if (user) this.openEditModal(user);
+  }
+
+  onManageRoles(row: UserTableRow): void {
+    const user = this.vm.users().find((u) => u.id === row.id);
+    if (user) this.openManageRolesModal(user);
   }
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
@@ -70,7 +111,7 @@ export class UserListPage implements OnInit {
     await this.vm.update(user.id!, result);
   }
 
-  async onManageRoles(user: User): Promise<void> {
+  async openManageRolesModal(user: User): Promise<void> {
     const dialogRef = this.dialog.open<UserRolesModalComponent, User, UserSecurityChangesResult>(
       UserRolesModalComponent,
       { data: user, disableClose: true },
