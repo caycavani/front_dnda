@@ -63,10 +63,10 @@ export class ValidationViewModel {
     const result = await this.facade.accept(id);
 
     if (result.ok) {
-      this.correspondences.update((items) => items.filter((c) => c.id !== id));
       this.notificationService.show({ type: 'success', message: 'Correspondencia aceptada correctamente' });
+      await this.load();
     } else {
-      this.notificationService.show({ type: 'error', message: result.error.message });
+      this.notificationService.show({ type: 'error', message: 'Error al aceptar la correspondencia', detail: result.error.message });
     }
   }
 
@@ -74,10 +74,10 @@ export class ValidationViewModel {
     const result = await this.facade.reject(id, reason);
 
     if (result.ok) {
-      this.correspondences.update((items) => items.filter((c) => c.id !== id));
-      this.notificationService.show({ type: 'success', message: 'Correspondencia rechazada' });
+      this.notificationService.show({ type: 'success', message: 'Correspondencia rechazada correctamente' });
+      await this.load();
     } else {
-      this.notificationService.show({ type: 'error', message: result.error.message });
+      this.notificationService.show({ type: 'error', message: 'Error al rechazar la correspondencia', detail: result.error.message });
     }
   }
 
