@@ -63,8 +63,8 @@ export const NAV_CATALOG: NavCatalogItem[] = [
         permission: PERMISSIONS.CORRESPONDENCE.VALIDATE,
       },
       {
-        label: 'Asignación',
-        icon: 'fa fa-user-check',
+        label: 'Reparto',
+        icon: 'fa fa-check-circle',
         route: APP_ROUTES.CORRESPONDENCE.ASSIGNMENT,
         permission: PERMISSIONS.CORRESPONDENCE.ASSIGN,
       },
