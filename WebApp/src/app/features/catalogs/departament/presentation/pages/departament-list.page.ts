@@ -35,6 +35,7 @@ export class DepartamentListPage implements OnInit {
   private readonly injector = inject(Injector);
 
   protected readonly showFilters = signal(false);
+  protected readonly nameFilter  = signal('');
 
   readonly tableConfig: TableConfig<Departament> = {
     columns: [
@@ -78,6 +79,15 @@ export class DepartamentListPage implements OnInit {
 
   toggleAdvancedFilters(): void {
     this.showFilters.update((v) => !v);
+  }
+
+  onSearch(): void {
+    this.vm.search(this.nameFilter());
+  }
+
+  clearSearch(): void {
+    this.nameFilter.set('');
+    this.vm.clearSearch();
   }
 
   onPageChange(event: PageEvent): void {

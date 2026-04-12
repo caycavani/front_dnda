@@ -1,28 +1,44 @@
-<div class="municipality-list__title-bar">
-  <h1 class="municipality-list__title">Administración de Municipios</h1>
+<div class="container-title">
+  <h1 class="page-title">Administración de Municipios</h1>
 </div>
 
 <!-- ================= HEADER ================= -->
-<div class="municipality-list__header">
-  <div class="municipality-list__header-top">
-    <button
-      class="municipality-list__btn-filter"
-      [class.municipality-list__btn-filter--active]="showFilters()"
-      (click)="toggleAdvancedFilters()"
-    >
-      ☰ Filtros avanzados
-    </button>
+<div class="header-actions">
+  <div class="header-top-row">
+    <div class="header-left">
+      <button
+        class="btn-filter"
+        [class.active]="showFilters()"
+        (click)="toggleAdvancedFilters()"
+      >
+        ☰ Filtros avanzados
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= PANEL FILTROS ================= -->
+  <div class="filters-container" [class.open]="showFilters()">
+    <div class="filters-card">
+      <div class="filters-grid">
+        <input
+          type="text"
+          placeholder="Buscar por nombre"
+          [value]="nameFilter()"
+          (input)="nameFilter.set($any($event.target).value)"
+        />
+      </div>
+      <div class="filters-actions">
+        <button class="btn-search" (click)="onSearch()">🔍 Buscar</button>
+        <button class="btn-clear" (click)="clearSearch()">Limpiar</button>
+      </div>
+    </div>
   </div>
 </div>
 
 <!-- ================= TABLA ================= -->
-<div class="municipality-list__container">
-  @if (vm.loading()) {
-    <p class="municipality-list__loading">Cargando...</p>
-  }
-
+<div class="user-admin-container">
   <app-data-table
-    [items]="vm.municipalities()"
+    [items]="vm.filteredMunicipalities()"
     [config]="tableConfig"
     [total]="vm.total()"
     [pageSize]="vm.size()"

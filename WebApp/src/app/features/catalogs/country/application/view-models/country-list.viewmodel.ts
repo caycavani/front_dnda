@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { Country } from '../../domain/entities/country.entity';
@@ -14,6 +14,15 @@ export class CountryListViewModel {
   size      = signal(10);
   total     = signal(0);
   loading   = signal(false);
+
+  readonly nameFilter       = signal('');
+  readonly filteredCountries = computed(() => {
+    const f = this.nameFilter().toLowerCase().trim();
+    return f ? this.countries().filter((c) => c.name.toLowerCase().includes(f)) : this.countries();
+  });
+
+  search(name: string): void { this.nameFilter.set(name); }
+  clearSearch(): void        { this.nameFilter.set(''); }
 
   async load(): Promise<void> {
     this.loading.set(true);

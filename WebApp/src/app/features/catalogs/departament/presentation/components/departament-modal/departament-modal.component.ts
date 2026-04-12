@@ -5,7 +5,7 @@ import {
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
-import { Country } from '../../../country/domain/entities/country.entity';
+import { Country } from '../../../../country/domain/entities/country.entity';
 import { Departament } from '../../../domain/entities/departament.entity';
 
 export interface DepartamentModalData {

@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { Country } from '../../../country/domain/entities/country.entity';
@@ -18,6 +18,15 @@ export class DepartamentListViewModel {
   size         = signal(10);
   total        = signal(0);
   loading      = signal(false);
+
+  readonly nameFilter          = signal('');
+  readonly filteredDepartaments = computed(() => {
+    const f = this.nameFilter().toLowerCase().trim();
+    return f ? this.departaments().filter((d) => d.name.toLowerCase().includes(f)) : this.departaments();
+  });
+
+  search(name: string): void { this.nameFilter.set(name); }
+  clearSearch(): void        { this.nameFilter.set(''); }
 
   async load(): Promise<void> {
     this.loading.set(true);
