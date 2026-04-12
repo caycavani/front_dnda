@@ -1,70 +1,61 @@
-<div class="country-modal">
-  <div class="country-modal__header">
-    <h2 class="country-modal__title">
+<div class="modal-container">
+
+  <!-- HEADER -->
+  <div class="modal-header">
+    <h2 class="modal-title">
       @if (mode === 'create') { Crear país } @else { Editar país }
     </h2>
+    <button type="button" class="close-btn" (click)="cancel()" title="Cerrar">✕</button>
   </div>
 
-  <form class="country-modal__body" [formGroup]="form" (ngSubmit)="submit()">
-    <div class="country-modal__field">
-      <label class="country-modal__label" for="country-name">Nombre</label>
+  <!-- BODY -->
+  <form class="modal-body" [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="field" [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched">
+      <label for="country-name">Nombre *</label>
       <input
         id="country-name"
-        class="country-modal__input"
         type="text"
         formControlName="name"
         placeholder="Nombre del país"
-        [class.country-modal__input--error]="form.controls.name.invalid && form.controls.name.touched"
       />
-      @if (form.controls.name.invalid && form.controls.name.touched) {
-        @if (form.controls.name.errors?.['required']) {
-          <span class="country-modal__error">El nombre es requerido</span>
-        }
-        @if (form.controls.name.errors?.['maxlength']) {
-          <span class="country-modal__error">Máximo 100 caracteres</span>
-        }
-      }
+      <div class="error-slot" [class.visible]="form.controls.name.invalid && form.controls.name.touched">
+        @if (form.controls.name.errors?.['required']) { El nombre es requerido }
+        @else if (form.controls.name.errors?.['maxlength']) { Máximo 100 caracteres }
+      </div>
     </div>
 
-    <div class="country-modal__field">
-      <label class="country-modal__label" for="country-iso">Código ISO</label>
+    <div class="field" [class.is-invalid]="form.controls.isoCode.invalid && form.controls.isoCode.touched">
+      <label for="country-iso">Código ISO *</label>
       <input
         id="country-iso"
-        class="country-modal__input"
         type="text"
         formControlName="isoCode"
         placeholder="Ej: CO"
-        [class.country-modal__input--error]="form.controls.isoCode.invalid && form.controls.isoCode.touched"
       />
-      @if (form.controls.isoCode.invalid && form.controls.isoCode.touched) {
-        @if (form.controls.isoCode.errors?.['required']) {
-          <span class="country-modal__error">El código ISO es requerido</span>
-        }
-        @if (form.controls.isoCode.errors?.['maxlength']) {
-          <span class="country-modal__error">Máximo 3 caracteres</span>
-        }
-      }
+      <div class="error-slot" [class.visible]="form.controls.isoCode.invalid && form.controls.isoCode.touched">
+        @if (form.controls.isoCode.errors?.['required']) { El código ISO es requerido }
+        @else if (form.controls.isoCode.errors?.['maxlength']) { Máximo 3 caracteres }
+      </div>
     </div>
 
-    <div class="country-modal__field">
-      <label class="country-modal__label" for="country-state">Estado</label>
-      <select
-        id="country-state"
-        class="country-modal__select"
-        formControlName="state"
-      >
+    <div class="field">
+      <label for="country-state">Estado</label>
+      <select id="country-state" formControlName="state">
         <option [value]="1">Activo</option>
         <option [value]="0">Inactivo</option>
       </select>
+      <div class="error-slot"></div>
     </div>
 
-    <div class="country-modal__actions">
-      <button type="button" class="country-modal__btn country-modal__btn--cancel" (click)="cancel()">
-        Cancelar
-      </button>
-      <button type="submit" class="country-modal__btn country-modal__btn--save">
-        @if (mode === 'create') { Crear } @else { Guardar }
-      </button>
-    </div>
   </form>
+
+  <!-- FOOTER -->
+  <div class="modal-footer">
+    <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+    <button type="button" class="btn-primary" (click)="submit()">
+      @if (mode === 'create') { Crear } @else { Guardar }
+    </button>
+  </div>
+
 </div>

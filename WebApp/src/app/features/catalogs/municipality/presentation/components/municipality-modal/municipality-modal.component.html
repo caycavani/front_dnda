@@ -1,93 +1,74 @@
-<div class="municipality-modal">
-  <div class="municipality-modal__header">
-    <h2 class="municipality-modal__title">
+<div class="modal-container">
+
+  <!-- HEADER -->
+  <div class="modal-header">
+    <h2 class="modal-title">
       @if (mode === 'create') { Crear municipio } @else { Editar municipio }
     </h2>
+    <button type="button" class="close-btn" (click)="cancel()" title="Cerrar">✕</button>
   </div>
 
-  <form class="municipality-modal__body" [formGroup]="form" (ngSubmit)="submit()">
+  <!-- BODY -->
+  <form class="modal-body" [formGroup]="form" (ngSubmit)="submit()">
 
-    <div class="municipality-modal__field">
-      <label class="municipality-modal__label" for="mun-dept">Departamento</label>
-      <select
-        id="mun-dept"
-        class="municipality-modal__select"
-        formControlName="departamentId"
-        [class.municipality-modal__select--error]="form.controls.departamentId.invalid && form.controls.departamentId.touched"
-      >
+    <div class="field" [class.is-invalid]="form.controls.departamentId.invalid && form.controls.departamentId.touched">
+      <label for="mun-dept">Departamento *</label>
+      <select id="mun-dept" formControlName="departamentId">
         <option [value]="null" disabled>Seleccione un departamento</option>
         @for (dept of departaments; track dept.departamentId) {
           <option [value]="dept.departamentId">{{ dept.name }}</option>
         }
       </select>
-      @if (form.controls.departamentId.invalid && form.controls.departamentId.touched) {
-        <span class="municipality-modal__error">El departamento es requerido</span>
-      }
+      <div class="error-slot" [class.visible]="form.controls.departamentId.invalid && form.controls.departamentId.touched">
+        El departamento es requerido
+      </div>
     </div>
 
-    <div class="municipality-modal__field">
-      <label class="municipality-modal__label" for="mun-name">Nombre</label>
+    <div class="field" [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched">
+      <label for="mun-name">Nombre *</label>
       <input
         id="mun-name"
-        class="municipality-modal__input"
         type="text"
         formControlName="name"
         placeholder="Nombre del municipio"
-        [class.municipality-modal__input--error]="form.controls.name.invalid && form.controls.name.touched"
       />
-      @if (form.controls.name.invalid && form.controls.name.touched) {
-        @if (form.controls.name.errors?.['required']) {
-          <span class="municipality-modal__error">El nombre es requerido</span>
-        }
-        @if (form.controls.name.errors?.['maxlength']) {
-          <span class="municipality-modal__error">Máximo 100 caracteres</span>
-        }
-      }
+      <div class="error-slot" [class.visible]="form.controls.name.invalid && form.controls.name.touched">
+        @if (form.controls.name.errors?.['required']) { El nombre es requerido }
+        @else if (form.controls.name.errors?.['maxlength']) { Máximo 100 caracteres }
+      </div>
     </div>
 
-    <div class="municipality-modal__field">
-      <label class="municipality-modal__label" for="mun-iso">Código ISO</label>
+    <div class="field" [class.is-invalid]="form.controls.isoCode.invalid && form.controls.isoCode.touched">
+      <label for="mun-iso">Código ISO *</label>
       <input
         id="mun-iso"
-        class="municipality-modal__input"
         type="text"
         formControlName="isoCode"
         placeholder="Ej: BOG"
-        [class.municipality-modal__input--error]="form.controls.isoCode.invalid && form.controls.isoCode.touched"
       />
-      @if (form.controls.isoCode.invalid && form.controls.isoCode.touched) {
-        @if (form.controls.isoCode.errors?.['required']) {
-          <span class="municipality-modal__error">El código ISO es requerido</span>
-        }
-        @if (form.controls.isoCode.errors?.['maxlength']) {
-          <span class="municipality-modal__error">Máximo 10 caracteres</span>
-        }
-      }
+      <div class="error-slot" [class.visible]="form.controls.isoCode.invalid && form.controls.isoCode.touched">
+        @if (form.controls.isoCode.errors?.['required']) { El código ISO es requerido }
+        @else if (form.controls.isoCode.errors?.['maxlength']) { Máximo 10 caracteres }
+      </div>
     </div>
 
-    <div class="municipality-modal__field">
-      <label class="municipality-modal__label" for="mun-state">Estado</label>
-      <select
-        id="mun-state"
-        class="municipality-modal__select"
-        formControlName="state"
-      >
+    <div class="field">
+      <label for="mun-state">Estado</label>
+      <select id="mun-state" formControlName="state">
         <option [value]="1">Activo</option>
         <option [value]="0">Inactivo</option>
       </select>
+      <div class="error-slot"></div>
     </div>
 
-    <div class="municipality-modal__actions">
-      <button
-        type="button"
-        class="municipality-modal__btn municipality-modal__btn--cancel"
-        (click)="cancel()"
-      >
-        Cancelar
-      </button>
-      <button type="submit" class="municipality-modal__btn municipality-modal__btn--save">
-        @if (mode === 'create') { Crear } @else { Guardar }
-      </button>
-    </div>
   </form>
+
+  <!-- FOOTER -->
+  <div class="modal-footer">
+    <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+    <button type="button" class="btn-primary" (click)="submit()">
+      @if (mode === 'create') { Crear } @else { Guardar }
+    </button>
+  </div>
+
 </div>
