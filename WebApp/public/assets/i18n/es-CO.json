@@ -170,6 +170,17 @@
         }
       }
     },
+    "catalogs": {
+      "country": {
+        "loadError":     "Error al cargar los países",
+        "createSuccess": "País creado correctamente",
+        "createError":   "Error al crear el país",
+        "updateSuccess": "País actualizado correctamente",
+        "updateError":   "Error al actualizar el país",
+        "deleteSuccess": "País eliminado correctamente",
+        "deleteError":   "Error al eliminar el país"
+      }
+    },
     "correspondence": {
       "attachmentTypes": {
         "error": "No fue posible cargar los tipos de adjunto."

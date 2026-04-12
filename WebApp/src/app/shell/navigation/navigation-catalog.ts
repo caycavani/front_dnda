@@ -41,6 +41,17 @@ export const NAV_CATALOG: NavCatalogItem[] = [
     ],
   },
   {
+    label: 'Catálogos',
+    icon: 'fa fa-book',
+    children: [
+      {
+        label: 'Países',
+        icon: 'fa fa-globe',
+        route: APP_ROUTES.CATALOGS.COUNTRIES,
+      },
+    ],
+  },
+  {
     label: 'Correspondencia',
     icon: 'fa fa-envelope',
     children: [

@@ -1,0 +1,33 @@
+<div class="country-list__title-bar">
+  <h1 class="country-list__title">Administración de Países</h1>
+</div>
+
+<!-- ================= HEADER ================= -->
+<div class="country-list__header">
+  <div class="country-list__header-top">
+    <button
+      class="country-list__btn-filter"
+      [class.country-list__btn-filter--active]="showFilters()"
+      (click)="toggleAdvancedFilters()"
+    >
+      ☰ Filtros avanzados
+    </button>
+  </div>
+</div>
+
+<!-- ================= TABLA ================= -->
+<div class="country-list__container">
+  @if (vm.loading()) {
+    <p class="country-list__loading">Cargando...</p>
+  }
+
+  <app-data-table
+    [items]="vm.countries()"
+    [config]="tableConfig"
+    [total]="vm.total()"
+    [pageSize]="vm.size()"
+    [pageIndex]="vm.page()"
+    [showPaginator]="true"
+    (pageChange)="onPageChange($event)"
+  />
+</div>

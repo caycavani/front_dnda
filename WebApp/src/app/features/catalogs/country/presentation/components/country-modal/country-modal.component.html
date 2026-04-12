@@ -1,0 +1,70 @@
+<div class="country-modal">
+  <div class="country-modal__header">
+    <h2 class="country-modal__title">
+      @if (mode === 'create') { Crear país } @else { Editar país }
+    </h2>
+  </div>
+
+  <form class="country-modal__body" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="country-modal__field">
+      <label class="country-modal__label" for="country-name">Nombre</label>
+      <input
+        id="country-name"
+        class="country-modal__input"
+        type="text"
+        formControlName="name"
+        placeholder="Nombre del país"
+        [class.country-modal__input--error]="form.controls.name.invalid && form.controls.name.touched"
+      />
+      @if (form.controls.name.invalid && form.controls.name.touched) {
+        @if (form.controls.name.errors?.['required']) {
+          <span class="country-modal__error">El nombre es requerido</span>
+        }
+        @if (form.controls.name.errors?.['maxlength']) {
+          <span class="country-modal__error">Máximo 100 caracteres</span>
+        }
+      }
+    </div>
+
+    <div class="country-modal__field">
+      <label class="country-modal__label" for="country-iso">Código ISO</label>
+      <input
+        id="country-iso"
+        class="country-modal__input"
+        type="text"
+        formControlName="isoCode"
+        placeholder="Ej: CO"
+        [class.country-modal__input--error]="form.controls.isoCode.invalid && form.controls.isoCode.touched"
+      />
+      @if (form.controls.isoCode.invalid && form.controls.isoCode.touched) {
+        @if (form.controls.isoCode.errors?.['required']) {
+          <span class="country-modal__error">El código ISO es requerido</span>
+        }
+        @if (form.controls.isoCode.errors?.['maxlength']) {
+          <span class="country-modal__error">Máximo 3 caracteres</span>
+        }
+      }
+    </div>
+
+    <div class="country-modal__field">
+      <label class="country-modal__label" for="country-state">Estado</label>
+      <select
+        id="country-state"
+        class="country-modal__select"
+        formControlName="state"
+      >
+        <option [value]="1">Activo</option>
+        <option [value]="0">Inactivo</option>
+      </select>
+    </div>
+
+    <div class="country-modal__actions">
+      <button type="button" class="country-modal__btn country-modal__btn--cancel" (click)="cancel()">
+        Cancelar
+      </button>
+      <button type="submit" class="country-modal__btn country-modal__btn--save">
+        @if (mode === 'create') { Crear } @else { Guardar }
+      </button>
+    </div>
+  </form>
+</div>
