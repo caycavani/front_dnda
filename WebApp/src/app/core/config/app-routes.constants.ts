@@ -13,7 +13,8 @@ export const APP_ROUTES = {
     MY_MAILBOX: '/DNDA/Correspondence/my-mailbox',
   },
   CATALOGS: {
-    COUNTRIES:    '/DNDA/Catalogs/countries',
-    DEPARTAMENTS: '/DNDA/Catalogs/departaments',
+    COUNTRIES:      '/DNDA/Catalogs/countries',
+    DEPARTAMENTS:   '/DNDA/Catalogs/departaments',
+    MUNICIPALITIES: '/DNDA/Catalogs/municipalities',
   },
 } as const;

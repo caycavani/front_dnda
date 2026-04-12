@@ -1,0 +1,93 @@
+<div class="municipality-modal">
+  <div class="municipality-modal__header">
+    <h2 class="municipality-modal__title">
+      @if (mode === 'create') { Crear municipio } @else { Editar municipio }
+    </h2>
+  </div>
+
+  <form class="municipality-modal__body" [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="municipality-modal__field">
+      <label class="municipality-modal__label" for="mun-dept">Departamento</label>
+      <select
+        id="mun-dept"
+        class="municipality-modal__select"
+        formControlName="departamentId"
+        [class.municipality-modal__select--error]="form.controls.departamentId.invalid && form.controls.departamentId.touched"
+      >
+        <option [value]="null" disabled>Seleccione un departamento</option>
+        @for (dept of departaments; track dept.departamentId) {
+          <option [value]="dept.departamentId">{{ dept.name }}</option>
+        }
+      </select>
+      @if (form.controls.departamentId.invalid && form.controls.departamentId.touched) {
+        <span class="municipality-modal__error">El departamento es requerido</span>
+      }
+    </div>
+
+    <div class="municipality-modal__field">
+      <label class="municipality-modal__label" for="mun-name">Nombre</label>
+      <input
+        id="mun-name"
+        class="municipality-modal__input"
+        type="text"
+        formControlName="name"
+        placeholder="Nombre del municipio"
+        [class.municipality-modal__input--error]="form.controls.name.invalid && form.controls.name.touched"
+      />
+      @if (form.controls.name.invalid && form.controls.name.touched) {
+        @if (form.controls.name.errors?.['required']) {
+          <span class="municipality-modal__error">El nombre es requerido</span>
+        }
+        @if (form.controls.name.errors?.['maxlength']) {
+          <span class="municipality-modal__error">Máximo 100 caracteres</span>
+        }
+      }
+    </div>
+
+    <div class="municipality-modal__field">
+      <label class="municipality-modal__label" for="mun-iso">Código ISO</label>
+      <input
+        id="mun-iso"
+        class="municipality-modal__input"
+        type="text"
+        formControlName="isoCode"
+        placeholder="Ej: BOG"
+        [class.municipality-modal__input--error]="form.controls.isoCode.invalid && form.controls.isoCode.touched"
+      />
+      @if (form.controls.isoCode.invalid && form.controls.isoCode.touched) {
+        @if (form.controls.isoCode.errors?.['required']) {
+          <span class="municipality-modal__error">El código ISO es requerido</span>
+        }
+        @if (form.controls.isoCode.errors?.['maxlength']) {
+          <span class="municipality-modal__error">Máximo 10 caracteres</span>
+        }
+      }
+    </div>
+
+    <div class="municipality-modal__field">
+      <label class="municipality-modal__label" for="mun-state">Estado</label>
+      <select
+        id="mun-state"
+        class="municipality-modal__select"
+        formControlName="state"
+      >
+        <option [value]="1">Activo</option>
+        <option [value]="0">Inactivo</option>
+      </select>
+    </div>
+
+    <div class="municipality-modal__actions">
+      <button
+        type="button"
+        class="municipality-modal__btn municipality-modal__btn--cancel"
+        (click)="cancel()"
+      >
+        Cancelar
+      </button>
+      <button type="submit" class="municipality-modal__btn municipality-modal__btn--save">
+        @if (mode === 'create') { Crear } @else { Guardar }
+      </button>
+    </div>
+  </form>
+</div>

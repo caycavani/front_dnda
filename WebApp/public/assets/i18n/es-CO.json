@@ -188,6 +188,15 @@
         "updateError":   "Error al actualizar el departamento",
         "deleteSuccess": "Departamento eliminado correctamente",
         "deleteError":   "Error al eliminar el departamento"
+      },
+      "municipality": {
+        "loadError":     "Error al cargar los municipios",
+        "createSuccess": "Municipio creado correctamente",
+        "createError":   "Error al crear el municipio",
+        "updateSuccess": "Municipio actualizado correctamente",
+        "updateError":   "Error al actualizar el municipio",
+        "deleteSuccess": "Municipio eliminado correctamente",
+        "deleteError":   "Error al eliminar el municipio"
       }
     },
     "correspondence": {

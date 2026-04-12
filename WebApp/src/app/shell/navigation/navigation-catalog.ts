@@ -54,6 +54,11 @@ export const NAV_CATALOG: NavCatalogItem[] = [
         icon: 'fa fa-map-marker',
         route: APP_ROUTES.CATALOGS.DEPARTAMENTS,
       },
+      {
+        label: 'Municipios',
+        icon: 'fa fa-map-pin',
+        route: APP_ROUTES.CATALOGS.MUNICIPALITIES,
+      },
     ],
   },
   {
