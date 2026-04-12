@@ -1,0 +1,33 @@
+<div class="departament-list__title-bar">
+  <h1 class="departament-list__title">Administración de Departamentos</h1>
+</div>
+
+<!-- ================= HEADER ================= -->
+<div class="departament-list__header">
+  <div class="departament-list__header-top">
+    <button
+      class="departament-list__btn-filter"
+      [class.departament-list__btn-filter--active]="showFilters()"
+      (click)="toggleAdvancedFilters()"
+    >
+      ☰ Filtros avanzados
+    </button>
+  </div>
+</div>
+
+<!-- ================= TABLA ================= -->
+<div class="departament-list__container">
+  @if (vm.loading()) {
+    <p class="departament-list__loading">Cargando...</p>
+  }
+
+  <app-data-table
+    [items]="vm.departaments()"
+    [config]="tableConfig"
+    [total]="vm.total()"
+    [pageSize]="vm.size()"
+    [pageIndex]="vm.page()"
+    [showPaginator]="true"
+    (pageChange)="onPageChange($event)"
+  />
+</div>

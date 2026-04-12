@@ -49,6 +49,11 @@ export const NAV_CATALOG: NavCatalogItem[] = [
         icon: 'fa fa-globe',
         route: APP_ROUTES.CATALOGS.COUNTRIES,
       },
+      {
+        label: 'Departamentos',
+        icon: 'fa fa-map-marker',
+        route: APP_ROUTES.CATALOGS.DEPARTAMENTS,
+      },
     ],
   },
   {

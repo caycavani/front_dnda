@@ -6,4 +6,9 @@ export const CatalogsRoutes: Routes = [
     loadChildren: () =>
       import('./country/country.routes').then((m) => m.CountryRoutes),
   },
+  {
+    path: 'departaments',
+    loadChildren: () =>
+      import('./departament/departament.routes').then((m) => m.DepartamentRoutes),
+  },
 ];

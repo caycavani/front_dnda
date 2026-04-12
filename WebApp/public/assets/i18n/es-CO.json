@@ -179,6 +179,15 @@
         "updateError":   "Error al actualizar el país",
         "deleteSuccess": "País eliminado correctamente",
         "deleteError":   "Error al eliminar el país"
+      },
+      "departament": {
+        "loadError":     "Error al cargar los departamentos",
+        "createSuccess": "Departamento creado correctamente",
+        "createError":   "Error al crear el departamento",
+        "updateSuccess": "Departamento actualizado correctamente",
+        "updateError":   "Error al actualizar el departamento",
+        "deleteSuccess": "Departamento eliminado correctamente",
+        "deleteError":   "Error al eliminar el departamento"
       }
     },
     "correspondence": {
