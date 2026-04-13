@@ -31,6 +31,7 @@ export class AppDataTableComponent {
 
   pageChange      = output<PageEvent>();
   selectionChange = output<number[]>();
+  rowClick        = output<any>();
 
   private selectedIds = signal<Set<number>>(new Set());
   private expandedIds = signal<Set<number>>(new Set());
@@ -100,5 +101,13 @@ export class AppDataTableComponent {
     const set = new Set(this.expandedIds());
     set.has(id) ? set.delete(id) : set.add(id);
     this.expandedIds.set(set);
+  }
+
+  handleRowClick(item: any): void {
+    if (this.config().showExpand) {
+      this.toggleExpand(item.id);
+    } else {
+      this.rowClick.emit(item);
+    }
   }
 }

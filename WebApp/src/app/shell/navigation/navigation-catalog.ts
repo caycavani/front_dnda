@@ -89,6 +89,12 @@ export const NAV_CATALOG: NavCatalogItem[] = [
         route: APP_ROUTES.CORRESPONDENCE.MY_MAILBOX,
         permission: PERMISSIONS.CORRESPONDENCE.MY_MAILBOX,
       },
+      {
+        label:      'Bandeja de correo',
+        icon:       'fa fa-envelope-o',
+        route:      APP_ROUTES.CORRESPONDENCE.INBOX,
+        permission: PERMISSIONS.CORRESPONDENCE.VIEW,
+      },
     ],
   },
 ];

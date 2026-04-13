@@ -52,7 +52,7 @@
           class="app-data-table__row"
           [class.app-data-table__row--selected]="isSelected(item.id)"
           [class.app-data-table__row--expandable]="config().showExpand"
-          (click)="config().showExpand ? toggleExpand(item.id) : null">
+          (click)="handleRowClick(item)">
 
           @if (config().showCheckbox) {
             <td class="app-data-table__td" (click)="$event.stopPropagation()">

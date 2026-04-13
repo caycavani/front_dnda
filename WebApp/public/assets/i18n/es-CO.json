@@ -248,6 +248,14 @@
       "applicant": {
         "kindChanged": "El tipo de solicitante fue actualizado según la persona seleccionada.",
         "kindMismatch": "El solicitante seleccionado no coincide con el tipo de persona del formulario."
+      },
+      "inbox": {
+        "loadError":           "Error al cargar los correos.",
+        "markReadSuccess":     "Correo marcado como leído correctamente.",
+        "markReadError":       "No se pudo marcar el correo como leído.",
+        "markReadPartialError":"Algunos correos no pudieron marcarse como leídos.",
+        "attachmentsError":    "Error al cargar los adjuntos.",
+        "downloadError":       "Error al descargar el archivo."
       }
     }
   }
