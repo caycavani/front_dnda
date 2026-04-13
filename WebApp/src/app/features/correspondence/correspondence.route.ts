@@ -20,4 +20,9 @@ export const CorrespondenceRoutes: Routes = [
     loadChildren: () =>
       import('./my-mailbox/my-mailbox.routes').then((m) => m.MyMailboxRoutes),
   },
+  {
+    path: 'inbox',
+    loadChildren: () =>
+      import('./inbox/inbox.routes').then((m) => m.InboxRoutes),
+  },
 ];

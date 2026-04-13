@@ -11,7 +11,7 @@ export const APP_ROUTES = {
     VALIDATION: '/DNDA/Correspondence/validation',
     ASSIGNMENT: '/DNDA/Correspondence/assignment',
     MY_MAILBOX: '/DNDA/Correspondence/my-mailbox',
-    INBOX:      '/DNDA/Correspondence/entries/inbox',
+    INBOX:      '/DNDA/Correspondence/inbox',
   },
   CATALOGS: {
     COUNTRIES:      '/DNDA/Catalogs/countries',

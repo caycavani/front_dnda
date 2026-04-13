@@ -17,11 +17,4 @@ export const EntryRoutes: Routes = [
     data: { permissions: [PERMISSIONS.CORRESPONDENCE.VIEW] },
     component: EntriesStatusPage,
   },
-  {
-    path: 'inbox',
-    canActivate: [permissionGuard],
-    data: { permissions: [PERMISSIONS.CORRESPONDENCE.VIEW] },
-    loadComponent: () =>
-      import('../inbox/presentation/pages/email-inbox.page').then((m) => m.EmailInboxPage),
-  },
 ];
