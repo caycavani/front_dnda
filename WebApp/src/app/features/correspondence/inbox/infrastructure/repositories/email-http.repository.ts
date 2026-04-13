@@ -58,8 +58,10 @@ export class EmailHttpRepository implements EmailRepository {
   }
 
   async markAsRead(messageId: string): Promise<boolean> {
+    // ARCHITECTURAL EXCEPTION: HttpClientService does not expose a patch() method.
+    // rawHttp (HttpClient) is used here for the same reason as downloadAttachment.
     const response = await firstValueFrom(
-      this.http.put<ApiResult<boolean>>(
+      this.rawHttp.patch<ApiResult<boolean>>(
         `${this.url}/read`,
         null,
         { params: { messageId } },

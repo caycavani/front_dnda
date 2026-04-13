@@ -6,7 +6,6 @@ import {
   OnInit,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 import { INBOX_PROVIDERS } from '../../application/inbox.providers';
 import { EmailInboxViewModel } from '../../application/view-models/email-inbox.viewmodel';
@@ -21,7 +20,7 @@ import { EmailDetailModalComponent } from '../components/email-detail-modal/emai
   templateUrl: './email-inbox.page.html',
   styleUrl: './email-inbox.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [AppDataTableComponent, DatePipe],
+  imports: [AppDataTableComponent],
   providers: [INBOX_PROVIDERS],
 })
 export class EmailInboxPage implements OnInit {

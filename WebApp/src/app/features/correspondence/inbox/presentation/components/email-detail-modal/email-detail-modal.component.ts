@@ -2,11 +2,10 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
-  Injector,
   OnInit,
   signal,
 } from '@angular/core';
-import { DatePipe, NgClass } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
@@ -21,7 +20,7 @@ import { EmailInboxFacade } from '../../../application/facades/email-inbox.facad
   templateUrl: './email-detail-modal.component.html',
   styleUrl: './email-detail-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, NgClass, SafeHtmlPipe],
+  imports: [DatePipe, SafeHtmlPipe],
 })
 export class EmailDetailModalComponent implements OnInit {
   readonly email                  = inject<Email>(MAT_DIALOG_DATA);
