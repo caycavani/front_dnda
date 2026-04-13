@@ -17,7 +17,10 @@
       "Bash(mv correspondence-modal/correspondence-create-modal.component.scss correspondence-modal/correspondence-modal.component.scss)",
       "Bash(mv correspondence-create-modal.component.ts correspondence-modal.component.ts)",
       "Bash(mv correspondence-create-modal.component.html correspondence-modal.component.html)",
-      "Bash(mv correspondence-create-modal.component.scss correspondence-modal.component.scss)"
+      "Bash(mv correspondence-create-modal.component.scss correspondence-modal.component.scss)",
+      "Bash(npm install:*)",
+      "Bash(npx tsc:*)",
+      "Bash(npx ng:*)"
     ]
   }
 }
