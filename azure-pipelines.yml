@@ -4,53 +4,31 @@ trigger:
       - dev
       - main
 
-parameters:
-- name: branch
-  displayName: Selecciona la rama a construir/desplegar
-  type: string
-  default: dev
-  values:
-    - dev
-    - main
-
 variables:
 - group: swa-vg
+- name: nodeVersion
+  value: '20.x'
+- name: uiFolder
+  value: 'WebApp'
+- name: appName
+  value: 'WebApp'
 
-# Rama real que dispara el pipeline
-- name: EffectiveBranch
-  value: $(Build.SourceBranchName)
-
-# Entorno lógico (Runtime Expression ✅)
-- name: TargetEnvironment
-  value: $[eq(variables['Build.SourceBranchName'], 'main') ? 'production' : 'development']
-
-# Rama que SWA considera productiva
-- name: ProductionBranchForSWA
-  value: $[eq(variables['Build.SourceBranchName'], 'main') ? 'main' : 'dev']
-
-stages:
-# ===============================
+# ==========================================
 # BUILD
-# ===============================
+# ==========================================
+stages:
 - stage: Build
-  displayName: "Build Frontend Angular ($(Build.SourceBranchName))"
+  displayName: Build Frontend Angular
   jobs:
   - job: BuildJob
-    displayName: "Build Angular en producción"
     pool:
       vmImage: ubuntu-latest
-    variables:
-      nodeVersion: '20.x'
-      uiFolder: 'WebApp'
-      appName: 'WebApp'
-
     steps:
     - checkout: self
 
     - task: NodeTool@0
       inputs:
         versionSpec: $(nodeVersion)
-      displayName: Install Node.js
 
     - script: |
         curl -fsSL https://bun.sh/install | bash
@@ -75,19 +53,17 @@ stages:
 
     - publish: $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
       artifact: drop
-      displayName: Publish frontend artifact
 
-# ===============================
-# DEPLOY
-# ===============================
-- stage: Deploy
+# ==========================================
+# DEPLOY DEV
+# ==========================================
+- stage: Deploy_Dev
+  displayName: Deploy Frontend DEV
   dependsOn: Build
-  condition: succeeded()
-  displayName: "Deploy Frontend ($(TargetEnvironment))"
-
+  condition: eq(variables['Build.SourceBranchName'], 'dev')
   jobs:
-  - deployment: DeployFrontend
-    environment: $(TargetEnvironment)
+  - deployment: DeployDev
+    environment: development
     strategy:
       runOnce:
         deploy:
@@ -95,16 +71,35 @@ stages:
           - download: current
             artifact: drop
 
-          - script: |
-              rm -rf $(System.DefaultWorkingDirectory)/swa_deploy
-              mkdir -p $(System.DefaultWorkingDirectory)/swa_deploy
-              cp -R $(Pipeline.Workspace)/drop/. $(System.DefaultWorkingDirectory)/swa_deploy/
-            displayName: Prepare SWA folder
+          - task: AzureStaticWebApp@0
+            inputs:
+              azure_static_web_apps_api_token: $(SWA_TOKEN)
+              app_location: .
+              output_location: .
+              skip_api_build: true
+              production_branch: dev
+
+# ==========================================
+# DEPLOY PROD
+# ==========================================
+- stage: Deploy_Prod
+  displayName: Deploy Frontend PROD
+  dependsOn: Build
+  condition: eq(variables['Build.SourceBranchName'], 'main')
+  jobs:
+  - deployment: DeployProd
+    environment: production
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: drop
 
           - task: AzureStaticWebApp@0
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: swa_deploy
+              app_location: .
               output_location: .
               skip_api_build: true
-              production_branch: $(ProductionBranchForSWA)
+              production_branch: main
