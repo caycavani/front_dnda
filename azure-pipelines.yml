@@ -1,118 +1,105 @@
-# Pipeline CI/CD para Frontend Angular 20 en Azure Static Web Apps (SWA)
-# - Dispara en dev y main
-# - Permite seleccionar la rama al ejecutar manualmente
-# - Usa Variable Group con variable secreta SWA_TOKEN
-
 trigger:
   branches:
     include:
       - dev
       - main
 
-# Parámetro para ejecuciones manuales
-parameters:
-- name: branch
-  displayName: Selecciona la rama a construir/desplegar
-  type: string
-  default: dev
-  values:
-    - dev
-    - main
-
-# Vincula el Variable Group (nombre EXACTO como aparece en la UI)
 variables:
-- group: azure-static-web-apps-mango-coast-088b64e40f-variable-group
+- group: swa-vg
 
-# Derivar la rama efectiva (por trigger o por parámetro manual)
-- name: EffectiveBranch
-  value: ${{ coalesce(parameters.branch, variables['Build.SourceBranchName']) }}
+# Variables simples (SIN lógica)
+- name: nodeVersion
+  value: '20.x'
+- name: uiFolder
+  value: 'WebApp'
+- name: appName
+  value: 'WebApp'
 
-# Environment por rama
-- name: TargetEnvironment
-  ${{ if eq(variables['EffectiveBranch'], 'main') }}:
-    value: 'production'
-  ${{ if ne(variables['EffectiveBranch'], 'main') }}:
-    value: 'development'
-
-# production_branch que espera la tarea SWA
-- name: ProductionBranchForSWA
-  ${{ if eq(variables['EffectiveBranch'], 'main') }}:
-    value: 'main'
-  ${{ if ne(variables['EffectiveBranch'], 'main') }}:
-    value: 'dev'
-
+# ==========================================
+# BUILD
+# ==========================================
 stages:
-# -------------------------------
-# 1) BUILD
-# -------------------------------
 - stage: Build
-  displayName: "Build Frontend Angular ($(EffectiveBranch))"
+  displayName: Build Frontend Angular
   jobs:
   - job: BuildJob
-    displayName: "Build Angular 20"
     pool:
-      vmImage: 'ubuntu-latest'
-    variables:
-      nodeVersion: '20.x'
-      appName: 'WebApp'   # Según tu angular.json
+      vmImage: ubuntu-latest
     steps:
+    - checkout: self
+
     - task: NodeTool@0
       inputs:
-        versionSpec: '$(nodeVersion)'
-      displayName: "Install Node.js"
-
-    - task: Cache@2
-      inputs:
-        key: 'npm | "$(Agent.OS)" | package-lock.json'
-        restoreKeys: 'npm | "$(Agent.OS)"'
-        path: $(Pipeline.Workspace)/.npm
-      displayName: "Cache NPM"
+        versionSpec: $(nodeVersion)
 
     - script: |
-        npm ci
-        npm install -g @angular/cli
-      displayName: "Install dependencies and Angular CLI"
+        curl -fsSL https://bun.sh/install | bash
+        export BUN_INSTALL="$HOME/.bun"
+        export PATH="$BUN_INSTALL/bin:$PATH"
+        bun --version
+      displayName: Install Bun
 
     - script: |
-        echo "Rama efectiva: $(EffectiveBranch)"
-        npx ng version
-        npx ng build --configuration production
-      displayName: "ng build --configuration production"
+        export BUN_INSTALL="$HOME/.bun"
+        export PATH="$BUN_INSTALL/bin:$PATH"
+        bun install
+      workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
+      displayName: Install dependencies
 
-    - publish: "$(System.DefaultWorkingDirectory)/dist/$(appName)/browser"
+    - script: |
+        export BUN_INSTALL="$HOME/.bun"
+        export PATH="$BUN_INSTALL/bin:$PATH"
+        bunx ng build --configuration=production
+      workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
+      displayName: Build Angular (production)
+
+    - publish: $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
       artifact: drop
-      displayName: "Publish Angular artifact"
 
-# -------------------------------
-# 2) DEPLOY
-# -------------------------------
-- stage: Deploy
-  displayName: "Deploy to Azure Static Web Apps ($(TargetEnvironment))"
+# ==========================================
+# DEPLOY DEV
+# ==========================================
+- stage: Deploy_Dev
+  condition: eq(variables['Build.SourceBranchName'], 'dev')
   dependsOn: Build
-  condition: succeeded()
+  displayName: Deploy Frontend (DEV)
   jobs:
-  - deployment: DeployFrontend
-    displayName: "Deploy Angular to SWA"
-    environment: "$(TargetEnvironment)"
+  - deployment: DeployDev
+    environment: development
     strategy:
       runOnce:
         deploy:
           steps:
           - download: current
             artifact: drop
-            displayName: "Download build artifact"
-
-          - script: |
-              echo "Variable Group: azure-static-web-apps-mango-coast-088b64e40f-variable-group"
-              echo "Usando secreto: SWA_TOKEN (del Variable Group)"
-            displayName: "Diagnóstico de variables"
-
           - task: AzureStaticWebApp@0
-            displayName: "Deploy to Azure SWA"
             inputs:
-              # Usa la variable secreta corta definida en tu Variable Group
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: "/"
-              output_location: "dist/WebApp/browser"
+              app_location: .
+              output_location: .
               skip_api_build: true
-              production_branch: "$(ProductionBranchForSWA)"
+              production_branch: dev
+
+# ==========================================
+# DEPLOY PROD
+# ==========================================
+- stage: Deploy_Prod
+  condition: eq(variables['Build.SourceBranchName'], 'main')
+  dependsOn: Build
+  displayName: Deploy Frontend (PROD)
+  jobs:
+  - deployment: DeployProd
+    environment: production
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: drop
+          - task: AzureStaticWebApp@0
+            inputs:
+              azure_static_web_apps_api_token: $(SWA_TOKEN)
+              app_location: .
+              output_location: .
+              skip_api_build: true
+              production_branch: main
