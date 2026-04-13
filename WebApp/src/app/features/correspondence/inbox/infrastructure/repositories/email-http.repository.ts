@@ -71,6 +71,18 @@ export class EmailHttpRepository implements EmailRepository {
     return response.Data;
   }
 
+  async markAsUnread(messageId: string): Promise<boolean> {
+    // ARCHITECTURAL EXCEPTION: rawHttp used (no patch() in HttpClientService). See handbook §4.3.
+    const response = await firstValueFrom(
+      this.rawHttp.patch<ApiResult<boolean>>(
+        `${this.url}/unread`,
+        null,
+        { params: { messageId } },
+      ),
+    );
+    return response.Data;
+  }
+
   async downloadAttachment(messageId: string, attachmentId: string): Promise<Blob> {
     // ARCHITECTURAL EXCEPTION: uses HttpClient directly (not HttpClientService)
     // because responseType: 'blob' is required for binary FileResult responses

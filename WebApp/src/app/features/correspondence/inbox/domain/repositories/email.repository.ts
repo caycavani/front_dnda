@@ -13,5 +13,6 @@ export abstract class EmailRepository {
   abstract getUnreadEmails(query: EmailQueryRequest): Promise<Page<Email>>;
   abstract getAttachments(messageId: string): Promise<EmailAttachment[]>;
   abstract markAsRead(messageId: string): Promise<boolean>;
+  abstract markAsUnread(messageId: string): Promise<boolean>;
   abstract downloadAttachment(messageId: string, attachmentId: string): Promise<Blob>;
 }

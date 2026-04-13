@@ -6,7 +6,7 @@ import {
   signal,
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { MAT_DIALOG_DATA, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { SafeHtmlPipe } from 'app/shared/pipes/safe-html.pipe';
@@ -20,18 +20,19 @@ import { EmailInboxFacade } from '../../../application/facades/email-inbox.facad
   templateUrl: './email-detail-modal.component.html',
   styleUrl: './email-detail-modal.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, SafeHtmlPipe],
+  imports: [DatePipe, SafeHtmlPipe, MatDialogModule],
 })
 export class EmailDetailModalComponent implements OnInit {
-  readonly email                  = inject<Email>(MAT_DIALOG_DATA);
-  private readonly dialogRef      = inject(MatDialogRef<EmailDetailModalComponent>);
-  private readonly facade         = inject(EmailInboxFacade);
-  private readonly notifications  = inject(NotificationService);
+  readonly email                   = inject<Email>(MAT_DIALOG_DATA);
+  private readonly dialogRef       = inject(MatDialogRef<EmailDetailModalComponent>);
+  private readonly facade          = inject(EmailInboxFacade);
+  private readonly notifications   = inject(NotificationService);
 
-  attachments      = signal<EmailAttachment[]>([]);
+  attachments        = signal<EmailAttachment[]>([]);
   loadingAttachments = signal<boolean>(false);
-  markedAsRead     = signal<boolean>(false);
-  markingRead      = signal<boolean>(false);
+  /** true = marcado como leído, false = no leído */
+  markedAsRead       = signal<boolean>(false);
+  toggling           = signal<boolean>(false);
 
   ngOnInit(): void {
     if (this.email.hasAttachments) {
@@ -55,34 +56,42 @@ export class EmailDetailModalComponent implements OnInit {
     }
   }
 
-  async onMarkAsReadChange(checked: boolean): Promise<void> {
-    if (!checked) return;
+  /**
+   * Alterna entre leído / no leído.
+   * No muestra alerta de éxito (acción silenciosa desde el modal).
+   * Solo notifica si hay error.
+   */
+  async toggleReadStatus(): Promise<void> {
+    if (this.toggling()) return;
 
-    this.markingRead.set(true);
+    const willMarkAsRead = !this.markedAsRead();
+    this.toggling.set(true);
+
     try {
-      const success = await this.facade.markAsRead(this.email.id);
+      const success = willMarkAsRead
+        ? await this.facade.markAsRead(this.email.id)
+        : await this.facade.markAsUnread(this.email.id);
+
       if (success) {
-        this.markedAsRead.set(true);
-        this.notifications.show({
-          type:    'success',
-          message: 'features.correspondence.inbox.markReadSuccess',
-        });
+        this.markedAsRead.set(willMarkAsRead);
       } else {
-        this.markedAsRead.set(false);
         this.notifications.show({
           type:    'error',
-          message: 'features.correspondence.inbox.markReadError',
+          message: willMarkAsRead
+            ? 'features.correspondence.inbox.markReadError'
+            : 'features.correspondence.inbox.markUnreadError',
         });
       }
     } catch (error: any) {
-      this.markedAsRead.set(false);
       this.notifications.show({
         type:    'error',
-        message: 'features.correspondence.inbox.markReadError',
+        message: willMarkAsRead
+          ? 'features.correspondence.inbox.markReadError'
+          : 'features.correspondence.inbox.markUnreadError',
         detail:  extractHttpError(error),
       });
     } finally {
-      this.markingRead.set(false);
+      this.toggling.set(false);
     }
   }
 
@@ -91,8 +100,7 @@ export class EmailDetailModalComponent implements OnInit {
       const blob = await this.facade.downloadAttachment(this.email.id, attachment.id);
       const url  = URL.createObjectURL(blob);
       window.open(url, '_blank');
-      // Revoke after a short delay to allow the browser tab to load the content
-      setTimeout(() => URL.revokeObjectURL(url), 10000);
+      setTimeout(() => URL.revokeObjectURL(url), 10_000);
     } catch (error: any) {
       this.notifications.show({
         type:    'error',
@@ -104,10 +112,10 @@ export class EmailDetailModalComponent implements OnInit {
 
   async downloadAttachment(attachment: EmailAttachment): Promise<void> {
     try {
-      const blob  = await this.facade.downloadAttachment(this.email.id, attachment.id);
-      const url   = URL.createObjectURL(blob);
-      const link  = document.createElement('a');
-      link.href   = url;
+      const blob    = await this.facade.downloadAttachment(this.email.id, attachment.id);
+      const url     = URL.createObjectURL(blob);
+      const link    = document.createElement('a');
+      link.href     = url;
       link.download = attachment.name;
       link.click();
       URL.revokeObjectURL(url);
@@ -121,7 +129,16 @@ export class EmailDetailModalComponent implements OnInit {
   }
 
   formatSize(bytes: number): string {
-    return (bytes / 1048576).toFixed(2) + ' MB';
+    return (bytes / 1_048_576).toFixed(2) + ' MB';
+  }
+
+  getFileIcon(contentType: string): string {
+    if (contentType.includes('pdf'))   return '📄';
+    if (contentType.includes('image')) return '🖼️';
+    if (contentType.includes('word') || contentType.includes('document')) return '📝';
+    if (contentType.includes('excel') || contentType.includes('sheet'))   return '📊';
+    if (contentType.includes('zip') || contentType.includes('compressed')) return '🗜️';
+    return '📎';
   }
 
   close(): void {

@@ -5,6 +5,7 @@ import { DownloadAttachmentUseCase } from './use-cases/download-attachment.useca
 import { GetAttachmentsUseCase } from './use-cases/get-attachments.usecase';
 import { GetUnreadEmailsUseCase } from './use-cases/get-unread-emails.usecase';
 import { MarkAsReadUseCase } from './use-cases/mark-as-read.usecase';
+import { MarkAsUnreadUseCase } from './use-cases/mark-as-unread.usecase';
 import { EmailInboxFacade } from './facades/email-inbox.facade';
 import { EmailInboxViewModel } from './view-models/email-inbox.viewmodel';
 
@@ -16,6 +17,7 @@ export const INBOX_PROVIDERS: Provider[] = [
   GetUnreadEmailsUseCase,
   GetAttachmentsUseCase,
   MarkAsReadUseCase,
+  MarkAsUnreadUseCase,
   DownloadAttachmentUseCase,
 
   // 3. Facade: public API for the feature

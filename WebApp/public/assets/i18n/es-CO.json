@@ -255,7 +255,8 @@
         "markReadError":       "No se pudo marcar el correo como leído.",
         "markReadPartialError":"Algunos correos no pudieron marcarse como leídos.",
         "attachmentsError":    "Error al cargar los adjuntos.",
-        "downloadError":       "Error al descargar el archivo."
+        "downloadError":       "Error al descargar el archivo.",
+        "markUnreadError":     "No se pudo marcar el correo como no leído."
       }
     }
   }

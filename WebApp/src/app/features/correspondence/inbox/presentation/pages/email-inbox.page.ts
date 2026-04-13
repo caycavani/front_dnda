@@ -103,10 +103,10 @@ export class EmailInboxPage implements OnInit {
       data:         email,
       injector:     this.injector,
       width:        '90vw',
-      maxWidth:     '800px',
-      maxHeight:    '85vh',
+      maxWidth:     '900px',
+      maxHeight:    '90vh',
       panelClass:   'custom-dialog',
-      disableClose: false,
+      disableClose: true,
     });
 
     const result = await firstValueFrom(dialogRef.afterClosed());
