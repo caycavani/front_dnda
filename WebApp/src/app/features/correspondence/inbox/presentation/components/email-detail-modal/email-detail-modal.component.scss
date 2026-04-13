@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 // ─── Tokens ────────────────────────────────────────────────────────────────
 $primary:       #3f51b5;
 $primary-dark:  #303f9f;
@@ -238,7 +240,7 @@ $radius-sm:     8px;
 
     &:hover {
       background:   $primary-light;
-      border-color: darken($primary-light, 6%);
+      border-color: color.adjust($primary-light, $lightness: -6%);
       box-shadow:   0 2px 8px rgba($primary, 0.12);
       transform:    translateX(2px);
 
@@ -360,7 +362,7 @@ $radius-sm:     8px;
     }
 
     &--active {
-      background:   lighten(#e8f5e9, 2%);
+      background:   color.adjust(#e8f5e9, $lightness: 2%);
       border-color: $success;
 
       &:hover {
