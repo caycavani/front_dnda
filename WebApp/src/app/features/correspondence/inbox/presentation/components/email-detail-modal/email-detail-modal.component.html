@@ -1,5 +1,4 @@
 <div class="email-modal">
-
   <!-- ===== HEADER ===== -->
   <div class="email-modal__header">
     <div class="email-modal__header-left">
@@ -11,10 +10,8 @@
 
   <!-- ===== BENTO LAYOUT ===== -->
   <div class="email-modal__bento">
-
     <!-- Panel izquierdo: contenido del correo -->
     <div class="email-modal__content-panel">
-
       <!-- METADATA -->
       <div class="email-modal__meta">
         <div class="email-modal__meta-row">
@@ -30,7 +27,9 @@
         </div>
         <div class="email-modal__meta-row">
           <span class="email-modal__meta-chip">Fecha</span>
-          <span class="email-modal__meta-value">{{ email.receivedDateTime | date: 'dd/MM/yyyy HH:mm' }}</span>
+          <span class="email-modal__meta-value">{{
+            email.receivedDateTime | date: 'dd/MM/yyyy HH:mm'
+          }}</span>
         </div>
       </div>
 
@@ -38,8 +37,38 @@
       <div class="email-modal__body">
         <div class="email-modal__html-content" [innerHTML]="email.body | safeHtml"></div>
       </div>
+    </div>
 
-      <!-- ATTACHMENTS -->
+    <!-- Panel derecho: acciones + adjuntos -->
+    <div class="email-modal__actions-panel">
+      <h3 class="email-modal__actions-title">Acciones</h3>
+
+      <label
+        class="email-modal__read-toggle"
+        [class.email-modal__read-toggle--active]="markedAsRead()"
+        [class.email-modal__read-toggle--loading]="toggling()"
+      >
+        <input
+          type="checkbox"
+          class="email-modal__read-checkbox"
+          [checked]="markedAsRead()"
+          [disabled]="toggling()"
+          (change)="toggleReadStatus()"
+        />
+        <span class="email-modal__read-checkmark"></span>
+        <span class="email-modal__read-label">
+          {{ markedAsRead() ? 'Marcar como no leído' : 'Marcar como leído' }}
+        </span>
+      </label>
+
+      <div class="email-modal__actions-btns">
+        <button class="email-modal__btn email-modal__btn--primary" (click)="createRadicado()">
+          Crear radicado
+        </button>
+        <button class="email-modal__btn email-modal__btn--ghost" (click)="close()">Cerrar</button>
+      </div>
+
+      <!-- ADJUNTOS -->
       @if (email.hasAttachments) {
         <div class="email-modal__attachments">
           <div class="email-modal__attachments-header">
@@ -68,23 +97,30 @@
             <div class="email-modal__attachments-list">
               @for (att of attachments(); track att.id) {
                 <div class="email-modal__attachment-item">
-                  <span class="email-modal__attachment-file-icon">{{ getFileIcon(att.contentType) }}</span>
+                  <span class="email-modal__attachment-file-icon">{{
+                    getFileIcon(att.contentType)
+                  }}</span>
                   <div class="email-modal__attachment-info">
-                    <span class="email-modal__attachment-name" [title]="att.name">{{ att.name }}</span>
+                    <span class="email-modal__attachment-name" [title]="att.name">{{
+                      att.name
+                    }}</span>
                     <span class="email-modal__attachment-size">{{ formatSize(att.size) }}</span>
                   </div>
-                  <div class="email-modal__attachment-btns">
+                  <div class="email-modal__attachment-actions">
                     <button
-                      class="email-modal__att-btn email-modal__att-btn--open"
+                      class="email-modal__icon-btn email-modal__icon-btn--view"
                       (click)="openAttachment(att)"
-                      title="Abrir {{ att.name }}">
-                      Abrir
+                      title="Ver"
+                    >
+                      👁️
                     </button>
+
                     <button
-                      class="email-modal__att-btn email-modal__att-btn--download"
+                      class="email-modal__icon-btn email-modal__icon-btn--download"
                       (click)="downloadAttachment(att)"
-                      title="Descargar {{ att.name }}">
-                      Descargar
+                      title="Descargar"
+                    >
+                      ⬇
                     </button>
                   </div>
                 </div>
@@ -93,44 +129,6 @@
           }
         </div>
       }
-
     </div>
-
-    <!-- Panel derecho: acciones -->
-    <div class="email-modal__actions-panel">
-      <h3 class="email-modal__actions-title">Acciones</h3>
-
-      <label
-        class="email-modal__read-toggle"
-        [class.email-modal__read-toggle--active]="markedAsRead()"
-        [class.email-modal__read-toggle--loading]="toggling()">
-        <input
-          type="checkbox"
-          class="email-modal__read-checkbox"
-          [checked]="markedAsRead()"
-          [disabled]="toggling()"
-          (change)="toggleReadStatus()"
-        />
-        <span class="email-modal__read-checkmark"></span>
-        <span class="email-modal__read-label">
-          {{ markedAsRead() ? 'Marcar como no leído' : 'Marcar como leído' }}
-        </span>
-      </label>
-
-      <div class="email-modal__actions-btns">
-        <button
-          class="email-modal__btn email-modal__btn--primary"
-          (click)="createRadicado()">
-          Crear radicado
-        </button>
-        <button
-          class="email-modal__btn email-modal__btn--ghost"
-          (click)="close()">
-          Cerrar
-        </button>
-      </div>
-    </div>
-
   </div>
-
 </div>
