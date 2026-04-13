@@ -6,31 +6,37 @@ trigger:
 
 variables:
 - group: swa-vg
+
 - name: nodeVersion
   value: '20.x'
+
 - name: uiFolder
   value: 'WebApp'
+
 - name: appName
   value: 'WebApp'
 
-# ==========================================
-# BUILD
-# ==========================================
+# ======================================================
+# STAGE 1 — BUILD
+# ======================================================
 stages:
 - stage: Build
   displayName: Build Frontend Angular
   jobs:
   - job: BuildJob
+    displayName: Build Angular (Production)
     pool:
       vmImage: ubuntu-latest
     steps:
     - checkout: self
 
     - task: NodeTool@0
+      displayName: Install Node.js
       inputs:
         versionSpec: $(nodeVersion)
 
     - script: |
+        echo "Installing Bun..."
         curl -fsSL https://bun.sh/install | bash
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"
@@ -51,18 +57,25 @@ stages:
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
       displayName: Build Angular (production)
 
+    - script: |
+        echo "Verifying dist contents:"
+        ls -la $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
+      displayName: Verify dist folder
+
     - publish: $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
       artifact: drop
+      displayName: Publish frontend artifact
 
-# ==========================================
-# DEPLOY DEV
-# ==========================================
+# ======================================================
+# STAGE 2 — DEPLOY DEV
+# ======================================================
 - stage: Deploy_Dev
   displayName: Deploy Frontend DEV
   dependsOn: Build
   condition: eq(variables['Build.SourceBranchName'], 'dev')
   jobs:
   - deployment: DeployDev
+    displayName: Deploy DEV
     environment: development
     strategy:
       runOnce:
@@ -70,24 +83,35 @@ stages:
           steps:
           - download: current
             artifact: drop
+            displayName: Download artifact
+
+          - script: |
+              rm -rf $(System.DefaultWorkingDirectory)/swa_deploy
+              mkdir -p $(System.DefaultWorkingDirectory)/swa_deploy
+              cp -R $(Pipeline.Workspace)/drop/. $(System.DefaultWorkingDirectory)/swa_deploy/
+              echo "Contents of swa_deploy:"
+              ls -la $(System.DefaultWorkingDirectory)/swa_deploy
+            displayName: Prepare SWA folder
 
           - task: AzureStaticWebApp@0
+            displayName: Deploy to Azure Static Web Apps (DEV)
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: .
+              app_location: swa_deploy
               output_location: .
               skip_api_build: true
               production_branch: dev
 
-# ==========================================
-# DEPLOY PROD
-# ==========================================
+# ======================================================
+# STAGE 3 — DEPLOY PROD
+# ======================================================
 - stage: Deploy_Prod
   displayName: Deploy Frontend PROD
   dependsOn: Build
   condition: eq(variables['Build.SourceBranchName'], 'main')
   jobs:
   - deployment: DeployProd
+    displayName: Deploy PROD
     environment: production
     strategy:
       runOnce:
@@ -95,11 +119,21 @@ stages:
           steps:
           - download: current
             artifact: drop
+            displayName: Download artifact
+
+          - script: |
+              rm -rf $(System.DefaultWorkingDirectory)/swa_deploy
+              mkdir -p $(System.DefaultWorkingDirectory)/swa_deploy
+              cp -R $(Pipeline.Workspace)/drop/. $(System.DefaultWorkingDirectory)/swa_deploy/
+              echo "Contents of swa_deploy:"
+              ls -la $(System.DefaultWorkingDirectory)/swa_deploy
+            displayName: Prepare SWA folder
 
           - task: AzureStaticWebApp@0
+            displayName: Deploy to Azure Static Web Apps (PROD)
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: .
+              app_location: swa_deploy
               output_location: .
               skip_api_build: true
               production_branch: main
