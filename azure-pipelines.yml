@@ -4,6 +4,9 @@ trigger:
       - dev
       - main
 
+# ==========================================
+# PARÁMETROS
+# ==========================================
 parameters:
 - name: branch
   displayName: Selecciona la rama a construir/desplegar
@@ -14,22 +17,22 @@ parameters:
     - main
 
 # ==========================================
-# VARIABLES
+# VARIABLES (COMPATIBLES CON AZURE PIPELINES)
 # ==========================================
 variables:
 - group: swa-vg
 
-# Rama efectiva (trigger o parámetro manual)
+# Rama efectiva (solo parámetros, compile-time)
 - name: EffectiveBranch
-  value: ${{ coalesce(parameters.branch, variables['Build.SourceBranchName']) }}
+  value: ${{ parameters.branch }}
 
-# Environment lógico asociado a la rama
+# Entorno lógico por rama
 - name: TargetEnvironment
-  value: ${{ eq(variables['EffectiveBranch'], 'main') && 'production' || 'development' }}
+  value: ${{ eq(parameters.branch, 'main') && 'production' || 'development' }}
 
 # Rama que Azure Static Web Apps considera productiva
 - name: ProductionBranchForSWA
-  value: ${{ eq(variables['EffectiveBranch'], 'main') && 'main' || 'dev' }}
+  value: ${{ eq(parameters.branch, 'main') && 'main' || 'dev' }}
 
 # ==========================================
 # STAGE 1 — BUILD
@@ -60,7 +63,9 @@ stages:
         ls -la $(Build.SourcesDirectory)/$(uiFolder)
       displayName: "DEBUG — Listar WebApp"
 
+    # -------------------------------
     # Instalar Bun
+    # -------------------------------
     - script: |
         set -e
         curl -fsSL https://bun.sh/install | bash
@@ -69,7 +74,9 @@ stages:
         bun --version
       displayName: "Instalar Bun runtime"
 
+    # -------------------------------
     # Instalar dependencias
+    # -------------------------------
     - script: |
         set -e
         export BUN_INSTALL="$HOME/.bun"
@@ -78,10 +85,10 @@ stages:
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
       displayName: "Instalar dependencias (bun)"
 
-    # ----------------------------------------------------
+    # -------------------------------
     # BUILD REAL EN PRODUCCIÓN
-    # Esta línea garantiza environment.prod.ts
-    # ----------------------------------------------------
+    # (Garantiza environment.prod.ts)
+    # -------------------------------
     - script: |
         set -e
         export BUN_INSTALL="$HOME/.bun"
@@ -91,13 +98,13 @@ stages:
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
       displayName: "Build Angular (PRODUCTION ✅)"
 
-    # Verificar contenido real del dist
+    # Validar contenido real del dist
     - script: |
         echo "Contenido generado en dist:"
         ls -la $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
       displayName: "DEBUG — Verificar dist"
 
-    # Publicar artefacto Angular (contenido estático real)
+    # Publicar artefacto Angular (estático)
     - publish: "$(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)"
       artifact: drop
       displayName: "Publicar artefacto Angular"
@@ -133,7 +140,7 @@ stages:
               ls -la "$(System.DefaultWorkingDirectory)/swa_deploy"
             displayName: "Preparar carpeta SWA"
 
-          # Deploy a Azure Static Web Apps
+          # Deploy final a Azure Static Web Apps
           - task: AzureStaticWebApp@0
             displayName: "Deploy a Azure Static Web Apps"
             inputs:
