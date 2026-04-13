@@ -200,16 +200,34 @@ $radius-sm:     8px;
     color:       $text-secondary;
     font-size:   0.875rem;
     font-style:  italic;
+    transition:  color 0.2s;
+
+    &--retry {
+      color:         #b45309;
+      background:    #fffbeb;
+      border-radius: $radius-sm;
+      margin:        0 24px 8px;
+      padding:       8px 12px;
+      font-style:    normal;
+      font-weight:   500;
+      font-size:     0.82rem;
+    }
   }
 
   &__spinner {
-    width:       16px;
-    height:      16px;
-    border:      2px solid $primary-light;
+    width:         16px;
+    height:        16px;
+    border:        2px solid $primary-light;
     border-top-color: $primary;
     border-radius: 50%;
-    animation:   spin 0.7s linear infinite;
-    display:     inline-block;
+    animation:     spin 0.7s linear infinite;
+    display:       inline-block;
+    flex-shrink:   0;
+
+    &--warn {
+      border-color:     #fde68a;
+      border-top-color: #d97706;
+    }
   }
 
   @keyframes spin { to { transform: rotate(360deg); } }

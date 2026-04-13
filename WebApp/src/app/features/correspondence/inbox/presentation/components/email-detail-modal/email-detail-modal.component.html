@@ -47,7 +47,16 @@
       @if (loadingAttachments()) {
         <div class="email-modal__attachments-loading">
           <span class="email-modal__spinner"></span>
-          Cargando adjuntos...
+          @if (attachmentAttempt() === 0) {
+            Cargando adjuntos...
+          } @else {
+            Reintentando carga de adjuntos (intento {{ attachmentAttempt() + 1 }})...
+          }
+        </div>
+      } @else if (attachmentFailed()) {
+        <div class="email-modal__attachments-loading email-modal__attachments-loading--retry">
+          <span class="email-modal__spinner email-modal__spinner--warn"></span>
+          Error al cargar — reintentando en breve (intento {{ attachmentAttempt() }})...
         </div>
       } @else {
         <div class="email-modal__attachments-list">

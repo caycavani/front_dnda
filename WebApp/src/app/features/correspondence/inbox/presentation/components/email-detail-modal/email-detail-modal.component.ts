@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  OnDestroy,
   OnInit,
   signal,
 } from '@angular/core';
@@ -14,6 +15,9 @@ import { EmailAttachment } from '../../../domain/entities/email-attachment.entit
 import { Email } from '../../../domain/entities/email.entity';
 import { EmailInboxFacade } from '../../../application/facades/email-inbox.facade';
 
+/** Delay entre reintentos de carga de adjuntos (ms). */
+const ATTACHMENT_RETRY_DELAY_MS = 4_000;
+
 @Component({
   standalone: true,
   selector: 'app-email-detail-modal',
@@ -22,44 +26,75 @@ import { EmailInboxFacade } from '../../../application/facades/email-inbox.facad
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DatePipe, SafeHtmlPipe, MatDialogModule],
 })
-export class EmailDetailModalComponent implements OnInit {
-  readonly email                   = inject<Email>(MAT_DIALOG_DATA);
-  private readonly dialogRef       = inject(MatDialogRef<EmailDetailModalComponent>);
-  private readonly facade          = inject(EmailInboxFacade);
-  private readonly notifications   = inject(NotificationService);
+export class EmailDetailModalComponent implements OnInit, OnDestroy {
+  readonly email                 = inject<Email>(MAT_DIALOG_DATA);
+  private readonly dialogRef     = inject(MatDialogRef<EmailDetailModalComponent>);
+  private readonly facade        = inject(EmailInboxFacade);
+  private readonly notifications = inject(NotificationService);
 
   attachments        = signal<EmailAttachment[]>([]);
   loadingAttachments = signal<boolean>(false);
+  attachmentAttempt  = signal<number>(0);
+  attachmentFailed   = signal<boolean>(false);
+
   /** true = marcado como leído, false = no leído */
-  markedAsRead       = signal<boolean>(false);
-  toggling           = signal<boolean>(false);
+  markedAsRead = signal<boolean>(false);
+  toggling     = signal<boolean>(false);
+
+  /** Bandera que detiene el bucle de reintentos cuando el modal se cierra. */
+  private closed = false;
 
   ngOnInit(): void {
     if (this.email.hasAttachments) {
-      this.loadAttachments();
+      this.startLoadingAttachments();
     }
   }
 
-  private async loadAttachments(): Promise<void> {
-    this.loadingAttachments.set(true);
-    try {
-      const result = await this.facade.getAttachments(this.email.id);
-      this.attachments.set(result);
-    } catch (error: any) {
-      this.notifications.show({
-        type:    'error',
-        message: 'features.correspondence.inbox.attachmentsError',
-        detail:  extractHttpError(error),
-      });
-    } finally {
-      this.loadingAttachments.set(false);
+  ngOnDestroy(): void {
+    this.closed = true;
+  }
+
+  /**
+   * Inicia el bucle de carga de adjuntos.
+   * Reintenta indefinidamente cada ATTACHMENT_RETRY_DELAY_MS ms
+   * hasta tener éxito o hasta que el modal sea cerrado (ngOnDestroy).
+   */
+  private async startLoadingAttachments(): Promise<void> {
+    while (!this.closed) {
+      this.loadingAttachments.set(true);
+      this.attachmentFailed.set(false);
+
+      try {
+        const result = await this.facade.getAttachments(this.email.id);
+
+        if (this.closed) return; // modal fue cerrado durante el await
+
+        this.attachments.set(result);
+        this.loadingAttachments.set(false);
+        this.attachmentAttempt.set(0);
+        return; // éxito → salir del bucle
+      } catch {
+        if (this.closed) return;
+
+        this.attachmentFailed.set(true);
+        this.loadingAttachments.set(false);
+        this.attachmentAttempt.update((n) => n + 1);
+
+        // Esperar antes del siguiente intento, pero salir si el modal se cierra
+        await this.wait(ATTACHMENT_RETRY_DELAY_MS);
+      }
     }
+  }
+
+  /** Promesa que espera `ms` milisegundos. */
+  private wait(ms: number): Promise<void> {
+    return new Promise((resolve) => setTimeout(resolve, ms));
   }
 
   /**
    * Alterna entre leído / no leído.
-   * No muestra alerta de éxito (acción silenciosa desde el modal).
-   * Solo notifica si hay error.
+   * Acción silenciosa desde el modal (sin notificación de éxito).
+   * Solo notifica en caso de error.
    */
   async toggleReadStatus(): Promise<void> {
     if (this.toggling()) return;
@@ -133,11 +168,11 @@ export class EmailDetailModalComponent implements OnInit {
   }
 
   getFileIcon(contentType: string): string {
-    if (contentType.includes('pdf'))   return '📄';
-    if (contentType.includes('image')) return '🖼️';
-    if (contentType.includes('word') || contentType.includes('document')) return '📝';
-    if (contentType.includes('excel') || contentType.includes('sheet'))   return '📊';
-    if (contentType.includes('zip') || contentType.includes('compressed')) return '🗜️';
+    if (contentType.includes('pdf'))                                        return '📄';
+    if (contentType.includes('image'))                                      return '🖼️';
+    if (contentType.includes('word') || contentType.includes('document'))   return '📝';
+    if (contentType.includes('excel') || contentType.includes('sheet'))     return '📊';
+    if (contentType.includes('zip')   || contentType.includes('compressed')) return '🗜️';
     return '📎';
   }
 
