@@ -58,6 +58,7 @@ export class UserCreateModalComponent implements OnInit {
     }
 
     this.searching.set(true);
+    this.adForm.disable();
 
     try {
       const email = this.adForm.getRawValue().email!;
@@ -66,6 +67,8 @@ export class UserCreateModalComponent implements OnInit {
       this.notificationService.show({ type: 'success', message: 'features.security.users.createSuccess' });
       this.dialogRef.close(user);
     } catch (error: any) {
+      this.adForm.enable();
+
       if (error?.status === 400) {
         // Domain not allowed: show error and stay on AD phase
         this.notificationService.show({
@@ -99,6 +102,7 @@ export class UserCreateModalComponent implements OnInit {
     }
 
     this.searching.set(true);
+    this.fullForm.disable();
 
     try {
       const raw     = this.fullForm.getRawValue();
@@ -108,6 +112,7 @@ export class UserCreateModalComponent implements OnInit {
       this.notificationService.show({ type: 'success', message: 'features.security.users.createSuccess' });
       this.dialogRef.close(user);
     } catch (error: any) {
+      this.fullForm.enable();
       this.notificationService.show({
         type:    'error',
         message: 'features.security.users.createError',
