@@ -5,6 +5,7 @@ import { NotificationService } from 'app/core/ui/notifications/notification.serv
 import { ALLOWED_MIME_TYPES, MAX_SIZE_MB } from '../../domain/constants/attachment.constants';
 import { Attachment } from '../../domain/entities/attachment';
 import { AttachmentType } from '../../domain/entities/attachment-type';
+import { Correspondence } from '../../domain/entities/correspondence.entity';
 import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
 import { CorrespondenceRequest } from '../../domain/entities/correspondence-request';
 import { PhysicalDocument } from '../../domain/entities/physical-document';
@@ -132,10 +133,10 @@ export class StepAttachmentsViewModel {
     return this.form.getRawValue().observations;
   }
 
-  async submit(request: CorrespondenceRequest): Promise<void> {
+  async submit(request: CorrespondenceRequest): Promise<Correspondence> {
     this.loading.set(true);
     try {
-      await this.facade.createCorrespondenceEntry(request);
+      return await this.facade.createCorrespondenceEntry(request);
     } finally {
       this.loading.set(false);
     }

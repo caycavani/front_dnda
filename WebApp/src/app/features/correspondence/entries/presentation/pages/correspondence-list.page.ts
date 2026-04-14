@@ -17,7 +17,10 @@ import {
   TableConfig,
 } from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
-import { CorrespondenceModalComponent } from '../components/correspondence-modal/correspondence-modal.component';
+import {
+  CorrespondenceModalComponent,
+  CorrespondenceModalData,
+} from '../components/correspondence-modal/correspondence-modal.component';
 
 @Component({
   standalone: true,
@@ -104,7 +107,11 @@ export class CorrespondenceListPage implements OnInit {
   }
 
   async openCreateModal(): Promise<void> {
-    const dialogRef = this.matDialog.open(CorrespondenceModalComponent, {
+    const dialogRef = this.matDialog.open<
+      CorrespondenceModalComponent,
+      CorrespondenceModalData,
+      Correspondence | null
+    >(CorrespondenceModalComponent, {
       data: { mode: 'create' },
       injector: this.injector,
       width: '90vw',
@@ -120,18 +127,25 @@ export class CorrespondenceListPage implements OnInit {
   }
 
   openViewModal(entity: Correspondence): void {
-    this.matDialog.open(CorrespondenceModalComponent, {
-      data: { mode: 'view', correspondence: entity },
-      injector: this.injector,
-      width: '90vw',
-      minWidth: '600px',
-      maxWidth: '900px',
-      disableClose: true,
-    });
+    this.matDialog.open<CorrespondenceModalComponent, CorrespondenceModalData, null>(
+      CorrespondenceModalComponent,
+      {
+        data: { mode: 'view', correspondence: entity },
+        injector: this.injector,
+        width: '90vw',
+        minWidth: '600px',
+        maxWidth: '900px',
+        disableClose: true,
+      },
+    );
   }
 
   async openEditModal(entity: Correspondence): Promise<void> {
-    const dialogRef = this.matDialog.open<CorrespondenceModalComponent, any, Correspondence>(
+    const dialogRef = this.matDialog.open<
+      CorrespondenceModalComponent,
+      CorrespondenceModalData,
+      boolean | null
+    >(
       CorrespondenceModalComponent,
       {
         data: { mode: 'edit', correspondence: entity },
