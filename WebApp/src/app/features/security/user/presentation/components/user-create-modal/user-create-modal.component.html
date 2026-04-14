@@ -3,17 +3,17 @@
   <!-- HEADER -->
   <div class="modal-header">
     <h2 class="modal-title">
-      @if (phase() === 'ad') { Buscar en Active Directory }
+      @if (vm.phase() === 'ad') { Buscar en Active Directory }
       @else { Crear usuario manualmente }
     </h2>
     <button type="button" class="close-btn" (click)="cancel()" title="Cerrar">✕</button>
   </div>
 
   <!-- PHASE 1: AD lookup -->
-  @if (phase() === 'ad') {
+  @if (vm.phase() === 'ad') {
     <div class="modal-body">
-      <form [formGroup]="adForm" class="step-form">
-        <div class="field" [class.is-invalid]="validation.shouldShowError(adForm, 'email')">
+      <form [formGroup]="vm.adForm" class="step-form">
+        <div class="field" [class.is-invalid]="validation.shouldShowError(vm.adForm, 'email')">
           <label for="ad-email">Correo electrónico *</label>
           <input
             id="ad-email"
@@ -21,8 +21,8 @@
             formControlName="email"
             placeholder="usuario@dominio.com"
           />
-          <div class="error-slot" [class.visible]="validation.shouldShowError(adForm, 'email')">
-            {{ validation.getValidationMessage(adForm, 'email', validationMessages) }}
+          <div class="error-slot" [class.visible]="validation.shouldShowError(vm.adForm, 'email')">
+            {{ validation.getValidationMessage(vm.adForm, 'email', vm.validationMessages) }}
           </div>
         </div>
       </form>
@@ -33,10 +33,10 @@
       <button
         type="button"
         class="btn-primary"
-        (click)="searchInAD()"
-        [disabled]="searching()"
+        (click)="onSearchAD()"
+        [disabled]="vm.searching()"
       >
-        @if (searching()) { Buscando... } @else { Buscar en AD }
+        @if (vm.searching()) { Buscando... } @else { Buscar en AD }
       </button>
     </div>
   }
@@ -47,21 +47,21 @@
       @if (vm.loading()) {
         <div class="step-loader"><div class="spinner"></div></div>
       } @else {
-        <form [formGroup]="fullForm" class="step-form">
+        <form [formGroup]="vm.fullForm" class="step-form">
           <div class="form-row">
-            <div class="field" [class.is-invalid]="validation.shouldShowError(fullForm, 'fullName')">
+            <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'fullName')">
               <label>Nombre *</label>
               <input type="text" formControlName="fullName" placeholder="Nombres" />
-              <div class="error-slot" [class.visible]="validation.shouldShowError(fullForm, 'fullName')">
-                {{ validation.getValidationMessage(fullForm, 'fullName', validationMessages) }}
+              <div class="error-slot" [class.visible]="validation.shouldShowError(vm.fullForm, 'fullName')">
+                {{ validation.getValidationMessage(vm.fullForm, 'fullName', vm.validationMessages) }}
               </div>
             </div>
 
-            <div class="field" [class.is-invalid]="validation.shouldShowError(fullForm, 'lastName')">
+            <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'lastName')">
               <label>Apellido *</label>
               <input type="text" formControlName="lastName" placeholder="Primer apellido" />
-              <div class="error-slot" [class.visible]="validation.shouldShowError(fullForm, 'lastName')">
-                {{ validation.getValidationMessage(fullForm, 'lastName', validationMessages) }}
+              <div class="error-slot" [class.visible]="validation.shouldShowError(vm.fullForm, 'lastName')">
+                {{ validation.getValidationMessage(vm.fullForm, 'lastName', vm.validationMessages) }}
               </div>
             </div>
 
@@ -71,7 +71,7 @@
               <div class="error-slot"></div>
             </div>
 
-            <div class="field" [class.is-invalid]="validation.shouldShowError(fullForm, 'username')">
+            <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'username')">
               <label>Usuario *</label>
               <input
                 type="text"
@@ -79,16 +79,16 @@
                 placeholder="Nombre de usuario"
                 autocomplete="off"
               />
-              <div class="error-slot" [class.visible]="validation.shouldShowError(fullForm, 'username')">
-                {{ validation.getValidationMessage(fullForm, 'username', validationMessages) }}
+              <div class="error-slot" [class.visible]="validation.shouldShowError(vm.fullForm, 'username')">
+                {{ validation.getValidationMessage(vm.fullForm, 'username', vm.validationMessages) }}
               </div>
             </div>
 
-            <div class="field" [class.is-invalid]="validation.shouldShowError(fullForm, 'password')">
+            <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'password')">
               <label>Contraseña *</label>
               <div class="password-wrapper">
                 <input
-                  [type]="showPassword() ? 'text' : 'password'"
+                  [type]="vm.showPassword() ? 'text' : 'password'"
                   formControlName="password"
                   placeholder="Contraseña"
                   autocomplete="new-password"
@@ -96,10 +96,10 @@
                 <button
                   type="button"
                   class="password-toggle-btn"
-                  (click)="togglePassword()"
-                  [title]="showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                  (click)="vm.togglePassword()"
+                  [title]="vm.showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
                 >
-                  @if (showPassword()) {
+                  @if (vm.showPassword()) {
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
                       <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
@@ -113,8 +113,8 @@
                   }
                 </button>
               </div>
-              <div class="error-slot" [class.visible]="validation.shouldShowError(fullForm, 'password')">
-                {{ validation.getValidationMessage(fullForm, 'password', validationMessages) }}
+              <div class="error-slot" [class.visible]="validation.shouldShowError(vm.fullForm, 'password')">
+                {{ validation.getValidationMessage(vm.fullForm, 'password', vm.validationMessages) }}
               </div>
             </div>
 
@@ -124,7 +124,7 @@
               <div class="error-slot"></div>
             </div>
 
-            <div class="field" [class.is-invalid]="validation.shouldShowError(fullForm, 'countryId')">
+            <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'countryId')">
               <label>País *</label>
               <select formControlName="countryId">
                 <option value="">Seleccione país...</option>
@@ -132,12 +132,12 @@
                   <option [value]="c.id">{{ c.name }}</option>
                 }
               </select>
-              <div class="error-slot" [class.visible]="validation.shouldShowError(fullForm, 'countryId')">
-                {{ validation.getValidationMessage(fullForm, 'countryId', validationMessages) }}
+              <div class="error-slot" [class.visible]="validation.shouldShowError(vm.fullForm, 'countryId')">
+                {{ validation.getValidationMessage(vm.fullForm, 'countryId', vm.validationMessages) }}
               </div>
             </div>
 
-            <div class="field" [class.is-invalid]="validation.shouldShowError(fullForm, 'dependencyId')">
+            <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'dependencyId')">
               <label>Dependencia *</label>
               <select formControlName="dependencyId">
                 <option value="">Seleccione dependencia...</option>
@@ -145,8 +145,8 @@
                   <option [value]="d.id">{{ d.name }}</option>
                 }
               </select>
-              <div class="error-slot" [class.visible]="validation.shouldShowError(fullForm, 'dependencyId')">
-                {{ validation.getValidationMessage(fullForm, 'dependencyId', validationMessages) }}
+              <div class="error-slot" [class.visible]="validation.shouldShowError(vm.fullForm, 'dependencyId')">
+                {{ validation.getValidationMessage(vm.fullForm, 'dependencyId', vm.validationMessages) }}
               </div>
             </div>
           </div>
@@ -159,10 +159,10 @@
       <button
         type="button"
         class="btn-primary"
-        (click)="submitFull()"
-        [disabled]="searching() || vm.loading()"
+        (click)="onSubmitFull()"
+        [disabled]="vm.searching() || vm.loading()"
       >
-        @if (searching()) { Guardando... } @else { Crear usuario }
+        @if (vm.searching()) { Guardando... } @else { Crear usuario }
       </button>
     </div>
   }
