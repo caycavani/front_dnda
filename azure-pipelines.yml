@@ -13,98 +13,127 @@ parameters:
     - dev
     - main
 
+# Variable Group con el secreto SWA_TOKEN
 variables:
 - group: swa-vg
 
-# Rama real que dispara el pipeline
+# Derivar la rama efectiva (por trigger o parámetro)
 - name: EffectiveBranch
-  value: $(Build.SourceBranchName)
+  value: ${{ coalesce(parameters.branch, variables['Build.SourceBranchName']) }}
 
-# Entorno lógico (Runtime Expression ✅)
+# Environment por rama
 - name: TargetEnvironment
-  value: $[eq(variables['Build.SourceBranchName'], 'main') ? 'production' : 'development']
+  ${{ if eq(variables['EffectiveBranch'], 'main') }}:
+    value: 'production'
+  ${{ if ne(variables['EffectiveBranch'], 'main') }}:
+    value: 'development'
 
-# Rama que SWA considera productiva
+# Rama “de producción” que reporta la tarea de SWA
 - name: ProductionBranchForSWA
-  value: $[eq(variables['Build.SourceBranchName'], 'main') ? 'main' : 'dev']
+  ${{ if eq(variables['EffectiveBranch'], 'main') }}:
+    value: 'main'
+  ${{ if ne(variables['EffectiveBranch'], 'main') }}:
+    value: 'dev'
 
 stages:
 # ===============================
-# BUILD
+# 1) BUILD
 # ===============================
 - stage: Build
-  displayName: "Build Frontend Angular ($(Build.SourceBranchName))"
+  displayName: "Build Frontend Angular ($(EffectiveBranch))"
   jobs:
   - job: BuildJob
-    displayName: "Build Angular en producción"
+    displayName: "Build Angular 20 con Bun"
     pool:
-      vmImage: ubuntu-latest
+      vmImage: 'ubuntu-latest'
     variables:
       nodeVersion: '20.x'
-      uiFolder: 'WebApp'
-      appName: 'WebApp'
-
+      appName: 'WebApp'   # Nombre del proyecto en angular.json
+      uiFolder: 'WebApp'  # Subcarpeta donde está angular.json
     steps:
     - checkout: self
 
     - task: NodeTool@0
       inputs:
-        versionSpec: $(nodeVersion)
-      displayName: Install Node.js
+        versionSpec: '$(nodeVersion)'
+      displayName: "Instalar Node.js"
 
     - script: |
+        pwd
+        ls -la $(Build.SourcesDirectory)/$(uiFolder)
+      displayName: "Listar WebApp (debug)"
+
+    # Instalar Bun en el agente
+    - script: |
+        set -e
         curl -fsSL https://bun.sh/install | bash
+        echo 'export BUN_INSTALL="$HOME/.bun"' >> ~/.bashrc
+        echo 'export PATH="$BUN_INSTALL/bin:$PATH"' >> ~/.bashrc
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"
         bun --version
-      displayName: Install Bun
+      displayName: "Instalar Bun runtime"
 
+    # Instalar dependencias con bun (workspace configurado para bun)
     - script: |
+        set -e
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"
         bun install
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
-      displayName: Install dependencies
+      displayName: "bun install"
 
+    # Compilar Angular con bunx ng
     - script: |
+        set -e
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"
-        bunx ng build --configuration=production
+        bunx ng version
+        bunx ng build --configuration production
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
-      displayName: Build Angular (production)
+      displayName: "Build Angular (bunx ng)"
 
-    - publish: $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
+    # Publicar artefacto construido (contenido estático)
+    - publish: "$(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)/browser"
       artifact: drop
-      displayName: Publish frontend artifact
+      displayName: "Publicar artefacto Angular"
 
 # ===============================
-# DEPLOY
+# 2) DEPLOY
 # ===============================
 - stage: Deploy
+  displayName: "Deploy a Azure Static Web Apps ($(TargetEnvironment))"
   dependsOn: Build
   condition: succeeded()
-  displayName: "Deploy Frontend ($(TargetEnvironment))"
-
   jobs:
   - deployment: DeployFrontend
-    environment: $(TargetEnvironment)
+    displayName: "Deploy Angular a SWA"
+    environment: "$(TargetEnvironment)"
     strategy:
       runOnce:
         deploy:
           steps:
           - download: current
             artifact: drop
+            displayName: "Descargar artefacto"
 
+          # Copiar el artefacto al workspace del repo para que el task de SWA lo vea
           - script: |
-              rm -rf $(System.DefaultWorkingDirectory)/swa_deploy
-              mkdir -p $(System.DefaultWorkingDirectory)/swa_deploy
-              cp -R $(Pipeline.Workspace)/drop/. $(System.DefaultWorkingDirectory)/swa_deploy/
-            displayName: Prepare SWA folder
+              set -e
+              rm -rf "$(System.DefaultWorkingDirectory)/swa_deploy"
+              mkdir -p "$(System.DefaultWorkingDirectory)/swa_deploy"
+              cp -R "$(Pipeline.Workspace)/drop/." "$(System.DefaultWorkingDirectory)/swa_deploy/"
+              echo "Contenido de swa_deploy:"
+              ls -la "$(System.DefaultWorkingDirectory)/swa_deploy"
+            displayName: "Preparar carpeta para SWA (copiar artefacto al workspace)"
 
           - task: AzureStaticWebApp@0
+            displayName: "Deploy to Azure SWA"
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: swa_deploy
-              output_location: .
+              # Usamos la carpeta DENTRO del workspace del repo
+              app_location: "swa_deploy"
+              # La salida final está en la raíz de esa carpeta (ya construida)
+              output_location: "."
               skip_api_build: true
-              production_branch: $(ProductionBranchForSWA)
+              production_branch: "$(ProductionBranchForSWA)"
