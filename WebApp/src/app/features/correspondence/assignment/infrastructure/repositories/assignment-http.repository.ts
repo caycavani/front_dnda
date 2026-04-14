@@ -20,75 +20,83 @@ export class AssignmentHttpRepository implements AssignmentRepository {
     // TODO: confirmar con backend que GET /correspondence/boxAssigned responde correctamente.
     // Activar la llamada real quitando el comentario de abajo y eliminando el mock.
     //
-    // const response = await firstValueFrom(
-    //   this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>>>(`${this.baseUrl}/boxAssigned`, {
-    //     params: { page, size },
-    //   }),
-    // );
-    // return PageMapper.fromApiResult(response, CorrespondenceMapper.toDomain);
-
-    const mock: ApiResult<PaginatedApiResult<CorrespondenceDto>> = {
-      HasError: false,
-      Messages: '',
-      StatusCode: 200,
-      ExceptionMessage: null,
-      Data: {
-        Items: [
-          {
-            CorrespondenceId: 10,
-            RadicationCode: 'RAD-2026-0010',
-            StateInDays: '2/10',
-            AssignedToId: null,
-            AssignedToIdName: '',
-            State: 2,
-            StateName: 'Aceptada',
-            RemitterId: 20,
-            RemitterIdName: 'Carlos Ramírez',
-            Subject: 'Solicitud de permiso de construcción',
-            DestinationDependencyId: 4,
-            DestinationDependencyIdName: 'Dirección Jurídica',
-            ProcessTypeId: 1,
-            ProcessTypeIdName: 'Derecho de Petición',
-            CreatedDate: '2026-04-05T09:00:00',
-            CreatedUser: 1,
-            UpdatedDate: null,
-            UpdatedUser: null,
-          },
-          {
-            CorrespondenceId: 11,
-            RadicationCode: 'RAD-2026-0011',
-            StateInDays: '5/10',
-            AssignedToId: null,
-            AssignedToIdName: '',
-            State: 2,
-            StateName: 'Aceptada',
-            RemitterId: 21,
-            RemitterIdName: 'CONSTRUCTORA DEMO LTDA',
-            Subject: 'Recurso de reposición por sanción administrativa',
-            DestinationDependencyId: 4,
-            DestinationDependencyIdName: 'Dirección Jurídica',
-            ProcessTypeId: 2,
-            ProcessTypeIdName: 'Recurso',
-            CreatedDate: '2026-04-07T11:15:00',
-            CreatedUser: 1,
-            UpdatedDate: null,
-            UpdatedUser: null,
-          },
-        ],
-        PageNumber: page,
-        PageSize: size,
-        TotalElements: 2,
-        TotalPages: 1,
-        First: true,
-        Last: true,
-        Empty: false,
-      },
-    };
-
-    return PageMapper.fromApiResult(mock, CorrespondenceMapper.toDomain);
+    const response = await firstValueFrom(
+      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>>>(
+        `${this.baseUrl}/boxAssigned`,
+        {
+          params: { page, size },
+        },
+      ),
+    );
+    return PageMapper.fromApiResult(response, CorrespondenceMapper.toDomain);
   }
 
-  async assign(correspondenceIds: number[], officialId: number, observation: string): Promise<void> {
+  //   const mock: ApiResult<PaginatedApiResult<CorrespondenceDto>> = {
+  //     HasError: false,
+  //     Messages: '',
+  //     StatusCode: 200,
+  //     ExceptionMessage: null,
+  //     Data: {
+  //       Items: [
+  //         {
+  //           CorrespondenceId: 10,
+  //           RadicationCode: 'RAD-2026-0010',
+  //           StateInDays: '2/10',
+  //           AssignedToId: null,
+  //           AssignedToIdName: '',
+  //           State: 2,
+  //           StateName: 'Aceptada',
+  //           RemitterId: 20,
+  //           RemitterIdName: 'Carlos Ramírez',
+  //           Subject: 'Solicitud de permiso de construcción',
+  //           DestinationDependencyId: 4,
+  //           DestinationDependencyIdName: 'Dirección Jurídica',
+  //           ProcessTypeId: 1,
+  //           ProcessTypeIdName: 'Derecho de Petición',
+  //           CreatedDate: '2026-04-05T09:00:00',
+  //           CreatedUser: 1,
+  //           UpdatedDate: null,
+  //           UpdatedUser: null,
+  //         },
+  //         {
+  //           CorrespondenceId: 11,
+  //           RadicationCode: 'RAD-2026-0011',
+  //           StateInDays: '5/10',
+  //           AssignedToId: null,
+  //           AssignedToIdName: '',
+  //           State: 2,
+  //           StateName: 'Aceptada',
+  //           RemitterId: 21,
+  //           RemitterIdName: 'CONSTRUCTORA DEMO LTDA',
+  //           Subject: 'Recurso de reposición por sanción administrativa',
+  //           DestinationDependencyId: 4,
+  //           DestinationDependencyIdName: 'Dirección Jurídica',
+  //           ProcessTypeId: 2,
+  //           ProcessTypeIdName: 'Recurso',
+  //           CreatedDate: '2026-04-07T11:15:00',
+  //           CreatedUser: 1,
+  //           UpdatedDate: null,
+  //           UpdatedUser: null,
+  //         },
+  //       ],
+  //       PageNumber: page,
+  //       PageSize: size,
+  //       TotalElements: 2,
+  //       TotalPages: 1,
+  //       First: true,
+  //       Last: true,
+  //       Empty: false,
+  //     },
+  //   };
+
+  //   return PageMapper.fromApiResult(mock, CorrespondenceMapper.toDomain);
+  // }
+
+  async assign(
+    correspondenceIds: number[],
+    officialId: number,
+    observation: string,
+  ): Promise<void> {
     // TODO: confirmar endpoint con backend
     await firstValueFrom(
       this.http.post<ApiResult<void>>(`${this.baseUrl}/assign`, {
