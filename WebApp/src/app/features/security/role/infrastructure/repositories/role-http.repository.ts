@@ -24,10 +24,10 @@ export class RoleHttpRepository implements RoleRepository {
 
   async getRoles(page: number, size: number): Promise<Page<Role>> {
     const response = await firstValueFrom(
-      this.http.get<PaginatedApiResult<RoleDto>>(`${this.urlRole}`, { params: { page, size } }),
+      this.http.get<ApiResult<PaginatedApiResult<RoleDto>>>(`${this.urlRole}`, { params: { page, size } }),
     );
 
-    return PageMapper.fromApi(response, RoleMapper.fromDto);
+    return PageMapper.fromApiResult(response, RoleMapper.fromDto);
   }
 
   async getRole(id: number): Promise<Role> {

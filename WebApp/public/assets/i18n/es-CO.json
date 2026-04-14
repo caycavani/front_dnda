@@ -136,9 +136,13 @@
   "features": {
     "security": {
       "users": {
-        "title": "Gestión de usuarios",
-        "create": "Crear usuario",
-        "edit": "Editar usuario"
+        "title":         "Gestión de usuarios",
+        "create":        "Crear usuario",
+        "edit":          "Editar usuario",
+        "createSuccess": "Usuario creado correctamente",
+        "createError":   "Error al crear el usuario",
+        "domainError":   "El correo no pertenece a un dominio permitido",
+        "adError":       "No se pudo consultar Active Directory"
       },
       "roles": {
         "title": "Gestión de roles",
@@ -168,6 +172,35 @@
         "delete": {
           "error": "Error al eliminar el módulo"
         }
+      }
+    },
+    "catalogs": {
+      "country": {
+        "loadError":     "Error al cargar los países",
+        "createSuccess": "País creado correctamente",
+        "createError":   "Error al crear el país",
+        "updateSuccess": "País actualizado correctamente",
+        "updateError":   "Error al actualizar el país",
+        "deleteSuccess": "País eliminado correctamente",
+        "deleteError":   "Error al eliminar el país"
+      },
+      "departament": {
+        "loadError":     "Error al cargar los departamentos",
+        "createSuccess": "Departamento creado correctamente",
+        "createError":   "Error al crear el departamento",
+        "updateSuccess": "Departamento actualizado correctamente",
+        "updateError":   "Error al actualizar el departamento",
+        "deleteSuccess": "Departamento eliminado correctamente",
+        "deleteError":   "Error al eliminar el departamento"
+      },
+      "municipality": {
+        "loadError":     "Error al cargar los municipios",
+        "createSuccess": "Municipio creado correctamente",
+        "createError":   "Error al crear el municipio",
+        "updateSuccess": "Municipio actualizado correctamente",
+        "updateError":   "Error al actualizar el municipio",
+        "deleteSuccess": "Municipio eliminado correctamente",
+        "deleteError":   "Error al eliminar el municipio"
       }
     },
     "correspondence": {
@@ -219,6 +252,15 @@
       "applicant": {
         "kindChanged": "El tipo de solicitante fue actualizado según la persona seleccionada.",
         "kindMismatch": "El solicitante seleccionado no coincide con el tipo de persona del formulario."
+      },
+      "inbox": {
+        "loadError":           "Error al cargar los correos.",
+        "markReadSuccess":     "Correo marcado como leído correctamente.",
+        "markReadError":       "No se pudo marcar el correo como leído.",
+        "markReadPartialError":"Algunos correos no pudieron marcarse como leídos.",
+        "attachmentsError":    "Error al cargar los adjuntos.",
+        "downloadError":       "Error al descargar el archivo.",
+        "markUnreadError":     "No se pudo marcar el correo como no leído."
       }
     }
   }

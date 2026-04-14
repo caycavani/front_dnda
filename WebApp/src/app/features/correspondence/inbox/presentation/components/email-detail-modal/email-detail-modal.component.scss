@@ -1,0 +1,463 @@
+@use 'sass:color';
+
+// ─────────────────────────────────────────────
+// 🎯 VARIABLES (EDITA TODO DESDE AQUÍ)
+// ─────────────────────────────────────────────
+
+// Colores
+$primary: #3f51b5;
+$primary-dark: #303f9f;
+$primary-light: #e8eaf6;
+$success: #388e3c;
+$danger: #d32f2f;
+
+$text-main: #1a1a2e;
+$text-secondary: #6b7280;
+
+$border: #e5e7eb;
+$bg-header: #f8faff;
+$bg-meta: #f3f4f6;
+$bg-actions: #eef0fb;
+$bg-attachments: #fafbff;
+
+// Tipografía
+$font-family: 'Segoe UI', system-ui, sans-serif;
+
+$font-xs: 1rem;
+$font-sm: 1.2rem;
+$font-md: 1.3rem;
+$font-lg: 2rem;
+$font-xl: 1.5rem;
+
+// Espaciados
+$space-xs: 6px;
+$space-sm: 10px;
+$space-md: 16px;
+$space-lg: 22px;
+$space-xl: 28px;
+
+// Bordes
+$radius-modal: 20px;
+$radius-sm: 10px;
+
+// Sombras
+$shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.06);
+$shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
+
+// ─────────────────────────────────────────────
+// 🧩 ROOT
+// ─────────────────────────────────────────────
+
+.email-modal {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 720px;
+  max-height: 90vh;
+  border-radius: $radius-modal;
+  overflow: hidden;
+  background: #fff;
+  font-family: $font-family;
+
+  // ───────────────── HEADER ─────────────────
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: $space-sm $space-xl;
+    background: $bg-header;
+    border-bottom: 1px solid $border;
+  }
+
+  &__header-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $space-sm;
+  }
+
+  &__icon {
+    font-size: $font-lg;
+  }
+
+  &__title {
+    font-size: $font-lg;
+    font-weight: 700;
+    color: $text-main;
+    margin: 0;
+  }
+
+  &__close-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: $font-md;
+    color: $text-secondary;
+
+    &:hover {
+      background: #fee2e2;
+      color: $danger;
+    }
+  }
+
+  // ───────────────── LAYOUT ─────────────────
+  &__bento {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    flex: 1;
+    min-height: 0;
+  }
+
+  // ───────────────── CONTENT ─────────────────
+  &__content-panel {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  // ───────────────── META (DE / ASUNTO / FECHA) ─────────────────
+  &__meta {
+    background: $bg-meta;
+    padding: $space-md $space-xl;
+    border-bottom: 1px solid $border;
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__meta-row {
+    display: flex;
+    gap: $space-sm;
+    font-size: $font-sm;
+    align-items: flex-start;
+  }
+
+  &__meta-chip {
+    min-width: 70px;
+    font-size: $font-xs;
+    font-weight: 700;
+    color: $primary;
+    background: $primary-light;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  &__meta-value {
+    font-size: $font-sm;
+    color: $text-main;
+    line-height: 1.4;
+  }
+
+  &__meta-address {
+    font-size: $font-xs;
+    color: $text-secondary;
+    margin-left: 6px;
+  }
+
+  &__meta-subject {
+    font-weight: 600;
+    font-size: $font-md;
+    color: $primary;
+  }
+
+  // ───────────────── BODY ─────────────────
+  &__body {
+    padding: $space-lg $space-xl;
+    overflow: auto;
+  }
+
+  &__html-content {
+    font-size: $font-md;
+    line-height: 1.7;
+    color: $text-main;
+
+    p {
+      margin-bottom: 1em;
+    }
+
+    strong {
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: $space-md 0;
+    }
+
+    img {
+      max-width: 100%;
+      border-radius: 6px;
+    }
+  }
+
+  // ───────────────── ATTACHMENTS ─────────────────
+  &__attachments {
+    border-top: 1px solid color.adjust($bg-actions, $lightness: -8%);
+    padding-top: $space-sm;
+  }
+
+  &__attachments-header {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    padding: $space-sm 0;
+    font-size: $font-xs;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: $text-secondary;
+  }
+
+  &__attachments-count {
+    background: $primary-light;
+    color: $primary;
+    border-radius: 20px;
+    padding: 2px 8px;
+    font-size: $font-xs;
+  }
+
+  &__attachments-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+    padding: 0 0 $space-sm;
+    max-height: 200px;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: $primary-light transparent;
+
+    &::-webkit-scrollbar {
+      width: 5px;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: $primary-light;
+      border-radius: 4px;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  }
+
+  // ───────────────── ATTACHMENTS (NUEVO PRO) ─────────────────
+
+  &__attachment-item {
+    display: grid;
+    grid-template-columns: 28px 1fr auto auto;
+    align-items: center;
+    gap: $space-sm;
+
+    padding: $space-sm $space-md;
+    border-radius: 8px;
+    background: #fff;
+    border: 1px solid $border;
+
+    transition: all 0.2s;
+
+    &:hover {
+      box-shadow: $shadow-hover;
+      transform: translateY(-1px);
+    }
+  }
+
+  &__attachment-file-icon {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  &__attachment-info {
+    display: contents; // 👈 clave para grid limpio
+  }
+
+  &__attachment-name {
+    font-size: $font-sm;
+    font-weight: 600;
+    color: $text-main;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // ─── ACTION ICON BUTTONS ───
+
+  &__attachment-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 1rem;
+    background: #f4f6fb;
+    color: $text-secondary;
+
+    transition: all 0.18s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+    }
+
+    &--view {
+      &:hover {
+        background: $primary-light;
+        color: $primary;
+      }
+    }
+
+    &--download {
+      &:hover {
+        background: #e8f5e9;
+        color: $success;
+      }
+    }
+  }
+
+  &__attachment-file-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  &__attachments-icon {
+    font-size: 1.1rem;
+  }
+
+  &__attachment-info {
+    display: flex;
+    align-items: center;
+    gap: $space-xs;
+    min-width: 0;
+  }
+
+  &__attachment-size {
+    font-size: 0.7rem;
+    color: $text-secondary;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  &__attachment-btns {
+    display: flex;
+    gap: $space-xs;
+  }
+
+  &__att-btn {
+    flex: 1;
+    padding: 5px 0;
+    font-size: 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+    transition:
+      background 0.15s,
+      color 0.15s;
+
+    &--open {
+      border: 1px solid $primary;
+      color: $primary;
+      background: #fff;
+
+      &:hover {
+        background: $primary;
+        color: #fff;
+      }
+    }
+
+    &--download {
+      border: 1px solid $success;
+      color: $success;
+      background: #fff;
+
+      &:hover {
+        background: $success;
+        color: #fff;
+      }
+    }
+  }
+
+  // ───────────────── ACTIONS PANEL ─────────────────
+  &__actions-panel {
+    background: $bg-actions;
+    padding: $space-lg;
+    display: flex;
+    flex-direction: column;
+    gap: $space-md;
+    border-left: 1px solid $border;
+  }
+
+  &__actions-title {
+    font-size: $font-md;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: $primary;
+    border-bottom: 1px solid $border;
+    padding-bottom: $space-sm;
+  }
+
+  &__read-toggle {
+    display: flex;
+    align-items: center;
+    gap: $space-sm;
+    padding: $space-sm;
+    background: #fff;
+    border-radius: $radius-sm;
+    border: 1px solid $border;
+    cursor: pointer;
+
+    &:hover {
+      background: $primary-light;
+    }
+  }
+
+  &__read-label {
+    font-size: $font-sm;
+    font-weight: 600;
+  }
+
+  // ───────────────── BUTTONS ─────────────────
+  &__actions-btns {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+  }
+
+  &__btn {
+    padding: $space-sm;
+    border-radius: $radius-sm;
+    font-size: $font-sm;
+    font-weight: 600;
+    cursor: pointer;
+
+    &--primary {
+      background: $primary;
+      color: #fff;
+
+      &:hover {
+        background: $primary-dark;
+      }
+    }
+
+    &--ghost {
+      background: #fff;
+      border: 1px solid $border;
+
+      &:hover {
+        background: $bg-meta;
+      }
+    }
+  }
+}

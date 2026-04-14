@@ -11,5 +11,11 @@ export const APP_ROUTES = {
     VALIDATION: '/DNDA/Correspondence/validation',
     ASSIGNMENT: '/DNDA/Correspondence/assignment',
     MY_MAILBOX: '/DNDA/Correspondence/my-mailbox',
+    INBOX:      '/DNDA/Correspondence/inbox',
+  },
+  CATALOGS: {
+    COUNTRIES:      '/DNDA/Catalogs/countries',
+    DEPARTAMENTS:   '/DNDA/Catalogs/departaments',
+    MUNICIPALITIES: '/DNDA/Catalogs/municipalities',
   },
 } as const;

@@ -1,146 +1,171 @@
-import { inject, Injectable, signal } from '@angular/core';
-import { User } from '../../domain/entities/user';
-import { UserFacade } from '../facades/user.facade';
-import { UpsertUserCommand } from '../commands/upsert-user.command';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { AssignRoleToUserCommand } from '../commands/assign-role-to-user.command';
+import { UpsertUserCommand } from '../commands/upsert-user.command';
+import { UserFacade } from '../facades/user.facade';
+import { User } from '../../domain/entities/user';
 import { UserSecurityChangesResult } from '../results/user-security-changes.result';
-export type UiEvent = { type: 'success'; key: string } | { type: 'error'; key: string } | null;
 
-export type UserFilterField = 'id' | 'username' | null;
+export interface UserFilters {
+  id:       string;
+  username: string;
+}
 
-@Injectable({ providedIn: 'root' })
+export interface UserTableRow {
+  id: number | null;
+  fullName: string;
+  username: string;
+  email: string;
+  dependency: string;
+  status: string;
+  country: { id: number; name: string };
+  role: { id: number; name: string | null } | null;
+  position: { id: number; name: string | null } | null;
+}
+
+@Injectable()
 export class UserListViewModel {
-  private readonly facade = inject(UserFacade);
+  private readonly facade              = inject(UserFacade);
+  private readonly notificationService = inject(NotificationService);
 
-  users = signal<User[]>([]);
-  total = signal(0);
+  users   = signal<User[]>([]);
+  total   = signal(0);
   loading = signal(false);
+  page    = signal(0);
+  size    = signal(10);
 
-  page = signal(0);
-  size = signal(10);
+  filters = signal<UserFilters>({ id: '', username: '' });
 
-  filterField = signal<UserFilterField>(null);
-  filterValue = signal('');
+  tableRows = computed<UserTableRow[]>(() =>
+    this.users().map((u) => ({
+      id:         u.id,
+      fullName:   [u.fullName, u.lastName, u.secondLastName].filter(Boolean).join(' '),
+      username:   u.username,
+      email:      u.email,
+      dependency: u.dependency.name ?? 'Sin dependencia',
+      status:     u.status,
+      country:    u.country,
+      role:       u.role,
+      position:   u.position,
+    }))
+  );
 
-  uiEvent = signal<UiEvent>(null);
-
-  async load() {
+  async load(): Promise<void> {
     this.loading.set(true);
-
     try {
-      if (!this.filterField() || !this.filterValue()) {
-        const result = await this.facade.getAll(this.page(), this.size());
+      const { id, username } = this.filters();
 
-        this.users.set(result.items);
-        this.total.set(result.total);
+      if (id) {
+        const user = await this.facade.getById(Number(id));
+        this.users.set([user]);
+        this.total.set(1);
         return;
       }
 
-      if (this.filterField() === 'id') {
-        const user = await this.facade.getById(Number(this.filterValue()));
-
-        this.users.set([user]);
-        this.total.set(1);
-      }
-    } catch {
-      this.uiEvent.set({ type: 'error', key: 'USER.LOAD_ERROR' });
+      const result = await this.facade.getAll(
+        this.page(),
+        this.size(),
+        username || undefined,
+      );
+      this.users.set(result.items);
+      this.total.set(result.total);
+    } catch (error: any) {
+      this.notificationService.show({
+        type:    'error',
+        message: 'Error al cargar los usuarios',
+        detail:  extractHttpError(error),
+      });
     } finally {
       this.loading.set(false);
     }
   }
 
-  async remove(id: number) {
-    this.loading.set(true);
+  setFilters(partial: Partial<UserFilters>): void {
+    this.filters.update((f) => ({ ...f, ...partial }));
+  }
 
+  clearFilters(): void {
+    this.filters.set({ id: '', username: '' });
+  }
+
+  async inactivate(id: number): Promise<void> {
+    this.loading.set(true);
     try {
-      await this.facade.delete(id);
-      this.uiEvent.set({ type: 'success', key: 'USER.DELETED' });
-      await this.load();
-    } catch {
-      this.uiEvent.set({ type: 'error', key: 'USER.DELETE_ERROR' });
+      await this.facade.inactivate(id);
+      this.users.update((list) =>
+        list.map((u) => u.id === id ? { ...u, status: 'Inactive' } as any : u),
+      );
+      this.notificationService.show({ type: 'success', message: 'Usuario inactivado correctamente' });
+    } catch (error: any) {
+      this.notificationService.show({
+        type:    'error',
+        message: 'Error al inactivar el usuario',
+        detail:  extractHttpError(error),
+      });
     } finally {
       this.loading.set(false);
     }
   }
 
-  async create(command: UpsertUserCommand) {
+  async update(id: number, command: UpsertUserCommand): Promise<void> {
     this.loading.set(true);
-
-    try {
-      await this.facade.create(command);
-      this.uiEvent.set({ type: 'success', key: 'USER.CREATED' });
-      await this.load();
-    } catch {
-      this.uiEvent.set({ type: 'error', key: 'USER.CREATE_ERROR' });
-    } finally {
-      this.loading.set(false);
-    }
-  }
-
-  async update(id: number, command: UpsertUserCommand) {
-    this.loading.set(true);
-
     try {
       await this.facade.update(id, command);
-      this.uiEvent.set({ type: 'success', key: 'USER.UPDATED' });
       await this.load();
-    } catch {
-      this.uiEvent.set({ type: 'error', key: 'USER.UPDATE_ERROR' });
+      this.notificationService.show({ type: 'success', message: 'Usuario actualizado correctamente' });
+    } catch (error: any) {
+      this.notificationService.show({
+        type:    'error',
+        message: 'Error al actualizar el usuario',
+        detail:  extractHttpError(error),
+      });
     } finally {
       this.loading.set(false);
     }
   }
 
-  async changePage(pageIndex: number, pageSize: number) {
+  async changePage(pageIndex: number, pageSize: number): Promise<void> {
     this.page.set(pageIndex);
     this.size.set(pageSize);
     await this.load();
   }
 
-  setFilter(field: UserFilterField, value: string) {
-    this.filterField.set(field);
-    this.filterValue.set(value);
+  prependUser(user: User): void {
+    this.users.update((list) => [user, ...list]);
   }
 
-  async assignRole(idUser: number, command: AssignRoleToUserCommand) {
-    await this.facade.assignRole(idUser, command);
-    this.uiEvent.set({ type: 'success', key: 'USER.ROLE_UPDATED' });
-    await this.load();
-  }
-
-  async applySecurityChanges(user: User, changes: UserSecurityChangesResult) {
+  async applySecurityChanges(user: User, changes: UserSecurityChangesResult): Promise<void> {
+    this.loading.set(true);
     try {
       if (changes.dependencyId !== undefined) {
-        const updateUserCommand: UpsertUserCommand = {
-          fullName: user.fullName,
-          lastName: user.lastName,
+        const cmd: UpsertUserCommand = {
+          fullName:       user.fullName,
+          lastName:       user.lastName,
           secondLastName: user.secondLastName,
-          username: user.username,
-          email: user.email,
-          countryId: user.country?.id ?? null,
-          dependencyId: changes.dependencyId,
-          status: user.status,
-          password: undefined,
+          username:       user.username,
+          email:          user.email,
+          countryId:      user.country?.id ?? null,
+          dependencyId:   changes.dependencyId,
+          status:         user.status,
           expirationDate: null,
         };
-
-        await this.facade.update(user.id!, updateUserCommand);
+        await this.facade.update(user.id!, cmd);
       }
-
       if (changes.roleId !== undefined && changes.roleId !== null) {
-        const command: AssignRoleToUserCommand = {
-          userId: user.id!,
-          roleId: changes.roleId,
-        };
-
-        await this.facade.assignRole(user.id, command);
+        const cmd: AssignRoleToUserCommand = { userId: user.id!, roleId: changes.roleId };
+        await this.facade.assignRole(user.id, cmd);
       }
-
-      this.uiEvent.set({ type: 'success', key: 'USER.ROLE_UPDATED' });
-
       await this.load();
-    } catch {
-      this.uiEvent.set({ type: 'error', key: 'USER.ROLE_UPDATED' });
+      this.notificationService.show({ type: 'success', message: 'Cambios aplicados correctamente' });
+    } catch (error: any) {
+      this.notificationService.show({
+        type:    'error',
+        message: 'Error al aplicar los cambios',
+        detail:  extractHttpError(error),
+      });
+    } finally {
+      this.loading.set(false);
     }
   }
 }

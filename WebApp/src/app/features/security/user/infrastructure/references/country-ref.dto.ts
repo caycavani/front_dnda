@@ -1,6 +1,4 @@
-export class CountryRefDto {
-  constructor(
-    public readonly Id: number,
-    public readonly Name: string,
-  ) {}
+export interface CountryRefDto {
+  Id: number;
+  Name: string | null;
 }

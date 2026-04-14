@@ -1,0 +1,74 @@
+<div class="modal-container">
+
+  <!-- HEADER -->
+  <div class="modal-header">
+    <h2 class="modal-title">
+      @if (mode === 'create') { Crear municipio } @else { Editar municipio }
+    </h2>
+    <button type="button" class="close-btn" (click)="cancel()" title="Cerrar">✕</button>
+  </div>
+
+  <!-- BODY -->
+  <form class="modal-body" [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="field" [class.is-invalid]="form.controls.departamentId.invalid && form.controls.departamentId.touched">
+      <label for="mun-dept">Departamento *</label>
+      <select id="mun-dept" formControlName="departamentId">
+        <option [value]="null" disabled>Seleccione un departamento</option>
+        @for (dept of departaments; track dept.departamentId) {
+          <option [value]="dept.departamentId">{{ dept.name }}</option>
+        }
+      </select>
+      <div class="error-slot" [class.visible]="form.controls.departamentId.invalid && form.controls.departamentId.touched">
+        El departamento es requerido
+      </div>
+    </div>
+
+    <div class="field" [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched">
+      <label for="mun-name">Nombre *</label>
+      <input
+        id="mun-name"
+        type="text"
+        formControlName="name"
+        placeholder="Nombre del municipio"
+      />
+      <div class="error-slot" [class.visible]="form.controls.name.invalid && form.controls.name.touched">
+        @if (form.controls.name.errors?.['required']) { El nombre es requerido }
+        @else if (form.controls.name.errors?.['maxlength']) { Máximo 100 caracteres }
+      </div>
+    </div>
+
+    <div class="field" [class.is-invalid]="form.controls.isoCode.invalid && form.controls.isoCode.touched">
+      <label for="mun-iso">Código ISO *</label>
+      <input
+        id="mun-iso"
+        type="text"
+        formControlName="isoCode"
+        placeholder="Ej: BOG"
+      />
+      <div class="error-slot" [class.visible]="form.controls.isoCode.invalid && form.controls.isoCode.touched">
+        @if (form.controls.isoCode.errors?.['required']) { El código ISO es requerido }
+        @else if (form.controls.isoCode.errors?.['maxlength']) { Máximo 10 caracteres }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="mun-state">Estado</label>
+      <select id="mun-state" formControlName="state">
+        <option [value]="1">Activo</option>
+        <option [value]="0">Inactivo</option>
+      </select>
+      <div class="error-slot"></div>
+    </div>
+
+  </form>
+
+  <!-- FOOTER -->
+  <div class="modal-footer">
+    <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+    <button type="button" class="btn-primary" (click)="submit()">
+      @if (mode === 'create') { Crear } @else { Guardar }
+    </button>
+  </div>
+
+</div>

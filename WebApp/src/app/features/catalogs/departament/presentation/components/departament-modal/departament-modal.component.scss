@@ -1,0 +1,131 @@
+@use 'sass:color';
+@use 'styles/patterns/dashbord-common' as *;
+
+.modal-container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* HEADER */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid $border;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: $text;
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+  color: $text-light;
+  transition: $transition;
+
+  &:hover { color: $text; }
+}
+
+/* BODY */
+.modal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* FOOTER */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid $border;
+
+  button { min-width: 120px; }
+}
+
+/* FIELDS */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  label {
+    font-size: $font-size-sm;
+    font-weight: 500;
+    color: $text;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid $border;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+    background: $bg-card;
+    outline: none;
+    transition: $transition;
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 2px rgba($primary, 0.1);
+    }
+  }
+
+  &.is-invalid {
+    label { color: #e53935; }
+
+    input,
+    select {
+      border-color: #e53935;
+      background: #fff8f8;
+    }
+  }
+}
+
+/* ERRORS */
+.error-slot {
+  min-height: 18px;
+  font-size: 12px;
+  color: #e53935;
+  visibility: hidden;
+
+  &.visible { visibility: visible; }
+}
+
+/* BUTTONS */
+.btn-primary {
+  background: $primary;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover { background: color.adjust($primary, $lightness: -8%); }
+}
+
+.btn-secondary {
+  background: $bg-card;
+  border: 1px solid $border;
+  padding: 10px 20px;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover { background: color.adjust($bg-card, $lightness: -3%); }
+}

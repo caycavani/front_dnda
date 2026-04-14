@@ -1,0 +1,61 @@
+<div class="modal-container">
+
+  <!-- HEADER -->
+  <div class="modal-header">
+    <h2 class="modal-title">
+      @if (mode === 'create') { Crear país } @else { Editar país }
+    </h2>
+    <button type="button" class="close-btn" (click)="cancel()" title="Cerrar">✕</button>
+  </div>
+
+  <!-- BODY -->
+  <form class="modal-body" [formGroup]="form" (ngSubmit)="submit()">
+
+    <div class="field" [class.is-invalid]="form.controls.name.invalid && form.controls.name.touched">
+      <label for="country-name">Nombre *</label>
+      <input
+        id="country-name"
+        type="text"
+        formControlName="name"
+        placeholder="Nombre del país"
+      />
+      <div class="error-slot" [class.visible]="form.controls.name.invalid && form.controls.name.touched">
+        @if (form.controls.name.errors?.['required']) { El nombre es requerido }
+        @else if (form.controls.name.errors?.['maxlength']) { Máximo 100 caracteres }
+      </div>
+    </div>
+
+    <div class="field" [class.is-invalid]="form.controls.isoCode.invalid && form.controls.isoCode.touched">
+      <label for="country-iso">Código ISO *</label>
+      <input
+        id="country-iso"
+        type="text"
+        formControlName="isoCode"
+        placeholder="Ej: CO"
+      />
+      <div class="error-slot" [class.visible]="form.controls.isoCode.invalid && form.controls.isoCode.touched">
+        @if (form.controls.isoCode.errors?.['required']) { El código ISO es requerido }
+        @else if (form.controls.isoCode.errors?.['maxlength']) { Máximo 3 caracteres }
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="country-state">Estado</label>
+      <select id="country-state" formControlName="state">
+        <option [value]="1">Activo</option>
+        <option [value]="0">Inactivo</option>
+      </select>
+      <div class="error-slot"></div>
+    </div>
+
+  </form>
+
+  <!-- FOOTER -->
+  <div class="modal-footer">
+    <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+    <button type="button" class="btn-primary" (click)="submit()">
+      @if (mode === 'create') { Crear } @else { Guardar }
+    </button>
+  </div>
+
+</div>

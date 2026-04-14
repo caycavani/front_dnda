@@ -32,6 +32,7 @@
     "@angular/platform-browser": "20.3.16",
     "@angular/router": "20.3.16",
     "@ngneat/transloco": "^6.0.4",
+    "dompurify": "^3.3.3",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -39,6 +40,7 @@
     "@angular/build": "20.3.16",
     "@angular/cli": "20.3.16",
     "@angular/compiler-cli": "20.3.16",
+    "@types/dompurify": "^3.0.5",
     "@types/jasmine": "~5.1.0",
     "baseline-browser-mapping": "^2.10.0",
     "jasmine-core": "~5.9.0",

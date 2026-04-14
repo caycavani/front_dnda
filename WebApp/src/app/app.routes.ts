@@ -39,6 +39,12 @@ export const routes: Routes = [
             (m) => m.CorrespondenceRoutes,
           ),
       },
+
+      {
+        path: 'Catalogs',
+        loadChildren: () =>
+          import('./features/catalogs/catalogs.route').then((m) => m.CatalogsRoutes),
+      },
     ],
   },
 

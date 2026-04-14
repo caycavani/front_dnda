@@ -1,0 +1,240 @@
+@use 'sass:color';
+@use 'styles/patterns/dashbord-common' as *;
+
+// ── Header actions bar ─────────────────────────────────────────
+.app-data-table {
+
+  &__header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  &__header-btn {
+    height: $button-height;
+    padding: 0 18px;
+    border: none;
+    border-radius: $radius-sm;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: $font-size-sm;
+    font-weight: 600;
+    transition: $transition;
+
+    &:hover  { transform: translateY(-1px); box-shadow: $shadow-sm; }
+    &:active { transform: scale(0.96); }
+
+    &--primary {
+      background: $primary;
+      color: #fff;
+      &:hover { background: color.adjust($primary, $lightness: -8%); }
+    }
+
+    &--secondary {
+      background: $bg-card;
+      color: $text;
+      border: 1px solid $border;
+      &:hover { background: #f1f5f9; }
+    }
+
+    &--success {
+      background: $success;
+      color: #fff;
+      &:hover { background: color.adjust($success, $lightness: -8%); }
+    }
+
+    &--danger {
+      background: $danger;
+      color: #fff;
+      &:hover { background: color.adjust($danger, $lightness: -8%); }
+    }
+  }
+
+  &__header-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  // ── Table wrapper ──────────────────────────────────────────
+  &__wrapper {
+    border: 1px solid $border;
+    border-radius: $radius-md;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: $font-size-base;
+  }
+
+  // ── Head ──────────────────────────────────────────────────
+  &__th {
+    padding: $row-padding-y $row-padding-x;
+    text-align: left;
+    font-size: $font-size-sm;
+    color: $text-light;
+    font-weight: 600;
+    border-bottom: 1px solid $border;
+    background: #f8fafc;
+
+    &--checkbox { width: 40px; }
+  }
+
+  // ── Body ──────────────────────────────────────────────────
+  &__row {
+    &--expandable { cursor: pointer; }
+    &--selected {
+      background: linear-gradient(
+        90deg,
+        rgba($primary, 0.1) 0%,
+        rgba($primary, 0.05) 100%
+      );
+    }
+    &:hover { background: #f8fbff; }
+  }
+
+  &__td {
+    padding: $row-padding-y $row-padding-x;
+    border-bottom: 1px solid $border;
+    font-size: $font-size-sm;
+
+    &--actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+  }
+
+  &__table tbody tr:last-child &__td {
+    border-bottom: none;
+  }
+
+  // ── Expand row ─────────────────────────────────────────────
+  &__expand-row {
+    background: #f9fbff;
+
+    td { padding: 0; }
+  }
+
+  &__expand-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    padding: 12px 16px;
+    font-size: $font-size-sm;
+  }
+
+  &__expand-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 120px;
+  }
+
+  &__expand-label {
+    font-size: $font-size-xs;
+    color: $text-light;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  &__expand-value {
+    color: $text;
+    font-weight: 500;
+  }
+
+  // ── Cell types ─────────────────────────────────────────────
+  &__code {
+    color: $primary;
+    font-weight: 600;
+  }
+
+  &__badge {
+    background: #d1fae5;
+    color: #065f46;
+    padding: $badge-padding-y $badge-padding-x;
+    border-radius: 999px;
+    font-size: $font-size-xs;
+    font-weight: 600;
+    white-space: nowrap;
+
+    // ── Status variants ──────────────────────────────────────
+    &.active   { background: #d1fae5; color: #065f46; }
+    &.inactive { background: #f1f5f9; color: #64748b; }
+    &.blocked  { background: #fee2e2; color: #991b1b; }
+
+    // ── Correspondence SLA/priority variants ─────────────────
+    &.pending  { background: #fef9c3; color: #854d0e; }
+    &.process  { background: #dbeafe; color: #1e40af; }
+    &.done     { background: #d1fae5; color: #065f46; }
+    &.expired  { background: #fee2e2; color: #991b1b; }
+  }
+
+  &__sla-badge {
+    background: #d1fae5;
+    color: #065f46;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: $font-size-xs;
+    font-weight: 600;
+  }
+
+  // ── Action buttons ─────────────────────────────────────────
+  &__action-btn {
+    width: $action-btn-size;
+    height: $action-btn-size;
+    border-radius: $radius-sm;
+    border: none;
+    background: #f1f5f9;
+    color: $text;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: $transition;
+
+    &:hover   { transform: translateY(-1px); }
+    &:active  { transform: scale(0.95); }
+    &:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    &--view {
+      background: #eff6ff;
+      color: $primary;
+      &:hover { background: #dbeafe; }
+    }
+
+    &--edit {
+      background: #fffbeb;
+      color: #f59e0b;
+      &:hover { background: #fef3c7; }
+    }
+
+    &--delete {
+      background: #fef2f2;
+      color: $danger;
+      &:hover { background: #fee2e2; }
+    }
+  }
+
+  // ── Paginator ──────────────────────────────────────────────
+  &__paginator {
+    padding: 8px 0;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+// ── Checkbox ───────────────────────────────────────────────────
+input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: $primary;
+}

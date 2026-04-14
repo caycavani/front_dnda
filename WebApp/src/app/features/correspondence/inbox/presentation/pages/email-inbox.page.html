@@ -1,0 +1,63 @@
+<div class="container-title">
+  <h1 class="page-title">Bandeja de correo</h1>
+</div>
+
+<!-- ================= HEADER ================= -->
+<div class="header-actions">
+  <div class="header-top-row">
+    <div class="header-left">
+      <button class="btn-filter" [class.active]="vm.showFilters()" (click)="toggleFilters()">
+        ☰ Filtros avanzados
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= PANEL FILTROS ================= -->
+  <div class="filters-container" [class.open]="vm.showFilters()">
+    <div class="filters-card">
+      <div class="filters-grid">
+        <div class="email-inbox__filter-field">
+          <label class="email-inbox__filter-label">Fecha inicio</label>
+          <input
+            type="date"
+            class="email-inbox__filter-input"
+            (change)="onStartDateChange($event)"
+          />
+        </div>
+
+        <div class="email-inbox__filter-field">
+          <label class="email-inbox__filter-label">Fecha fin</label>
+          <input
+            type="date"
+            class="email-inbox__filter-input"
+            (change)="onEndDateChange($event)"
+          />
+        </div>
+      </div>
+
+      <div class="filters-actions">
+        <button class="btn-search" (click)="vm.applyFilters()">🔍 Aplicar</button>
+        <button class="btn-clear"  (click)="vm.clearFilters()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TABLA ================= -->
+<div class="user-admin-container">
+  @if (vm.loading()) {
+    <p class="email-inbox__loading">Cargando...</p>
+  }
+
+  <app-data-table
+    [items]="vm.emails()"
+    [config]="tableConfig"
+    [total]="vm.totalElements()"
+    [pageSize]="vm.pageSize()"
+    [pageIndex]="vm.pageNumber()"
+    [showPaginator]="!vm.startDate() && !vm.endDate()"
+    (pageChange)="vm.onPageChange($event)"
+    (selectionChange)="onSelectionChange($event)"
+    (rowClick)="onRowClick($event)"
+  />
+</div>

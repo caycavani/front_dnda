@@ -23,9 +23,6 @@ import { DependencyRepository } from './features/correspondence/dependency/domai
 import { DependencyHttpRepository } from './features/correspondence/dependency/infrastructure/repositories/dependency-http.repository';
 import { ProcessTypeRepository } from './features/correspondence/process-type/domain/repositories/process-type.repository';
 import { ProcessTypeHttpRepository } from './features/correspondence/process-type/infrastructure/repositories/process-type-http.repository';
-// Repositories - Geography
-import { CountryRepository } from './features/geography/country/domain/repositories/country.repository';
-import { CountryHttpRepository } from './features/geography/country/infrastructure/repositories/country-http.repository';
 // Repositories - Identity
 import { PasswordResetConfirmRepository } from './features/identity/password-reset-confirm/domain/repositories/password-reset-confirm.repository';
 import { PasswordResetConfirmHttpRepository } from './features/identity/password-reset-confirm/infrastructure/repositories/password-reset-confirm-http.repository';
@@ -36,10 +33,6 @@ import { TranslocoService } from '@ngneat/transloco';
 import { firstValueFrom } from 'rxjs';
 import { DashboardRepository } from './features/correspondence/dashboard/domain/repositories/dashboard.repository';
 import { DashboardHttpRepository } from './features/correspondence/dashboard/infrastructure/repositories/dashboard-http.repository';
-import { DepartamentRepository } from './features/geography/departament/domain/repositories/departament-repository';
-import { DepartamentHttpRepository } from './features/geography/departament/infrastructure/repositories/departament-http.repository';
-import { MunicipalityRepository } from './features/geography/municipality/domain/repositories/municipality-repository';
-import { MunicipalityHttpRepository } from './features/geography/municipality/infrastructure/repositories/municipality-http.repository';
 import { PermissionRepository } from './features/security/domain/repositories/permission-repository';
 import { ModuleRepository } from './features/security/module/domain/repositories/module-repository';
 import { ModuleHttpRepository } from './features/security/module/infrastructure/repositories/module-http.repository';
@@ -53,15 +46,12 @@ export const appConfig: ApplicationConfig = {
   providers: [
     // Bindings repositorios
     { provide: PermissionRepository, useClass: PermissionHttpRepository },
-    { provide: DepartamentRepository, useClass: DepartamentHttpRepository },
-    { provide: MunicipalityRepository, useClass: MunicipalityHttpRepository },
     { provide: ModuleRepository, useClass: ModuleHttpRepository },
     { provide: UserRepository, useClass: UserHttpRepository },
     { provide: CustomerRepository, useClass: CustomerHttpRepository },
     { provide: DashboardRepository, useClass: DashboardHttpRepository },
     { provide: DependencyRepository, useClass: DependencyHttpRepository },
     { provide: ProcessTypeRepository, useClass: ProcessTypeHttpRepository },
-    { provide: CountryRepository, useClass: CountryHttpRepository },
     { provide: AuthRepository, useClass: AuthHttpRepository },
     { provide: PasswordResetConfirmRepository, useClass: PasswordResetConfirmHttpRepository },
     { provide: PasswordResetRepository, useClass: PasswordResetHttpRepository },

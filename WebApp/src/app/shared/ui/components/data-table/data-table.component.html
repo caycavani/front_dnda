@@ -1,0 +1,140 @@
+<!-- ===== HEADER ACTIONS ===== -->
+@if (config().headerActions.length) {
+  <div class="app-data-table__header">
+    @for (action of config().headerActions; track action.label) {
+      @if (!action.visible || action.visible()) {
+        <button
+          [ngClass]="['app-data-table__header-btn', 'app-data-table__header-btn--' + action.type]"
+          (click)="action.handler()">
+          @if (action.icon && isIconPath(action.icon)) {
+            {{ action.label }}
+            <img [src]="action.icon" class="app-data-table__header-icon" alt="" />
+          } @else {
+            @if (action.icon) {
+              <span>{{ action.icon }}</span>
+            }
+            {{ action.label }}
+          }
+        </button>
+      }
+    }
+  </div>
+}
+
+<!-- ===== TABLE ===== -->
+<div class="app-data-table__wrapper">
+  <table class="app-data-table__table">
+    <thead>
+      <tr>
+        @if (config().showCheckbox) {
+          <th class="app-data-table__th app-data-table__th--checkbox">
+            <input
+              type="checkbox"
+              [checked]="isAllSelected()"
+              [indeterminate]="isIndeterminate()"
+              (change)="toggleAll($event)"
+            />
+          </th>
+        }
+        @for (col of config().columns; track col.key) {
+          <th class="app-data-table__th">{{ col.label }}</th>
+        }
+        @if (config().actions.length) {
+          <th class="app-data-table__th">Acciones</th>
+        }
+      </tr>
+    </thead>
+
+    <tbody>
+      @for (item of items(); track item.id) {
+        <!-- Main row -->
+        <tr
+          class="app-data-table__row"
+          [class.app-data-table__row--selected]="isSelected(item.id)"
+          [class.app-data-table__row--expandable]="config().showExpand"
+          (click)="handleRowClick(item)">
+
+          @if (config().showCheckbox) {
+            <td class="app-data-table__td" (click)="$event.stopPropagation()">
+              <input
+                type="checkbox"
+                [checked]="isSelected(item.id)"
+                (change)="toggleItem(item.id)"
+              />
+            </td>
+          }
+
+          @for (col of config().columns; track col.key) {
+            <td class="app-data-table__td">
+              @if (col.type === 'date') {
+                {{ getValue(item, col) | date: (col.dateFormat ?? 'dd/MM/yyyy') }}
+              } @else if (col.type === 'badge') {
+                <span
+                  [ngClass]="['app-data-table__badge', col.badgeClass?.(item) ?? '']">
+                  {{ getValue(item, col) }}
+                </span>
+              } @else if (col.type === 'sla') {
+                <span class="app-data-table__sla-badge">
+                  {{ getValue(item, col) }}
+                </span>
+              } @else if (col.type === 'code') {
+                <span class="app-data-table__code">
+                  {{ getValue(item, col) }}
+                </span>
+              } @else {
+                {{ getValue(item, col) }}
+              }
+            </td>
+          }
+
+          @if (config().actions.length) {
+            <td
+              class="app-data-table__td app-data-table__td--actions"
+              (click)="$event.stopPropagation()">
+              @for (action of config().actions; track action.label) {
+                @if (!action.visible || action.visible(item)) {
+                  <button
+                    [ngClass]="['app-data-table__action-btn', action.actionType ? 'app-data-table__action-btn--' + action.actionType : '']"
+                    [disabled]="action.disabled?.(item) ?? false"
+                    (click)="action.handler(item)"
+                    [title]="action.label">
+                    {{ action.icon }}
+                  </button>
+                }
+              }
+            </td>
+          }
+        </tr>
+
+        <!-- Expand row -->
+        @if (config().showExpand && isExpanded(item.id)) {
+          <tr class="app-data-table__expand-row">
+            <td [attr.colspan]="getColspan()">
+              <div class="app-data-table__expand-content">
+                @for (field of getExpandFields(item); track field.label) {
+                  <div class="app-data-table__expand-item">
+                    <span class="app-data-table__expand-label">{{ field.label }}</span>
+                    <span class="app-data-table__expand-value">{{ field.value }}</span>
+                  </div>
+                }
+              </div>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+
+  <!-- ===== PAGINATOR ===== -->
+  @if (showPaginator()) {
+    <div class="app-data-table__paginator">
+      <mat-paginator
+        [length]="total()"
+        [pageSize]="pageSize()"
+        [pageIndex]="pageIndex()"
+        [pageSizeOptions]="[5, 10, 20, 50]"
+        (page)="pageChange.emit($event)"
+      />
+    </div>
+  }
+</div>
