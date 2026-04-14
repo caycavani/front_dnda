@@ -24,8 +24,6 @@ export class UserCreateModalComponent implements OnInit {
     await this.vm.loadCatalogs();
   }
 
-  // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
-  // firstValueFrom used in the parent Page as the only viable bridge. See handbook §4.4.
   async onSearchAD(): Promise<void> {
     const user = await this.vm.searchInAD();
     if (user) this.dialogRef.close(user);
