@@ -1,0 +1,65 @@
+@use 'sass:color';
+@use 'styles/patterns/dashbord-common' as *;
+
+.confirm-dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+
+  &__header {
+    padding: 20px 24px 16px;
+    border-bottom: 1px solid $border;
+  }
+
+  &__title {
+    font-size: 17px;
+    font-weight: 600;
+    color: $text;
+    margin: 0;
+  }
+
+  &__body {
+    padding: 20px 24px;
+  }
+
+  &__message {
+    font-size: $font-size-sm;
+    color: $text-light;
+    margin: 0;
+    line-height: 1.5;
+  }
+
+  &__footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 12px 24px 20px;
+  }
+}
+
+.btn-secondary {
+  background: $bg-card;
+  border: 1px solid $border;
+  padding: 8px 18px;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover { background: color.adjust($bg-card, $lightness: -3%); }
+}
+
+.btn-danger {
+  background: $danger;
+  color: #fff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: $radius-sm;
+  font-size: $font-size-sm;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover { background: color.adjust($danger, $lightness: -8%); }
+}

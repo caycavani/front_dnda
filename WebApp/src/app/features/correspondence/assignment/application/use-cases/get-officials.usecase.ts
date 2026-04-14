@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { AppError } from 'app/shared/domain/app-error';
 import { Err, Ok, Result } from 'app/shared/domain/result';
 import { Official } from '../../domain/entities/official';
@@ -8,11 +9,11 @@ import { OfficialRepository } from '../../domain/repositories/official.repositor
 export class GetOfficialsUseCase {
   private readonly repository = inject(OfficialRepository);
 
-  async execute(): Promise<Result<Official[], AppError>> {
+  async execute(dependencyId: number): Promise<Result<Official[], AppError>> {
     try {
-      return Ok(await this.repository.getAll());
+      return Ok(await this.repository.getAll(dependencyId));
     } catch (error: any) {
-      return Err({ message: error?.message ?? 'Error al cargar los funcionarios' });
+      return Err({ message: extractHttpError(error) ?? 'Error al cargar los funcionarios' });
     }
   }
 }

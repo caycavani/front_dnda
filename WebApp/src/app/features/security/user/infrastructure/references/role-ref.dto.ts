@@ -1,6 +1,6 @@
-export class RoleRefDto {
-  constructor(
-    public readonly Id: number,
-    public readonly Name: string,
-  ) {}
+export interface RoleRefDto {
+  Id:          number;
+  Name:        string | null;
+  Description: string | null;
+  State:       boolean;
 }

@@ -16,6 +16,18 @@ export class MyMailboxViewModel {
   readonly total = signal(0);
   readonly isSearchMode = signal(false);
 
+  filters = {
+    filterRadicado: signal(''),
+    filterDateFrom: signal(''),
+    filterDateTo: signal(''),
+    filterStatus: signal(''),
+
+    setRadicado(value: string) { this.filterRadicado.set(value); },
+    setDateFrom(value: string) { this.filterDateFrom.set(value); },
+    setDateTo(value: string) { this.filterDateTo.set(value); },
+    setStatus(value: string) { this.filterStatus.set(value); },
+  };
+
   async load(): Promise<void> {
     this.loading.set(true);
     const result = await this.facade.getAll(this.page(), this.size());
@@ -27,6 +39,25 @@ export class MyMailboxViewModel {
     } else {
       this.notificationService.show({ type: 'error', message: result.error.message });
     }
+  }
+
+  async search(): Promise<void> {
+    // TODO: conectar búsqueda con filtros al facade
+    this.isSearchMode.set(true);
+    await this.load();
+  }
+
+  clearFilters(): void {
+    this.filters.setRadicado('');
+    this.filters.setDateFrom('');
+    this.filters.setDateTo('');
+    this.filters.setStatus('');
+    this.isSearchMode.set(false);
+    this.load();
+  }
+
+  exportExcel(): void {
+    // TODO: implementar exportación
   }
 
   async giveOutput(correspondenceIds: number[], observations: string): Promise<void> {

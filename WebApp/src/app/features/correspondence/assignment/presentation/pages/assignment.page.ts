@@ -4,18 +4,21 @@ import {
   inject,
   Injector,
   OnInit,
+  signal,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
 import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
-import { TableConfig } from 'app/features/correspondence/_shared/domain/table-config';
+import { ExpandField, TableConfig } from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { ASSIGNMENT_PROVIDERS } from '../../application/assignment.providers';
 import { AssignmentViewModel } from '../../application/view-models/assignment.viewmodel';
 import {
   AssignDialogData,
+  AssignDialogResult,
   AssignOfficialDialogComponent,
 } from '../components/assign-official-dialog/assign-official-dialog.component';
 
@@ -31,31 +34,46 @@ import {
 export class AssignmentPage implements OnInit {
   private readonly matDialog = inject(MatDialog);
   private readonly injector = inject(Injector);
+  private readonly notificationService = inject(NotificationService);
 
   protected readonly vm = inject(AssignmentViewModel);
+  protected readonly showFilters = signal(false);
 
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
-      { key: 'radicationCode', label: 'Radicado', type: 'code' },
-      { key: 'createdDate', label: 'Fecha', type: 'date', dateFormat: 'dd/MM/yyyy' },
-      { key: 'remitterName', label: 'Remitente' },
+      { key: 'radicationCode',            label: 'Radicado',         type: 'code' },
+      { key: 'stateInDays',               label: 'SLA',              type: 'sla' },
+      { key: 'createdDate',               label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
       { key: 'destinationDependencyName', label: 'Asignado a' },
-      { key: 'stateName', label: 'Estado', type: 'badge', badgeClass: (item) => item.stateName.toLowerCase() },
+      { key: 'stateName',                 label: 'Estado',           type: 'badge',
+        badgeClass: (item) => item.stateName.toLowerCase() },
     ],
     actions: [
-      { label: 'Ver', icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },
+      { label: 'Ver',          icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },
+      { label: 'Hacer reparto', icon: '👤', actionType: 'edit', handler: (item) => this.openAssignDialog([item.id!]) },
     ],
     headerActions: [
       {
-        label: 'Asignar seleccionados',
-        icon: '👤',
+        label: 'Exportar Excel',
+        icon: 'assets/svg/excel.svg',
+        type: 'success',
+        handler: () => this.vm.exportExcel(),
+      },
+      {
+        label: 'Hacer reparto',
+        icon: '👥',
         type: 'primary',
-        handler: () => this.openAssignDialog(),
-        visible: () => this.vm.selectedIds().length > 0,
+        handler: () => this.openAssignDialog(this.vm.selectedIds()),
       },
     ],
     showCheckbox: true,
-    showExpand: false,
+    showExpand: true,
+    expandContent: (item): ExpandField[] => [
+      { label: 'Remitente',   value: item.remitterName },
+      { label: 'Dependencia', value: item.destinationDependencyName },
+      { label: 'Proceso',     value: item.processTypeName },
+      { label: 'Asunto',      value: item.subject ?? '' },
+    ],
   };
 
   openViewModal(item: Correspondence): void {
@@ -71,13 +89,43 @@ export class AssignmentPage implements OnInit {
 
   ngOnInit(): void {
     this.vm.load();
-    this.vm.loadOfficials();
+  }
+
+  toggleAdvancedFilters(): void {
+    this.showFilters.update((v) => !v);
+  }
+
+  onSearch(): void {
+    this.vm.search();
+  }
+
+  clearSearch(): void {
+    this.vm.clearFilters();
+    this.showFilters.set(false);
   }
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
   // firstValueFrom used here as the only viable bridge. See handbook §4.4.
-  async openAssignDialog(): Promise<void> {
-    const dialogData: AssignDialogData = { officials: this.vm.officials() };
+  async openAssignDialog(ids: number[]): Promise<void> {
+    if (ids.length === 0) {
+      this.notificationService.show({
+        type: 'warning',
+        message: 'Selecciona al menos un radicado para hacer el reparto',
+      });
+      return;
+    }
+
+    const dependencyId = this.vm.correspondences()
+      .find((c) => ids.includes(c.id!))?.destinationDependencyId;
+
+    if (!dependencyId) return;
+
+    await this.vm.loadOfficials(dependencyId);
+
+    const dialogData: AssignDialogData = {
+      correspondenceIds: ids,
+      officials: this.vm.officials(),
+    };
 
     const dialogRef = this.matDialog.open(AssignOfficialDialogComponent, {
       data: dialogData,
@@ -86,9 +134,9 @@ export class AssignmentPage implements OnInit {
       disableClose: true,
     });
 
-    const officialId = await firstValueFrom(dialogRef.afterClosed());
-    if (officialId === null || officialId === undefined) return;
+    const result: AssignDialogResult | null = await firstValueFrom(dialogRef.afterClosed());
+    if (!result) return;
 
-    this.vm.assign(this.vm.selectedIds(), officialId);
+    await this.vm.assign(ids, result.officialId, result.observation);
   }
 }

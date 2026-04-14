@@ -1,12 +1,57 @@
-<div class="validation-page__header">
-  <h1 class="validation-page__title">Bandeja de Validación</h1>
+<div class="container-title">
+  <h1 class="page-title">Validación de Correspondencia</h1>
 </div>
 
-<div class="validation-page__content">
-  @if (vm.loading()) {
-    <div class="validation-page__loader">Cargando...</div>
-  }
+<!-- ================= HEADER ================= -->
+<div class="header-actions">
+  <div class="header-top-row">
+    <div class="header-left">
+      <button class="btn-filter" [class.active]="showFilters()" (click)="toggleAdvancedFilters()">
+        ☰ Filtros avanzados
+      </button>
+    </div>
+  </div>
 
+  <!-- ================= PANEL FILTROS ================= -->
+  <div class="filters-container" [class.open]="showFilters()">
+    <div class="filters-card">
+      <div class="filters-grid">
+        <input
+          type="text"
+          placeholder="N° Radicado"
+          [value]="vm.filters.filterRadicado()"
+          (input)="vm.filters.setRadicado($any($event.target).value)"
+        />
+        <input
+          type="text"
+          placeholder="Remitente"
+          [value]="vm.filters.filterRemitente()"
+          (input)="vm.filters.setRemitente($any($event.target).value)"
+        />
+        <div class="date-range">
+          <span class="date-label">Desde</span>
+          <input
+            type="date"
+            [value]="vm.filters.filterDateFrom()"
+            (input)="vm.filters.setDateFrom($any($event.target).value)"
+          />
+          <span class="date-sep">→</span>
+          <input
+            type="date"
+            [value]="vm.filters.filterDateTo()"
+            (input)="vm.filters.setDateTo($any($event.target).value)"
+          />
+        </div>
+      </div>
+      <div class="filters-actions">
+        <button class="btn-search" (click)="onSearch()">🔍 Buscar</button>
+        <button class="btn-clear" (click)="clearSearch()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="user-admin-container">
   <app-correspondence-table
     [items]="vm.correspondences()"
     [config]="tableConfig"

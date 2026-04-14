@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { AppError } from 'app/shared/domain/app-error';
 import { Err, Ok, Result } from 'app/shared/domain/result';
 import { ValidationRepository } from '../../domain/repositories/validation.repository';
@@ -12,7 +13,7 @@ export class AcceptCorrespondenceUseCase {
       await this.repository.accept(id);
       return Ok(undefined);
     } catch (error: any) {
-      return Err({ message: error?.message ?? 'Error al aceptar la correspondencia' });
+      return Err({ message: extractHttpError(error) ?? 'Error al aceptar la correspondencia' });
     }
   }
 }

@@ -1,120 +1,97 @@
-@let f = form; @let firstName = 'fullName'; @let lastName = 'lastName';
-@let secondLastName = 'secondLastName'; @let userName = 'userName'; @let password = 'password';
-@let email = 'email'; @let countryId = 'countryId';
-
 <div class="modal-container">
-  <h2 class="modal-title">Crear usuario</h2>
 
-  <form [formGroup]="f" class="modal-body">
-    <div class="form-grid">
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Nombre *"
-          [formControlName]="firstName"
-          [class.is-invalid]="validation.shouldShowError(f, firstName)"
-        />
+  <!-- HEADER -->
+  <div class="modal-header">
+    <h2 class="modal-title">Editar usuario</h2>
+    <button type="button" class="close-btn" (click)="cancel()" title="Cerrar">✕</button>
+  </div>
 
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, firstName)">
-          {{ validation.getValidationMessage(f, firstName, validationMessages) }}
+  <!-- BODY -->
+  <div class="modal-body">
+    @if (vm.loading()) {
+      <div class="step-loader"><div class="spinner"></div></div>
+    } @else {
+      <form [formGroup]="form" class="step-form">
+        <div class="form-row">
+
+          <div class="field" [class.is-invalid]="validation.shouldShowError(form, 'fullName')">
+            <label>Nombre *</label>
+            <input type="text" formControlName="fullName" placeholder="Nombres" />
+            <div class="error-slot" [class.visible]="validation.shouldShowError(form, 'fullName')">
+              {{ validation.getValidationMessage(form, 'fullName', validationMessages) }}
+            </div>
+          </div>
+
+          <div class="field" [class.is-invalid]="validation.shouldShowError(form, 'lastName')">
+            <label>Apellido *</label>
+            <input type="text" formControlName="lastName" placeholder="Primer apellido" />
+            <div class="error-slot" [class.visible]="validation.shouldShowError(form, 'lastName')">
+              {{ validation.getValidationMessage(form, 'lastName', validationMessages) }}
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Segundo apellido</label>
+            <input type="text" formControlName="secondLastName" placeholder="Segundo apellido" />
+            <div class="error-slot"></div>
+          </div>
+
+          <div class="field">
+            <label>Usuario</label>
+            <input type="text" formControlName="username" />
+            <div class="error-slot"></div>
+          </div>
+
+          <div class="field" [class.is-invalid]="validation.shouldShowError(form, 'email')">
+            <label>Email *</label>
+            <input type="email" formControlName="email" placeholder="correo@dominio.com" />
+            <div class="error-slot" [class.visible]="validation.shouldShowError(form, 'email')">
+              {{ validation.getValidationMessage(form, 'email', validationMessages) }}
+            </div>
+          </div>
+
+          <div class="field" [class.is-invalid]="validation.shouldShowError(form, 'countryId')">
+            <label>País *</label>
+            <select formControlName="countryId">
+              <option value="">Seleccione país...</option>
+              @for (c of vm.countries(); track c.id) {
+                <option [value]="c.id">{{ c.name }}</option>
+              }
+            </select>
+            <div class="error-slot" [class.visible]="validation.shouldShowError(form, 'countryId')">
+              {{ validation.getValidationMessage(form, 'countryId', validationMessages) }}
+            </div>
+          </div>
+
+          <div class="field" [class.is-invalid]="validation.shouldShowError(form, 'dependencyId')">
+            <label>Dependencia *</label>
+            <select formControlName="dependencyId">
+              <option value="">Seleccione dependencia...</option>
+              @for (d of vm.dependencies(); track d.id) {
+                <option [value]="d.id">{{ d.name }}</option>
+              }
+            </select>
+            <div class="error-slot" [class.visible]="validation.shouldShowError(form, 'dependencyId')">
+              {{ validation.getValidationMessage(form, 'dependencyId', validationMessages) }}
+            </div>
+          </div>
+
         </div>
-      </div>
+      </form>
+    }
+  </div>
 
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Apellido *"
-          [formControlName]="lastName"
-          [class.is-invalid]="validation.shouldShowError(f, lastName)"
-        />
+  <!-- FOOTER -->
+  <div class="modal-footer">
+    <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+    <button
+      type="button"
+      class="btn-primary"
+      (click)="submit()"
+      [disabled]="submitting() || vm.loading()"
+    >
+      @if (submitting()) { Guardando... } @else { Guardar cambios }
+    </button>
+  </div>
 
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, lastName)">
-          {{ validation.getValidationMessage(f, lastName, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Segundo apellido"
-          [formControlName]="secondLastName"
-          [class.is-invalid]="validation.shouldShowError(f, secondLastName)"
-        />
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, secondLastName)">
-          {{ validation.getValidationMessage(f, secondLastName, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <input
-          type="email"
-          class="form-control"
-          placeholder="Email *"
-          [formControlName]="email"
-          [class.is-invalid]="validation.shouldShowError(f, email)"
-        />
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, email)">
-          {{ validation.getValidationMessage(f, email, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <input
-          type="text"
-          class="form-control"
-          placeholder="Usuario *"
-          [formControlName]="userName"
-          [class.is-invalid]="validation.shouldShowError(f, userName)"
-        />
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, userName)">
-          {{ validation.getValidationMessage(f, userName, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <input
-          type="password"
-          class="form-control"
-          placeholder="Contraseña"
-          [formControlName]="password"
-          [class.is-invalid]="validation.shouldShowError(f, password)"
-        />
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, password)">
-          {{ validation.getValidationMessage(f, password, validationMessages) }}
-        </div>
-      </div>
-
-      <div class="form-group">
-        <select
-          class="form-control"
-          [formControlName]="countryId"
-          [class.is-invalid]="validation.shouldShowError(f, countryId)"
-        >
-          <option value="">Seleccione país...</option>
-          @for (c of vm.countries(); track c.id) {
-            <option [value]="c.id">{{ c.name }}</option>
-          }
-        </select>
-
-        <div class="error-slot" [class.visible]="validation.shouldShowError(f, countryId)">
-          {{ validation.getValidationMessage(f, countryId, validationMessages) }}
-        </div>
-      </div>
-    </div>
-
-    <div class="modal-actions">
-      <button type="button" class="btn btn-secondary" (click)="cancel()">Cancelar</button>
-
-      <button type="button" class="btn btn-primary" (click)="submit()" [disabled]="isSubmitting()">
-        Guardar cambios
-      </button>
-    </div>
-  </form>
 </div>

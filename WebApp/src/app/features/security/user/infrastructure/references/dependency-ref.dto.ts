@@ -1,6 +1,4 @@
-export class DependencyRefDto {
-  constructor(
-    public readonly Id: number,
-    public readonly Name: string,
-  ) {}
+export interface DependencyRefDto {
+  Id: number;
+  Name: string | null;
 }

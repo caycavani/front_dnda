@@ -15,7 +15,7 @@ import { Correspondence } from '../../domain/entities/correspondence.entity';
 import {
   ExpandField,
   TableConfig,
-} from 'app/features/correspondence/_shared/domain/table-config';
+} from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { CorrespondenceModalComponent } from '../components/correspondence-modal/correspondence-modal.component';
 

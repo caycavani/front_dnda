@@ -1,7 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { UserCatalogRepository } from '../../domain/repositories/user-catalog.repository';
 
-@Injectable({ providedIn: 'root' })
+@Injectable()
 export class GetUserCatalogsUseCase {
   private readonly repo = inject(UserCatalogRepository);
 

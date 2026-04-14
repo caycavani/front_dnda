@@ -124,7 +124,7 @@ export class AttachmentDialogComponent implements OnInit {
 
     await this.simulateProgress();
 
-    const classification = this.sharedForm.controls.type.value;
+    const classification = this.resolveTypeName(this.sharedForm.controls.type.value);
     this.pendingAttachments.update((list) => [
       ...list,
       { attachment: new Attachment(file, 0), classification },
@@ -158,9 +158,10 @@ export class AttachmentDialogComponent implements OnInit {
     }
 
     const { type, quantity, description } = this.sharedForm.getRawValue();
+    const typeName = this.resolveTypeName(type);
     this.pendingPhysicalDocs.update((docs) => [
       ...docs,
-      new PhysicalDocument(type, quantity, description),
+      new PhysicalDocument(typeName, quantity, description),
     ]);
 
     this.sharedForm.patchValue({ quantity: 1, description: '' });
@@ -187,6 +188,10 @@ export class AttachmentDialogComponent implements OnInit {
   // ── Utilidades ─────────────────────────────────────────────────
   formatSize(file: File): string {
     return (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  private resolveTypeName(typeId: string): string {
+    return this.vm.attachmentTypes().find((t) => String(t.id) === String(typeId))?.name ?? typeId;
   }
 
   private simulateProgress(): Promise<void> {

@@ -4,6 +4,7 @@ import {
   inject,
   Injector,
   OnInit,
+  signal,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
@@ -13,7 +14,7 @@ import { Correspondence } from 'app/features/correspondence/_shared/domain/entit
 import {
   ExpandField,
   TableConfig,
-} from 'app/features/correspondence/_shared/domain/table-config';
+} from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { MY_MAILBOX_PROVIDERS } from '../../application/my-mailbox.providers';
 import { MyMailboxViewModel } from '../../application/view-models/my-mailbox.viewmodel';
@@ -36,6 +37,7 @@ export class MyMailboxPage implements OnInit {
   private readonly injector = inject(Injector);
 
   protected readonly vm = inject(MyMailboxViewModel);
+  protected readonly showFilters = signal(false);
 
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
@@ -57,6 +59,12 @@ export class MyMailboxPage implements OnInit {
         type: 'primary',
         handler: () => this.openGiveOutputDialog(this.vm.selectedIds()),
         visible: () => this.vm.selectedIds().length > 0,
+      },
+      {
+        label: 'Exportar Excel',
+        icon: 'assets/svg/excel.svg',
+        type: 'success',
+        handler: () => this.vm.exportExcel(),
       },
     ],
     showCheckbox: true,
@@ -82,6 +90,19 @@ export class MyMailboxPage implements OnInit {
 
   ngOnInit(): void {
     this.vm.load();
+  }
+
+  toggleAdvancedFilters(): void {
+    this.showFilters.update((v) => !v);
+  }
+
+  onSearch(): void {
+    this.vm.search();
+  }
+
+  clearSearch(): void {
+    this.vm.clearFilters();
+    this.showFilters.set(false);
   }
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).

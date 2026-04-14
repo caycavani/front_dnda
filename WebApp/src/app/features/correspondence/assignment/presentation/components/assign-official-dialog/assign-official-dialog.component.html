@@ -1,33 +1,71 @@
-<h2 mat-dialog-title class="assign-dialog__title">Asignar funcionario</h2>
+<div class="assign-dialog">
 
-<mat-dialog-content class="assign-dialog__content">
-  @if (data.officials.length === 0) {
-    <p class="assign-dialog__empty">No hay funcionarios disponibles.</p>
-  } @else {
-    <mat-radio-group
-      class="assign-dialog__list"
-      [ngModel]="selectedOfficialId()"
-      (ngModelChange)="selectedOfficialId.set($event)"
-    >
-      @for (official of data.officials; track official.id) {
-        <mat-radio-button class="assign-dialog__option" [value]="official.id">
-          <span class="assign-dialog__name">{{ official.name }}</span>
-          <span class="assign-dialog__meta">{{ official.position }} — {{ official.dependencyName }}</span>
-        </mat-radio-button>
+  <!-- HEADER -->
+  <div class="assign-dialog__header">
+    <h2 class="assign-dialog__title">Hacer reparto</h2>
+    <span class="assign-dialog__count">
+      Asignando {{ data.correspondenceIds.length }} radicado(s)
+    </span>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="assign-dialog__content" [formGroup]="form">
+
+    <!-- FUNCIONARIOS -->
+    <div class="assign-dialog__section">
+      <label class="assign-dialog__label">Funcionario *</label>
+
+      @if (data.officials.length === 0) {
+        <p class="assign-dialog__empty">No hay funcionarios disponibles para esta dependencia.</p>
+      } @else {
+        <div class="assign-dialog__list">
+          @for (official of data.officials; track official.id) {
+            <label
+              class="assign-dialog__option"
+              [class.assign-dialog__option--selected]="form.controls.officialId.value === official.id"
+            >
+              <input
+                type="radio"
+                class="assign-dialog__radio"
+                formControlName="officialId"
+                [value]="official.id"
+              />
+              <span class="assign-dialog__option-info">
+                <span class="assign-dialog__name">{{ official.fullName }}</span>
+                <span class="assign-dialog__position">{{ official.position.name }}</span>
+              </span>
+            </label>
+          }
+        </div>
       }
-    </mat-radio-group>
-  }
-</mat-dialog-content>
+    </div>
 
-<mat-dialog-actions class="assign-dialog__actions" align="end">
-  <button mat-button class="assign-dialog__btn-cancel" (click)="cancel()">Cancelar</button>
-  <button
-    mat-flat-button
-    color="primary"
-    class="assign-dialog__btn-confirm"
-    [disabled]="selectedOfficialId() === null"
-    (click)="confirm()"
-  >
-    Asignar
-  </button>
-</mat-dialog-actions>
+    <!-- OBSERVACIÓN -->
+    <div class="assign-dialog__section">
+      <label class="assign-dialog__label">Observación <span class="assign-dialog__optional">(opcional)</span></label>
+      <textarea
+        class="assign-dialog__textarea"
+        rows="3"
+        placeholder="Ingresa una observación general para el reparto..."
+        formControlName="observation"
+      ></textarea>
+    </div>
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="assign-dialog__actions">
+    <button type="button" class="assign-dialog__btn-cancel" (click)="cancel()">
+      Cancelar
+    </button>
+    <button
+      type="button"
+      class="assign-dialog__btn-confirm"
+      [disabled]="form.controls.officialId.value === null"
+      (click)="confirm()"
+    >
+      Asignar
+    </button>
+  </div>
+
+</div>

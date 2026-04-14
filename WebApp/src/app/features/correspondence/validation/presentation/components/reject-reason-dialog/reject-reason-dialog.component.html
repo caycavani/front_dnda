@@ -1,29 +1,37 @@
-<h2 mat-dialog-title class="reject-reason-dialog__title">Rechazar correspondencia</h2>
+<div class="reject-reason-dialog">
+  <div class="reject-reason-dialog__header">
+    <h2 class="reject-reason-dialog__title">Rechazar correspondencia</h2>
+  </div>
 
-<mat-dialog-content class="reject-reason-dialog__content">
-  <mat-form-field appearance="outline" class="reject-reason-dialog__field">
-    <mat-label>Motivo del rechazo</mat-label>
-    <textarea
-      matInput
-      rows="4"
-      placeholder="Describe el motivo del rechazo..."
-      [ngModel]="reason()"
-      (ngModelChange)="reason.set($event)"
-    ></textarea>
-  </mat-form-field>
-</mat-dialog-content>
+  <div class="reject-reason-dialog__content">
+    <div class="field" [class.is-invalid]="reason.invalid && reason.touched">
+      <label class="reject-reason-dialog__label"> Motivo del rechazo * </label>
 
-<mat-dialog-actions class="reject-reason-dialog__actions" align="end">
-  <button mat-button class="reject-reason-dialog__btn-cancel" (click)="cancel()">
-    Cancelar
-  </button>
-  <button
-    mat-flat-button
-    color="warn"
-    class="reject-reason-dialog__btn-confirm"
-    [disabled]="!reason().trim()"
-    (click)="confirm()"
-  >
-    Rechazar
-  </button>
-</mat-dialog-actions>
+      <textarea
+        class="reject-reason-dialog__textarea"
+        rows="4"
+        placeholder="Describe el motivo del rechazo (mínimo 10 caracteres)..."
+        [formControl]="reason"
+      ></textarea>
+
+      <span class="error-slot" [class.visible]="reason.invalid && reason.touched">
+        {{ reason | formError }}
+      </span>
+    </div>
+  </div>
+
+  <div class="reject-reason-dialog__actions">
+    <button type="button" class="reject-reason-dialog__btn-cancel" (click)="cancel()">
+      Cancelar
+    </button>
+
+    <button
+      type="button"
+      class="reject-reason-dialog__btn-confirm"
+      [disabled]="reason.invalid"
+      (click)="confirm()"
+    >
+      Rechazar
+    </button>
+  </div>
+</div>

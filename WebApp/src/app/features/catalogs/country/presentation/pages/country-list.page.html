@@ -1,0 +1,49 @@
+<div class="container-title">
+  <h1 class="page-title">Administración de Países</h1>
+</div>
+
+<!-- ================= HEADER ================= -->
+<div class="header-actions">
+  <div class="header-top-row">
+    <div class="header-left">
+      <button
+        class="btn-filter"
+        [class.active]="showFilters()"
+        (click)="toggleAdvancedFilters()"
+      >
+        ☰ Filtros avanzados
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= PANEL FILTROS ================= -->
+  <div class="filters-container" [class.open]="showFilters()">
+    <div class="filters-card">
+      <div class="filters-grid">
+        <input
+          type="text"
+          placeholder="Buscar por nombre"
+          [value]="nameFilter()"
+          (input)="nameFilter.set($any($event.target).value)"
+        />
+      </div>
+      <div class="filters-actions">
+        <button class="btn-search" (click)="onSearch()">🔍 Buscar</button>
+        <button class="btn-clear" (click)="clearSearch()">Limpiar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TABLA ================= -->
+<div class="user-admin-container">
+  <app-data-table
+    [items]="vm.filteredCountries()"
+    [config]="tableConfig"
+    [total]="vm.total()"
+    [pageSize]="vm.size()"
+    [pageIndex]="vm.page()"
+    [showPaginator]="true"
+    (pageChange)="onPageChange($event)"
+  />
+</div>

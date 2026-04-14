@@ -41,6 +41,27 @@ export const NAV_CATALOG: NavCatalogItem[] = [
     ],
   },
   {
+    label: 'Catálogos',
+    icon: 'fa fa-book',
+    children: [
+      {
+        label: 'Países',
+        icon: 'fa fa-globe',
+        route: APP_ROUTES.CATALOGS.COUNTRIES,
+      },
+      {
+        label: 'Departamentos',
+        icon: 'fa fa-map-marker',
+        route: APP_ROUTES.CATALOGS.DEPARTAMENTS,
+      },
+      {
+        label: 'Municipios',
+        icon: 'fa fa-map-pin',
+        route: APP_ROUTES.CATALOGS.MUNICIPALITIES,
+      },
+    ],
+  },
+  {
     label: 'Correspondencia',
     icon: 'fa fa-envelope',
     children: [
@@ -51,20 +72,14 @@ export const NAV_CATALOG: NavCatalogItem[] = [
         permission: PERMISSIONS.CORRESPONDENCE.VIEW,
       },
       {
-        label: 'Radicación',
-        icon: 'fa fa-file',
-        route: APP_ROUTES.CORRESPONDENCE.STATUS,
-        permission: PERMISSIONS.CORRESPONDENCE.VIEW,
-      },
-      {
         label: 'Validación',
         icon: 'fa fa-check-circle',
         route: APP_ROUTES.CORRESPONDENCE.VALIDATION,
         permission: PERMISSIONS.CORRESPONDENCE.VALIDATE,
       },
       {
-        label: 'Asignación',
-        icon: 'fa fa-user-check',
+        label: 'Reparto',
+        icon: 'fa fa-check-circle',
         route: APP_ROUTES.CORRESPONDENCE.ASSIGNMENT,
         permission: PERMISSIONS.CORRESPONDENCE.ASSIGN,
       },
@@ -73,6 +88,12 @@ export const NAV_CATALOG: NavCatalogItem[] = [
         icon: 'fa fa-inbox',
         route: APP_ROUTES.CORRESPONDENCE.MY_MAILBOX,
         permission: PERMISSIONS.CORRESPONDENCE.MY_MAILBOX,
+      },
+      {
+        label:      'Bandeja de correo',
+        icon:       'fa fa-envelope-o',
+        route:      APP_ROUTES.CORRESPONDENCE.INBOX,
+        permission: PERMISSIONS.CORRESPONDENCE.VIEW,
       },
     ],
   },

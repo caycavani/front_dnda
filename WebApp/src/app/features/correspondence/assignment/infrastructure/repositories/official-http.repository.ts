@@ -9,16 +9,16 @@ import { OfficialDto } from '../dto/official.dto';
 import { OfficialMapper } from '../mappers/official.mapper';
 import { OfficialRepository } from '../../domain/repositories/official.repository';
 
-// TODO: confirmar endpoints con backend
 @Injectable()
 export class OfficialHttpRepository implements OfficialRepository {
   private readonly http = inject(HttpClientService);
-  private readonly baseUrl = `${environment.api.correspondenceManager}`;
+  private readonly baseUrl = `${environment.api.auth}/users`;
 
-  async getAll(): Promise<Official[]> {
-    // TODO: confirmar endpoint con backend
+  async getAll(dependencyId: number): Promise<Official[]> {
     const response = await firstValueFrom(
-      this.http.get<ApiResult<OfficialDto[]>>(`${this.baseUrl}/officials`),
+      this.http.get<ApiResult<OfficialDto[]>>(`${this.baseUrl}/summary`, {
+        params: { dependencyId },
+      }),
     );
     return ApiResultMapper.getDataList(response, OfficialMapper.toDomain);
   }
