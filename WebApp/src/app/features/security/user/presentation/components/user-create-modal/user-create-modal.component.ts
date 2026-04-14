@@ -28,9 +28,9 @@ export class UserCreateModalComponent implements OnInit {
 
   readonly validationMessages = this.vm.validationMessages;
 
-  phase     = signal<'ad' | 'full'>('ad');
-  adError   = signal<string | null>(null);
-  searching = signal(false);
+  phase        = signal<'ad' | 'full'>('ad');
+  searching    = signal(false);
+  showPassword = signal(false);
 
   adForm = this.fb.group({
     email: ['', [Validators.required, Validators.email]],
@@ -42,7 +42,7 @@ export class UserCreateModalComponent implements OnInit {
     secondLastName: [''],
     username:       ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
     password:       ['', [Validators.required, Validators.minLength(10), Validators.maxLength(50)]],
-    email:          [{ value: '', disabled: true }],
+    email:          [''],
     countryId:      ['', Validators.required],
     dependencyId:   ['', Validators.required],
   });
@@ -58,22 +58,32 @@ export class UserCreateModalComponent implements OnInit {
     }
 
     this.searching.set(true);
-    this.adError.set(null);
 
     try {
       const email = this.adForm.getRawValue().email!;
       const user  = await this.facade.create({ email });
 
-      this.notificationService.show({ type: 'success', message: 'Usuario encontrado en Active Directory' });
+      this.notificationService.show({ type: 'success', message: 'Usuario creado correctamente' });
       this.dialogRef.close(user);
     } catch (error: any) {
-      const detail = extractHttpError(error);
-      this.adError.set(detail ?? 'No se encontró el usuario en Active Directory');
-      this.fullForm.patchValue({ email: this.adForm.getRawValue().email ?? '' });
-      this.phase.set('full');
+      const message = extractHttpError(error) ?? 'Error al procesar la solicitud';
+
+      if (error?.status === 400) {
+        // Domain not allowed: show error and stay on AD phase
+        this.notificationService.show({ type: 'error', message });
+      } else {
+        // AD failure (503) or network error: show error and allow manual creation
+        this.notificationService.show({ type: 'error', message });
+        this.fullForm.patchValue({ email: this.adForm.getRawValue().email ?? '' });
+        this.phase.set('full');
+      }
     } finally {
       this.searching.set(false);
     }
+  }
+
+  togglePassword(): void {
+    this.showPassword.update((v) => !v);
   }
 
   async submitFull(): Promise<void> {
