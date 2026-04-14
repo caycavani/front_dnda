@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@ang
 import { MatButtonModule } from '@angular/material/button';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
@@ -10,12 +11,18 @@ import { StepApplicantViewModel } from '../../../application/view-models/step-ap
 import { StepAttachmentsViewModel } from '../../../application/view-models/step-attachments.viewmodel';
 import { StepRequestViewModel } from '../../../application/view-models/step-request.viewmodel';
 import { RequesterKind } from '../../../domain/entities/applicant';
+import { Correspondence } from '../../../domain/entities/correspondence.entity';
 import { CorrespondenceRequest } from '../../../domain/entities/correspondence-request';
 import { StepApplicantComponent } from './steps/step-applicant/step-applicant.component';
 import { StepAttachmentsComponent } from './steps/step-attachments/step-attachments.component';
 import { StepRequestComponent } from './steps/step-request/step-request.component';
 import { CorrespondenceModalViewModel } from '../../../application/view-models/correspondence-modal.viewmodel';
 import { CorrespondenceDetail } from '../../../domain/entities/correspondence-detail';
+
+export interface CorrespondenceModalData {
+  mode?: 'create' | 'edit' | 'view';
+  correspondence?: Correspondence;
+}
 
 @Component({
   standalone: true,
@@ -27,6 +34,7 @@ import { CorrespondenceDetail } from '../../../domain/entities/correspondence-de
     MatButtonModule,
     MatDialogModule,
     MatIconModule,
+    MatProgressSpinnerModule,
     StepRequestComponent,
     StepApplicantComponent,
     StepAttachmentsComponent,
@@ -44,9 +52,10 @@ import { CorrespondenceDetail } from '../../../domain/entities/correspondence-de
   ],
 })
 export class CorrespondenceModalComponent implements OnInit {
-  private readonly dialogRef = inject(MatDialogRef<CorrespondenceModalComponent>);
+  private readonly dialogRef =
+    inject(MatDialogRef<CorrespondenceModalComponent, Correspondence | boolean | null>);
   private readonly notificationService = inject(NotificationService);
-  private readonly data = inject(MAT_DIALOG_DATA);
+  private readonly data = inject<CorrespondenceModalData>(MAT_DIALOG_DATA);
   readonly mode = this.data?.mode ?? 'create';
 
   readonly stepRequestVm = inject(StepRequestViewModel);
@@ -64,9 +73,9 @@ export class CorrespondenceModalComponent implements OnInit {
     await this.stepRequestVm.initialize();
 
     if (this.mode === 'edit') {
-      await this.loadForEdit(this.data.correspondence.id);
+      await this.loadForEdit(this.getRequiredCorrespondenceId());
     } else if (this.mode === 'view') {
-      await this.loadForView(this.data.correspondence.id);
+      await this.loadForView(this.getRequiredCorrespondenceId());
     }
   }
 
@@ -146,8 +155,9 @@ export class CorrespondenceModalComponent implements OnInit {
     if (this.submitting()) return;
 
     this.submitting.set(true);
+    this.toggleCreateInteractionLock(true);
     try {
-      await this.saveCorrespondence();
+      const createdCorrespondence = await this.saveCorrespondence();
       this.notificationService.show({
         type: 'success',
         message:
@@ -155,8 +165,9 @@ export class CorrespondenceModalComponent implements OnInit {
             ? 'features.correspondence.update.success'
             : 'features.correspondence.create.success',
       });
-      this.dialogRef.close(true);
-    } catch (error: any) {
+      this.dialogRef.close(createdCorrespondence ?? true);
+    } catch (error: unknown) {
+      this.toggleCreateInteractionLock(false);
       this.notificationService.show({
         type: 'error',
         message:
@@ -180,13 +191,14 @@ export class CorrespondenceModalComponent implements OnInit {
     );
   }
 
-  private async saveCorrespondence(): Promise<void> {
+  private async saveCorrespondence(): Promise<Correspondence | void> {
     const request = this.buildRequest();
     if (this.mode === 'edit') {
-      await this.stepAttachmentsVm.update(this.data.correspondence.id, request);
-    } else {
-      await this.stepAttachmentsVm.submit(request);
+      await this.stepAttachmentsVm.update(this.getRequiredCorrespondenceId(), request);
+      return;
     }
+
+    return this.stepAttachmentsVm.submit(request);
   }
 
   navigateFromStep1(stepper: MatStepper): void {
@@ -206,6 +218,38 @@ export class CorrespondenceModalComponent implements OnInit {
   }
 
   cancel(): void {
+    if (this.submitting()) return;
     this.dialogRef.close(null);
+  }
+
+  private getRequiredCorrespondenceId(): number {
+    const correspondenceId = this.data.correspondence?.id;
+
+    if (correspondenceId === undefined) {
+      throw new Error('CORRESPONDENCE_ID_REQUIRED');
+    }
+
+    return correspondenceId;
+  }
+
+  private toggleCreateInteractionLock(locked: boolean): void {
+    if (this.mode !== 'create') return;
+
+    if (locked) {
+      this.stepRequestVm.form.disable();
+      this.stepApplicantVm.naturalForm.disable();
+      this.stepApplicantVm.legalForm.disable();
+      this.stepApplicantVm.anonymousForm.disable();
+      this.stepApplicantVm.contactForm.disable();
+      this.stepAttachmentsVm.form.disable();
+      return;
+    }
+
+    this.stepRequestVm.form.enable();
+    this.stepApplicantVm.naturalForm.enable();
+    this.stepApplicantVm.legalForm.enable();
+    this.stepApplicantVm.anonymousForm.enable();
+    this.stepApplicantVm.contactForm.enable();
+    this.stepAttachmentsVm.form.enable();
   }
 }

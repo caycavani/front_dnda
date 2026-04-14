@@ -1,9 +1,9 @@
-<div class="modal-container">
+<div class="modal-container" [class.modal-container--submitting]="submitting()">
   <div class="modal-header">
     <h2 class="modal-title">
       {{ mode === 'view' ? 'Ver correspondencia' : mode === 'edit' ? 'Editar correspondencia' : 'Crear correspondencia' }}
     </h2>
-    <button class="close-btn" type="button" (click)="cancel()">✕</button>
+    <button class="close-btn" type="button" [disabled]="submitting()" (click)="cancel()">X</button>
   </div>
 
   <div class="modal-body">
@@ -23,7 +23,7 @@
       <ng-template matStepperIcon="error">
         <mat-icon>error</mat-icon>
       </ng-template>
-      <!-- STEP 1 -->
+
       <mat-step
         [stepControl]="stepRequestVm.form"
         [completed]="step1Completed()"
@@ -32,12 +32,13 @@
         <ng-template matStepLabel>Datos de la solicitud</ng-template>
         <app-step-request (requesterTypeChange)="onRequesterTypeChange($event)" />
         <div class="step-actions">
-          <button class="btn-secondary" type="button" (click)="cancel()">
+          <button class="btn-secondary" type="button" [disabled]="submitting()" (click)="cancel()">
             {{ mode === 'view' ? 'Cerrar' : 'Cancelar' }}
           </button>
           <button
             class="btn-primary"
             type="button"
+            [disabled]="submitting()"
             (click)="navigateFromStep1(stepper)"
           >
             Siguiente
@@ -45,8 +46,7 @@
         </div>
       </mat-step>
 
-      <!-- STEP 2 -->
-      <mat-step [completed]="step2Completed()"   [editable]="step1Completed()">
+      <mat-step [completed]="step2Completed()" [editable]="step1Completed()">
         <ng-template matStepLabel>Datos del solicitante</ng-template>
 
         @defer (when stepApplicantVisible()) {
@@ -56,10 +56,18 @@
         }
 
         <div class="step-actions">
-          <button class="btn-secondary" type="button" (click)="stepper.previous()">Atrás</button>
+          <button
+            class="btn-secondary"
+            type="button"
+            [disabled]="submitting()"
+            (click)="stepper.previous()"
+          >
+            Atrás
+          </button>
           <button
             class="btn-primary"
             type="button"
+            [disabled]="submitting()"
             (click)="navigateFromStep2(stepper)"
           >
             Siguiente
@@ -67,12 +75,18 @@
         </div>
       </mat-step>
 
-      <!-- STEP 3 -->
       <mat-step [editable]="step2Completed()">
         <ng-template matStepLabel>Anexos</ng-template>
         <app-step-attachments [viewMode]="mode === 'view'" />
         <div class="step-actions">
-          <button class="btn-secondary" type="button" (click)="stepper.previous()">Atrás</button>
+          <button
+            class="btn-secondary"
+            type="button"
+            [disabled]="submitting()"
+            (click)="stepper.previous()"
+          >
+            Atrás
+          </button>
           @if (mode !== 'view') {
             <button class="btn-primary" type="button" [disabled]="submitting()" (click)="submit()">
               @if (submitting()) {
@@ -82,10 +96,18 @@
               }
             </button>
           } @else {
-            <button class="btn-secondary" type="button" (click)="cancel()">Cerrar</button>
+            <button class="btn-secondary" type="button" [disabled]="submitting()" (click)="cancel()">
+              Cerrar
+            </button>
           }
         </div>
       </mat-step>
     </mat-stepper>
   </div>
+
+  @if (submitting()) {
+    <div class="modal-overlay" aria-hidden="true">
+      <mat-progress-spinner mode="indeterminate" diameter="48" />
+    </div>
+  }
 </div>

@@ -1,10 +1,14 @@
 .modal-container {
+  position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-/* HEADER */
+.modal-container--submitting {
+  pointer-events: none;
+}
+
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -30,14 +34,17 @@
   &:hover {
     color: #111827;
   }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
 }
 
-/* BODY */
 .modal-body {
   padding: 20px 24px;
 }
 
-/* BOTONES */
 .step-actions {
   display: flex;
   justify-content: space-between;
@@ -63,6 +70,11 @@
   border: none;
   color: #6b7280;
   cursor: pointer;
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
 }
 
 .entry-stepper {
@@ -73,4 +85,15 @@
       height: 16px;
     }
   }
+}
+
+.modal-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.72);
+  pointer-events: all;
 }

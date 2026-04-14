@@ -29,10 +29,11 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
   async createTwo(request: CorrespondenceRequest): Promise<Correspondence> {
     const formData = CorrespondenceEntryMapper.toFormData(request);
 
-    const response = (
-      await firstValueFrom(this.http.post<ApiResult<Correspondence>>(this.url, formData))
-    ).Data;
-    return response;
+    const response = await firstValueFrom(
+      this.http.post<ApiResult<CorrespondenceDto>>(this.url, formData),
+    );
+
+    return ApiResultMapper.getData(response, CorrespondenceMapper.toDomain);
   }
 
   async updateTwo(id: number, request: CorrespondenceRequest): Promise<void> {
