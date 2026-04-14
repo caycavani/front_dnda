@@ -63,17 +63,23 @@ export class UserCreateModalComponent implements OnInit {
       const email = this.adForm.getRawValue().email!;
       const user  = await this.facade.create({ email });
 
-      this.notificationService.show({ type: 'success', message: 'Usuario creado correctamente' });
+      this.notificationService.show({ type: 'success', message: 'features.security.users.createSuccess' });
       this.dialogRef.close(user);
     } catch (error: any) {
-      const message = extractHttpError(error) ?? 'Error al procesar la solicitud';
-
       if (error?.status === 400) {
         // Domain not allowed: show error and stay on AD phase
-        this.notificationService.show({ type: 'error', message });
+        this.notificationService.show({
+          type:    'error',
+          message: 'features.security.users.domainError',
+          detail:  extractHttpError(error),
+        });
       } else {
         // AD failure (503) or network error: show error and allow manual creation
-        this.notificationService.show({ type: 'error', message });
+        this.notificationService.show({
+          type:    'error',
+          message: 'features.security.users.adError',
+          detail:  extractHttpError(error),
+        });
         this.fullForm.patchValue({ email: this.adForm.getRawValue().email ?? '' });
         this.phase.set('full');
       }
@@ -99,12 +105,12 @@ export class UserCreateModalComponent implements OnInit {
       const command = this.vm.buildCommand({ ...raw, status: 'Active' });
       const user    = await this.facade.create(command);
 
-      this.notificationService.show({ type: 'success', message: 'Usuario creado correctamente' });
+      this.notificationService.show({ type: 'success', message: 'features.security.users.createSuccess' });
       this.dialogRef.close(user);
     } catch (error: any) {
       this.notificationService.show({
         type:    'error',
-        message: 'Error al crear el usuario',
+        message: 'features.security.users.createError',
         detail:  extractHttpError(error),
       });
     } finally {

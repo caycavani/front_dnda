@@ -136,9 +136,13 @@
   "features": {
     "security": {
       "users": {
-        "title": "Gestión de usuarios",
-        "create": "Crear usuario",
-        "edit": "Editar usuario"
+        "title":         "Gestión de usuarios",
+        "create":        "Crear usuario",
+        "edit":          "Editar usuario",
+        "createSuccess": "Usuario creado correctamente",
+        "createError":   "Error al crear el usuario",
+        "domainError":   "El correo no pertenece a un dominio permitido",
+        "adError":       "No se pudo consultar Active Directory"
       },
       "roles": {
         "title": "Gestión de roles",
