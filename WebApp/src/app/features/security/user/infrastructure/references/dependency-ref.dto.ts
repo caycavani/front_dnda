@@ -1,4 +1,4 @@
 export interface DependencyRefDto {
-  Id: number;
+  DependencyId: number;
   Name: string | null;
 }

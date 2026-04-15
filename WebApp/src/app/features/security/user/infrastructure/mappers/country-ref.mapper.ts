@@ -3,6 +3,6 @@ import { CountryRefDto } from '../references/country-ref.dto';
 
 export class CountryRefMapper {
   static toDomain(dto: CountryRefDto): CountryRef {
-    return new CountryRef(dto.Id, dto.Name ?? '');
+    return new CountryRef(dto.CountryId, dto.Name ?? '');
   }
 }

@@ -1,4 +1,4 @@
 export interface CountryRefDto {
-  Id: number;
+  CountryId: number;
   Name: string | null;
 }

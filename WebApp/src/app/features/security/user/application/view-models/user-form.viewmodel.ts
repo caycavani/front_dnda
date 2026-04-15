@@ -132,6 +132,7 @@ export class UserFormViewModel {
     try {
       const raw     = this.fullForm.getRawValue();
       const command = this.buildCommand({ ...raw, status: UserStatus.Active });
+      console.log(raw);
       const user    = await this.facade.create(command);
 
       this.notificationService.show({ type: 'success', message: 'features.security.users.createSuccess' });
