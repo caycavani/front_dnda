@@ -18,7 +18,13 @@
       @if (vm.phase() === 'ad') { Buscar en Active Directory }
       @else { Crear usuario manualmente }
     </h2>
-    <button type="button" class="close-btn" (click)="cancel()" title="Cerrar">✕</button>
+    <button
+      type="button"
+      class="close-btn"
+      (click)="cancel()"
+      title="Cerrar"
+      [disabled]="vm.searching()"
+    >✕</button>
   </div>
 
   <!-- PHASE 1: AD lookup -->
@@ -41,7 +47,9 @@
     </div>
 
     <div class="modal-footer">
-      <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+      <button type="button" class="btn-secondary" (click)="cancel()" [disabled]="vm.searching()">
+        Cancelar
+      </button>
       <button
         type="button"
         class="btn-primary"
@@ -189,7 +197,9 @@
     </div>
 
     <div class="modal-footer">
-      <button type="button" class="btn-secondary" (click)="cancel()">Cancelar</button>
+      <button type="button" class="btn-secondary" (click)="cancel()" [disabled]="vm.searching()">
+        Cancelar
+      </button>
       <button
         type="button"
         class="btn-primary"

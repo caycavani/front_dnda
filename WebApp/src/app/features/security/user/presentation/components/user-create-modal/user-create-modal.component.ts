@@ -31,6 +31,10 @@ export class UserCreateModalComponent {
   }
 
   cancel(): void {
+    if (this.vm.searching()) {
+      return;
+    }
+
     this.dialogRef.close(null);
   }
 }
