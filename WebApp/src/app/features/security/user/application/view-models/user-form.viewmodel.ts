@@ -165,11 +165,26 @@ export class UserFormViewModel {
       username:       formValue.username ?? undefined,
       password:       formValue.password || undefined,
       email:          formValue.email ?? '',
-      countryId:      Number(formValue.countryId),
-      dependencyId:   Number(formValue.dependencyId),
-      positionId:     formValue.positionId != null && formValue.positionId !== '' ? Number(formValue.positionId) : null,
+      countryId:      this.parseOptionalId(formValue.countryId),
+      dependencyId:   this.parseOptionalId(formValue.dependencyId),
+      positionId:     this.parseOptionalId(formValue.positionId),
       status:         formValue.status as UserStatus,
       expirationDate: formValue.expirationDate ? new Date(formValue.expirationDate) : null,
     };
+  }
+
+  setCatalogSelection(controlName: 'countryId' | 'dependencyId' | 'positionId', value: string): void {
+    this.fullForm.controls[controlName].setValue(value);
+    this.fullForm.controls[controlName].markAsDirty();
+    this.fullForm.controls[controlName].updateValueAndValidity();
+  }
+
+  private parseOptionalId(value: string | number | null | undefined): number | null {
+    if (value == null || value === '') {
+      return null;
+    }
+
+    const parsedValue = Number(value);
+    return Number.isFinite(parsedValue) ? parsedValue : null;
   }
 }

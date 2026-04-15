@@ -14,7 +14,7 @@
     <div class="modal-body">
       <form [formGroup]="vm.adForm" class="step-form">
         <div class="field" [class.is-invalid]="validation.shouldShowError(vm.adForm, 'email')">
-          <label for="ad-email">Correo electrónico *</label>
+          <label for="ad-email">Correo electronico *</label>
           <input
             id="ad-email"
             type="email"
@@ -85,19 +85,19 @@
             </div>
 
             <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'password')">
-              <label>Contraseña *</label>
+              <label>Contrasena *</label>
               <div class="password-wrapper">
                 <input
                   [type]="vm.showPassword() ? 'text' : 'password'"
                   formControlName="password"
-                  placeholder="Contraseña"
+                  placeholder="Contrasena"
                   autocomplete="new-password"
                 />
                 <button
                   type="button"
                   class="password-toggle-btn"
                   (click)="vm.togglePassword()"
-                  [title]="vm.showPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+                  [title]="vm.showPassword() ? 'Ocultar contrasena' : 'Mostrar contrasena'"
                 >
                   @if (vm.showPassword()) {
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -125,9 +125,12 @@
             </div>
 
             <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'countryId')">
-              <label>País *</label>
-              <select formControlName="countryId">
-                <option value="">Seleccione país...</option>
+              <label>Pais *</label>
+              <select
+                formControlName="countryId"
+                (change)="vm.setCatalogSelection('countryId', $any($event.target).value)"
+              >
+                <option value="">Seleccione pais...</option>
                 @for (c of vm.countries(); track c.id) {
                   <option [value]="c.id">{{ c.name }}</option>
                 }
@@ -139,7 +142,10 @@
 
             <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'dependencyId')">
               <label>Dependencia *</label>
-              <select formControlName="dependencyId">
+              <select
+                formControlName="dependencyId"
+                (change)="vm.setCatalogSelection('dependencyId', $any($event.target).value)"
+              >
                 <option value="">Seleccione dependencia...</option>
                 @for (d of vm.dependencies(); track d.id) {
                   <option [value]="d.id">{{ d.name }}</option>
@@ -152,7 +158,10 @@
 
             <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'positionId')">
               <label>Cargo *</label>
-              <select formControlName="positionId">
+              <select
+                formControlName="positionId"
+                (change)="vm.setCatalogSelection('positionId', $any($event.target).value)"
+              >
                 <option value="">Seleccione cargo...</option>
                 @for (p of vm.positions(); track p.id) {
                   <option [value]="p.id">{{ p.name }}</option>

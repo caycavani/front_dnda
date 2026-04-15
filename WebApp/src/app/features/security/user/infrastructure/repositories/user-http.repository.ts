@@ -36,7 +36,7 @@ export class UserHttpRepository implements UserRepository {
   async create(command: UpsertUserCommand): Promise<User> {
     const request = UserMapper.commandToUpsertDto(command);
     request.Status = 1;
-
+    console.log(request);
     const response = await firstValueFrom(
       this.http.post<ApiResult<UserDto>>(this.urlUser, request),
     );

@@ -27,7 +27,7 @@ export class UserMapper {
   }
 
   static commandToUpsertDto(cmd: UpsertUserCommand): UserUpsertRequestDto {
-    return {
+    const dto: UserUpsertRequestDto = {
       FullName: cmd.fullName ?? null,
       LastName: cmd.lastName ?? null,
       SecondLastName: cmd.secondLastName ?? null,
@@ -38,7 +38,12 @@ export class UserMapper {
       DependencyId: cmd.dependencyId ?? null,
       PositionId: cmd.positionId ?? null,
       Status: cmd.status ? UserStatusMapper.toDto(cmd.status) : null,
-      ExpirationDate: cmd.expirationDate ? cmd.expirationDate.toISOString() : null,
     };
+
+    if (cmd.expirationDate) {
+      dto.ExpirationDate = cmd.expirationDate.toISOString();
+    }
+
+    return dto;
   }
 }
