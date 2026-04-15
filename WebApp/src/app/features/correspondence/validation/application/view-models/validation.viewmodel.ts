@@ -9,6 +9,7 @@ export class ValidationViewModel {
   private readonly notificationService = inject(NotificationService);
 
   readonly loading = signal(false);
+  readonly processingIds = signal<Set<number>>(new Set());
   readonly correspondences = signal<Correspondence[]>([]);
   readonly page = signal(0);
   readonly size = signal(10);
@@ -41,7 +42,7 @@ export class ValidationViewModel {
   }
 
   async search(): Promise<void> {
-    // TODO: conectar búsqueda con filtros al facade
+    // TODO: conectar busqueda con filtros al facade
     this.isSearchMode.set(true);
     await this.load();
   }
@@ -52,38 +53,93 @@ export class ValidationViewModel {
     this.filters.setDateFrom('');
     this.filters.setDateTo('');
     this.isSearchMode.set(false);
-    this.load();
+    void this.load();
   }
 
   exportExcel(): void {
-    // TODO: implementar exportación
+    // TODO: implementar exportacion
+  }
+
+  isProcessing(id: number): boolean {
+    return this.processingIds().has(id);
   }
 
   async accept(id: number): Promise<void> {
-    const result = await this.facade.accept(id);
+    if (this.isProcessing(id)) {
+      return;
+    }
 
-    if (result.ok) {
-      this.notificationService.show({ type: 'success', message: 'Correspondencia aceptada correctamente' });
-      await this.load();
-    } else {
-      this.notificationService.show({ type: 'error', message: 'Error al aceptar la correspondencia', detail: result.error.message });
+    this.startProcessing(id);
+
+    try {
+      const result = await this.facade.accept(id);
+
+      if (result.ok) {
+        this.removeCorrespondence(id);
+        this.notificationService.show({ type: 'success', message: 'Correspondencia aceptada correctamente' });
+        return;
+      }
+
+      this.notificationService.show({
+        type: 'error',
+        message: 'Error al aceptar la correspondencia',
+        detail: result.error.message,
+      });
+    } finally {
+      this.finishProcessing(id);
     }
   }
 
   async reject(id: number, reason: string): Promise<void> {
-    const result = await this.facade.reject(id, reason);
+    if (this.isProcessing(id)) {
+      return;
+    }
 
-    if (result.ok) {
-      this.notificationService.show({ type: 'success', message: 'Correspondencia rechazada correctamente' });
-      await this.load();
-    } else {
-      this.notificationService.show({ type: 'error', message: 'Error al rechazar la correspondencia', detail: result.error.message });
+    this.startProcessing(id);
+
+    try {
+      const result = await this.facade.reject(id, reason);
+
+      if (result.ok) {
+        this.removeCorrespondence(id);
+        this.notificationService.show({ type: 'success', message: 'Correspondencia rechazada correctamente' });
+        return;
+      }
+
+      this.notificationService.show({
+        type: 'error',
+        message: 'Error al rechazar la correspondencia',
+        detail: result.error.message,
+      });
+    } finally {
+      this.finishProcessing(id);
     }
   }
 
   changePage(pageIndex: number, pageSize: number): void {
     this.page.set(pageIndex);
     this.size.set(pageSize);
-    this.load();
+    void this.load();
+  }
+
+  private startProcessing(id: number): void {
+    this.processingIds.update((currentIds) => {
+      const nextIds = new Set(currentIds);
+      nextIds.add(id);
+      return nextIds;
+    });
+  }
+
+  private finishProcessing(id: number): void {
+    this.processingIds.update((currentIds) => {
+      const nextIds = new Set(currentIds);
+      nextIds.delete(id);
+      return nextIds;
+    });
+  }
+
+  private removeCorrespondence(id: number): void {
+    this.correspondences.update((items) => items.filter((item) => item.id !== id));
+    this.total.update((currentTotal) => Math.max(currentTotal - 1, 0));
   }
 }

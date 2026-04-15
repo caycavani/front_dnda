@@ -38,17 +38,32 @@ export class ValidationPage implements OnInit {
 
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
-      { key: 'radicationCode',            label: 'Radicado',         type: 'code' },
-      { key: 'stateInDays',               label: 'SLA',              type: 'sla' },
-      { key: 'createdDate',               label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
+      { key: 'radicationCode', label: 'Radicado', type: 'code' },
+      { key: 'stateInDays', label: 'SLA', type: 'sla' },
+      { key: 'createdDate', label: 'Fecha Radicacion', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
       { key: 'destinationDependencyName', label: 'Asignado a' },
-      { key: 'stateName',                 label: 'Estado',           type: 'badge',
-        badgeClass: (item) => item.stateName.toLowerCase() },
+      {
+        key: 'stateName',
+        label: 'Estado',
+        type: 'badge',
+        badgeClass: (item) => item.stateName.toLowerCase(),
+      },
     ],
     actions: [
-      { label: 'Ver',      icon: '👁️', actionType: 'view',   handler: (item) => this.onView(item) },
-      { label: 'Aceptar',  icon: '✅',                        handler: (item) => this.vm.accept(item.id!) },
-      { label: 'Rechazar', icon: '❌', actionType: 'delete',  handler: (item) => this.onReject(item) },
+      { label: 'Ver', icon: '👁️', actionType: 'view', handler: (item) => this.onView(item) },
+      {
+        label: 'Aceptar',
+        icon: '✅',
+        handler: (item) => this.vm.accept(item.id),
+        disabled: (item) => this.vm.isProcessing(item.id),
+      },
+      {
+        label: 'Rechazar',
+        icon: '❌',
+        actionType: 'delete',
+        handler: (item) => this.onReject(item),
+        disabled: (item) => this.vm.isProcessing(item.id),
+      },
     ],
     headerActions: [
       {
@@ -61,23 +76,23 @@ export class ValidationPage implements OnInit {
     showCheckbox: true,
     showExpand: true,
     expandContent: (item): ExpandField[] => [
-      { label: 'Remitente',   value: item.remitterName },
+      { label: 'Remitente', value: item.remitterName },
       { label: 'Dependencia', value: item.destinationDependencyName },
-      { label: 'Proceso',     value: item.processTypeName },
-      { label: 'Asunto',      value: item.subject ?? '' },
+      { label: 'Proceso', value: item.processTypeName },
+      { label: 'Asunto', value: item.subject ?? '' },
     ],
   };
 
   ngOnInit(): void {
-    this.vm.load();
+    void this.vm.load();
   }
 
   toggleAdvancedFilters(): void {
-    this.showFilters.update((v) => !v);
+    this.showFilters.update((value) => !value);
   }
 
   onSearch(): void {
-    this.vm.search();
+    void this.vm.search();
   }
 
   clearSearch(): void {
@@ -97,8 +112,12 @@ export class ValidationPage implements OnInit {
   }
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
-  // firstValueFrom used here as the only viable bridge. See handbook §4.4.
+  // firstValueFrom used here as the only viable bridge. See handbook 4.4.
   async onReject(item: Correspondence): Promise<void> {
+    if (this.vm.isProcessing(item.id)) {
+      return;
+    }
+
     const dialogRef = this.matDialog.open(RejectReasonDialogComponent, {
       injector: this.injector,
       width: '440px',
@@ -106,8 +125,10 @@ export class ValidationPage implements OnInit {
     });
 
     const reason = await firstValueFrom(dialogRef.afterClosed());
-    if (!reason) return;
+    if (!reason) {
+      return;
+    }
 
-    this.vm.reject(item.id!, reason);
+    await this.vm.reject(item.id, reason);
   }
 }
