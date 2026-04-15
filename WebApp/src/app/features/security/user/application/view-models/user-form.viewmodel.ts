@@ -7,9 +7,24 @@ import { UserFacade } from '../facades/user.facade';
 import { UpsertUserCommand } from '../commands/upsert-user.command';
 import { CountryRef } from '../../domain/references/country-ref';
 import { DependencyRef } from '../../domain/references/dependency-ref';
+import { PositionRef } from '../../domain/references/position-ref';
 import { RoleRef } from '../../domain/references/role-ref';
 import { User } from '../../domain/entities/user';
 import { UserStatus } from '../../domain/enums/user-status';
+
+interface UserFormCommandValue {
+  fullName?: string | null;
+  lastName?: string | null;
+  secondLastName?: string | null;
+  username?: string | null;
+  password?: string | null;
+  email: string;
+  countryId?: string | number | null;
+  dependencyId?: string | number | null;
+  positionId?: string | number | null;
+  status?: UserStatus | null;
+  expirationDate?: string | null;
+}
 
 @Injectable()
 export class UserFormViewModel {
@@ -19,6 +34,7 @@ export class UserFormViewModel {
 
   countries    = signal<CountryRef[]>([]);
   dependencies = signal<DependencyRef[]>([]);
+  positions    = signal<PositionRef[]>([]);
   roles        = signal<RoleRef[]>([]);
 
   loading      = signal(false);
@@ -42,14 +58,16 @@ export class UserFormViewModel {
     email:          [''],
     countryId:      ['', Validators.required],
     dependencyId:   ['', Validators.required],
+    positionId:     ['', Validators.required],
   });
 
   async loadCatalogs(): Promise<void> {
     this.loading.set(true);
     try {
-      const [countries, dependencies, roles] = await this.facade.getCatalogs();
+      const [countries, dependencies, positions, roles] = await this.facade.getCatalogs();
       this.countries.set(countries);
       this.dependencies.set(dependencies);
+      this.positions.set(positions);
       this.roles.set(roles);
     } finally {
       this.loading.set(false);
@@ -106,7 +124,7 @@ export class UserFormViewModel {
 
     try {
       const raw     = this.fullForm.getRawValue();
-      const command = this.buildCommand({ ...raw, status: 'Active' });
+      const command = this.buildCommand({ ...raw, status: UserStatus.Active });
       const user    = await this.facade.create(command);
 
       this.notificationService.show({ type: 'success', message: 'features.security.users.createSuccess' });
@@ -132,7 +150,7 @@ export class UserFormViewModel {
     this.editingUser.set(user);
   }
 
-  buildCommand(formValue: any): UpsertUserCommand {
+  buildCommand(formValue: UserFormCommandValue): UpsertUserCommand {
     return {
       fullName:       formValue.fullName,
       lastName:       formValue.lastName,
@@ -142,6 +160,7 @@ export class UserFormViewModel {
       email:          formValue.email,
       countryId:      Number(formValue.countryId),
       dependencyId:   Number(formValue.dependencyId),
+      positionId:     Number(formValue.positionId),
       status:         formValue.status as UserStatus,
       expirationDate: formValue.expirationDate ? new Date(formValue.expirationDate) : null,
     };

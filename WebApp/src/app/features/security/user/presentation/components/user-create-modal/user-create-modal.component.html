@@ -149,6 +149,19 @@
                 {{ validation.getValidationMessage(vm.fullForm, 'dependencyId', vm.validationMessages) }}
               </div>
             </div>
+
+            <div class="field" [class.is-invalid]="validation.shouldShowError(vm.fullForm, 'positionId')">
+              <label>Cargo *</label>
+              <select formControlName="positionId">
+                <option value="">Seleccione cargo...</option>
+                @for (p of vm.positions(); track p.id) {
+                  <option [value]="p.id">{{ p.name }}</option>
+                }
+              </select>
+              <div class="error-slot" [class.visible]="validation.shouldShowError(vm.fullForm, 'positionId')">
+                {{ validation.getValidationMessage(vm.fullForm, 'positionId', vm.validationMessages) }}
+              </div>
+            </div>
           </div>
         </form>
       }

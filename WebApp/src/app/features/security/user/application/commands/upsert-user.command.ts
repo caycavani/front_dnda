@@ -9,6 +9,7 @@ export interface UpsertUserCommand {
   email: string;
   countryId?: number | null;
   dependencyId?: number | null;
+  positionId?: number | null;
   status?: UserStatus | null;
   expirationDate?: Date | null;
 }
