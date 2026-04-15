@@ -5,6 +5,7 @@
       @if (!action.visible || action.visible()) {
         <button
           [ngClass]="['app-data-table__header-btn', 'app-data-table__header-btn--' + action.type]"
+          [disabled]="action.disabled?.() ?? false"
           (click)="action.handler()">
           @if (action.icon && isIconPath(action.icon)) {
             {{ action.label }}

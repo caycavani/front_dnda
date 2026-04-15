@@ -22,6 +22,7 @@ export interface HeaderAction {
   type: 'primary' | 'secondary' | 'success' | 'danger';
   handler: () => void;
   visible?: () => boolean;
+  disabled?: () => boolean;
 }
 
 export interface ExpandField {
