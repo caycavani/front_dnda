@@ -16,7 +16,7 @@ export class DashboardHttpRepository implements DashboardRepository {
   private readonly http = inject(HttpClient);
 
   private readonly mainUrl = `${environment.api.correspondenceManager}`;
-  private readonly correspondenceUrl = `${this.mainUrl}/correspondence`;
+  private readonly correspondenceUrl = `${this.mainUrl}/api/v1/correspondence`;
 
   async getReport(): Promise<DashboardReport> {
     const response = await firstValueFrom(
