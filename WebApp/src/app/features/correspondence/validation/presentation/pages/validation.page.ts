@@ -41,7 +41,7 @@ export class ValidationPage implements OnInit {
       { key: 'radicationCode', label: 'Radicado', type: 'code' },
       { key: 'stateInDays', label: 'SLA', type: 'sla' },
       { key: 'createdDate', label: 'Fecha Radicacion', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
-      { key: 'destinationDependencyName', label: 'Asignado a' },
+      { key: 'assignedToName', label: 'Asignado a' },
       {
         key: 'stateName',
         label: 'Estado',
