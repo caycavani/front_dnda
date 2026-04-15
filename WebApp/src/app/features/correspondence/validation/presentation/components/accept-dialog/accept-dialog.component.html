@@ -3,8 +3,8 @@
   <!-- HEADER -->
   <div class="accept-dialog__header">
     <h2 class="accept-dialog__title">
-      @if (isBulk) {
-        Aprobar {{ count }} radicado{{ count === 1 ? '' : 's' }}
+      @if (vm.isBulk) {
+        Aprobar {{ vm.count }} radicado{{ vm.count === 1 ? '' : 's' }}
       } @else {
         Aceptar correspondencia
       }
@@ -12,7 +12,7 @@
     <button
       type="button"
       class="accept-dialog__close-btn"
-      [disabled]="submitting()"
+      [disabled]="vm.submitting()"
       (click)="cancel()"
       aria-label="Cerrar"
     >
@@ -23,7 +23,7 @@
   <!-- CONTENT -->
   <div class="accept-dialog__content">
 
-    @if (users.length === 0) {
+    @if (vm.users().length === 0) {
       <p class="accept-dialog__empty">
         No hay funcionarios disponibles para esta dependencia.
       </p>
@@ -32,31 +32,31 @@
       <!-- FUNCIONARIO -->
       <div
         class="field"
-        [class.is-invalid]="controls.userId.invalid && controls.userId.touched"
+        [class.is-invalid]="vm.controls.userId.invalid && vm.controls.userId.touched"
       >
         <label class="accept-dialog__label" for="accept-user-id">Asignar a funcionario *</label>
         <select
           id="accept-user-id"
           class="accept-dialog__select"
-          [formControl]="controls.userId"
+          [formControl]="vm.controls.userId"
         >
           <option value="">Seleccione un funcionario</option>
-          @for (user of users; track user.id) {
+          @for (user of vm.users(); track user.id) {
             <option [value]="user.id">{{ user.fullName }}</option>
           }
         </select>
         <span
           class="error-slot"
-          [class.visible]="controls.userId.invalid && controls.userId.touched"
+          [class.visible]="vm.controls.userId.invalid && vm.controls.userId.touched"
         >
-          {{ controls.userId | formError }}
+          {{ vm.controls.userId | formError }}
         </span>
       </div>
 
       <!-- NOTA DE ASIGNACIÓN -->
       <div
         class="field"
-        [class.is-invalid]="controls.description.invalid && controls.description.touched"
+        [class.is-invalid]="vm.controls.description.invalid && vm.controls.description.touched"
       >
         <label class="accept-dialog__label" for="accept-description">Nota de asignación *</label>
         <textarea
@@ -64,16 +64,16 @@
           class="accept-dialog__textarea"
           rows="3"
           placeholder="Ingrese una nota de asignación (mínimo 5 caracteres)..."
-          [formControl]="controls.description"
+          [formControl]="vm.controls.description"
         ></textarea>
         <div class="accept-dialog__char-count">
-          {{ controls.description.value?.length ?? 0 }} / 100
+          {{ vm.controls.description.value?.length ?? 0 }} / 100
         </div>
         <span
           class="error-slot"
-          [class.visible]="controls.description.invalid && controls.description.touched"
+          [class.visible]="vm.controls.description.invalid && vm.controls.description.touched"
         >
-          {{ controls.description | formError }}
+          {{ vm.controls.description | formError }}
         </span>
       </div>
 
@@ -85,7 +85,7 @@
     <button
       type="button"
       class="accept-dialog__btn-cancel"
-      [disabled]="submitting()"
+      [disabled]="vm.submitting()"
       (click)="cancel()"
     >
       Cancelar
@@ -94,10 +94,10 @@
     <button
       type="button"
       class="accept-dialog__btn-confirm"
-      [disabled]="form.invalid || users.length === 0 || submitting()"
+      [disabled]="vm.form.invalid || vm.users().length === 0 || vm.submitting()"
       (click)="confirm()"
     >
-      @if (submitting()) {
+      @if (vm.submitting()) {
         Procesando...
       } @else {
         Aceptar
