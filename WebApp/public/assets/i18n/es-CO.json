@@ -261,6 +261,13 @@
         "attachmentsError":    "Error al cargar los adjuntos.",
         "downloadError":       "Error al descargar el archivo.",
         "markUnreadError":     "No se pudo marcar el correo como no leído."
+      },
+      "validation": {
+        "acceptSuccess":    "Correspondencia aceptada y asignada correctamente.",
+        "acceptError":      "No fue posible aceptar la correspondencia.",
+        "rejectSuccess":    "Correspondencia rechazada correctamente.",
+        "rejectError":      "No fue posible rechazar la correspondencia.",
+        "loadUsersError":   "No fue posible cargar los funcionarios del área."
       }
     }
   }
