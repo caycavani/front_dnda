@@ -18,11 +18,11 @@ interface UserFormCommandValue {
   secondLastName?: string | null;
   username?: string | null;
   password?: string | null;
-  email: string;
+  email?: string | null;
   countryId?: string | number | null;
   dependencyId?: string | number | null;
   positionId?: string | number | null;
-  status?: UserStatus | null;
+  status?: UserStatus | string | null;
   expirationDate?: string | null;
 }
 
@@ -152,15 +152,15 @@ export class UserFormViewModel {
 
   buildCommand(formValue: UserFormCommandValue): UpsertUserCommand {
     return {
-      fullName:       formValue.fullName,
-      lastName:       formValue.lastName,
+      fullName:       formValue.fullName ?? undefined,
+      lastName:       formValue.lastName ?? undefined,
       secondLastName: formValue.secondLastName || undefined,
-      username:       formValue.username,
+      username:       formValue.username ?? undefined,
       password:       formValue.password || undefined,
-      email:          formValue.email,
+      email:          formValue.email ?? '',
       countryId:      Number(formValue.countryId),
       dependencyId:   Number(formValue.dependencyId),
-      positionId:     Number(formValue.positionId),
+      positionId:     formValue.positionId != null && formValue.positionId !== '' ? Number(formValue.positionId) : null,
       status:         formValue.status as UserStatus,
       expirationDate: formValue.expirationDate ? new Date(formValue.expirationDate) : null,
     };
