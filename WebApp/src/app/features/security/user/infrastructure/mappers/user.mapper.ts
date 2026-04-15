@@ -36,6 +36,7 @@ export class UserMapper {
       Email: cmd.email,
       CountryId: cmd.countryId ?? null,
       DependencyId: cmd.dependencyId ?? null,
+      PositionId: cmd.positionId ?? null,
       Status: cmd.status ? UserStatusMapper.toDto(cmd.status) : null,
       ExpirationDate: cmd.expirationDate ? cmd.expirationDate.toISOString() : null,
     };
