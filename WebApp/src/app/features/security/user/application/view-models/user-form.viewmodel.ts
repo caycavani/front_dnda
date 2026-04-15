@@ -31,6 +31,7 @@ export class UserFormViewModel {
   private readonly facade              = inject(UserFacade);
   private readonly fb                  = inject(FormBuilder);
   private readonly notificationService = inject(NotificationService);
+  private catalogsLoaded               = false;
 
   countries    = signal<CountryRef[]>([]);
   dependencies = signal<DependencyRef[]>([]);
@@ -62,6 +63,10 @@ export class UserFormViewModel {
   });
 
   async loadCatalogs(): Promise<void> {
+    if (this.catalogsLoaded) {
+      return;
+    }
+
     this.loading.set(true);
     try {
       const [countries, dependencies, positions, roles] = await this.facade.getCatalogs();
@@ -69,6 +74,7 @@ export class UserFormViewModel {
       this.dependencies.set(dependencies);
       this.positions.set(positions);
       this.roles.set(roles);
+      this.catalogsLoaded = true;
     } finally {
       this.loading.set(false);
     }
@@ -104,6 +110,7 @@ export class UserFormViewModel {
           message: 'features.security.users.adError',
           detail:  extractHttpError(error),
         });
+        await this.loadCatalogs();
         this.fullForm.patchValue({ email: this.adForm.getRawValue().email ?? '' });
         this.phase.set('full');
       }

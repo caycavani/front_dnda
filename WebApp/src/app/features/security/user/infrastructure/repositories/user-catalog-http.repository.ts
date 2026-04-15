@@ -41,7 +41,7 @@ export class UserCatalogHttpRepository implements UserCatalogRepository {
 
   async getPositions(): Promise<PositionRef[]> {
     const response = await firstValueFrom(
-      this.http.get<ApiResult<PaginatedApiResult<PositionRefDto>>>(`${this.catalogUrl}/positions`),
+      this.http.get<ApiResult<PaginatedApiResult<PositionRefDto>>>(`${this.authUrl}/positions`),
     );
     return PageMapper.fromApiResult(response, PositionRefMapper.toDomain).items;
   }
