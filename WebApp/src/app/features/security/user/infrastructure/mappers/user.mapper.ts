@@ -18,8 +18,8 @@ export class UserMapper {
       dto.Username,
       dto.Email,
       dto.AuthSource,
-      new CountryRef(dto.Country.Id, dto.Country.Name ?? ''),
-      new DependencyRef(dto.Dependency.Id, dto.Dependency.Name ?? ''),
+      new CountryRef(dto.Country.CountryId, dto.Country.Name ?? ''),
+      new DependencyRef(dto.Dependency.DependencyId, dto.Dependency.Name ?? ''),
       dto.Role ? new RoleRef(dto.Role.Id, dto.Role.Name ?? '') : null,
       dto.Position ? new PositionRef(dto.Position.Id, dto.Position.Name) : null,
       UserStatusMapper.fromDto(dto.Status),
@@ -27,7 +27,7 @@ export class UserMapper {
   }
 
   static commandToUpsertDto(cmd: UpsertUserCommand): UserUpsertRequestDto {
-    return {
+    const dto: UserUpsertRequestDto = {
       FullName: cmd.fullName ?? null,
       LastName: cmd.lastName ?? null,
       SecondLastName: cmd.secondLastName ?? null,
@@ -36,8 +36,14 @@ export class UserMapper {
       Email: cmd.email,
       CountryId: cmd.countryId ?? null,
       DependencyId: cmd.dependencyId ?? null,
+      PositionId: cmd.positionId ?? null,
       Status: cmd.status ? UserStatusMapper.toDto(cmd.status) : null,
-      ExpirationDate: cmd.expirationDate ? cmd.expirationDate.toISOString() : null,
     };
+
+    if (cmd.expirationDate) {
+      dto.ExpirationDate = cmd.expirationDate.toISOString();
+    }
+
+    return dto;
   }
 }

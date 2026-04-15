@@ -62,12 +62,14 @@
   &__wrapper {
     border: 1px solid $border;
     border-radius: $radius-md;
-    overflow: hidden;
+    overflow-x: auto;
+    overflow-y: hidden;
     margin-top: 12px;
   }
 
   &__table {
     width: 100%;
+    min-width: max-content;
     border-collapse: collapse;
     font-size: $font-size-base;
   }
@@ -104,10 +106,14 @@
     font-size: $font-size-sm;
 
     &--actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
+      white-space: nowrap;
     }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
   }
 
   &__table tbody tr:last-child &__td {

@@ -8,9 +8,9 @@ import { ValidationRepository } from '../../domain/repositories/validation.repos
 export class AcceptCorrespondenceUseCase {
   private readonly repository = inject(ValidationRepository);
 
-  async execute(id: number): Promise<Result<void, AppError>> {
+  async execute(id: number, userId: number, description: string): Promise<Result<void, AppError>> {
     try {
-      await this.repository.accept(id);
+      await this.repository.accept(id, userId, description);
       return Ok(undefined);
     } catch (error: any) {
       return Err({ message: extractHttpError(error) ?? 'Error al aceptar la correspondencia' });

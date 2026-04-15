@@ -9,6 +9,7 @@ export class GetUserCatalogsUseCase {
     return Promise.all([
       this.repo.getCountries(),
       this.repo.getDependencies(),
+      this.repo.getPositions(),
       this.repo.getRoles(),
     ]);
   }

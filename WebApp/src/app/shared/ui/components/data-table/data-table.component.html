@@ -5,6 +5,7 @@
       @if (!action.visible || action.visible()) {
         <button
           [ngClass]="['app-data-table__header-btn', 'app-data-table__header-btn--' + action.type]"
+          [disabled]="action.disabled?.() ?? false"
           (click)="action.handler()">
           @if (action.icon && isIconPath(action.icon)) {
             {{ action.label }}
@@ -91,17 +92,19 @@
             <td
               class="app-data-table__td app-data-table__td--actions"
               (click)="$event.stopPropagation()">
-              @for (action of config().actions; track action.label) {
-                @if (!action.visible || action.visible(item)) {
-                  <button
-                    [ngClass]="['app-data-table__action-btn', action.actionType ? 'app-data-table__action-btn--' + action.actionType : '']"
-                    [disabled]="action.disabled?.(item) ?? false"
-                    (click)="action.handler(item)"
-                    [title]="action.label">
-                    {{ action.icon }}
-                  </button>
+              <div class="app-data-table__actions">
+                @for (action of config().actions; track action.label) {
+                  @if (!action.visible || action.visible(item)) {
+                    <button
+                      [ngClass]="['app-data-table__action-btn', action.actionType ? 'app-data-table__action-btn--' + action.actionType : '']"
+                      [disabled]="action.disabled?.(item) ?? false"
+                      (click)="action.handler(item)"
+                      [title]="action.label">
+                      {{ action.icon }}
+                    </button>
+                  }
                 }
-              }
+              </div>
             </td>
           }
         </tr>

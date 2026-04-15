@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ReactiveFormsModule } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { UserFormViewModel } from 'app/features/security/user/application/view-models/user-form.viewmodel';
@@ -14,15 +14,11 @@ import { ValidationService } from 'app/shared/validators/validation.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [UserFormViewModel],
 })
-export class UserCreateModalComponent implements OnInit {
+export class UserCreateModalComponent {
   private readonly dialogRef = inject(MatDialogRef<UserCreateModalComponent, User | null>);
 
   readonly vm         = inject(UserFormViewModel);
   readonly validation = inject(ValidationService);
-
-  async ngOnInit(): Promise<void> {
-    await this.vm.loadCatalogs();
-  }
 
   async onSearchAD(): Promise<void> {
     const user = await this.vm.searchInAD();
@@ -35,6 +31,10 @@ export class UserCreateModalComponent implements OnInit {
   }
 
   cancel(): void {
+    if (this.vm.searching()) {
+      return;
+    }
+
     this.dialogRef.close(null);
   }
 }

@@ -34,10 +34,13 @@ export class UserHttpRepository implements UserRepository {
   }
 
   async create(command: UpsertUserCommand): Promise<User> {
-    const dto = await firstValueFrom(
-      this.http.post<UserDto>(this.urlUser, UserMapper.commandToUpsertDto(command)),
+    const request = UserMapper.commandToUpsertDto(command);
+    request.Status = 1;
+    console.log(request);
+    const response = await firstValueFrom(
+      this.http.post<ApiResult<UserDto>>(this.urlUser, request),
     );
-    return UserMapper.fromDto(dto);
+    return UserMapper.fromDto(response.Data);
   }
 
   async update(id: number, command: UpsertUserCommand): Promise<void> {

@@ -15,7 +15,9 @@ export interface UserUpsertRequestDto {
 
   DependencyId?: number | null;
 
-  Status?: string | null;
+  PositionId?: number | null;
+
+  Status?: string | number | null;
 
   ExpirationDate?: string | null;
 }

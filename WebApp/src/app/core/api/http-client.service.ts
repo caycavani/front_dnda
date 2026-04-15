@@ -1,6 +1,7 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
-import { Observable, retry } from 'rxjs';
+import { Observable } from 'rxjs';
+
 export interface HttpRequestOptions {
   headers?: HttpHeaders;
   params?: HttpParams | Record<string, string | number | boolean>;
@@ -15,7 +16,7 @@ export class HttpClientService {
   }
 
   post<T>(url: string, body: unknown, options?: HttpRequestOptions): Observable<T> {
-    return this.http.post<T>(url, body, options).pipe(retry(2));
+    return this.http.post<T>(url, body, options);
   }
 
   put<T>(url: string, body: unknown, options?: HttpRequestOptions): Observable<T> {

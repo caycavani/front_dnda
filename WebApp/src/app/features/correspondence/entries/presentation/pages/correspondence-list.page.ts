@@ -45,7 +45,7 @@ export class CorrespondenceListPage implements OnInit {
       { key: 'radicationCode',          label: 'Radicado',         type: 'code' },
       { key: 'stateInDays',             label: 'SLA',              type: 'sla' },
       { key: 'createdDate',              label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
-      { key: 'destinationDependencyName', label: 'Asignado a' },
+      { key: 'assignedToName', label: 'Asignado a' },
       { key: 'stateName',               label: 'Estado',           type: 'badge',
         badgeClass: (item) => item.stateName.toLowerCase() },
     ],
