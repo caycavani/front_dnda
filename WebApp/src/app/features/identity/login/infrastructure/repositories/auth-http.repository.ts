@@ -15,7 +15,7 @@ export class AuthHttpRepository implements AuthRepository {
 
   async login(username: string, password: string): Promise<string> {
     const response = await firstValueFrom(
-      this.http.post<{ Data: string }>(`${this.baseUrl}/auth/login`, { username, password }),
+      this.http.post<{ Data: string }>(`${this.baseUrl}/login`, { username, password }),
     );
     return response.Data;
   }
