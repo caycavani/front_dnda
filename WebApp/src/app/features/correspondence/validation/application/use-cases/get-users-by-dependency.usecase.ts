@@ -3,15 +3,15 @@ import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { AppError } from 'app/shared/domain/app-error';
 import { Err, Ok, Result } from 'app/shared/domain/result';
 import { UserSummary } from '../../domain/entities/user-summary';
-import { ValidationRepository } from '../../domain/repositories/validation.repository';
+import { UserSummaryRepository } from '../../domain/repositories/user-summary.repository';
 
 @Injectable()
 export class GetUsersByDependencyUseCase {
-  private readonly repository = inject(ValidationRepository);
+  private readonly repository = inject(UserSummaryRepository);
 
   async execute(dependencyId: number): Promise<Result<UserSummary[], AppError>> {
     try {
-      const users = await this.repository.getUsersByDependency(dependencyId);
+      const users = await this.repository.getByDependency(dependencyId);
       return Ok(users);
     } catch (error: any) {
       return Err({ message: extractHttpError(error) ?? 'Error al cargar los funcionarios' });

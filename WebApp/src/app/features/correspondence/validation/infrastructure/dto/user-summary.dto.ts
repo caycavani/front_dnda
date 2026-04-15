@@ -1,6 +1,8 @@
 export interface UserSummaryDto {
-  UserId: number;
+  Id: number;
   FullName: string;
-  UserName: string;
-  Email: string;
+  Position: {
+    Id: number;
+    Name: string;
+  };
 }
