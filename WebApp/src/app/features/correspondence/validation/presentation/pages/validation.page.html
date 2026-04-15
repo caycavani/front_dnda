@@ -60,5 +60,6 @@
     [pageIndex]="vm.page()"
     [isSearchMode]="vm.isSearchMode()"
     (pageChange)="vm.changePage($event.pageIndex, $event.pageSize)"
+    (selectionChange)="vm.setSelectedIds($event)"
   />
 </div>

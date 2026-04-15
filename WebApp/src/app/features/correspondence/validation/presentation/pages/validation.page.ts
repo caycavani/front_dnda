@@ -1,9 +1,9 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  inject,
   Injector,
   OnInit,
+  inject,
   signal,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
@@ -19,6 +19,10 @@ import { CorrespondenceTableComponent } from 'app/features/correspondence/_share
 import { VALIDATION_PROVIDERS } from '../../application/validation.providers';
 import { ValidationViewModel } from '../../application/view-models/validation.viewmodel';
 import { RejectReasonDialogComponent } from '../components/reject-reason-dialog/reject-reason-dialog.component';
+import {
+  AcceptDialogComponent,
+  AcceptDialogData,
+} from '../components/accept-dialog/accept-dialog.component';
 
 @Component({
   selector: 'app-validation',
@@ -54,7 +58,7 @@ export class ValidationPage implements OnInit {
       {
         label: 'Aceptar',
         icon: '✅',
-        handler: (item) => this.vm.accept(item.id),
+        handler: (item) => this.onAccept(item),
         disabled: (item) => this.vm.isProcessing(item.id),
       },
       {
@@ -71,6 +75,12 @@ export class ValidationPage implements OnInit {
         icon: 'assets/svg/excel.svg',
         type: 'success',
         handler: () => this.vm.exportExcel(),
+      },
+      {
+        label: 'Aprobar seleccionados',
+        type: 'primary',
+        handler: () => this.onApproveSelected(),
+        disabled: () => !this.vm.hasSelection(),
       },
     ],
     showCheckbox: true,
@@ -113,6 +123,64 @@ export class ValidationPage implements OnInit {
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
   // firstValueFrom used here as the only viable bridge. See handbook 4.4.
+  async onAccept(item: Correspondence): Promise<void> {
+    if (this.vm.isProcessing(item.id)) {
+      return;
+    }
+
+    const users = await this.vm.loadUsersForDependencies([item.destinationDependencyId]);
+    if (!users) {
+      return;
+    }
+
+    const data: AcceptDialogData = {
+      correspondenceIds: [item.id],
+      users,
+      onConfirm: (userId, description) =>
+        this.vm.acceptCorrespondences([item.id], userId, description),
+    };
+
+    this.matDialog.open(AcceptDialogComponent, {
+      injector: this.injector,
+      data,
+      width: '480px',
+      disableClose: true,
+    });
+  }
+
+  async onApproveSelected(): Promise<void> {
+    const ids = this.vm.selectedIds();
+    if (ids.length === 0) {
+      return;
+    }
+
+    const selectedCorrespondences = this.vm.correspondences()
+      .filter((c) => ids.includes(c.id));
+
+    const dependencyIds = [
+      ...new Set(selectedCorrespondences.map((c) => c.destinationDependencyId)),
+    ];
+
+    const users = await this.vm.loadUsersForDependencies(dependencyIds);
+    if (!users) {
+      return;
+    }
+
+    const data: AcceptDialogData = {
+      correspondenceIds: ids,
+      users,
+      onConfirm: (userId, description) =>
+        this.vm.acceptCorrespondences(ids, userId, description),
+    };
+
+    this.matDialog.open(AcceptDialogComponent, {
+      injector: this.injector,
+      data,
+      width: '480px',
+      disableClose: true,
+    });
+  }
+
   async onReject(item: Correspondence): Promise<void> {
     if (this.vm.isProcessing(item.id)) {
       return;
