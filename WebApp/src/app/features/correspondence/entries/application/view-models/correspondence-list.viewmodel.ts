@@ -21,6 +21,8 @@ export class CorrespondenceListViewModel {
   size = signal(10);
   total = signal(0);
   loading = signal(false);
+  printerStatus = signal<'detecting' | 'ready' | 'unavailable'>('detecting');
+  error = signal<string | null>(null);
 
   filters = {
     filterValue: signal(''),
@@ -34,6 +36,17 @@ export class CorrespondenceListViewModel {
       this.filterField.set(value);
     },
   };
+
+  async initPrinter(): Promise<void> {
+    this.printerStatus.set('detecting');
+    this.error.set(null);
+    try {
+      const device = await this.facade.getDefaultPrinter();
+      this.printerStatus.set(device ? 'ready' : 'unavailable');
+    } catch {
+      this.printerStatus.set('unavailable');
+    }
+  }
 
   async load(): Promise<void> {
     this.loading.set(true);
@@ -176,6 +189,7 @@ export class CorrespondenceListViewModel {
       const code = error instanceof Error ? error.message : null;
       const message = this.resolvePrintErrorMessage(code);
 
+      this.error.set(message);
       this.notificationService.show({
         type: 'error',
         message,

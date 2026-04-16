@@ -121,6 +121,10 @@ export class CorrespondenceFacade {
     return this.getZebraPrintersUseCase.execute();
   }
 
+  async getDefaultPrinter(): Promise<ZebraDevice | null> {
+    return this.getZebraPrintersUseCase.executeDefault();
+  }
+
   async printSticker(correspondence: Correspondence, deviceUid: string): Promise<void> {
     await this.printCorrespondenceStickerUseCase.execute(correspondence, deviceUid);
   }

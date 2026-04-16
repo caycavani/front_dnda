@@ -8,4 +8,8 @@ export class GetZebraPrintersUseCase {
   async execute(): Promise<ZebraDevice[]> {
     return this.repository.getDevices();
   }
+
+  async executeDefault(): Promise<ZebraDevice | null> {
+    return this.repository.getDefaultDevice();
+  }
 }

@@ -17,11 +17,35 @@ declare const BrowserPrint: {
     error: (err: unknown) => void,
     type?: string,
   ) => void;
+  getDefaultDevice: (
+    type: string,
+    success: (device: BrowserPrintDevice | null) => void,
+    error: (err: unknown) => void,
+  ) => void;
 };
 
 @Injectable()
 export class BrowserPrintZebraRepository implements ZebraPrinterRepository {
   private readonly deviceCache = new Map<string, BrowserPrintDevice>();
+
+  async getDefaultDevice(): Promise<ZebraDevice | null> {
+    if (typeof BrowserPrint === 'undefined') {
+      throw new Error('ZEBRA_BROWSER_PRINT_UNAVAILABLE');
+    }
+
+    return new Promise((resolve, reject) => {
+      BrowserPrint.getDefaultDevice(
+        'printer',
+        (device: BrowserPrintDevice | null) => {
+          if (device) {
+            this.deviceCache.set(device.uid, device);
+          }
+          resolve(device ? { name: device.name, uid: device.uid } : null);
+        },
+        (error: unknown) => reject(this.toRepositoryError(error, 'ZEBRA_PRINTER_NOT_FOUND')),
+      );
+    });
+  }
 
   async getDevices(): Promise<ZebraDevice[]> {
     if (typeof BrowserPrint === 'undefined') {
