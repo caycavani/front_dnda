@@ -17,9 +17,6 @@ export const PERMISSIONS = {
     // Legacy — kept for backward compatibility; do not use as route guard
     ASSIGN: 'CORASSIGN',
     MY_MAILBOX: 'CORMAILBOX',
-    // --- Reparto de área ---
-    // TODO: confirm code with backend; placeholder until formally defined
-    AREA_DISPATCH: 'CORAREADISP',
     // --- Mi Bandeja actions ---
     // TODO: confirm codes with backend; placeholders until formally defined
     TRANSFER: 'CORTRANSFER',

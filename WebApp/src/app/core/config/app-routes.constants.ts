@@ -9,10 +9,8 @@ export const APP_ROUTES = {
     ENTRY:             '/DNDA/Correspondence/entries',
     STATUS:            '/DNDA/Correspondence/entries/status',
     VALIDATION:        '/DNDA/Correspondence/validation',
-    AREA_DISPATCH:     '/DNDA/Correspondence/reparto-area',
     MY_MAILBOX:        '/DNDA/Correspondence/mi-bandeja',
     INBOX:             '/DNDA/Correspondence/inbox',
-    EXTERNAL_DISPATCH: '/DNDA/Correspondence/reparto-externo',
   },
   CATALOGS: {
     COUNTRIES:      '/DNDA/Catalogs/countries',
