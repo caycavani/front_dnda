@@ -39,20 +39,25 @@ export class CorrespondenceListPage implements OnInit {
   protected readonly showFilters = signal(false);
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
-  // firstValueFrom used here as the only viable bridge. See handbook §4.4.
+  // firstValueFrom used here as the only viable bridge. See handbook section 4.4.
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
-      { key: 'radicationCode',          label: 'Radicado',         type: 'code' },
-      { key: 'stateInDays',             label: 'SLA',              type: 'sla' },
-      { key: 'createdDate',              label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
+      { key: 'radicationCode', label: 'Radicado', type: 'code' },
+      { key: 'stateInDays', label: 'SLA', type: 'sla' },
+      { key: 'createdDate', label: 'Fecha Radicacion', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
       { key: 'assignedToName', label: 'Asignado a' },
-      { key: 'stateName',               label: 'Estado',           type: 'badge',
-        badgeClass: (item) => item.stateName.toLowerCase() },
+      {
+        key: 'stateName',
+        label: 'Estado',
+        type: 'badge',
+        badgeClass: (item) => item.stateName.toLowerCase(),
+      },
     ],
     actions: [
-      { label: 'Ver',      icon: '👁️', actionType: 'view',   handler: (item) => this.openViewModal(item) },
-      { label: 'Editar',   icon: '✏️', actionType: 'edit',   handler: (item) => this.openEditModal(item) },
-      { label: 'Correo',   icon: '✉️',                       handler: (_item) => {} },
+      { label: 'Ver', icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },
+      { label: 'Editar', icon: '✏️', actionType: 'edit', handler: (item) => this.openEditModal(item) },
+      { label: 'Correo', icon: '✉️', handler: (_item) => {} },
+      { label: 'Imprimir sticker', icon: '🖨️', handler: (item) => void this.vm.printSticker(item) },
       { label: 'Eliminar', icon: '🗑️', actionType: 'delete', handler: (item) => this.vm.remove(item.id!) },
     ],
     headerActions: [
@@ -72,10 +77,10 @@ export class CorrespondenceListPage implements OnInit {
     showCheckbox: true,
     showExpand: true,
     expandContent: (item): ExpandField[] => [
-      { label: 'Remitente',   value: item.remitterName },
+      { label: 'Remitente', value: item.remitterName },
       { label: 'Dependencia', value: item.destinationDependencyName },
-      { label: 'Proceso',     value: item.processTypeName },
-      { label: 'Asunto',      value: item.subject ?? '' },
+      { label: 'Proceso', value: item.processTypeName },
+      { label: 'Asunto', value: item.subject ?? '' },
     ],
   };
 

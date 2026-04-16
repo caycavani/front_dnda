@@ -239,6 +239,11 @@
           "error": "No se logro realizar la busqueda por el parametro seleccionado"
         }
       },
+      "entries": {
+        "printSuccess": "Sticker enviado a la impresora correctamente",
+        "printerNotFound": "No se encontro ninguna impresora disponible",
+        "printError": "Ocurrio un error al enviar el sticker a la impresora"
+      },
       "attachments": {
         "invalidMime": "Formato de archivo no permitido",
         "invalidSize": "El archivo supera el limite permitido.",
