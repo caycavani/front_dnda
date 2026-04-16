@@ -28,14 +28,13 @@ export class ValidationHttpRepository implements ValidationRepository {
     return PageMapper.fromApiResult(response, CorrespondenceMapper.toDomain);
   }
 
-  async accept(id: number, userId: number, description: string): Promise<void> {
+  async accept(id: number, description: string): Promise<void> {
     await firstValueFrom(
       this.http.post<ApiResult<void>>(this.boxUrl, {
         Decision: 2,
         CorrespondenceId: id,
         IsAccepted: true,
         Description: description,
-        UserId: userId,
       }),
     );
   }

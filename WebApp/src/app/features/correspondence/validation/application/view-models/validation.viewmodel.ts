@@ -2,7 +2,6 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
-import { UserSummary } from '../../domain/entities/user-summary';
 import { ValidationFacade } from '../facades/validation.facade';
 
 @Injectable()
@@ -73,68 +72,38 @@ export class ValidationViewModel {
   }
 
   /**
-   * Obtiene la unión de funcionarios de todas las dependencias indicadas, sin duplicados.
-   * Retorna null si alguna dependencia falla y ya notificó el error.
-   */
-  async loadUsersForDependencies(dependencyIds: number[]): Promise<UserSummary[] | null> {
-    const uniqueDependencyIds = [...new Set(dependencyIds)];
-    const allUsers = new Map<number, UserSummary>();
-
-    for (const depId of uniqueDependencyIds) {
-      const result = await this.facade.getUsersByDependency(depId);
-      if (!result.ok) {
-        this.notificationService.show({
-          type: 'error',
-          message: 'features.correspondence.validation.loadUsersError',
-          detail: result.error.message,
-        });
-        return null;
-      }
-      for (const user of result.value) {
-        allUsers.set(user.id, user);
-      }
-    }
-
-    return [...allUsers.values()];
-  }
-
-  /**
-   * Acepta una lista de correspondencias secuencialmente con el funcionario y descripción dados.
+   * Acepta una lista de correspondencias secuencialmente.
    * Los exitosos se eliminan de la tabla. Los fallidos se notifican pero no se eliminan.
    */
-  async acceptCorrespondences(
-    ids: number[],
-    userId: number,
-    description: string,
-  ): Promise<void> {
-    for (const id of ids) {
-      this.startProcessing(id);
+  async accept(items: Correspondence[]): Promise<void> {
+    for (const item of items) {
+      this.startProcessing(item.id);
     }
 
     let successCount = 0;
 
-    for (const id of ids) {
+    for (const item of items) {
       try {
-        const result = await this.facade.accept(id, userId, description);
+        const result = await this.facade.accept(item.id);
 
         if (result.ok) {
-          this.removeCorrespondence(id);
+          this.removeCorrespondence(item.id);
           successCount++;
         } else {
           this.notificationService.show({
             type: 'error',
             message: 'features.correspondence.validation.acceptError',
-            detail: result.error.message,
+            detail: `Radicado ${item.radicationCode}: ${result.error.message}`,
           });
         }
       } catch (error: any) {
         this.notificationService.show({
           type: 'error',
           message: 'features.correspondence.validation.acceptError',
-          detail: extractHttpError(error) ?? undefined,
+          detail: `Radicado ${item.radicationCode}: ${extractHttpError(error)}`,
         });
       } finally {
-        this.finishProcessing(id);
+        this.finishProcessing(item.id);
       }
     }
 
