@@ -38,8 +38,6 @@ export class CorrespondenceListPage implements OnInit {
   protected readonly vm = inject(CorrespondenceListViewModel);
   protected readonly showFilters = signal(false);
 
-  // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
-  // firstValueFrom used here as the only viable bridge. See handbook section 4.4.
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
       { key: 'radicationCode', label: 'Radicado', type: 'code' },
