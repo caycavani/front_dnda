@@ -1,5 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { SessionService } from './session.service';
+import { PermissionService } from './permission.service';
 import { NavigationService } from 'app/shell/navigation/navigation.service';
 import { mapTokenToSession } from '../infrastructure/security/session-token.mapper';
 import { TokenStorage } from '../infrastructure/storage/token-storage.service';
@@ -9,6 +10,7 @@ import { AuthRepository } from 'app/features/identity/login/domain/repositories/
 @Injectable({ providedIn: 'root' })
 export class SessionFacade {
   private readonly session = inject(SessionService);
+  private readonly permissionService = inject(PermissionService);
   private readonly navigation = inject(NavigationService);
   private readonly tokenStorage = inject(TokenStorage);
   private readonly authRepo = inject(AuthRepository);
@@ -16,6 +18,10 @@ export class SessionFacade {
 
   user = this.session.user;
   isAuthenticated = this.session.isAuthenticated;
+
+  hasPermission(code: string): boolean {
+    return this.permissionService.has(code);
+  }
 
   startSession(token: string, codes: string[]): void {
     const { user } = mapTokenToSession(token);
