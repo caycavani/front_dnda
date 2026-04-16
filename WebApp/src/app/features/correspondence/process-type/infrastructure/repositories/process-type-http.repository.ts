@@ -10,7 +10,7 @@ import { environment } from 'environments/environment';
 @Injectable({ providedIn: 'root' })
 export class ProcessTypeHttpRepository implements ProcessTypeRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url = `${environment.api.correspondenceManager}/ProcessTypes/ProcessTypeList`;
+  private readonly url = `${environment.api.correspondenceManager}/api/v1/ProcessTypes/ProcessTypeList`;
 
   async getAll(): Promise<ProcessType[]> {
     const response = await firstValueFrom(this.http.get<ProcessTypeDto[]>(this.url));

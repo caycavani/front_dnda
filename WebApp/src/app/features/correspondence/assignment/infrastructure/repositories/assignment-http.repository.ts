@@ -14,7 +14,7 @@ import { AssignmentRepository } from '../../domain/repositories/assignment.repos
 @Injectable()
 export class AssignmentHttpRepository implements AssignmentRepository {
   private readonly http = inject(HttpClientService);
-  private readonly baseUrl = `${environment.api.correspondenceManager}/correspondence`;
+  private readonly baseUrl = `${environment.api.correspondenceManager}/api/v1/correspondence`;
 
   async getAll(page: number, size: number): Promise<Page<Correspondence>> {
     // TODO: confirmar con backend que GET /correspondence/boxAssigned responde correctamente.

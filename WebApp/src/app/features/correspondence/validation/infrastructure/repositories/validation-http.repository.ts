@@ -14,8 +14,8 @@ import { ValidationRepository } from '../../domain/repositories/validation.repos
 @Injectable()
 export class ValidationHttpRepository implements ValidationRepository {
   private readonly http = inject(HttpClientService);
-  private readonly baseUrl = `${environment.api.correspondenceManager}/correspondence`;
-  private readonly boxUrl = `${environment.api.correspondenceManager}/correspondenceBox`;
+  private readonly baseUrl = `${environment.api.correspondenceManager}/api/v1/correspondence`;
+  private readonly boxUrl = `${environment.api.correspondenceManager}/api/v1/correspondenceBox`;
 
   async getAll(page: number, size: number): Promise<Page<Correspondence>> {
     const response = await firstValueFrom(

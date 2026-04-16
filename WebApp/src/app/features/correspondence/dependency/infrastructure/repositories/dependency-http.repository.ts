@@ -10,7 +10,7 @@ import { DependencyMapper } from '../mappers/dependency.mapper';
 @Injectable({ providedIn: 'root' })
 export class DependencyHttpRepository implements DependencyRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url = `${environment.api.correspondenceManager}/dependencies`;
+  private readonly url = `${environment.api.correspondenceManager}/api/v1/dependencies`;
 
   async getAll(): Promise<Dependency[]> {
     const response = await firstValueFrom(this.http.get<DependencyDto[]>(this.url));

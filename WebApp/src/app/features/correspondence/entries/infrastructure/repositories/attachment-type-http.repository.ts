@@ -13,7 +13,7 @@ import { AttachmentTypeMapper } from '../mappers/attachment-type.mapper';
 @Injectable()
 export class AttachmentTypeHttpRepository implements AttachmentTypeRepository {
   private readonly http = inject(HttpClientService);
-  private readonly baseUrl = `${environment.api.correspondenceManager}/attachmentType`;
+  private readonly baseUrl = `${environment.api.correspondenceManager}/api/v1/attachmentType`;
 
   async getByProcessType(processTypeId: number): Promise<AttachmentType[]> {
     const response = await firstValueFrom(

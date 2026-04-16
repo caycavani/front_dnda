@@ -19,7 +19,7 @@ import { EmailMapper } from '../mappers/email.mapper';
 @Injectable()
 export class EmailHttpRepository implements EmailRepository {
   private readonly http    = inject(HttpClientService);
-  private readonly url     = `${environment.api.correspondenceManager}/emails`;
+  private readonly url     = `${environment.api.correspondenceManager}/api/v1/emails`;
 
   // ARCHITECTURAL EXCEPTION: HttpClientService does not expose responseType: 'blob'
   // (see HttpClientService — only returns Observable<T> with JSON responses).

@@ -12,7 +12,7 @@ import { UserSummaryMapper } from '../mappers/user-summary.mapper';
 @Injectable()
 export class UserSummaryHttpRepository implements UserSummaryRepository {
   private readonly http = inject(HttpClientService);
-  private readonly baseUrl = `${environment.api.auth}/users/summary`;
+  private readonly baseUrl = `${environment.api.auth}/api/v1/users/summary`;
 
   async getByDependency(dependencyId: number): Promise<UserSummary[]> {
     const response = await firstValueFrom(

@@ -14,7 +14,7 @@ import { MyMailboxRepository } from '../../domain/repositories/my-mailbox.reposi
 @Injectable()
 export class MyMailboxHttpRepository implements MyMailboxRepository {
   private readonly http = inject(HttpClientService);
-  private readonly baseUrl = `${environment.api.correspondenceManager}/correspondence`;
+  private readonly baseUrl = `${environment.api.correspondenceManager}/api/v1/correspondence`;
 
   async getAll(page: number, size: number): Promise<Page<Correspondence>> {
     const response = await firstValueFrom(

@@ -40,7 +40,7 @@ import { ProcessTypeRef } from '../../domain/references/procesType-ref';
 @Injectable()
 export class CorrespondenceCatalogHttpRepository implements CorrespondenceCatalogRepository {
   private readonly http = inject(HttpClientService);
-  private readonly baseUrl = `${environment.api.correspondenceManager}`;
+  private readonly baseUrl = `${environment.api.correspondenceManager}/api/v1`;
 
   async getCountries(): Promise<Page<CountryRef>> {
     const response = await firstValueFrom(

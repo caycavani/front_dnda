@@ -10,7 +10,7 @@ import { environment } from 'environments/environment';
 @Injectable({ providedIn: 'root' })
 export class CustomerHttpRepository implements CustomerRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url = `${environment.api.correspondenceManager}/Customer`;
+  private readonly url = `${environment.api.correspondenceManager}/api/v1/Customer`;
 
   async getAll(): Promise<Customer[]> {
     const response = await firstValueFrom(this.http.get<CustomerDto[]>(`${this.url}/CustomerList`));

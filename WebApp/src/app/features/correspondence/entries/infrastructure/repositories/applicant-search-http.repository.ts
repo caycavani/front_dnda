@@ -20,9 +20,9 @@ import { HttpParams } from '@angular/common/http';
 @Injectable()
 export class ApplicantSearchHttpRepository implements ApplicantSearchRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url = `${environment.api.correspondenceManager}`;
-  private readonly urlApplicants = `${environment.api.correspondenceManager}/applicants`;
-  private readonly urlCustomer = `${environment.api.correspondenceManager}/customers`;
+  private readonly url = `${environment.api.correspondenceManager}/api/v1`;
+  private readonly urlApplicants = `${environment.api.correspondenceManager}/api/v1/applicants`;
+  private readonly urlCustomer = `${environment.api.correspondenceManager}/api/v1/customers`;
 
   // async search(query: ApplicantSearchQuery): Promise<ApplicantSummary[]> {
   //   await new Promise((resolve) => setTimeout(resolve, 3000));
