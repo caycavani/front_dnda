@@ -6,7 +6,7 @@ export const AssignmentRoutes: Routes = [
   {
     path: '',
     canActivate: [permissionGuard],
-    data: { permissions: [PERMISSIONS.CORRESPONDENCE.ASSIGN] },
+    data: { permissions: [PERMISSIONS.CORRESPONDENCE.AREA_DISPATCH] },
     loadComponent: () =>
       import('./presentation/pages/assignment.page').then((m) => m.AssignmentPage),
   },

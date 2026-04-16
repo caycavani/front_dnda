@@ -11,12 +11,12 @@ export const CorrespondenceRoutes: Routes = [
       import('./validation/validation.routes').then((m) => m.ValidationRoutes),
   },
   {
-    path: 'assignment',
+    path: 'reparto-area',
     loadChildren: () =>
       import('./assignment/assignment.routes').then((m) => m.AssignmentRoutes),
   },
   {
-    path: 'my-mailbox',
+    path: 'mi-bandeja',
     loadChildren: () =>
       import('./my-mailbox/my-mailbox.routes').then((m) => m.MyMailboxRoutes),
   },
@@ -25,4 +25,10 @@ export const CorrespondenceRoutes: Routes = [
     loadChildren: () =>
       import('./inbox/inbox.routes').then((m) => m.InboxRoutes),
   },
+  // TODO: Prioridad 8 — conectar external-dispatch.routes cuando se implemente el feature
+  // {
+  //   path: 'reparto-externo',
+  //   loadChildren: () =>
+  //     import('./external-dispatch/external-dispatch.routes').then((m) => m.ExternalDispatchRoutes),
+  // },
 ];

@@ -78,16 +78,22 @@ export const NAV_CATALOG: NavCatalogItem[] = [
         permission: PERMISSIONS.CORRESPONDENCE.VALIDATE,
       },
       {
-        label: 'Reparto',
-        icon: 'fa fa-check-circle',
-        route: APP_ROUTES.CORRESPONDENCE.ASSIGNMENT,
-        permission: PERMISSIONS.CORRESPONDENCE.ASSIGN,
+        label: 'Reparto de Área',
+        icon: 'fa fa-users',
+        route: APP_ROUTES.CORRESPONDENCE.AREA_DISPATCH,
+        permission: PERMISSIONS.CORRESPONDENCE.AREA_DISPATCH,
       },
       {
         label: 'Mi Bandeja',
         icon: 'fa fa-inbox',
         route: APP_ROUTES.CORRESPONDENCE.MY_MAILBOX,
         permission: PERMISSIONS.CORRESPONDENCE.MY_MAILBOX,
+      },
+      {
+        label: 'Reparto Externo',
+        icon: 'fa fa-share-alt',
+        route: APP_ROUTES.CORRESPONDENCE.EXTERNAL_DISPATCH,
+        permission: PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH,
       },
       {
         label:      'Bandeja de correo',
