@@ -1,85 +1,55 @@
-# ===============================
-# TRIGGER
-# ===============================
 trigger:
   branches:
     include:
       - dev
       - main
 
-# ===============================
-# PARÁMETROS (solo manual)
-# ===============================
-parameters:
-- name: branch
-  displayName: Selecciona la rama a construir/desplegar
-  type: string
-  default: dev
-  values:
-    - dev
-    - main
-
-# ===============================
-# VARIABLES
-# ===============================
 variables:
 - group: swa-vg
 
-# Rama efectiva
-- name: EffectiveBranch
-  ${{ if eq(variables['Build.Reason'], 'Manual') }}:
-    value: ${{ parameters.branch }}
-  ${{ if ne(variables['Build.Reason'], 'Manual') }}:
-    value: $(Build.SourceBranchName)
+- name: nodeVersion
+  value: '20.x'
 
-# Environment destino
-- name: TargetEnvironment
-  ${{ if eq(variables['EffectiveBranch'], 'main') }}:
-    value: production
-  ${{ if ne(variables['EffectiveBranch'], 'main') }}:
-    value: development
+- name: uiFolder
+  value: 'WebApp'
 
-# Rama de producción para SWA
-- name: ProductionBranchForSWA
-  ${{ if eq(variables['EffectiveBranch'], 'main') }}:
-    value: main
-  ${{ if ne(variables['EffectiveBranch'], 'main') }}:
-    value: dev
+- name: appName
+  value: 'WebApp'
 
-# ===============================
-# STAGES
-# ===============================
+# ======================================================
+# STAGE 1 — BUILD
+# ======================================================
 stages:
-
-# =====================================================
-# BUILD
-# =====================================================
 - stage: Build
-  displayName: "Build Frontend Angular ($(EffectiveBranch))"
+  displayName: Build Frontend Angular
   jobs:
   - job: BuildJob
-    displayName: "Build Angular 20 con Bun"
+    displayName: Build Angular (Production)
     pool:
-      name: DNDA-Pool-Linux
-    variables:
-      nodeVersion: '20.x'
-      appName: 'WebApp'
-      uiFolder: 'WebApp'
+      name: DNDA-Pool-Linux   # ✅ agente self-hosted correcto
     steps:
     - checkout: self
 
     - task: NodeTool@0
+      displayName: Install Node.js
       inputs:
         versionSpec: $(nodeVersion)
-      displayName: "Instalar Node.js"
+
+    # 🔴 Paso crítico: dependencias del sistema
+    - script: |
+        set -e
+        sudo apt-get update
+        sudo apt-get install -y unzip curl
+      displayName: Install system dependencies (curl, unzip)
 
     - script: |
         set -e
+        echo "Installing Bun..."
         curl -fsSL https://bun.sh/install | bash
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"
         bun --version
-      displayName: "Instalar Bun"
+      displayName: Install Bun
 
     - script: |
         set -e
@@ -87,7 +57,7 @@ stages:
         export PATH="$BUN_INSTALL/bin:$PATH"
         bun install
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
-      displayName: "bun install"
+      displayName: Install dependencies
 
     - script: |
         set -e
@@ -95,23 +65,28 @@ stages:
         export PATH="$BUN_INSTALL/bin:$PATH"
         bunx ng build --configuration production
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
-      displayName: "Build Angular"
+      displayName: Build Angular (production)
 
-    - publish: "$(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)/browser"
+    - script: |
+        echo "Verifying dist contents:"
+        ls -la $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
+      displayName: Verify dist folder
+
+    - publish: $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
       artifact: drop
-      displayName: "Publicar artefacto"
+      displayName: Publish frontend artifact
 
-# =====================================================
-# DEPLOY
-# =====================================================
-- stage: Deploy
-  displayName: "Deploy a Azure Static Web Apps ($(TargetEnvironment))"
+# ======================================================
+# STAGE 2 — DEPLOY DEV
+# ======================================================
+- stage: Deploy_Dev
+  displayName: Deploy Frontend DEV
   dependsOn: Build
-  condition: succeeded()
+  condition: eq(variables['Build.SourceBranchName'], 'dev')
   jobs:
-  - deployment: DeployFrontend
-    displayName: "Deploy Angular a SWA"
-    environment: $(TargetEnvironment)
+  - deployment: DeployDev
+    displayName: Deploy DEV
+    environment: development
     pool:
       name: DNDA-Pool-Linux
     strategy:
@@ -120,19 +95,61 @@ stages:
           steps:
           - download: current
             artifact: drop
+            displayName: Download artifact
 
           - script: |
               set -e
               rm -rf swa_deploy
               mkdir swa_deploy
               cp -R "$(Pipeline.Workspace)/drop/." swa_deploy/
-            displayName: "Preparar artefacto"
+              echo "Contents of swa_deploy:"
+              ls -la swa_deploy
+            displayName: Prepare SWA folder
 
           - task: AzureStaticWebApp@0
-            displayName: "Deploy to Azure SWA"
+            displayName: Deploy to Azure Static Web Apps (DEV)
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
               app_location: swa_deploy
               output_location: .
               skip_api_build: true
-              production_branch: $(ProductionBranchForSWA)
+              production_branch: dev
+
+# ======================================================
+# STAGE 3 — DEPLOY PROD
+# ======================================================
+- stage: Deploy_Prod
+  displayName: Deploy Frontend PROD
+  dependsOn: Build
+  condition: eq(variables['Build.SourceBranchName'], 'main')
+  jobs:
+  - deployment: DeployProd
+    displayName: Deploy PROD
+    environment: production
+    pool:
+      name: DNDA-Pool-Linux
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: drop
+            displayName: Download artifact
+
+          - script: |
+              set -e
+              rm -rf swa_deploy
+              mkdir swa_deploy
+              cp -R "$(Pipeline.Workspace)/drop/." swa_deploy/
+              echo "Contents of swa_deploy:"
+              ls -la swa_deploy
+            displayName: Prepare SWA folder
+
+          - task: AzureStaticWebApp@0
+            displayName: Deploy to Azure Static Web Apps (PROD)
+            inputs:
+              azure_static_web_apps_api_token: $(SWA_TOKEN)
+              app_location: swa_deploy
+              output_location: .
+              skip_api_build: true
+              production_branch: main
