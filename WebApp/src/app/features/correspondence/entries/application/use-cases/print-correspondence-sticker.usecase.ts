@@ -27,16 +27,22 @@ export class PrintCorrespondenceStickerUseCase {
 
     const html = this.buildHtml({ radicationCode, fechaFormateada, horaFormateada, dependenciaLimpia, telefono, folios });
 
-    const printWindow = window.open('', '_blank', 'width=500,height=400');
-    if (!printWindow) {
-      throw new Error('PRINT_WINDOW_BLOCKED');
-    }
+    const iframe = document.createElement('iframe');
+    iframe.style.cssText = 'position:fixed;top:0;left:0;width:0;height:0;border:none;visibility:hidden;';
+    iframe.srcdoc = html;
 
-    printWindow.document.write(html);
-    printWindow.document.close();
-    printWindow.focus();
-    printWindow.print();
-    printWindow.close();
+    iframe.onload = () => {
+      const iframeWindow = iframe.contentWindow;
+      if (!iframeWindow) {
+        document.body.removeChild(iframe);
+        return;
+      }
+      iframeWindow.focus();
+      iframeWindow.onafterprint = () => document.body.removeChild(iframe);
+      iframeWindow.print();
+    };
+
+    document.body.appendChild(iframe);
   }
 
   private toDate(value: Date | string): Date {
