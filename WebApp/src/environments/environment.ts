@@ -3,6 +3,6 @@ export const environment = {
 
   api: {
     auth: 'http://localhost:5249',
-    correspondenceManager: 'http://localhost:5067/api/v1',
+    correspondenceManager: 'http://localhost:5067',
   }
 };
