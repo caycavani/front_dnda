@@ -5,8 +5,10 @@ import { CorrespondenceCatalogRepository } from '../domain/repositories/correspo
 import { CorrespondenceRepository } from '../domain/repositories/correspondence.repository';
 import { ApplicantSearchHttpRepository } from '../infrastructure/repositories/applicant-search-http.repository';
 import { AttachmentTypeHttpRepository } from '../infrastructure/repositories/attachment-type-http.repository';
+import { BrowserPrintZebraRepository } from '../infrastructure/repositories/browser-print-zebra.repository';
 import { CorrespondenceCatalogHttpRepository } from '../infrastructure/repositories/correspondence-catalog-http.repository';
 import { CorrespondenceHttpRepository } from '../infrastructure/repositories/correspondence-http.repository';
+import { ZebraPrinterRepository } from '../domain/repositories/zebra-printer.repository';
 import { CorrespondenceFacade } from './facades/correspondence.facade';
 import { CreateCorrespondenceUseCase } from './use-cases/create-correspondence.usecase';
 import { DeleteCorrespondenceUseCase } from './use-cases/delete-correspondence.usecase';
@@ -23,6 +25,8 @@ import { SearchApplicantUseCase } from './use-cases/search-applicant.usecase';
 import { SearchMailboxUseCase } from './use-cases/search-mailbox.usecase';
 import { UpdateCorrespondenceUseCase } from './use-cases/update-correspondence.usecase';
 import { GetAttachmentTypesByProcessTypeUseCase } from './use-cases/get-attachment-types-by-process-type.usecase';
+import { GetZebraPrintersUseCase } from './use-cases/get-zebra-printers.usecase';
+import { PrintCorrespondenceStickerUseCase } from './use-cases/print-correspondence-sticker.usecase';
 
 /**
  * Providers required by CorrespondenceModalComponent (create / edit / view modes).
@@ -35,6 +39,7 @@ export const CORRESPONDENCE_MODAL_PROVIDERS: Provider[] = [
   { provide: CorrespondenceCatalogRepository, useClass: CorrespondenceCatalogHttpRepository },
   { provide: ApplicantSearchRepository,       useClass: ApplicantSearchHttpRepository },
   { provide: AttachmentTypeRepository,        useClass: AttachmentTypeHttpRepository },
+  { provide: ZebraPrinterRepository,          useClass: BrowserPrintZebraRepository },
 
   // Use cases
   GetCorrespondencesUseCase,
@@ -52,6 +57,8 @@ export const CORRESPONDENCE_MODAL_PROVIDERS: Provider[] = [
   GetCorrespondenceEditUseCase,
   GetCorrespondenceProcessTypesUseCase,
   GetAttachmentTypesByProcessTypeUseCase,
+  GetZebraPrintersUseCase,
+  PrintCorrespondenceStickerUseCase,
 
   // Facade
   CorrespondenceFacade,

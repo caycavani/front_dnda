@@ -12,7 +12,7 @@ import { OfficialRepository } from '../../domain/repositories/official.repositor
 @Injectable()
 export class OfficialHttpRepository implements OfficialRepository {
   private readonly http = inject(HttpClientService);
-  private readonly baseUrl = `${environment.api.auth}/users`;
+  private readonly baseUrl = `${environment.api.auth}/api/v1/users`;
 
   async getAll(dependencyId: number): Promise<Official[]> {
     const response = await firstValueFrom(

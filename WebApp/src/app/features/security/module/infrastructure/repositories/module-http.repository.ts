@@ -15,7 +15,7 @@ import { ApiResultMapper } from 'app/shared/infrastructure/mappers/api.mapper';
 @Injectable({ providedIn: 'root' })
 export class ModuleHttpRepository implements ModuleRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url = `${environment.api.auth}/modules`;
+  private readonly url = `${environment.api.auth}/api/v1/modules`;
 
   async getAll(page: number, size: number): Promise<Page<Module>> {
     const response = await firstValueFrom(
