@@ -43,7 +43,8 @@ export class CorrespondenceListViewModel {
     try {
       const device = await this.facade.getDefaultPrinter();
       this.printerStatus.set(device ? 'ready' : 'unavailable');
-    } catch {
+    } catch (error: unknown) {
+      console.error('[CorrespondenceListViewModel] initPrinter failed:', error);
       this.printerStatus.set('unavailable');
     }
   }
@@ -185,7 +186,8 @@ export class CorrespondenceListViewModel {
         type: 'success',
         message: 'features.correspondence.entries.printSuccess',
       });
-    } catch (error: any) {
+    } catch (error: unknown) {
+      console.error('[CorrespondenceListViewModel] printSticker failed:', error);
       const code = error instanceof Error ? error.message : null;
       const message = this.resolvePrintErrorMessage(code);
 
