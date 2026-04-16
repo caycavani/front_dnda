@@ -2,8 +2,8 @@ import { Injectable, inject } from '@angular/core';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { AppError } from 'app/shared/domain/app-error';
 import { Err, Ok, Result } from 'app/shared/domain/result';
-import { Official } from '../../domain/entities/official';
-import { OfficialRepository } from '../../domain/repositories/official.repository';
+import { Official } from 'app/features/correspondence/_shared/domain/entities/official';
+import { OfficialRepository } from 'app/features/correspondence/_shared/domain/repositories/official.repository';
 
 @Injectable()
 export class GetOfficialsUseCase {

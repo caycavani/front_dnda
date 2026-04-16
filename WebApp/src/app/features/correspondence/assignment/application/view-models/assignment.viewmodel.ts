@@ -1,7 +1,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
-import { Official } from '../../domain/entities/official';
+import { Official } from 'app/features/correspondence/_shared/domain/entities/official';
 import { AssignmentFacade } from '../facades/assignment.facade';
 
 @Injectable()

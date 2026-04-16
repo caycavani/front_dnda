@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { Official } from '../../../domain/entities/official';
+import { Official } from 'app/features/correspondence/_shared/domain/entities/official';
 
 export interface AssignDialogData {
   correspondenceIds: number[];

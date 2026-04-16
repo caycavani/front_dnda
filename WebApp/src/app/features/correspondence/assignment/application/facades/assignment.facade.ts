@@ -3,7 +3,7 @@ import { AppError } from 'app/shared/domain/app-error';
 import { Page } from 'app/shared/domain/page';
 import { Result } from 'app/shared/domain/result';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
-import { Official } from '../../domain/entities/official';
+import { Official } from 'app/features/correspondence/_shared/domain/entities/official';
 import { AssignToOfficialUseCase } from '../use-cases/assign-to-official.usecase';
 import { GetAssignmentMailboxUseCase } from '../use-cases/get-assignment-mailbox.usecase';
 import { GetOfficialsUseCase } from '../use-cases/get-officials.usecase';
