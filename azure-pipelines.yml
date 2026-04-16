@@ -4,130 +4,122 @@ trigger:
       - dev
       - main
 
-parameters:
-- name: branch
-  displayName: Selecciona la rama a construir/desplegar
-  type: string
-  default: dev
-  values:
-    - dev
-    - main
-
-# Variable Group con el secreto SWA_TOKEN
 variables:
 - group: swa-vg
 
-# Derivar la rama efectiva
-- name: EffectiveBranch
-  value: ${{ coalesce(parameters.branch, variables['Build.SourceBranchName']) }}
+- name: nodeVersion
+  value: '20.x'
 
-# Environment por rama
-- name: TargetEnvironment
-  ${{ if eq(variables['EffectiveBranch'], 'main') }}:
-    value: 'production'
-  ${{ if ne(variables['EffectiveBranch'], 'main') }}:
-    value: 'development'
+- name: uiFolder
+  value: 'WebApp'
 
-# Rama reportada a Static Web Apps
-- name: ProductionBranchForSWA
-  ${{ if eq(variables['EffectiveBranch'], 'main') }}:
-    value: 'main'
-  ${{ if ne(variables['EffectiveBranch'], 'main') }}:
-    value: 'dev'
+- name: appName
+  value: 'WebApp'
 
 stages:
-# ===============================
-# 1) BUILD
-# ===============================
+# ======================================================
+# STAGE 1 — BUILD
+# ======================================================
 - stage: Build
-  displayName: "Build Frontend Angular ($(EffectiveBranch))"
+  displayName: Build Frontend Angular
   jobs:
   - job: BuildJob
-    displayName: "Build Angular 20 con Bun"
-
-    # ✅ USAR POOL SELF‑HOSTED
+    displayName: Build Angular (Production)
     pool:
-      name: DNDA-Pool
-
-    variables:
-      nodeVersion: '20.x'
-      appName: 'WebApp'
-      uiFolder: 'WebApp'
+      name: DNDA-Pool   # ✅ self-hosted Windows agent
 
     steps:
     - checkout: self
 
     - task: NodeTool@0
+      displayName: Install Node.js
       inputs:
-        versionSpec: '$(nodeVersion)'
-      displayName: "Instalar Node.js"
+        versionSpec: $(nodeVersion)
 
-    - script: |
-        pwd
-        ls -la $(Build.SourcesDirectory)/$(uiFolder)
-      displayName: "Listar WebApp (debug)"
+    - powershell: |
+        Write-Host "Contenido de WebApp:"
+        Get-ChildItem "$(Build.SourcesDirectory)\$(uiFolder)"
+      displayName: Listar WebApp (debug)
 
-    - script: |
-        set -e
-        curl -fsSL https://bun.sh/install | bash
-        export BUN_INSTALL="$HOME/.bun"
-        export PATH="$BUN_INSTALL/bin:$PATH"
+    - powershell: |
+        iwr https://bun.sh/install.ps1 -UseBasicParsing | iex
         bun --version
-      displayName: "Instalar Bun runtime"
+      displayName: Install Bun
 
-    - script: |
-        set -e
-        export BUN_INSTALL="$HOME/.bun"
-        export PATH="$BUN_INSTALL/bin:$PATH"
+    - powershell: |
         bun install
-      workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
-      displayName: "bun install"
+      workingDirectory: $(Build.SourcesDirectory)\$(uiFolder)
+      displayName: Install dependencies
 
-    - script: |
-        set -e
-        export BUN_INSTALL="$HOME/.bun"
-        export PATH="$BUN_INSTALL/bin:$PATH"
-        bunx ng version
+    - powershell: |
         bunx ng build --configuration production
-      workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
-      displayName: "Build Angular (bunx ng)"
+      workingDirectory: $(Build.SourcesDirectory)\$(uiFolder)
+      displayName: Build Angular
+
+    - powershell: |
+        Get-ChildItem "$(Build.SourcesDirectory)\$(uiFolder)\dist\$(appName)\browser"
+      displayName: Verify dist folder
 
     - publish: "$(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)/browser"
       artifact: drop
-      displayName: "Publicar artefacto Angular"
+      displayName: Publish frontend artifact
 
-# ===============================
-# 2) DEPLOY
-# ===============================
-- stage: Deploy
-  displayName: "Deploy a Azure Static Web Apps ($(TargetEnvironment))"
+# ======================================================
+# STAGE 2 — DEPLOY DEV
+# ======================================================
+- stage: Deploy_Dev
+  displayName: Deploy Frontend DEV
   dependsOn: Build
-  condition: succeeded()
+  condition: eq(variables['Build.SourceBranchName'], 'dev')
   jobs:
-  - deployment: DeployFrontend
-    displayName: "Deploy Angular a SWA"
-    environment: "$(TargetEnvironment)"
+  - deployment: DeployDev
+    displayName: Deploy DEV
+    environment: development
     strategy:
       runOnce:
         deploy:
           steps:
           - download: current
             artifact: drop
-            displayName: "Descargar artefacto"
 
-          - script: |
-              set -e
-              rm -rf "$(System.DefaultWorkingDirectory)/swa_deploy"
-              mkdir -p "$(System.DefaultWorkingDirectory)/swa_deploy"
-              cp -R "$(Pipeline.Workspace)/drop/." "$(System.DefaultWorkingDirectory)/swa_deploy/"
-              ls -la "$(System.DefaultWorkingDirectory)/swa_deploy"
-            displayName: "Preparar carpeta para SWA"
-
+          - powershell: |
+              Remove-Item "$(System.DefaultWorkingDirectory)\swa_deploy" -Recurse -Force -ErrorAction SilentlyContinue
+              New-Item "$(System.DefaultWorkingDirectory)\swa_deploy" -ItemType Directory | Out-Null
+              Copy-Item "$(Pipeline.Workspace)\drop\*" "$(System.DefaultWorkingDirectory)\swa_deploy" -Recurse -Force
           - task: AzureStaticWebApp@0
-            displayName: "Deploy to Azure SWA"
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: "swa_deploy"
-              output_location: "."
+              app_location: swa_deploy
+              output_location: .
               skip_api_build: true
-              production_branch: "$(ProductionBranchForSWA)"
+              production_branch: dev
+
+# ======================================================
+# STAGE 3 — DEPLOY PROD
+# ======================================================
+- stage: Deploy_Prod
+  displayName: Deploy Frontend PROD
+  dependsOn: Build
+  condition: eq(variables['Build.SourceBranchName'], 'main')
+  jobs:
+  - deployment: DeployProd
+    displayName: Deploy PROD
+    environment: production
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: drop
+
+          - powershell: |
+              Remove-Item "$(System.DefaultWorkingDirectory)\swa_deploy" -Recurse -Force -ErrorAction SilentlyContinue
+              New-Item "$(System.DefaultWorkingDirectory)\swa_deploy" -ItemType Directory | Out-Null
+              Copy-Item "$(Pipeline.Workspace)\drop\*" "$(System.DefaultWorkingDirectory)\swa_deploy" -Recurse -Force
+          - task: AzureStaticWebApp@0
+            inputs:
+              azure_static_web_apps_api_token: $(SWA_TOKEN)
+              app_location: swa_deploy
+              output_location: .
+              skip_api_build: true
+              production_branch: main
