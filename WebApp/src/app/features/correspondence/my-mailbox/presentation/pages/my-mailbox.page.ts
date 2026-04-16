@@ -7,7 +7,9 @@ import {
   signal,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { firstValueFrom } from 'rxjs';
+import { NotificationService } from 'app/core/ui/notifications/notification.service';
+import { SessionFacade } from 'app/core/session/application/session.facade';
+import { PERMISSIONS } from 'app/core/session/domain/authorization/permission-catalog';
 import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
 import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
@@ -18,10 +20,6 @@ import {
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { MY_MAILBOX_PROVIDERS } from '../../application/my-mailbox.providers';
 import { MyMailboxViewModel } from '../../application/view-models/my-mailbox.viewmodel';
-import {
-  GiveOutputDialogComponent,
-  GiveOutputDialogData,
-} from '../components/give-output-dialog/give-output-dialog.component';
 
 @Component({
   selector: 'app-my-mailbox',
@@ -35,6 +33,8 @@ import {
 export class MyMailboxPage implements OnInit {
   private readonly matDialog = inject(MatDialog);
   private readonly injector = inject(Injector);
+  private readonly notificationService = inject(NotificationService);
+  private readonly session = inject(SessionFacade);
 
   protected readonly vm = inject(MyMailboxViewModel);
   protected readonly showFilters = signal(false);
@@ -48,17 +48,43 @@ export class MyMailboxPage implements OnInit {
       { key: 'stateInDays', label: 'SLA', type: 'sla' },
     ],
     actions: [
-      { label: 'Ver',        icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },
-      { label: 'Dar salida', icon: '📤',                      handler: (item) => this.openGiveOutputDialog([item.id!]) },
-      { label: 'Transferir', icon: '🔀',                      handler: (item) => this.vm.transfer(item.id!) },
+      {
+        label: 'Ver',
+        icon: '👁️',
+        actionType: 'view',
+        handler: (item) => this.openViewModal(item),
+      },
+      {
+        label: 'Dar salida',
+        icon: '📤',
+        visible: (_item) => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.GIVE_OUTPUT),
+        handler: (_item) => this.notificationService.show({
+          type: 'info',
+          message: 'features.correspondence.myMailbox.giveOutputComingSoon',
+        }),
+      },
+      {
+        label: 'Transferir',
+        icon: '🔀',
+        visible: (_item) => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER),
+        handler: (_item) => this.notificationService.show({
+          type: 'info',
+          message: 'features.correspondence.myMailbox.transferComingSoon',
+        }),
+      },
     ],
     headerActions: [
       {
         label: 'Dar salida masiva',
         icon: '📤',
         type: 'primary',
-        handler: () => this.openGiveOutputDialog(this.vm.selectedIds()),
-        visible: () => this.vm.selectedIds().length > 0,
+        visible: () =>
+          this.vm.selectedIds().length > 0 &&
+          this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.GIVE_OUTPUT),
+        handler: () => this.notificationService.show({
+          type: 'info',
+          message: 'features.correspondence.myMailbox.giveOutputComingSoon',
+        }),
       },
       {
         label: 'Exportar Excel',
@@ -77,6 +103,10 @@ export class MyMailboxPage implements OnInit {
     ],
   };
 
+  ngOnInit(): void {
+    this.vm.load();
+  }
+
   openViewModal(item: Correspondence): void {
     this.matDialog.open(CorrespondenceModalComponent, {
       data: { mode: 'view', correspondence: item },
@@ -86,10 +116,6 @@ export class MyMailboxPage implements OnInit {
       maxWidth: '900px',
       disableClose: true,
     });
-  }
-
-  ngOnInit(): void {
-    this.vm.load();
   }
 
   toggleAdvancedFilters(): void {
@@ -103,23 +129,5 @@ export class MyMailboxPage implements OnInit {
   clearSearch(): void {
     this.vm.clearFilters();
     this.showFilters.set(false);
-  }
-
-  // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
-  // firstValueFrom used here as the only viable bridge. See handbook §4.4.
-  async openGiveOutputDialog(correspondenceIds: number[]): Promise<void> {
-    const dialogData: GiveOutputDialogData = { count: correspondenceIds.length };
-
-    const dialogRef = this.matDialog.open(GiveOutputDialogComponent, {
-      data: dialogData,
-      injector: this.injector,
-      width: '480px',
-      disableClose: true,
-    });
-
-    const observations = await firstValueFrom(dialogRef.afterClosed());
-    if (!observations) return;
-
-    this.vm.giveOutput(correspondenceIds, observations);
   }
 }

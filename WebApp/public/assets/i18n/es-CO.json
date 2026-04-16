@@ -273,6 +273,10 @@
         "rejectSuccess":    "Correspondencia rechazada correctamente.",
         "rejectError":      "No fue posible rechazar la correspondencia.",
         "loadUsersError":   "No fue posible cargar los funcionarios del área."
+      },
+      "myMailbox": {
+        "giveOutputComingSoon": "Dar salida estará disponible próximamente",
+        "transferComingSoon":   "Transferir estará disponible próximamente"
       }
     }
   }
