@@ -16,7 +16,7 @@ import { MunicipalityMapper } from '../mappers/municipality.mapper';
 @Injectable()
 export class MunicipalityHttpRepository implements MunicipalityRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url  = `${environment.api.correspondenceManager}/municipalities`;
+  private readonly url  = `${environment.api.correspondenceManager}/api/v1/municipalities`;
 
   async findAll(page = 0, size = 10): Promise<Page<Municipality>> {
     const response = await firstValueFrom(

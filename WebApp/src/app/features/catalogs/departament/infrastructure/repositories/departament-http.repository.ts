@@ -16,7 +16,7 @@ import { DepartamentMapper } from '../mappers/departament.mapper';
 @Injectable()
 export class DepartamentHttpRepository implements DepartamentRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url  = `${environment.api.correspondenceManager}/Departaments`;
+  private readonly url  = `${environment.api.correspondenceManager}/api/v1/Departaments`;
 
   async findAll(page = 0, size = 10): Promise<Page<Departament>> {
     const response = await firstValueFrom(
