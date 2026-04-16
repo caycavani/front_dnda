@@ -45,7 +45,7 @@ stages:
   - job: BuildJob
     displayName: "Build Angular 20 con Bun"
     pool:
-      vmImage: 'ubuntu-latest'
+      vmImage: 'DNDA-Pool'
     variables:
       nodeVersion: '20.x'
       appName: 'WebApp'   # Nombre del proyecto en angular.json
