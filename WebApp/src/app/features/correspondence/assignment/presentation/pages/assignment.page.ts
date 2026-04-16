@@ -17,10 +17,12 @@ import { CorrespondenceTableComponent } from 'app/features/correspondence/_share
 import { ASSIGNMENT_PROVIDERS } from '../../application/assignment.providers';
 import { AssignmentViewModel } from '../../application/view-models/assignment.viewmodel';
 import {
-  AssignDialogData,
-  AssignDialogResult,
-  AssignOfficialDialogComponent,
-} from '../components/assign-official-dialog/assign-official-dialog.component';
+  AreaTransferDialogComponent,
+  AreaTransferDialogData,
+} from '../components/area-transfer-dialog/area-transfer-dialog.component';
+
+// TODO: eliminar assign-official-dialog cuando se confirme que ya no se usa en ningún flujo
+// import { AssignOfficialDialogComponent } from '../components/assign-official-dialog/assign-official-dialog.component';
 
 @Component({
   selector: 'app-assignment',
@@ -50,7 +52,7 @@ export class AssignmentPage implements OnInit {
     ],
     actions: [
       { label: 'Ver',          icon: '👁️', actionType: 'view', handler: (item) => this.openViewModal(item) },
-      { label: 'Hacer reparto', icon: '👤', actionType: 'edit', handler: (item) => this.openAssignDialog([item.id!]) },
+      { label: 'Hacer reparto', icon: '👤', actionType: 'edit', handler: (item) => this.openTransferDialog([item.id!]) },
     ],
     headerActions: [
       {
@@ -60,10 +62,11 @@ export class AssignmentPage implements OnInit {
         handler: () => this.vm.exportExcel(),
       },
       {
-        label: 'Hacer reparto',
+        label: 'Transferir seleccionados',
         icon: '👥',
         type: 'primary',
-        handler: () => this.openAssignDialog(this.vm.selectedIds()),
+        visible: () => this.vm.selectedIds().length > 0,
+        handler: () => this.openTransferDialog(this.vm.selectedIds()),
       },
     ],
     showCheckbox: true,
@@ -76,6 +79,10 @@ export class AssignmentPage implements OnInit {
     ],
   };
 
+  ngOnInit(): void {
+    this.vm.load();
+  }
+
   openViewModal(item: Correspondence): void {
     this.matDialog.open(CorrespondenceModalComponent, {
       data: { mode: 'view', correspondence: item },
@@ -85,10 +92,6 @@ export class AssignmentPage implements OnInit {
       maxWidth: '900px',
       disableClose: true,
     });
-  }
-
-  ngOnInit(): void {
-    this.vm.load();
   }
 
   toggleAdvancedFilters(): void {
@@ -106,7 +109,7 @@ export class AssignmentPage implements OnInit {
 
   // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
   // firstValueFrom used here as the only viable bridge. See handbook §4.4.
-  async openAssignDialog(ids: number[]): Promise<void> {
+  async openTransferDialog(ids: number[]): Promise<void> {
     if (ids.length === 0) {
       this.notificationService.show({
         type: 'warning',
@@ -115,29 +118,26 @@ export class AssignmentPage implements OnInit {
       return;
     }
 
-    const dependencyId = this.vm.correspondences()
-      .find((c) => ids.includes(c.id!))?.destinationDependencyId;
+    const first = this.vm.correspondences().find((c) => ids.includes(c.id!));
+    if (!first?.destinationDependencyId) return;
 
-    if (!dependencyId) return;
+    await this.vm.loadOfficials(first.destinationDependencyId);
 
-    await this.vm.loadOfficials(dependencyId);
-
-    const dialogData: AssignDialogData = {
+    const dialogData: AreaTransferDialogData = {
       correspondenceIds: ids,
       officials: this.vm.officials(),
+      fromDependencyId: first.destinationDependencyId,
+      toDependencyId: first.destinationDependencyId,
     };
 
-    const dialogRef = this.matDialog.open(AssignOfficialDialogComponent, {
-      data: dialogData,
-      injector: this.injector,
-      width: '480px',
-      disableClose: true,
-    });
-
-    const result: AssignDialogResult | null = await firstValueFrom(dialogRef.afterClosed());
-    if (!result) return;
-
-    // TODO: P6 — reemplazar con vm.transfer() usando el nuevo dialog area-transfer-dialog
-    // await this.vm.transfer(ids, result.officialId, result.observation, fromDependencyId, toDependencyId);
+    // Dialog stays open during submit and closes itself after vm.transfer() resolves
+    await firstValueFrom(
+      this.matDialog.open(AreaTransferDialogComponent, {
+        data: dialogData,
+        injector: this.injector,
+        width: '480px',
+        disableClose: true,
+      }).afterClosed(),
+    );
   }
 }
