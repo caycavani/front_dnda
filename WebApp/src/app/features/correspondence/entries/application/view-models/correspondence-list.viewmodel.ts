@@ -159,19 +159,12 @@ export class CorrespondenceListViewModel {
         return;
       }
 
-      let deviceUid: string;
-
-      if (printers.length === 1) {
-        deviceUid = printers[0].uid;
-      } else {
-        const dialogRef = this.matDialog.open<ZebraPrinterSelectDialogComponent, typeof printers, string>(
-          ZebraPrinterSelectDialogComponent,
-          { data: printers, width: '360px', disableClose: false },
-        );
-        const selected = await firstValueFrom(dialogRef.afterClosed());
-        if (!selected) return;
-        deviceUid = selected;
-      }
+      const dialogRef = this.matDialog.open<ZebraPrinterSelectDialogComponent, typeof printers, string>(
+        ZebraPrinterSelectDialogComponent,
+        { data: printers, width: '360px', disableClose: false },
+      );
+      const deviceUid = await firstValueFrom(dialogRef.afterClosed());
+      if (!deviceUid) return;
 
       await this.facade.printSticker(correspondence, deviceUid);
 
