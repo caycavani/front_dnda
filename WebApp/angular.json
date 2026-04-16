@@ -30,7 +30,8 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": ["src/styles.scss"],
+            "scripts": ["public/assets/js/BrowserPrint-3.0.216.min.js"]
           },
           "configurations": {
             "production": {
