@@ -3,7 +3,7 @@ import { AssignmentRepository } from '../domain/repositories/assignment.reposito
 import { OfficialRepository } from 'app/features/correspondence/_shared/domain/repositories/official.repository';
 import { OfficialHttpRepository } from 'app/features/correspondence/_shared/infrastructure/repositories/official-http.repository';
 import { AssignmentHttpRepository } from '../infrastructure/repositories/assignment-http.repository';
-import { AssignToOfficialUseCase } from './use-cases/assign-to-official.usecase';
+import { TransferAreaUseCase } from './use-cases/transfer-area.usecase';
 import { GetAssignmentMailboxUseCase } from './use-cases/get-assignment-mailbox.usecase';
 import { GetOfficialsUseCase } from './use-cases/get-officials.usecase';
 import { AssignmentFacade } from './facades/assignment.facade';
@@ -15,7 +15,7 @@ export const ASSIGNMENT_PROVIDERS: Provider[] = [
 
   GetAssignmentMailboxUseCase,
   GetOfficialsUseCase,
-  AssignToOfficialUseCase,
+  TransferAreaUseCase,
 
   AssignmentFacade,
   AssignmentViewModel,

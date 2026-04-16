@@ -75,15 +75,25 @@ export class AssignmentViewModel {
     }
   }
 
-  async assign(correspondenceIds: number[], officialId: number, observation: string): Promise<void> {
-    const result = await this.facade.assign(correspondenceIds, officialId, observation);
+  async transfer(
+    correspondenceIds: number[],
+    toUserId: number,
+    comments: string,
+    fromDependencyId: number,
+    toDependencyId: number,
+  ): Promise<void> {
+    this.loading.set(true);
+    try {
+      const result = await this.facade.transfer(correspondenceIds, toUserId, comments, fromDependencyId, toDependencyId);
 
-    if (result.ok) {
-      this.selectedIds.set([]);
-      this.notificationService.show({ type: 'success', message: 'Correspondencias asignadas correctamente' });
+      if (result.ok) {
+        this.selectedIds.set([]);
+        this.notificationService.show({ type: 'success', message: 'Correspondencias transferidas correctamente' });
+      } else {
+        this.notificationService.show({ type: 'error', message: 'Error al transferir la correspondencia', detail: result.error.message });
+      }
+    } finally {
       await this.load();
-    } else {
-      this.notificationService.show({ type: 'error', message: 'Error al asignar la correspondencia', detail: result.error.message });
     }
   }
 

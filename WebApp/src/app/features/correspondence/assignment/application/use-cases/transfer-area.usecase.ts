@@ -5,15 +5,21 @@ import { Err, Ok, Result } from 'app/shared/domain/result';
 import { AssignmentRepository } from '../../domain/repositories/assignment.repository';
 
 @Injectable()
-export class AssignToOfficialUseCase {
+export class TransferAreaUseCase {
   private readonly repository = inject(AssignmentRepository);
 
-  async execute(correspondenceIds: number[], officialId: number, observation: string): Promise<Result<void, AppError>> {
+  async execute(
+    correspondenceIds: number[],
+    toUserId: number,
+    comments: string,
+    fromDependencyId: number,
+    toDependencyId: number,
+  ): Promise<Result<void, AppError>> {
     try {
-      await this.repository.assign(correspondenceIds, officialId, observation);
+      await this.repository.transfer(correspondenceIds, toUserId, comments, fromDependencyId, toDependencyId);
       return Ok(undefined);
     } catch (error: any) {
-      return Err({ message: extractHttpError(error) ?? 'Error al asignar la correspondencia' });
+      return Err({ message: extractHttpError(error) ?? 'Error al transferir la correspondencia' });
     }
   }
 }

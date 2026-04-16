@@ -137,6 +137,7 @@ export class AssignmentPage implements OnInit {
     const result: AssignDialogResult | null = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
 
-    await this.vm.assign(ids, result.officialId, result.observation);
+    // TODO: P6 — reemplazar con vm.transfer() usando el nuevo dialog area-transfer-dialog
+    // await this.vm.transfer(ids, result.officialId, result.observation, fromDependencyId, toDependencyId);
   }
 }
