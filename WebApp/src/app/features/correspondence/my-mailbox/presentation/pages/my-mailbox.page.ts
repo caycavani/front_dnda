@@ -7,6 +7,7 @@ import {
   signal,
 } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
+import { firstValueFrom } from 'rxjs';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { SessionFacade } from 'app/core/session/application/session.facade';
 import { PERMISSIONS } from 'app/core/session/domain/authorization/permission-catalog';
@@ -20,6 +21,14 @@ import {
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { MY_MAILBOX_PROVIDERS } from '../../application/my-mailbox.providers';
 import { MyMailboxViewModel } from '../../application/view-models/my-mailbox.viewmodel';
+import {
+  AreaTransferDialogComponent,
+  AreaTransferDialogData,
+} from '../components/area-transfer-dialog/area-transfer-dialog.component';
+import {
+  ExternalTransferDialogComponent,
+  ExternalTransferDialogData,
+} from '../components/external-transfer-dialog/external-transfer-dialog.component';
 
 @Component({
   selector: 'app-my-mailbox',
@@ -66,11 +75,10 @@ export class MyMailboxPage implements OnInit {
       {
         label: 'Transferir',
         icon: '🔀',
-        visible: (_item) => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER),
-        handler: (_item) => this.notificationService.show({
-          type: 'info',
-          message: 'features.correspondence.myMailbox.transferComingSoon',
-        }),
+        visible: (_item) =>
+          this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH) ||
+          this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER),
+        handler: (item) => this.openTransferDialog([item.id!], item),
       },
     ],
     headerActions: [
@@ -85,6 +93,16 @@ export class MyMailboxPage implements OnInit {
           type: 'info',
           message: 'features.correspondence.myMailbox.giveOutputComingSoon',
         }),
+      },
+      {
+        label: 'Transferir seleccionados',
+        icon: '🔀',
+        type: 'primary',
+        visible: () =>
+          this.vm.selectedIds().length > 0 &&
+          (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH) ||
+           this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER)),
+        handler: () => this.openBulkTransferDialog(this.vm.selectedIds()),
       },
       {
         label: 'Exportar Excel',
@@ -129,5 +147,68 @@ export class MyMailboxPage implements OnInit {
   clearSearch(): void {
     this.vm.clearFilters();
     this.showFilters.set(false);
+  }
+
+  // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
+  // firstValueFrom used here as the only viable bridge. See handbook §4.4.
+  async openTransferDialog(ids: number[], item: Correspondence): Promise<void> {
+    if (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH)) {
+      await this.openExternalTransferDialog(ids, item);
+    } else if (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER)) {
+      await this.openAreaTransferDialog(ids, item);
+    }
+  }
+
+  async openBulkTransferDialog(ids: number[]): Promise<void> {
+    if (ids.length === 0) return;
+
+    const first = this.vm.correspondences().find((c) => ids.includes(c.id!));
+    if (!first) return;
+
+    if (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH)) {
+      await this.openExternalTransferDialog(ids, first);
+    } else if (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER)) {
+      await this.openAreaTransferDialog(ids, first);
+    }
+  }
+
+  private async openAreaTransferDialog(ids: number[], item: Correspondence): Promise<void> {
+    if (!item.destinationDependencyId) return;
+
+    await this.vm.loadOfficials(item.destinationDependencyId);
+
+    const dialogData: AreaTransferDialogData = {
+      correspondenceIds: ids,
+      officials: this.vm.officials(),
+      fromDependencyId: item.destinationDependencyId,
+      toDependencyId: item.destinationDependencyId,
+    };
+
+    await firstValueFrom(
+      this.matDialog.open(AreaTransferDialogComponent, {
+        data: dialogData,
+        injector: this.injector,
+        width: '480px',
+        disableClose: true,
+      }).afterClosed(),
+    );
+  }
+
+  private async openExternalTransferDialog(ids: number[], item: Correspondence): Promise<void> {
+    if (!item.destinationDependencyId) return;
+
+    const dialogData: ExternalTransferDialogData = {
+      correspondenceIds: ids,
+      fromDependencyId: item.destinationDependencyId,
+    };
+
+    await firstValueFrom(
+      this.matDialog.open(ExternalTransferDialogComponent, {
+        data: dialogData,
+        injector: this.injector,
+        width: '520px',
+        disableClose: true,
+      }).afterClosed(),
+    );
   }
 }
