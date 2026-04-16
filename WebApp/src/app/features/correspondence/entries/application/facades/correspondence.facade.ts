@@ -114,7 +114,7 @@ export class CorrespondenceFacade {
     return this.searchMailboxUseCase.execute(field, value);
   }
 
-  async printSticker(correspondence: Correspondence): Promise<void> {
-    await this.printCorrespondenceStickerUseCase.execute(correspondence);
+  printSticker(correspondence: Correspondence): void {
+    this.printCorrespondenceStickerUseCase.execute(correspondence);
   }
 }

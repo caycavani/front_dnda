@@ -143,33 +143,15 @@ export class CorrespondenceListViewModel {
     } catch {}
   }
 
-  async printSticker(correspondence: Correspondence): Promise<void> {
+  printSticker(correspondence: Correspondence): void {
     try {
-      await this.facade.printSticker(correspondence);
-      this.notificationService.show({
-        type: 'success',
-        message: 'features.correspondence.entries.printSuccess',
-      });
+      this.facade.printSticker(correspondence);
     } catch (error: any) {
-      const code = error instanceof Error ? error.message : null;
-      const message = this.resolvePrintErrorMessage(code);
-
       this.notificationService.show({
         type: 'error',
-        message,
-        detail:
-          message === 'features.correspondence.entries.printError'
-            ? extractHttpError(error)
-            : undefined,
+        message: 'features.correspondence.entries.printError',
+        detail: extractHttpError(error),
       });
     }
-  }
-
-  private resolvePrintErrorMessage(code: string | null): string {
-    if (code === 'ZEBRA_PRINTER_NOT_FOUND' || code === 'ZEBRA_BROWSER_PRINT_UNAVAILABLE') {
-      return 'features.correspondence.entries.printerNotFound';
-    }
-
-    return 'features.correspondence.entries.printError';
   }
 }
