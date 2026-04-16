@@ -25,6 +25,7 @@ import { SearchApplicantUseCase } from './use-cases/search-applicant.usecase';
 import { SearchMailboxUseCase } from './use-cases/search-mailbox.usecase';
 import { UpdateCorrespondenceUseCase } from './use-cases/update-correspondence.usecase';
 import { GetAttachmentTypesByProcessTypeUseCase } from './use-cases/get-attachment-types-by-process-type.usecase';
+import { GetZebraPrintersUseCase } from './use-cases/get-zebra-printers.usecase';
 import { PrintCorrespondenceStickerUseCase } from './use-cases/print-correspondence-sticker.usecase';
 
 /**
@@ -56,6 +57,7 @@ export const CORRESPONDENCE_MODAL_PROVIDERS: Provider[] = [
   GetCorrespondenceEditUseCase,
   GetCorrespondenceProcessTypesUseCase,
   GetAttachmentTypesByProcessTypeUseCase,
+  GetZebraPrintersUseCase,
   PrintCorrespondenceStickerUseCase,
 
   // Facade

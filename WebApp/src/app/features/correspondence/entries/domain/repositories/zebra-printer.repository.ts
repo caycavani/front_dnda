@@ -1,3 +1,9 @@
+export interface ZebraDevice {
+  name: string;
+  uid: string;
+}
+
 export abstract class ZebraPrinterRepository {
-  abstract print(data: string): Promise<void>;
+  abstract getDevices(): Promise<ZebraDevice[]>;
+  abstract printToDevice(deviceUid: string, data: string): Promise<void>;
 }
