@@ -1,0 +1,136 @@
+<div class="ext-transfer-dialog">
+
+  <!-- HEADER -->
+  <div class="ext-transfer-dialog__header">
+    <h2 class="ext-transfer-dialog__title">Transferir externamente</h2>
+    <span class="ext-transfer-dialog__count">
+      {{ data.correspondenceIds.length }} radicado(s)
+    </span>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="ext-transfer-dialog__content" [formGroup]="form">
+
+    <!-- DEPENDENCIA DESTINO -->
+    <div
+      class="field"
+      [class.is-invalid]="form.controls.toDependencyId.invalid && form.controls.toDependencyId.touched"
+    >
+      <label class="ext-transfer-dialog__label">Dependencia destino *</label>
+
+      @if (vm.dependencies().length === 0) {
+        <p class="ext-transfer-dialog__loading">Cargando dependencias...</p>
+      } @else {
+        <select
+          class="ext-transfer-dialog__select"
+          formControlName="toDependencyId"
+          (change)="onDependencyChange($event)"
+        >
+          <option [value]="null">Seleccione una dependencia</option>
+          @for (dep of availableDependencies; track dep.id) {
+            <option [value]="dep.id">{{ dep.name }}</option>
+          }
+        </select>
+      }
+
+      <span
+        class="error-slot"
+        [class.visible]="form.controls.toDependencyId.invalid && form.controls.toDependencyId.touched"
+      >
+        {{ form.controls.toDependencyId | formError }}
+      </span>
+    </div>
+
+    <!-- FUNCIONARIO -->
+    <div
+      class="field"
+      [class.is-invalid]="form.controls.toUserId.invalid && form.controls.toUserId.touched"
+    >
+      <label class="ext-transfer-dialog__label">Funcionario *</label>
+
+      @if (!form.controls.toDependencyId.value) {
+        <p class="ext-transfer-dialog__hint">Selecciona una dependencia para ver sus funcionarios.</p>
+      } @else if (loadingOfficials()) {
+        <p class="ext-transfer-dialog__loading">Cargando funcionarios...</p>
+      } @else if (vm.officials().length === 0) {
+        <p class="ext-transfer-dialog__empty">No hay funcionarios disponibles para esta dependencia.</p>
+      } @else {
+        <div class="ext-transfer-dialog__list">
+          @for (official of vm.officials(); track official.id) {
+            <label
+              class="ext-transfer-dialog__option"
+              [class.ext-transfer-dialog__option--selected]="form.controls.toUserId.value === official.id"
+              [class.ext-transfer-dialog__option--disabled]="submitting()"
+            >
+              <input
+                type="radio"
+                class="ext-transfer-dialog__radio"
+                formControlName="toUserId"
+                [value]="official.id"
+              />
+              <span class="ext-transfer-dialog__option-info">
+                <span class="ext-transfer-dialog__name">{{ official.fullName }}</span>
+                <span class="ext-transfer-dialog__position">{{ official.position.name }}</span>
+              </span>
+            </label>
+          }
+        </div>
+      }
+
+      <span
+        class="error-slot"
+        [class.visible]="form.controls.toUserId.invalid && form.controls.toUserId.touched"
+      >
+        {{ form.controls.toUserId | formError }}
+      </span>
+    </div>
+
+    <!-- COMENTARIOS -->
+    <div
+      class="field"
+      [class.is-invalid]="form.controls.comments.invalid && form.controls.comments.touched"
+    >
+      <label class="ext-transfer-dialog__label">Comentarios *</label>
+      <textarea
+        class="ext-transfer-dialog__textarea"
+        rows="3"
+        placeholder="Mínimo 5, máximo 100 caracteres..."
+        formControlName="comments"
+      ></textarea>
+      <span
+        class="error-slot"
+        [class.visible]="form.controls.comments.invalid && form.controls.comments.touched"
+      >
+        {{ form.controls.comments | formError }}
+      </span>
+    </div>
+
+  </div>
+
+  <!-- ACTIONS -->
+  <div class="ext-transfer-dialog__actions">
+    <button
+      type="button"
+      class="ext-transfer-dialog__btn-cancel"
+      [disabled]="submitting()"
+      (click)="cancel()"
+    >
+      Cancelar
+    </button>
+
+    <button
+      type="button"
+      class="ext-transfer-dialog__btn-confirm"
+      [disabled]="submitting()"
+      (click)="confirm()"
+    >
+      @if (submitting()) {
+        <span class="ext-transfer-dialog__spinner"></span>
+        Transfiriendo...
+      } @else {
+        Transferir
+      }
+    </button>
+  </div>
+
+</div>
