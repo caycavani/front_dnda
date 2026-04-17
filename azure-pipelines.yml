@@ -40,7 +40,6 @@ stages:
       inputs:
         targetType: inline
         script: |
-          set -e
           export BUN_INSTALL="$HOME/.bun"
           export PATH="$BUN_INSTALL/bin:$PATH"
           curl -fsSL https://bun.sh/install | bash
@@ -49,10 +48,9 @@ stages:
     - task: Bash@3
       displayName: Install dependencies
       inputs:
+        workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
         targetType: inline
         script: |
-          set -e
-          cd $(Build.SourcesDirectory)/$(uiFolder)
           export BUN_INSTALL="$HOME/.bun"
           export PATH="$BUN_INSTALL/bin:$PATH"
           bun install
@@ -60,21 +58,12 @@ stages:
     - task: Bash@3
       displayName: Build Angular (production)
       inputs:
+        workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
         targetType: inline
         script: |
-          set -e
-          cd $(Build.SourcesDirectory)/$(uiFolder)
           export BUN_INSTALL="$HOME/.bun"
           export PATH="$BUN_INSTALL/bin:$PATH"
           bunx ng build --configuration=production
-
-    - task: Bash@3
-      displayName: Verify dist folder
-      inputs:
-        targetType: inline
-        script: |
-          echo "Verifying Angular build output"
-          ls -la $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
 
     - publish: $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
       artifact: drop
@@ -99,28 +88,17 @@ stages:
           steps:
           - download: current
             artifact: drop
-            displayName: Download frontend artifact
 
-          # --------------------------------------------------
-          # PASO CLAVE: mover artifact al working directory
-          # AzureStaticWebApp SOLO ve el working dir
-          # --------------------------------------------------
           - task: Bash@3
             displayName: Prepare Static Web App content
             inputs:
               targetType: inline
               script: |
-                set -e
-                echo "Preparing SWA working directory"
                 rm -rf ./swa
                 mkdir ./swa
-                cp -R $(Pipeline.Workspace)/drop/* ./swa
-                echo "Contents of SWA directory:"
+                cp -R $(Pipeline.Workspace)/drop/browser/* ./swa
                 ls -la ./swa
 
-          # --------------------------------------------------
-          # Deploy Azure Static Web Apps
-          # --------------------------------------------------
           - task: AzureStaticWebApp@0
             displayName: Deploy to Azure Static Web Apps (DEV)
             inputs:
