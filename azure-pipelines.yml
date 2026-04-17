@@ -9,14 +9,16 @@ variables:
 
 - name: nodeVersion
   value: '20.x'
+
 - name: uiFolder
   value: 'WebApp'
+
 - name: appName
   value: 'WebApp'
 
-########################################################
-# STAGE 1 — BUILD
-########################################################
+############################################################
+# STAGE 1 — BUILD FRONTEND ANGULAR
+############################################################
 stages:
 - stage: Build
   displayName: Build Frontend Angular
@@ -38,6 +40,7 @@ stages:
       inputs:
         targetType: inline
         script: |
+          set -e
           export BUN_INSTALL="$HOME/.bun"
           export PATH="$BUN_INSTALL/bin:$PATH"
           curl -fsSL https://bun.sh/install | bash
@@ -47,8 +50,9 @@ stages:
       displayName: Install dependencies
       inputs:
         targetType: inline
-        workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
         script: |
+          set -e
+          cd $(Build.SourcesDirectory)/$(uiFolder)
           export BUN_INSTALL="$HOME/.bun"
           export PATH="$BUN_INSTALL/bin:$PATH"
           bun install
@@ -57,8 +61,9 @@ stages:
       displayName: Build Angular (production)
       inputs:
         targetType: inline
-        workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
         script: |
+          set -e
+          cd $(Build.SourcesDirectory)/$(uiFolder)
           export BUN_INSTALL="$HOME/.bun"
           export PATH="$BUN_INSTALL/bin:$PATH"
           bunx ng build --configuration=production
@@ -68,16 +73,16 @@ stages:
       inputs:
         targetType: inline
         script: |
-          echo "Verifying dist contents"
+          echo "Verifying Angular build output"
           ls -la $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
 
     - publish: $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
       artifact: drop
       displayName: Publish frontend artifact
 
-########################################################
-# STAGE 2 — DEPLOY DEV
-########################################################
+############################################################
+# STAGE 2 — DEPLOY FRONTEND DEV
+############################################################
 - stage: Deploy_Dev
   displayName: Deploy Frontend DEV
   dependsOn: Build
@@ -94,14 +99,45 @@ stages:
           steps:
           - download: current
             artifact: drop
-            displayName: Download artifact
+            displayName: Download frontend artifact
 
           - task: AzureStaticWebApp@0
             displayName: Deploy to Azure Static Web Apps (DEV)
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: drop
+              app_location: $(Pipeline.Workspace)/drop   # ✅ SOPORTADO
               output_location: .
               skip_app_build: true
               skip_api_build: true
               production_branch: dev
+
+############################################################
+# STAGE 3 — DEPLOY FRONTEND PROD
+############################################################
+- stage: Deploy_Prod
+  displayName: Deploy Frontend PROD
+  dependsOn: Build
+  condition: eq(variables['Build.SourceBranchName'], 'main')
+  jobs:
+  - deployment: DeployProd
+    displayName: Deploy PROD
+    environment: production
+    pool:
+      name: DNDA-Pool-Linux
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - download: current
+            artifact: drop
+            displayName: Download frontend artifact
+
+          - task: AzureStaticWebApp@0
+            displayName: Deploy to Azure Static Web Apps (PROD)
+            inputs:
+              azure_static_web_apps_api_token: $(SWA_TOKEN)
+              app_location: $(Pipeline.Workspace)/drop   # ✅ SOPORTADO
+              output_location: .
+              skip_app_build: true
+              skip_api_build: true
+              production_branch: main
