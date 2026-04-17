@@ -36,12 +36,9 @@ stages:
         versionSpec: $(nodeVersion)
 
     - script: |
-        echo "Installing Bun..."
-        curl -fsSL https://bun.sh/install | bash
-        echo 'export BUN_INSTALL="$HOME/.bun"' >> ~/.bashrc
-        echo 'export PATH="$BUN_INSTALL/bin:$PATH"' >> ~/.bashrc
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"
+        curl -fsSL https://bun.sh/install | bash
         bun --version
       displayName: Install Bun
 
@@ -79,6 +76,8 @@ stages:
   - deployment: DeployDev
     displayName: Deploy DEV
     environment: development
+    pool:                       # ✅ CLAVE
+      name: DNDA-Pool-Linux     # ✅ CLAVE
     strategy:
       runOnce:
         deploy:
@@ -88,12 +87,11 @@ stages:
             displayName: Download artifact
 
           - script: |
-              echo "Preparing SWA deploy folder"
-              rm -rf $(System.DefaultWorkingDirectory)/swa_deploy
-              mkdir -p $(System.DefaultWorkingDirectory)/swa_deploy
-              cp -R $(Pipeline.Workspace)/drop/. $(System.DefaultWorkingDirectory)/swa_deploy/
+              rm -rf $(Pipeline.Workspace)/swa_deploy
+              mkdir -p $(Pipeline.Workspace)/swa_deploy
+              cp -R $(Pipeline.Workspace)/drop/. $(Pipeline.Workspace)/swa_deploy/
               echo "Contents of swa_deploy:"
-              ls -la $(System.DefaultWorkingDirectory)/swa_deploy
+              ls -la $(Pipeline.Workspace)/swa_deploy
             displayName: Prepare SWA folder
 
           - task: AzureStaticWebApp@0
@@ -105,4 +103,3 @@ stages:
               skip_app_build: true
               skip_api_build: true
               production_branch: dev
-
