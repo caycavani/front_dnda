@@ -11,7 +11,7 @@ export class AuthHttpRepository implements AuthRepository {
   private readonly http = inject(HttpClientService);
   private readonly config = inject<AppConfig>(APP_CONFIG);
 
-  private readonly baseUrl = `${this.config.api.auth}auth/api/v1`;
+  private readonly baseUrl = `${this.config.api.auth}/auth/api/v1`;
 
   async login(username: string, password: string): Promise<string> {
     const response = await firstValueFrom(
