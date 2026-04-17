@@ -101,43 +101,32 @@ stages:
             artifact: drop
             displayName: Download frontend artifact
 
+          # --------------------------------------------------
+          # PASO CLAVE: mover artifact al working directory
+          # AzureStaticWebApp SOLO ve el working dir
+          # --------------------------------------------------
+          - task: Bash@3
+            displayName: Prepare Static Web App content
+            inputs:
+              targetType: inline
+              script: |
+                set -e
+                echo "Preparing SWA working directory"
+                rm -rf ./swa
+                mkdir ./swa
+                cp -R $(Pipeline.Workspace)/drop/* ./swa
+                echo "Contents of SWA directory:"
+                ls -la ./swa
+
+          # --------------------------------------------------
+          # Deploy Azure Static Web Apps
+          # --------------------------------------------------
           - task: AzureStaticWebApp@0
             displayName: Deploy to Azure Static Web Apps (DEV)
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: $(Pipeline.Workspace)/drop   # ✅ SOPORTADO
+              app_location: swa
               output_location: .
               skip_app_build: true
               skip_api_build: true
               production_branch: dev
-
-############################################################
-# STAGE 3 — DEPLOY FRONTEND PROD
-############################################################
-- stage: Deploy_Prod
-  displayName: Deploy Frontend PROD
-  dependsOn: Build
-  condition: eq(variables['Build.SourceBranchName'], 'main')
-  jobs:
-  - deployment: DeployProd
-    displayName: Deploy PROD
-    environment: production
-    pool:
-      name: DNDA-Pool-Linux
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-          - download: current
-            artifact: drop
-            displayName: Download frontend artifact
-
-          - task: AzureStaticWebApp@0
-            displayName: Deploy to Azure Static Web Apps (PROD)
-            inputs:
-              azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: $(Pipeline.Workspace)/drop   # ✅ SOPORTADO
-              output_location: .
-              skip_app_build: true
-              skip_api_build: true
-              production_branch: main
