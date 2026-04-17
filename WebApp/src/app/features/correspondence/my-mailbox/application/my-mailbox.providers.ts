@@ -8,8 +8,8 @@ import { OfficialHttpRepository } from 'app/features/correspondence/_shared/infr
 import { GetMyMailboxUseCase } from './use-cases/get-my-mailbox.usecase';
 import { GiveOutputUseCase } from './use-cases/give-output.usecase';
 import { TransferAreaUseCase } from './use-cases/transfer-area.usecase';
-import { GetOfficialsUseCase } from './use-cases/get-officials.usecase';
-import { GetDependenciesUseCase } from './use-cases/get-dependencies.usecase';
+import { GetOfficialsUseCase } from 'app/features/correspondence/_shared/application/use-cases/get-officials.usecase';
+import { GetDependenciesUseCase } from 'app/features/correspondence/_shared/application/use-cases/get-dependencies.usecase';
 import { MyMailboxFacade } from './facades/my-mailbox.facade';
 import { MyMailboxViewModel } from './view-models/my-mailbox.viewmodel';
 
