@@ -24,7 +24,7 @@ import { CorrespondenceMapper } from '../mappers/correspondence.mapper';
 @Injectable()
 export class CorrespondenceHttpRepository implements CorrespondenceRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url = `${environment.api.correspondenceManager}/correspondence`;
+  private readonly url = `${environment.api.correspondenceManager}/api/v1/correspondence`;
 
   async createTwo(request: CorrespondenceRequest): Promise<Correspondence> {
     const formData = CorrespondenceEntryMapper.toFormData(request);

@@ -25,6 +25,9 @@ import { UpdateCorrespondenceUseCase } from '../use-cases/update-correspondence.
 import { ProcessTypeRef } from '../../domain/references/procesType-ref';
 import { GetAttachmentTypesByProcessTypeUseCase } from '../use-cases/get-attachment-types-by-process-type.usecase';
 import { AttachmentType } from '../../domain/entities/attachment-type';
+import { GetZebraPrintersUseCase } from '../use-cases/get-zebra-printers.usecase';
+import { PrintCorrespondenceStickerUseCase } from '../use-cases/print-correspondence-sticker.usecase';
+import { ZebraDevice } from '../../domain/repositories/zebra-printer.repository';
 
 @Injectable()
 export class CorrespondenceFacade {
@@ -44,6 +47,8 @@ export class CorrespondenceFacade {
   private readonly getAttachmentTypesByProcessTypeUseCase = inject(
     GetAttachmentTypesByProcessTypeUseCase,
   );
+  private readonly printCorrespondenceStickerUseCase = inject(PrintCorrespondenceStickerUseCase);
+  private readonly getZebraPrintersUseCase = inject(GetZebraPrintersUseCase);
   private readonly getCorrespondenceDoucmentTypesUseCase = inject(
     GetCorrespondenceDoucmentTypesUseCase,
   );
@@ -110,5 +115,17 @@ export class CorrespondenceFacade {
 
   async searchMailbox(field: CorrespondenceFilterField, value: string): Promise<Correspondence[]> {
     return this.searchMailboxUseCase.execute(field, value);
+  }
+
+  async getZebraPrinters(): Promise<ZebraDevice[]> {
+    return this.getZebraPrintersUseCase.execute();
+  }
+
+  async getDefaultPrinter(): Promise<ZebraDevice | null> {
+    return this.getZebraPrintersUseCase.executeDefault();
+  }
+
+  async printSticker(correspondence: Correspondence, deviceUid: string): Promise<void> {
+    await this.printCorrespondenceStickerUseCase.execute(correspondence, deviceUid);
   }
 }

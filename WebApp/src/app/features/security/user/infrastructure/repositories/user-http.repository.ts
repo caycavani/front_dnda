@@ -16,7 +16,7 @@ import { UserMapper } from '../mappers/user.mapper';
 @Injectable()
 export class UserHttpRepository implements UserRepository {
   private readonly http        = inject(HttpClientService);
-  private readonly urlUser     = `${environment.api.auth}/auth/api/v1/users`;
+  private readonly urlUser     = `${environment.api.auth}/api/v1/users`;
   private readonly urlUserRole = `${environment.api.auth}/auth/api/v1/user-roles`;
 
   async getAll(page: number, size: number, username?: string): Promise<Page<User>> {

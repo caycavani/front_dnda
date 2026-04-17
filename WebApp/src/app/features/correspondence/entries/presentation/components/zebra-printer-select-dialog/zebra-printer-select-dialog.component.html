@@ -1,0 +1,18 @@
+<h2 mat-dialog-title>Seleccionar impresora Zebra</h2>
+
+<mat-dialog-content>
+  <mat-radio-group [value]="selectedUid()" (change)="selectedUid.set($event.value)">
+    @for (printer of printers; track printer.uid) {
+      <mat-radio-button [value]="printer.uid" class="zebra-printer-select-dialog__option">
+        {{ printer.name }}
+      </mat-radio-button>
+    }
+  </mat-radio-group>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>Cancelar</button>
+  <button mat-flat-button color="primary" [disabled]="!selectedUid()" (click)="confirm()">
+    Imprimir
+  </button>
+</mat-dialog-actions>
