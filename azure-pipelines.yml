@@ -26,7 +26,7 @@ stages:
   - job: BuildJob
     displayName: Build Angular (Production)
     pool:
-      name: DNDA-Pool-Linux   # ✅ agente self-hosted correcto
+      vmImage: ubuntu-latest
     steps:
     - checkout: self
 
@@ -35,24 +35,17 @@ stages:
       inputs:
         versionSpec: $(nodeVersion)
 
-    # 🔴 Paso crítico: dependencias del sistema
     - script: |
-        set -e
-        sudo apt-get update
-        sudo apt-get install -y unzip curl
-      displayName: Install system dependencies (curl, unzip)
-
-    - script: |
-        set -e
         echo "Installing Bun..."
         curl -fsSL https://bun.sh/install | bash
+        echo 'export BUN_INSTALL="$HOME/.bun"' >> ~/.bashrc
+        echo 'export PATH="$BUN_INSTALL/bin:$PATH"' >> ~/.bashrc
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"
         bun --version
       displayName: Install Bun
 
     - script: |
-        set -e
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"
         bun install
@@ -60,10 +53,9 @@ stages:
       displayName: Install dependencies
 
     - script: |
-        set -e
         export BUN_INSTALL="$HOME/.bun"
         export PATH="$BUN_INSTALL/bin:$PATH"
-        bunx ng build --configuration production
+        bunx ng build --configuration=production
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
       displayName: Build Angular (production)
 
@@ -87,8 +79,6 @@ stages:
   - deployment: DeployDev
     displayName: Deploy DEV
     environment: development
-    pool:
-      name: DNDA-Pool-Linux
     strategy:
       runOnce:
         deploy:
@@ -98,12 +88,12 @@ stages:
             displayName: Download artifact
 
           - script: |
-              set -e
-              rm -rf swa_deploy
-              mkdir swa_deploy
-              cp -R "$(Pipeline.Workspace)/drop/." swa_deploy/
+              echo "Preparing SWA deploy folder"
+              rm -rf $(System.DefaultWorkingDirectory)/swa_deploy
+              mkdir -p $(System.DefaultWorkingDirectory)/swa_deploy
+              cp -R $(Pipeline.Workspace)/drop/. $(System.DefaultWorkingDirectory)/swa_deploy/
               echo "Contents of swa_deploy:"
-              ls -la swa_deploy
+              ls -la $(System.DefaultWorkingDirectory)/swa_deploy
             displayName: Prepare SWA folder
 
           - task: AzureStaticWebApp@0
@@ -112,6 +102,7 @@ stages:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
               app_location: swa_deploy
               output_location: .
+              skip_app_build: true
               skip_api_build: true
               production_branch: dev
 
@@ -126,8 +117,6 @@ stages:
   - deployment: DeployProd
     displayName: Deploy PROD
     environment: production
-    pool:
-      name: DNDA-Pool-Linux
     strategy:
       runOnce:
         deploy:
@@ -137,12 +126,12 @@ stages:
             displayName: Download artifact
 
           - script: |
-              set -e
-              rm -rf swa_deploy
-              mkdir swa_deploy
-              cp -R "$(Pipeline.Workspace)/drop/." swa_deploy/
+              echo "Preparing SWA deploy folder"
+              rm -rf $(System.DefaultWorkingDirectory)/swa_deploy
+              mkdir -p $(System.DefaultWorkingDirectory)/swa_deploy
+              cp -R $(Pipeline.Workspace)/drop/. $(System.DefaultWorkingDirectory)/swa_deploy/
               echo "Contents of swa_deploy:"
-              ls -la swa_deploy
+              ls -la $(System.DefaultWorkingDirectory)/swa_deploy
             displayName: Prepare SWA folder
 
           - task: AzureStaticWebApp@0
@@ -151,5 +140,6 @@ stages:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
               app_location: swa_deploy
               output_location: .
+              skip_app_build: true
               skip_api_build: true
               production_branch: main
