@@ -19,11 +19,13 @@ import { MyMailboxRepository } from '../../domain/repositories/my-mailbox.reposi
 @Injectable()
 export class MyMailboxHttpRepository implements MyMailboxRepository {
   private readonly http = inject(HttpClientService);
-  private readonly baseUrl = `${environment.api.correspondenceManager}/api/v1/correspondence`;
+  private readonly baseUrl = `${environment.api.correspondenceManager}/api/v1`;
+  private readonly baseUrlCorrespondence = `${this.baseUrl}/correspondence`;
+  private readonly baseUrlTransfer = `${this.baseUrl}/CorrespondenceTracking`;
 
   async getAll(page: number, size: number): Promise<Page<Correspondence>> {
     const response = await firstValueFrom(
-      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>>>(`${this.baseUrl}/boxAssigned`, {
+      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>>>(`${this.baseUrlCorrespondence}/boxAssigned`, {
         params: { page, size },
       }),
     );
@@ -50,7 +52,7 @@ export class MyMailboxHttpRepository implements MyMailboxRepository {
     const payload: TransferPayload = { correspondenceIds, toUserId, comments, fromDependencyId, toDependencyId };
     // TODO: confirmar endpoint con backend
     await firstValueFrom(
-      this.http.post<ApiResult<void>>(`${this.baseUrl}/transfer`, payload),
+      this.http.post<ApiResult<void>>(`${this.baseUrlTransfer}`, payload),
     );
   }
 
@@ -69,7 +71,7 @@ export class MyMailboxHttpRepository implements MyMailboxRepository {
     const payload: TransferPayload = { correspondenceIds, toUserId, comments, fromDependencyId, toDependencyId };
     // TODO: confirmar endpoint con backend
     const response = await firstValueFrom(
-      this.http.post<ApiResult<TransferResultDto>>(`${this.baseUrl}/transfer`, payload),
+      this.http.post<ApiResult<TransferResultDto>>(`${this.baseUrlTransfer}`, payload),
     );
     return ApiResultMapper.getData(response, TransferResultMapper.toDomain);
   }
