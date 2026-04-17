@@ -82,3 +82,25 @@
     }
   }
 }
+
+.applicant-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+
+  &--natural {
+    background-color: #e8f4fd;
+    color: #1a6fa8;
+    border: 1px solid #b3d9f5;
+  }
+
+  &--legal {
+    background-color: #fef3e2;
+    color: #b45309;
+    border: 1px solid #fbd5a0;
+  }
+}
