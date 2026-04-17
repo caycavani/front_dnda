@@ -49,4 +49,22 @@ export class ValidationHttpRepository implements ValidationRepository {
       }),
     );
   }
+
+  async externalDispatch(
+    correspondenceId: number,
+    destinataryUserId: number,
+    comments: string,
+    origenDependencyId: number,
+    destinataryDependencyId: number,
+  ): Promise<void> {
+    await firstValueFrom(
+      this.http.post<ApiResult<void>>(`${this.boxUrl}/transfer`, {
+        correspondenceIds: correspondenceId,
+        destinataryUserId,
+        comments,
+        origenDependencyId,
+        destinataryDependencyId,
+      }),
+    );
+  }
 }
