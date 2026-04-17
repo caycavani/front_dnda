@@ -20,6 +20,4 @@ export const CorrespondenceRoutes: Routes = [
     loadChildren: () =>
       import('./inbox/inbox.routes').then((m) => m.InboxRoutes),
   },
-  // reparto-externo eliminado — la transferencia externa se maneja desde mi-bandeja
-  // según permiso COREXTDISP. Ver external-transfer-dialog en my-mailbox/
 ];

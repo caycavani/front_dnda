@@ -14,15 +14,10 @@ export const PERMISSIONS = {
     VIEW: 'CORRGETALL',
     VIEW_MYBOX: 'CORR_MYBOX_FIND_ALL',
     VALIDATE: 'CORVALIDATE',
-    // Legacy — kept for backward compatibility; do not use as route guard
     ASSIGN: 'CORASSIGN',
     MY_MAILBOX: 'CORMAILBOX',
-    // --- Mi Bandeja actions ---
-    // TODO: confirm codes with backend; placeholders until formally defined
     TRANSFER: 'CORTRANSFER',
     GIVE_OUTPUT: 'CORSALIDA',
-    // --- Reparto externo ---
-    // TODO: confirm code with backend; placeholder until formally defined
     EXTERNAL_DISPATCH: 'COREXTDISP',
   },
   REPORTS: {
