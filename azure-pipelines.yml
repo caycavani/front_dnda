@@ -14,9 +14,9 @@ variables:
 - name: appName
   value: 'WebApp'
 
-# ======================================================
+########################################################
 # STAGE 1 — BUILD
-# ======================================================
+########################################################
 stages:
 - stage: Build
   displayName: Build Frontend Angular
@@ -33,34 +33,51 @@ stages:
       inputs:
         versionSpec: $(nodeVersion)
 
-    - script: |
-        export BUN_INSTALL="$HOME/.bun"
-        export PATH="$BUN_INSTALL/bin:$PATH"
-        curl -fsSL https://bun.sh/install | bash
-        bun --version
+    - task: Bash@3
       displayName: Install Bun
+      inputs:
+        targetType: inline
+        script: |
+          export BUN_INSTALL="$HOME/.bun"
+          export PATH="$BUN_INSTALL/bin:$PATH"
+          curl -fsSL https://bun.sh/install | bash
+          bun --version
 
-    - script: |
-        export BUN_INSTALL="$HOME/.bun"
-        export PATH="$BUN_INSTALL/bin:$PATH"
-        bun install
-      workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
+    - task: Bash@3
       displayName: Install dependencies
+      inputs:
+        targetType: inline
+        workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
+        script: |
+          export BUN_INSTALL="$HOME/.bun"
+          export PATH="$BUN_INSTALL/bin:$PATH"
+          bun install
 
-    - script: |
-        export BUN_INSTALL="$HOME/.bun"
-        export PATH="$BUN_INSTALL/bin:$PATH"
-        bunx ng build --configuration=production
-      workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
+    - task: Bash@3
       displayName: Build Angular (production)
+      inputs:
+        targetType: inline
+        workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
+        script: |
+          export BUN_INSTALL="$HOME/.bun"
+          export PATH="$BUN_INSTALL/bin:$PATH"
+          bunx ng build --configuration=production
+
+    - task: Bash@3
+      displayName: Verify dist folder
+      inputs:
+        targetType: inline
+        script: |
+          echo "Verifying dist contents"
+          ls -la $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
 
     - publish: $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
       artifact: drop
       displayName: Publish frontend artifact
 
-# ======================================================
+########################################################
 # STAGE 2 — DEPLOY DEV
-# ======================================================
+########################################################
 - stage: Deploy_Dev
   displayName: Deploy Frontend DEV
   dependsOn: Build
@@ -77,13 +94,14 @@ stages:
           steps:
           - download: current
             artifact: drop
+            displayName: Download artifact
 
           - task: AzureStaticWebApp@0
             displayName: Deploy to Azure Static Web Apps (DEV)
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: drop      # ✅ CLAVE
-              output_location: .       # ✅ index.html está en la raíz del artifact
+              app_location: drop
+              output_location: .
               skip_app_build: true
               skip_api_build: true
               production_branch: dev
