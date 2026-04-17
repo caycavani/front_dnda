@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
   Injector,
   OnInit,
@@ -12,7 +13,10 @@ import { NotificationService } from 'app/core/ui/notifications/notification.serv
 import { SessionFacade } from 'app/core/session/application/session.facade';
 import { PERMISSIONS } from 'app/core/session/domain/authorization/permission-catalog';
 import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
-import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
+import {
+  CorrespondenceModalComponent,
+  CorrespondenceModalData,
+} from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
 import { ExpandField, TableConfig } from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
@@ -22,10 +26,6 @@ import {
   AreaTransferDialogComponent,
   AreaTransferDialogData,
 } from '../components/area-transfer-dialog/area-transfer-dialog.component';
-import {
-  ExternalTransferDialogComponent,
-  ExternalTransferDialogData,
-} from '../components/external-transfer-dialog/external-transfer-dialog.component';
 
 @Component({
   selector: 'app-my-mailbox',
@@ -45,23 +45,22 @@ export class MyMailboxPage implements OnInit {
   protected readonly vm = inject(MyMailboxViewModel);
   protected readonly showFilters = signal(false);
 
+  protected readonly canTransfer  = computed(() => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER));
+  protected readonly canCreate    = computed(() => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.CREATE));
+  protected readonly canGiveOutput = computed(() => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.GIVE_OUTPUT));
+
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
       { key: 'radicationCode', label: 'Radicado', type: 'code' },
-      {
-        key: 'createdDate',
-        label: 'Fecha Radicación',
-        type: 'date',
-        dateFormat: 'dd/MM/yyyy HH:mm',
-      },
-      { key: 'remitterName', label: 'Remitente' },
+      { key: 'stateInDays', label: 'SLA', type: 'sla' },
+      { key: 'createdDate', label: 'Fecha Radicacion', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
+      { key: 'assignedToName', label: 'Asignado a' },
       {
         key: 'stateName',
         label: 'Estado',
         type: 'badge',
         badgeClass: (item) => item.stateName.toLowerCase(),
       },
-      { key: 'stateInDays', label: 'SLA', type: 'sla' },
     ],
     actions: [
       {
@@ -73,7 +72,7 @@ export class MyMailboxPage implements OnInit {
       {
         label: 'Dar salida',
         icon: '📤',
-        visible: (_item) => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.GIVE_OUTPUT),
+        visible: (_item) => this.canGiveOutput(),
         handler: (_item) =>
           this.notificationService.show({
             type: 'info',
@@ -83,9 +82,7 @@ export class MyMailboxPage implements OnInit {
       {
         label: 'Transferir',
         icon: '🔀',
-        visible: (_item) =>
-          this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH) ||
-          this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER),
+        visible: (_item) => this.canTransfer(),
         handler: (item) => this.openTransferDialog([item.id!], item),
       },
     ],
@@ -94,15 +91,14 @@ export class MyMailboxPage implements OnInit {
         label: 'Crear correspondencia',
         icon: '➕',
         type: 'primary',
+        visible: () => this.canCreate(),
         handler: () => this.openCreateModal(),
       },
       {
         label: 'Dar salida masiva',
         icon: '📤',
         type: 'primary',
-        visible: () =>
-          this.vm.selectedIds().length > 0 &&
-          this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.GIVE_OUTPUT),
+        visible: () => this.vm.selectedIds().length > 0 && this.canGiveOutput(),
         handler: () =>
           this.notificationService.show({
             type: 'info',
@@ -113,10 +109,7 @@ export class MyMailboxPage implements OnInit {
         label: 'Transferir seleccionados',
         icon: '🔀',
         type: 'primary',
-        visible: () =>
-          this.vm.selectedIds().length > 0 &&
-          (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH) ||
-            this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER)),
+        visible: () => this.vm.selectedIds().length > 0 && this.canTransfer(),
         handler: () => this.openBulkTransferDialog(this.vm.selectedIds()),
       },
       {
@@ -138,6 +131,28 @@ export class MyMailboxPage implements OnInit {
 
   ngOnInit(): void {
     this.vm.load();
+  }
+
+  // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
+  // firstValueFrom used here as the only viable bridge. See handbook §4.4.
+  async openCreateModal(): Promise<void> {
+    const dialogRef = this.matDialog.open<
+      CorrespondenceModalComponent,
+      CorrespondenceModalData,
+      Correspondence | null
+    >(CorrespondenceModalComponent, {
+      data: { mode: 'create' },
+      injector: this.injector,
+      width: '90vw',
+      maxWidth: '900px',
+      maxHeight: '85vh',
+      panelClass: 'custom-dialog',
+      disableClose: true,
+    });
+
+    const result = await firstValueFrom(dialogRef.afterClosed());
+    if (!result) return;
+    void this.vm.load();
   }
 
   openViewModal(item: Correspondence): void {
@@ -164,27 +179,18 @@ export class MyMailboxPage implements OnInit {
     this.showFilters.set(false);
   }
 
-  // PRAGMATIC EXCEPTION: MatDialog.afterClosed() returns Observable (Angular Material).
-  // firstValueFrom used here as the only viable bridge. See handbook §4.4.
   async openTransferDialog(ids: number[], item: Correspondence): Promise<void> {
-    if (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH)) {
-      await this.openExternalTransferDialog(ids, item);
-    } else if (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER)) {
-      await this.openAreaTransferDialog(ids, item);
-    }
+    if (!this.canTransfer()) return;
+    await this.openAreaTransferDialog(ids, item);
   }
 
   async openBulkTransferDialog(ids: number[]): Promise<void> {
-    if (ids.length === 0) return;
+    if (ids.length === 0 || !this.canTransfer()) return;
 
     const first = this.vm.correspondences().find((c) => ids.includes(c.id!));
     if (!first) return;
 
-    if (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH)) {
-      await this.openExternalTransferDialog(ids, first);
-    } else if (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER)) {
-      await this.openAreaTransferDialog(ids, first);
-    }
+    await this.openAreaTransferDialog(ids, first);
   }
 
   private async openAreaTransferDialog(ids: number[], item: Correspondence): Promise<void> {
@@ -205,26 +211,6 @@ export class MyMailboxPage implements OnInit {
           data: dialogData,
           injector: this.injector,
           width: '480px',
-          disableClose: true,
-        })
-        .afterClosed(),
-    );
-  }
-
-  private async openExternalTransferDialog(ids: number[], item: Correspondence): Promise<void> {
-    if (!item.destinationDependencyId) return;
-
-    const dialogData: ExternalTransferDialogData = {
-      correspondenceIds: ids,
-      fromDependencyId: item.destinationDependencyId,
-    };
-
-    await firstValueFrom(
-      this.matDialog
-        .open(ExternalTransferDialogComponent, {
-          data: dialogData,
-          injector: this.injector,
-          width: '520px',
           disableClose: true,
         })
         .afterClosed(),
