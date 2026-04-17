@@ -14,10 +14,7 @@ import { PERMISSIONS } from 'app/core/session/domain/authorization/permission-ca
 import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
 import { CorrespondenceModalComponent } from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
-import {
-  ExpandField,
-  TableConfig,
-} from 'app/shared/domain/table-config';
+import { ExpandField, TableConfig } from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';
 import { MY_MAILBOX_PROVIDERS } from '../../application/my-mailbox.providers';
 import { MyMailboxViewModel } from '../../application/view-models/my-mailbox.viewmodel';
@@ -51,9 +48,19 @@ export class MyMailboxPage implements OnInit {
   readonly tableConfig: TableConfig<Correspondence> = {
     columns: [
       { key: 'radicationCode', label: 'Radicado', type: 'code' },
-      { key: 'createdDate', label: 'Fecha Radicación', type: 'date', dateFormat: 'dd/MM/yyyy HH:mm' },
+      {
+        key: 'createdDate',
+        label: 'Fecha Radicación',
+        type: 'date',
+        dateFormat: 'dd/MM/yyyy HH:mm',
+      },
       { key: 'remitterName', label: 'Remitente' },
-      { key: 'stateName', label: 'Estado', type: 'badge', badgeClass: (item) => item.stateName.toLowerCase() },
+      {
+        key: 'stateName',
+        label: 'Estado',
+        type: 'badge',
+        badgeClass: (item) => item.stateName.toLowerCase(),
+      },
       { key: 'stateInDays', label: 'SLA', type: 'sla' },
     ],
     actions: [
@@ -67,10 +74,11 @@ export class MyMailboxPage implements OnInit {
         label: 'Dar salida',
         icon: '📤',
         visible: (_item) => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.GIVE_OUTPUT),
-        handler: (_item) => this.notificationService.show({
-          type: 'info',
-          message: 'features.correspondence.myMailbox.giveOutputComingSoon',
-        }),
+        handler: (_item) =>
+          this.notificationService.show({
+            type: 'info',
+            message: 'features.correspondence.myMailbox.giveOutputComingSoon',
+          }),
       },
       {
         label: 'Transferir',
@@ -83,16 +91,23 @@ export class MyMailboxPage implements OnInit {
     ],
     headerActions: [
       {
+        label: 'Crear correspondencia',
+        icon: '➕',
+        type: 'primary',
+        handler: () => this.openCreateModal(),
+      },
+      {
         label: 'Dar salida masiva',
         icon: '📤',
         type: 'primary',
         visible: () =>
           this.vm.selectedIds().length > 0 &&
           this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.GIVE_OUTPUT),
-        handler: () => this.notificationService.show({
-          type: 'info',
-          message: 'features.correspondence.myMailbox.giveOutputComingSoon',
-        }),
+        handler: () =>
+          this.notificationService.show({
+            type: 'info',
+            message: 'features.correspondence.myMailbox.giveOutputComingSoon',
+          }),
       },
       {
         label: 'Transferir seleccionados',
@@ -101,7 +116,7 @@ export class MyMailboxPage implements OnInit {
         visible: () =>
           this.vm.selectedIds().length > 0 &&
           (this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH) ||
-           this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER)),
+            this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER)),
         handler: () => this.openBulkTransferDialog(this.vm.selectedIds()),
       },
       {
@@ -185,12 +200,14 @@ export class MyMailboxPage implements OnInit {
     };
 
     await firstValueFrom(
-      this.matDialog.open(AreaTransferDialogComponent, {
-        data: dialogData,
-        injector: this.injector,
-        width: '480px',
-        disableClose: true,
-      }).afterClosed(),
+      this.matDialog
+        .open(AreaTransferDialogComponent, {
+          data: dialogData,
+          injector: this.injector,
+          width: '480px',
+          disableClose: true,
+        })
+        .afterClosed(),
     );
   }
 
@@ -203,12 +220,14 @@ export class MyMailboxPage implements OnInit {
     };
 
     await firstValueFrom(
-      this.matDialog.open(ExternalTransferDialogComponent, {
-        data: dialogData,
-        injector: this.injector,
-        width: '520px',
-        disableClose: true,
-      }).afterClosed(),
+      this.matDialog
+        .open(ExternalTransferDialogComponent, {
+          data: dialogData,
+          injector: this.injector,
+          width: '520px',
+          disableClose: true,
+        })
+        .afterClosed(),
     );
   }
 }

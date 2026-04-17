@@ -1,8 +1,8 @@
 import { Provider } from '@angular/core';
 import { MyMailboxRepository } from '../domain/repositories/my-mailbox.repository';
-import { DependencyRepository } from '../domain/repositories/dependency.repository';
+import { DependencyRepository } from 'app/features/correspondence/_shared/domain/repositories/dependency.repository';
 import { MyMailboxHttpRepository } from '../infrastructure/repositories/my-mailbox-http.repository';
-import { DependencyHttpRepository } from '../infrastructure/repositories/dependency-http.repository';
+import { DependencyHttpRepository } from 'app/features/correspondence/_shared/infrastructure/repositories/dependency-http.repository';
 import { OfficialRepository } from 'app/features/correspondence/_shared/domain/repositories/official.repository';
 import { OfficialHttpRepository } from 'app/features/correspondence/_shared/infrastructure/repositories/official-http.repository';
 import { GetMyMailboxUseCase } from './use-cases/get-my-mailbox.usecase';
