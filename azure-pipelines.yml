@@ -26,7 +26,7 @@ stages:
   - job: BuildJob
     displayName: Build Angular (Production)
     pool:
-      vmImage: ubuntu-latest
+      name: DNDA-Pool-Linux
     steps:
     - checkout: self
 
@@ -106,40 +106,3 @@ stages:
               skip_api_build: true
               production_branch: dev
 
-# ======================================================
-# STAGE 3 — DEPLOY PROD
-# ======================================================
-- stage: Deploy_Prod
-  displayName: Deploy Frontend PROD
-  dependsOn: Build
-  condition: eq(variables['Build.SourceBranchName'], 'main')
-  jobs:
-  - deployment: DeployProd
-    displayName: Deploy PROD
-    environment: production
-    strategy:
-      runOnce:
-        deploy:
-          steps:
-          - download: current
-            artifact: drop
-            displayName: Download artifact
-
-          - script: |
-              echo "Preparing SWA deploy folder"
-              rm -rf $(System.DefaultWorkingDirectory)/swa_deploy
-              mkdir -p $(System.DefaultWorkingDirectory)/swa_deploy
-              cp -R $(Pipeline.Workspace)/drop/. $(System.DefaultWorkingDirectory)/swa_deploy/
-              echo "Contents of swa_deploy:"
-              ls -la $(System.DefaultWorkingDirectory)/swa_deploy
-            displayName: Prepare SWA folder
-
-          - task: AzureStaticWebApp@0
-            displayName: Deploy to Azure Static Web Apps (PROD)
-            inputs:
-              azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: swa_deploy
-              output_location: .
-              skip_app_build: true
-              skip_api_build: true
-              production_branch: main
