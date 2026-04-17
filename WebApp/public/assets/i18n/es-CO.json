@@ -208,7 +208,8 @@
         "error": "No fue posible cargar los tipos de adjunto."
       },
       "load": {
-        "error": "Error al cargar las correspondencias"
+        "error": "Error al cargar las correspondencias",
+        "empty": "Actualmente no hay correspondencias registradas"
       },
       "create": {
         "success": "Correspondencia creada correctamente",
