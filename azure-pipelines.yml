@@ -9,10 +9,8 @@ variables:
 
 - name: nodeVersion
   value: '20.x'
-
 - name: uiFolder
   value: 'WebApp'
-
 - name: appName
   value: 'WebApp'
 
@@ -56,11 +54,6 @@ stages:
       workingDirectory: $(Build.SourcesDirectory)/$(uiFolder)
       displayName: Build Angular (production)
 
-    - script: |
-        echo "Verifying dist contents:"
-        ls -la $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
-      displayName: Verify dist folder
-
     - publish: $(Build.SourcesDirectory)/$(uiFolder)/dist/$(appName)
       artifact: drop
       displayName: Publish frontend artifact
@@ -76,30 +69,21 @@ stages:
   - deployment: DeployDev
     displayName: Deploy DEV
     environment: development
-    pool:                       # ✅ CLAVE
-      name: DNDA-Pool-Linux     # ✅ CLAVE
+    pool:
+      name: DNDA-Pool-Linux
     strategy:
       runOnce:
         deploy:
           steps:
           - download: current
             artifact: drop
-            displayName: Download artifact
-
-          - script: |
-              rm -rf $(Pipeline.Workspace)/swa_deploy
-              mkdir -p $(Pipeline.Workspace)/swa_deploy
-              cp -R $(Pipeline.Workspace)/drop/. $(Pipeline.Workspace)/swa_deploy/
-              echo "Contents of swa_deploy:"
-              ls -la $(Pipeline.Workspace)/swa_deploy
-            displayName: Prepare SWA folder
 
           - task: AzureStaticWebApp@0
             displayName: Deploy to Azure Static Web Apps (DEV)
             inputs:
               azure_static_web_apps_api_token: $(SWA_TOKEN)
-              app_location: swa_deploy
-              output_location: .
+              app_location: drop      # ✅ CLAVE
+              output_location: .       # ✅ index.html está en la raíz del artifact
               skip_app_build: true
               skip_api_build: true
               production_branch: dev
