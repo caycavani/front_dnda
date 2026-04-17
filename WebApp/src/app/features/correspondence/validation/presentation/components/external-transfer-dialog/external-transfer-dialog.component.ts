@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
-import { MyMailboxViewModel } from '../../../application/view-models/my-mailbox.viewmodel';
+import { ValidationViewModel } from '../../../application/view-models/validation.viewmodel';
 import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
 
 export interface ExternalTransferDialogData {
-  correspondenceIds: number[];
+  correspondenceId: number;
   fromDependencyId: number;
 }
 
@@ -19,7 +19,7 @@ export interface ExternalTransferDialogData {
 })
 export class ExternalTransferDialogComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef<ExternalTransferDialogComponent>);
-  protected readonly vm = inject(MyMailboxViewModel);
+  protected readonly vm = inject(ValidationViewModel);
   protected readonly data = inject<ExternalTransferDialogData>(MAT_DIALOG_DATA);
 
   protected readonly submitting = signal(false);
@@ -62,8 +62,8 @@ export class ExternalTransferDialogComponent implements OnInit {
     this.dialogRef.disableClose = true;
 
     try {
-      await this.vm.transfer(
-        this.data.correspondenceIds,
+      await this.vm.externalDispatch(
+        this.data.correspondenceId,
         this.form.controls.toUserId.value!,
         this.form.controls.comments.value!.trim(),
         this.data.fromDependencyId,
