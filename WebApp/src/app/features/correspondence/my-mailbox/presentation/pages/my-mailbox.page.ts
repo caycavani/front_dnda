@@ -45,7 +45,10 @@ export class MyMailboxPage implements OnInit {
   protected readonly vm = inject(MyMailboxViewModel);
   protected readonly showFilters = signal(false);
 
-  protected readonly canTransfer  = computed(() => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER));
+  protected readonly canTransfer  = computed(() =>
+    this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.TRANSFER) ||
+    this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH),
+  );
   protected readonly canCreate    = computed(() => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.CREATE));
   protected readonly canGiveOutput = computed(() => this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.GIVE_OUTPUT));
 
@@ -194,7 +197,7 @@ export class MyMailboxPage implements OnInit {
   }
 
   private async openAreaTransferDialog(ids: number[], item: Correspondence): Promise<void> {
-    if (!item.destinationDependencyId) return;
+    if (item.destinationDependencyId == null) return;
 
     await this.vm.loadOfficials(item.destinationDependencyId);
 

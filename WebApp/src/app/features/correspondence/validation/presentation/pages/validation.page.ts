@@ -180,7 +180,7 @@ export class ValidationPage implements OnInit {
   }
 
   async openExternalTransferDialog(item: Correspondence): Promise<void> {
-    if (!this.canExternalDispatch() || !item.destinationDependencyId) return;
+    if (!this.canExternalDispatch()) return;
 
     const dialogData: ExternalTransferDialogData = {
       correspondenceId: item.id!,
