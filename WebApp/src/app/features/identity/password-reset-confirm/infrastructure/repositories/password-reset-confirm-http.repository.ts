@@ -8,7 +8,7 @@ import { PasswordResetConfirmRepository } from '../../domain/repositories/passwo
 @Injectable({ providedIn: 'root' })
 export class PasswordResetConfirmHttpRepository implements PasswordResetConfirmRepository {
   private readonly http = inject(HttpClient);
-  private readonly baseUrl = `${environment.api.auth}/auth/api/v1/`;
+  private readonly baseUrl = `${environment.api.auth}/api/v1/`;
 
   async reset(token: string, newPassword: string, confirmPassword: string): Promise<void> {
     await firstValueFrom(

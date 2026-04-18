@@ -13,7 +13,7 @@ import { Permission } from 'app/features/security/domain/entities/permission';
 @Injectable({ providedIn: 'root' })
 export class PermissionHttpRepository implements PermissionRepository {
   private readonly http = inject(HttpClientService);
-  private readonly url = `${environment.api.auth}/auth/api/v1/permissions`;
+  private readonly url = `${environment.api.auth}/api/v1/permissions`;
 
   async getAll(page: number, size: number): Promise<Page<Permission>> {
     const response = await firstValueFrom(
