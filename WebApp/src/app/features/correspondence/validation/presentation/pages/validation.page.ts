@@ -44,6 +44,9 @@ export class ValidationPage implements OnInit {
   protected readonly vm = inject(ValidationViewModel);
   protected readonly showFilters = signal(false);
 
+  protected readonly canValidate = computed(() =>
+    this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.VALIDATE),
+  );
   protected readonly canExternalDispatch = computed(() =>
     this.session.hasPermission(PERMISSIONS.CORRESPONDENCE.EXTERNAL_DISPATCH),
   );
@@ -66,6 +69,7 @@ export class ValidationPage implements OnInit {
       {
         label: 'Aceptar',
         icon: '✅',
+        visible: (_item) => this.canValidate() || this.canExternalDispatch(),
         handler: (item) => this.onAccept(item),
         disabled: (item) => this.vm.isProcessing(item.id),
       },
@@ -73,6 +77,7 @@ export class ValidationPage implements OnInit {
         label: 'Rechazar',
         icon: '❌',
         actionType: 'delete',
+        visible: (_item) => this.canValidate() && !this.canExternalDispatch(),
         handler: (item) => this.onReject(item),
         disabled: (item) => this.vm.isProcessing(item.id),
       },
@@ -93,6 +98,7 @@ export class ValidationPage implements OnInit {
       {
         label: 'Aprobar seleccionados',
         type: 'primary',
+        visible: () => this.canValidate() || this.canExternalDispatch(),
         handler: () => this.onApproveSelected(),
         disabled: () => !this.vm.hasSelection(),
       },

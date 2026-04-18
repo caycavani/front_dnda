@@ -58,8 +58,8 @@ export class ValidationHttpRepository implements ValidationRepository {
     destinataryDependencyId: number,
   ): Promise<void> {
     await firstValueFrom(
-      this.http.post<ApiResult<void>>(`${this.boxUrl}/transfer`, {
-        correspondenceIds: correspondenceId,
+      this.http.post<ApiResult<void>>(`${this.boxUrl}/transferBox`, {
+        correspondenceId: correspondenceId,
         destinataryUserId,
         comments,
         origenDependencyId,
