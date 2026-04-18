@@ -2,7 +2,8 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
-import { UserSummary } from '../../domain/entities/user-summary';
+import { Official } from 'app/features/correspondence/_shared/domain/entities/official';
+import { DependencyRef } from 'app/features/correspondence/_shared/domain/references/dependency-ref';
 import { ValidationFacade } from '../facades/validation.facade';
 
 @Injectable()
@@ -20,6 +21,9 @@ export class ValidationViewModel {
 
   readonly selectedIds = signal<number[]>([]);
   readonly hasSelection = computed(() => this.selectedIds().length > 0);
+
+  readonly officials = signal<Official[]>([]);
+  readonly dependencies = signal<DependencyRef[]>([]);
 
   filters = {
     filterRadicado: signal(''),
@@ -73,68 +77,38 @@ export class ValidationViewModel {
   }
 
   /**
-   * Obtiene la unión de funcionarios de todas las dependencias indicadas, sin duplicados.
-   * Retorna null si alguna dependencia falla y ya notificó el error.
-   */
-  async loadUsersForDependencies(dependencyIds: number[]): Promise<UserSummary[] | null> {
-    const uniqueDependencyIds = [...new Set(dependencyIds)];
-    const allUsers = new Map<number, UserSummary>();
-
-    for (const depId of uniqueDependencyIds) {
-      const result = await this.facade.getUsersByDependency(depId);
-      if (!result.ok) {
-        this.notificationService.show({
-          type: 'error',
-          message: 'features.correspondence.validation.loadUsersError',
-          detail: result.error.message,
-        });
-        return null;
-      }
-      for (const user of result.value) {
-        allUsers.set(user.id, user);
-      }
-    }
-
-    return [...allUsers.values()];
-  }
-
-  /**
-   * Acepta una lista de correspondencias secuencialmente con el funcionario y descripción dados.
+   * Acepta una lista de correspondencias secuencialmente.
    * Los exitosos se eliminan de la tabla. Los fallidos se notifican pero no se eliminan.
    */
-  async acceptCorrespondences(
-    ids: number[],
-    userId: number,
-    description: string,
-  ): Promise<void> {
-    for (const id of ids) {
-      this.startProcessing(id);
+  async accept(items: Correspondence[]): Promise<void> {
+    for (const item of items) {
+      this.startProcessing(item.id);
     }
 
     let successCount = 0;
 
-    for (const id of ids) {
+    for (const item of items) {
       try {
-        const result = await this.facade.accept(id, userId, description);
+        const result = await this.facade.accept(item.id);
 
         if (result.ok) {
-          this.removeCorrespondence(id);
+          this.removeCorrespondence(item.id);
           successCount++;
         } else {
           this.notificationService.show({
             type: 'error',
             message: 'features.correspondence.validation.acceptError',
-            detail: result.error.message,
+            detail: `Radicado ${item.radicationCode}: ${result.error.message}`,
           });
         }
       } catch (error: any) {
         this.notificationService.show({
           type: 'error',
           message: 'features.correspondence.validation.acceptError',
-          detail: extractHttpError(error) ?? undefined,
+          detail: `Radicado ${item.radicationCode}: ${extractHttpError(error)}`,
         });
       } finally {
-        this.finishProcessing(id);
+        this.finishProcessing(item.id);
       }
     }
 
@@ -181,6 +155,43 @@ export class ValidationViewModel {
     this.page.set(pageIndex);
     this.size.set(pageSize);
     void this.load();
+  }
+
+  async loadOfficials(dependencyId: number): Promise<void> {
+    const result = await this.facade.getOfficials(dependencyId);
+    if (result.ok) {
+      this.officials.set(result.value);
+    } else {
+      this.notificationService.show({ type: 'error', message: result.error.message });
+    }
+  }
+
+  async loadDependencies(): Promise<void> {
+    const result = await this.facade.getDependencies();
+    if (result.ok) {
+      this.dependencies.set(result.value);
+    } else {
+      this.notificationService.show({ type: 'error', message: result.error.message });
+    }
+  }
+
+  async externalDispatch(
+    correspondenceId: number,
+    destinataryUserId: number,
+    comments: string,
+    origenDependencyId: number,
+    destinataryDependencyId: number,
+  ): Promise<void> {
+    const result = await this.facade.externalDispatch(
+      correspondenceId, destinataryUserId, comments, origenDependencyId, destinataryDependencyId,
+    );
+    if (result.ok) {
+      this.removeCorrespondence(correspondenceId);
+      this.selectedIds.set([]);
+      this.notificationService.show({ type: 'success', message: 'Despacho externo realizado correctamente' });
+    } else {
+      this.notificationService.show({ type: 'error', message: result.error.message });
+    }
   }
 
   private startProcessing(id: number): void {

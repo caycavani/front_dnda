@@ -48,7 +48,7 @@ export class CorrespondenceListPage implements OnInit {
         key: 'stateName',
         label: 'Estado',
         type: 'badge',
-        badgeClass: (item) => item.stateName.toLowerCase(),
+        badgeClass: (item) => item.stateName?.toLowerCase() ?? '',
       },
     ],
     actions: [

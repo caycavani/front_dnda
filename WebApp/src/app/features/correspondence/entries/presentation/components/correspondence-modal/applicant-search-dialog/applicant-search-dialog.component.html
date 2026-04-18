@@ -65,6 +65,7 @@
                 <th>Nombre</th>
                 <th>Correo</th>
                 <th>Teléfono</th>
+                <th>Tipo</th>
               </tr>
             </thead>
             <tbody>
@@ -78,6 +79,11 @@
                   <td>{{ vm.getDisplayName(row) }}</td>
                   <td>{{ row.email }}</td>
                   <td>{{ row.phone }}</td>
+                  <td>
+                    <span class="applicant-badge" [class.applicant-badge--natural]="row.kind === 'natural'" [class.applicant-badge--legal]="row.kind === 'legal'">
+                      {{ row.kind === 'natural' ? 'Natural' : 'Jurídica' }}
+                    </span>
+                  </td>
                 </tr>
               }
             </tbody>

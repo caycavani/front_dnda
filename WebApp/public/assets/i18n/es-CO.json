@@ -208,7 +208,8 @@
         "error": "No fue posible cargar los tipos de adjunto."
       },
       "load": {
-        "error": "Error al cargar las correspondencias"
+        "error": "Error al cargar las correspondencias",
+        "empty": "Actualmente no hay correspondencias registradas"
       },
       "create": {
         "success": "Correspondencia creada correctamente",
@@ -273,6 +274,10 @@
         "rejectSuccess":    "Correspondencia rechazada correctamente.",
         "rejectError":      "No fue posible rechazar la correspondencia.",
         "loadUsersError":   "No fue posible cargar los funcionarios del área."
+      },
+      "myMailbox": {
+        "giveOutputComingSoon": "Dar salida estará disponible próximamente",
+        "transferComingSoon":   "Transferir estará disponible próximamente"
       }
     }
   }

@@ -73,7 +73,7 @@ export class CorrespondenceFacade {
     return this.getCorrespondenceDoucmentTypesUseCase.execute();
   }
 
-  async getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence>> {
+  async getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence> | null> {
     return await this.getAllUseCase.execute(page, size);
   }
 

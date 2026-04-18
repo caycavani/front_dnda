@@ -6,7 +6,7 @@ import { Correspondence } from '../entities/correspondence.entity';
 export type CorrespondenceFilterField = 'id' | 'code';
 
 export abstract class CorrespondenceRepository {
-  abstract getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence>>;
+  abstract getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence> | null>;
 
   abstract getById(id: number): Promise<Correspondence>;
 

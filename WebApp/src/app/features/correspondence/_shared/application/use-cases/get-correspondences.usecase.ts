@@ -7,7 +7,7 @@ import { CorrespondenceRepository } from '../../domain/repositories/corresponden
 export class GetCorrespondencesUseCase {
   private readonly repository = inject(CorrespondenceRepository);
 
-  async execute(page?: number | null, size?: number | null): Promise<Page<Correspondence>> {
+  async execute(page?: number | null, size?: number | null): Promise<Page<Correspondence> | null> {
     return await this.repository.getAll(page ?? 0, size ?? 10);
   }
 }

@@ -42,12 +42,14 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
     await firstValueFrom(this.http.put<ApiResult<void>>(`${this.url}/${id}`, formData));
   }
 
-  async getAll(page: number, size: number): Promise<Page<Correspondence>> {
+  async getAll(page: number, size: number): Promise<Page<Correspondence> | null> {
     const response = await firstValueFrom(
-      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>>>(`${this.url}`, {
+      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>> | null>(`${this.url}`, {
         params: { page, size },
       }),
     );
+
+    if (!response) return null;
 
     return PageMapper.fromApiResult(response, CorrespondenceMapper.toDomain);
   }
