@@ -89,6 +89,7 @@
 
   // ── Body ──────────────────────────────────────────────────
   &__row {
+    cursor: pointer;
     &--expandable { cursor: pointer; }
     &--selected {
       background: linear-gradient(

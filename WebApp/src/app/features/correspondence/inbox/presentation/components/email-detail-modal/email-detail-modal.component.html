@@ -70,61 +70,57 @@
 
       <!-- ADJUNTOS -->
       @if (email.hasAttachments) {
-        <div class="email-modal__attachments">
-          <div class="email-modal__attachments-header">
-            <span class="email-modal__attachments-icon">📎</span>
-            <span class="email-modal__attachments-title">Adjuntos</span>
-            @if (!loadingAttachments()) {
-              <span class="email-modal__attachments-count">{{ attachments().length }}</span>
-            }
-          </div>
+        <!-- HEADER ADJUNTOS -->
+        <div class="email-modal__attachments-header">
+          <span class="email-modal__attachments-title">Adjuntos</span>
 
-          @if (loadingAttachments()) {
-            <div class="email-modal__attachments-loading">
-              <span class="email-modal__spinner"></span>
-              @if (attachmentAttempt() === 0) {
-                Cargando adjuntos...
-              } @else {
-                Reintentando carga de adjuntos (intento {{ attachmentAttempt() + 1 }})...
-              }
-            </div>
-          } @else if (attachmentFailed()) {
-            <div class="email-modal__attachments-loading email-modal__attachments-loading--retry">
-              <span class="email-modal__spinner email-modal__spinner--warn"></span>
-              Error al cargar — reintentando en breve (intento {{ attachmentAttempt() }})...
-            </div>
-          } @else {
-            <div class="email-modal__attachments-list">
-              @for (att of attachments(); track att.id) {
-                <div class="email-modal__attachment-item">
-                  <span class="email-modal__attachment-file-icon">{{
-                    getFileIcon(att.contentType)
-                  }}</span>
-                  <div class="email-modal__attachment-info">
-                    <span class="email-modal__attachment-name" [title]="att.name">{{
-                      att.name
-                    }}</span>
-                    <span class="email-modal__attachment-size">{{ formatSize(att.size) }}</span>
-                  </div>
-                  <div class="email-modal__attachment-actions">
-                    <button
-                      class="email-modal__icon-btn email-modal__icon-btn--view"
-                      (click)="openAttachment(att)"
-                      title="Ver"
-                    >
-                      👁️
-                    </button>
+          @if (!loadingAttachments()) {
+            <span class="email-modal__attachments-count">
+              {{ attachments().length }}
+            </span>
+          }
+        </div>
 
-                    <button
-                      class="email-modal__icon-btn email-modal__icon-btn--download"
-                      (click)="downloadAttachment(att)"
-                      title="Descargar"
-                    >
-                      ⬇
-                    </button>
-                  </div>
-                </div>
-              }
+        <div class="email-modal__attachments-list">
+          @for (att of attachments(); track att.id) {
+            <div class="email-modal__attachment-item">
+              <!-- HEADER -->
+              <div class="email-modal__attachment-header">
+                <span class="email-modal__attachment-file-icon">
+                  {{ getFileIcon(att.contentType) }}
+                </span>
+
+                <span class="email-modal__attachment-name" [title]="att.name">
+                  {{ att.name }}
+                </span>
+              </div>
+
+              <!-- META -->
+              <div class="email-modal__attachment-meta">
+                <span class="email-modal__attachment-type">
+                  {{ att.contentType || 'Archivo' }}
+                </span>
+                <span class="email-modal__attachment-size">
+                  {{ formatSize(att.size) }}
+                </span>
+              </div>
+
+              <!-- ACTIONS -->
+              <div class="email-modal__attachment-actions">
+                <button
+                  class="email-modal__att-btn email-modal__att-btn--open"
+                  (click)="openAttachment(att)"
+                >
+                  Ver
+                </button>
+
+                <button
+                  class="email-modal__att-btn email-modal__att-btn--download"
+                  (click)="downloadAttachment(att)"
+                >
+                  Descargar
+                </button>
+              </div>
             </div>
           }
         </div>
