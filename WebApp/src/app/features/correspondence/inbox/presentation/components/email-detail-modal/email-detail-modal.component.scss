@@ -24,10 +24,10 @@ $bg-attachments: #fafbff;
 $font-family: 'Segoe UI', system-ui, sans-serif;
 
 $font-xs: 1rem;
-$font-sm: 1.2rem;
-$font-md: 1.3rem;
-$font-lg: 2rem;
-$font-xl: 1.5rem;
+$font-sm: 1.3rem;
+$font-md: 1.4rem;
+$font-lg: 1.8rem;
+$font-xl: 2.0rem;
 
 // Espaciados
 $space-xs: 6px;
@@ -153,7 +153,7 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
   }
 
   &__meta-address {
-    font-size: $font-xs;
+    font-size: $font-sm;
     color: $text-secondary;
     margin-left: 6px;
   }
@@ -244,7 +244,7 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
   &__btn {
     padding: $space-sm;
     border-radius: $radius-sm;
-    font-size: $font-sm;
+    font-size: $font-md;
     font-weight: 600;
     cursor: pointer;
 
@@ -282,7 +282,7 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
   }
 
   &__attachments-title {
-    font-size: $font-xl;
+    font-size: $font-lg;
     font-weight: 700;
     color: $primary;
     text-transform: uppercase;
@@ -353,7 +353,7 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
 
   // NOMBRE → máximo 2 líneas
   &__attachment-name {
-    font-size: $font-xl;
+    font-size: $font-lg;
     font-weight: 600;
     color: $text-main;
     line-height: 1.2;
@@ -375,14 +375,14 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
   }
 
   &__attachment-type {
-    font-size: $font-xl;
+    font-size: $font-md;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   &__attachment-size {
-    font-size: $font-xl;
+    font-size: $font-md;
     flex-shrink: 0;
     font-weight: 500;
   }
@@ -397,8 +397,8 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
 
   // BOTONES BONITOS (no full width)
   &__att-btn {
-    padding: 4px 10px; // ⬇ más pequeños
-    font-size: $font-xl;
+    padding: 4px 10px; 
+    font-size: $font-md;
     border-radius: 6px;
     cursor: pointer;
     font-weight: 600;
