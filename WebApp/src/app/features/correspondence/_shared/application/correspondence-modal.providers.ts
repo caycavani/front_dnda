@@ -9,24 +9,24 @@ import { BrowserPrintZebraRepository } from '../infrastructure/repositories/brow
 import { CorrespondenceCatalogHttpRepository } from '../infrastructure/repositories/correspondence-catalog-http.repository';
 import { CorrespondenceHttpRepository } from '../infrastructure/repositories/correspondence-http.repository';
 import { ZebraPrinterRepository } from '../domain/repositories/zebra-printer.repository';
-import { CorrespondenceFacade } from './facades/correspondence.facade';
-import { CreateCorrespondenceUseCase } from './use-cases/create-correspondence.usecase';
-import { DeleteCorrespondenceUseCase } from './use-cases/delete-correspondence.usecase';
-import { GetApplicantByIdUseCase } from './use-cases/get-applicant-by-id.usecase';
-import { GetCorrespondenceByIdUseCase } from './use-cases/get-correspondence-by-id.usecase';
-import { GetCorrespondenceByStatusUseCase } from './use-cases/get-correspondence-by-status.usecase';
-import { GetCorrespondenceEditUseCase } from './use-cases/get-correspondence-edit.usecase';
-import { GetCorrespondenceProcessTypesUseCase } from './use-cases/get-correspondence-processType.usecase';
-import { GetCorrespondenceCatalogsUseCase } from './use-cases/get-correspondences-catalogs.use-case';
-import { GetCorrespondenceCountryUseCase } from './use-cases/get-correspondences-country.use-case';
-import { GetCorrespondenceDoucmentTypesUseCase } from './use-cases/get-correspondences-document-type.use-case';
-import { GetCorrespondencesUseCase } from './use-cases/get-correspondences.usecase';
-import { SearchApplicantUseCase } from './use-cases/search-applicant.usecase';
-import { SearchMailboxUseCase } from './use-cases/search-mailbox.usecase';
-import { UpdateCorrespondenceUseCase } from './use-cases/update-correspondence.usecase';
-import { GetAttachmentTypesByProcessTypeUseCase } from './use-cases/get-attachment-types-by-process-type.usecase';
-import { GetZebraPrintersUseCase } from './use-cases/get-zebra-printers.usecase';
-import { PrintCorrespondenceStickerUseCase } from './use-cases/print-correspondence-sticker.usecase';
+import { CorrespondenceFacade } from 'app/features/correspondence/entries/application/facades/correspondence.facade';
+import { CreateCorrespondenceUseCase } from 'app/features/correspondence/entries/application/use-cases/create-correspondence.usecase';
+import { DeleteCorrespondenceUseCase } from 'app/features/correspondence/entries/application/use-cases/delete-correspondence.usecase';
+import { GetApplicantByIdUseCase } from 'app/features/correspondence/entries/application/use-cases/get-applicant-by-id.usecase';
+import { GetCorrespondenceByIdUseCase } from 'app/features/correspondence/entries/application/use-cases/get-correspondence-by-id.usecase';
+import { GetCorrespondenceByStatusUseCase } from 'app/features/correspondence/entries/application/use-cases/get-correspondence-by-status.usecase';
+import { GetCorrespondenceEditUseCase } from 'app/features/correspondence/entries/application/use-cases/get-correspondence-edit.usecase';
+import { GetCorrespondenceProcessTypesUseCase } from 'app/features/correspondence/entries/application/use-cases/get-correspondence-processType.usecase';
+import { GetCorrespondenceCatalogsUseCase } from 'app/features/correspondence/entries/application/use-cases/get-correspondences-catalogs.use-case';
+import { GetCorrespondenceCountryUseCase } from 'app/features/correspondence/entries/application/use-cases/get-correspondences-country.use-case';
+import { GetCorrespondenceDoucmentTypesUseCase } from 'app/features/correspondence/entries/application/use-cases/get-correspondences-document-type.use-case';
+import { GetCorrespondencesUseCase } from 'app/features/correspondence/entries/application/use-cases/get-correspondences.usecase';
+import { SearchApplicantUseCase } from 'app/features/correspondence/entries/application/use-cases/search-applicant.usecase';
+import { SearchMailboxUseCase } from 'app/features/correspondence/entries/application/use-cases/search-mailbox.usecase';
+import { UpdateCorrespondenceUseCase } from 'app/features/correspondence/entries/application/use-cases/update-correspondence.usecase';
+import { GetAttachmentTypesByProcessTypeUseCase } from 'app/features/correspondence/entries/application/use-cases/get-attachment-types-by-process-type.usecase';
+import { GetZebraPrintersUseCase } from 'app/features/correspondence/entries/application/use-cases/get-zebra-printers.usecase';
+import { PrintCorrespondenceStickerUseCase } from 'app/features/correspondence/entries/application/use-cases/print-correspondence-sticker.usecase';
 
 /**
  * Providers required by CorrespondenceModalComponent (create / edit / view modes).
