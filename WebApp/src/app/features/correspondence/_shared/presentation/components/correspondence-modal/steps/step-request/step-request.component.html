@@ -147,13 +147,17 @@
         [class.is-invalid]="controls.description.invalid && controls.description.touched"
       >
         <label>Descripción *</label>
-        <textarea [formControlName]="description" rows="3"></textarea>
-        <span
-          class="error-slot"
-          [class.visible]="controls.description.invalid && controls.description.touched"
-        >
-          {{ controls.description | formError }}
-        </span>
+        @if (viewMode()) {
+          <div class="description-html" [innerHTML]="controls.description.value | safeHtml"></div>
+        } @else {
+          <textarea [formControlName]="description" rows="3"></textarea>
+          <span
+            class="error-slot"
+            [class.visible]="controls.description.invalid && controls.description.touched"
+          >
+            {{ controls.description | formError }}
+          </span>
+        }
       </div>
 
       <!-- WEB -->

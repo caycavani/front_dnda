@@ -51,7 +51,7 @@ export class StepRequestViewModel {
       [
         Validators.required,
         Validators.minLength(20),
-        Validators.maxLength(1000),
+        Validators.maxLength(10000),
         Validators.pattern(/^(?!\s*$).+/),
       ],
     ],
@@ -159,8 +159,9 @@ export class StepRequestViewModel {
   prefillFromEmail(data: EmailPrefillData): void {
     const firstRequesterType = this.requesterTypes()[0];
     const firstQuality       = this.representativeQualities()[0];
-    const emailMedium        = this.receptionMedia().find(
-      (m) => m.name.toLowerCase().includes('correo'),
+    const n = (s: string) => s.toLowerCase();
+    const emailMedium = this.receptionMedia().find(
+      (m) => n(m.name).includes('correo') && n(m.name).includes('institucional'),
     );
 
     this.form.patchValue({
@@ -168,7 +169,7 @@ export class StepRequestViewModel {
       representativeQuality: firstQuality       ? String(firstQuality.id)       : '',
       receptionMedium:       emailMedium        ? String(emailMedium.id)        : '',
       subject:               data.subject,
-      description:           this.stripHtml(data.body),
+      description:           data.body,
     });
   }
 

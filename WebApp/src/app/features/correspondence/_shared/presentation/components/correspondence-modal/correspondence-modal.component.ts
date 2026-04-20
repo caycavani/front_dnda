@@ -186,6 +186,20 @@ export class CorrespondenceModalComponent implements OnInit {
   }
 
   async submit(): Promise<void> {
+    if (!this.stepRequestVm.isValid()) {
+      this.notificationService.show({
+        type: 'warning',
+        message: 'features.correspondence.create.step1Invalid',
+      });
+      return;
+    }
+    if (!this.stepApplicantVm.isValid()) {
+      this.notificationService.show({
+        type: 'warning',
+        message: 'features.correspondence.create.step2Invalid',
+      });
+      return;
+    }
     if (!this.stepAttachmentsVm.isValid()) return;
     if (this.submitting()) return;
 

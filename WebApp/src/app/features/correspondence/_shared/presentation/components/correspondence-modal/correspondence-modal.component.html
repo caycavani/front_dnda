@@ -30,7 +30,7 @@
         errorMessage="Complete los campos requeridos."
       >
         <ng-template matStepLabel>Datos de la solicitud</ng-template>
-        <app-step-request (requesterTypeChange)="onRequesterTypeChange($event)" />
+        <app-step-request [viewMode]="mode === 'view'" (requesterTypeChange)="onRequesterTypeChange($event)" />
         <div class="step-actions">
           <button class="btn-secondary" type="button" [disabled]="submitting()" (click)="cancel()">
             {{ mode === 'view' ? 'Cerrar' : 'Cancelar' }}

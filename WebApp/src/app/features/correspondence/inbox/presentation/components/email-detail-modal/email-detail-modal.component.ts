@@ -230,6 +230,11 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
     const result = await firstValueFrom(ref.afterClosed());
     if (result) {
       this.markedAsRead.set(true);
+      try {
+        await this.facade.markAsRead(this.email.id);
+      } catch {
+        // Silent — UI already reflects read state
+      }
     }
   }
 }

@@ -213,7 +213,9 @@
       },
       "create": {
         "success": "Correspondencia creada correctamente",
-        "error": "Error al crear la correspondencia"
+        "error": "Error al crear la correspondencia",
+        "step1Invalid": "El paso 1 tiene campos obligatorios sin completar.",
+        "step2Invalid": "El paso 2 tiene campos obligatorios sin completar."
       },
       "update": {
         "success": "Correspondencia actualizada correctamente",

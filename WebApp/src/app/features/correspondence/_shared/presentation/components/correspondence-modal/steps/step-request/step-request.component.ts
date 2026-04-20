@@ -3,6 +3,7 @@ import {
   ChangeDetectorRef,
   Component,
   inject,
+  input,
   OnInit,
   output,
 } from '@angular/core';
@@ -15,6 +16,7 @@ import { MatSelectModule } from '@angular/material/select';
 import { StepRequestViewModel } from 'app/features/correspondence/entries/application/view-models/step-request.viewmodel';
 import { RequesterKind } from 'app/features/correspondence/entries/domain/entities/applicant';
 import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
+import { SafeHtmlPipe } from 'app/shared/pipes/safe-html.pipe';
 
 @Component({
   standalone: true,
@@ -30,12 +32,14 @@ import { FormErrorPipe } from 'app/shared/pipes/form-error.pipe';
     MatProgressSpinnerModule,
     MatOptionModule,
     FormErrorPipe,
+    SafeHtmlPipe,
   ],
 })
 export class StepRequestComponent implements OnInit {
   private readonly cdr = inject(ChangeDetectorRef);
 
   readonly vm = inject(StepRequestViewModel);
+  readonly viewMode = input(false);
 
   requesterTypeChange = output<RequesterKind>();
 
