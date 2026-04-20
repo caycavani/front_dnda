@@ -16,6 +16,7 @@ import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/_sha
 import {
   CorrespondenceModalComponent,
   CorrespondenceModalData,
+  EmailPrefillData,
 } from 'app/features/correspondence/_shared/presentation/components/correspondence-modal/correspondence-modal.component';
 import { EmailAttachment } from '../../../domain/entities/email-attachment.entity';
 import { Email } from '../../../domain/entities/email.entity';
@@ -194,10 +195,18 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
       parent: this.injector,
     });
 
+    const emailPrefill: EmailPrefillData = {
+      subject:   this.email.subject,
+      body:      this.email.body,
+      fromName:  this.email.fromName,
+      from:      this.email.from,
+      emailId:   this.email.id,
+    };
+
     this.matDialog.open<CorrespondenceModalComponent, CorrespondenceModalData>(
       CorrespondenceModalComponent,
       {
-        data: { mode: 'create', fromEmail: true },
+        data: { mode: 'create', fromEmail: true, emailPrefill },
         injector: childInjector,
         width: '90vw',
         maxWidth: '900px',

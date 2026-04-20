@@ -12,6 +12,7 @@ import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
 import { ProcessTypeRef } from '../../domain/references/procesType-ref';
+import { EmailPrefillData } from 'app/features/correspondence/_shared/presentation/components/correspondence-modal/correspondence-modal.component';
 
 @Injectable()
 export class StepRequestViewModel {
@@ -153,5 +154,37 @@ export class StepRequestViewModel {
       description: v.description,
       webPage: v.webPage,
     };
+  }
+
+  prefillFromEmail(data: EmailPrefillData): void {
+    const firstRequesterType = this.requesterTypes()[0];
+    const firstQuality       = this.representativeQualities()[0];
+    const emailMedium        = this.receptionMedia().find(
+      (m) => m.name.toLowerCase().includes('correo'),
+    );
+
+    this.form.patchValue({
+      requesterType:         firstRequesterType ? String(firstRequesterType.id) : '',
+      representativeQuality: firstQuality       ? String(firstQuality.id)       : '',
+      receptionMedium:       emailMedium        ? String(emailMedium.id)        : '',
+      subject:               data.subject,
+      description:           this.stripHtml(data.body),
+    });
+  }
+
+  private stripHtml(html: string): string {
+    return html
+      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, '')
+      .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 1000);
   }
 }

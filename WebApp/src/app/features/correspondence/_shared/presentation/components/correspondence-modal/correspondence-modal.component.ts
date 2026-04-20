@@ -19,10 +19,19 @@ import { StepRequestComponent } from './steps/step-request/step-request.componen
 import { CorrespondenceModalViewModel } from 'app/features/correspondence/entries/application/view-models/correspondence-modal.viewmodel';
 import { CorrespondenceDetail } from 'app/features/correspondence/_shared/domain/entities/correspondence-detail';
 
+export interface EmailPrefillData {
+  subject: string;
+  body: string;
+  fromName: string;
+  from: string;
+  emailId: string;
+}
+
 export interface CorrespondenceModalData {
   mode?: 'create' | 'edit' | 'view';
   correspondence?: Correspondence;
   fromEmail?: boolean;
+  emailPrefill?: EmailPrefillData;
 }
 
 @Component({
@@ -89,6 +98,12 @@ export class CorrespondenceModalComponent implements OnInit {
     this.stepApplicantVisible.set(true);
     void this.stepApplicantVm.loadInitialData();
     void this.stepApplicantVm.loadDocumentTypes();
+
+    const prefill = this.data.emailPrefill;
+    if (prefill) {
+      this.stepRequestVm.prefillFromEmail(prefill);
+      this.stepApplicantVm.setRequesterKind('natural');
+    }
   }
 
   private async loadForEdit(id: number): Promise<void> {
