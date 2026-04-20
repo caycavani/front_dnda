@@ -12,11 +12,11 @@ import { firstValueFrom } from 'rxjs';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { SessionFacade } from 'app/core/session/application/session.facade';
 import { PERMISSIONS } from 'app/core/session/domain/authorization/permission-catalog';
-import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/entries/application/correspondence-modal.providers';
+import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/_shared/application/correspondence-modal.providers';
 import {
   CorrespondenceModalComponent,
   CorrespondenceModalData,
-} from 'app/features/correspondence/entries/presentation/components/correspondence-modal/correspondence-modal.component';
+} from 'app/features/correspondence/_shared/presentation/components/correspondence-modal/correspondence-modal.component';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
 import { ExpandField, TableConfig } from 'app/shared/domain/table-config';
 import { CorrespondenceTableComponent } from 'app/features/correspondence/_shared/presentation/components/correspondence-table/correspondence-table.component';

@@ -7,17 +7,17 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatStepper, MatStepperModule } from '@angular/material/stepper';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
-import { StepApplicantViewModel } from '../../../application/view-models/step-applicant.viewmodel';
-import { StepAttachmentsViewModel } from '../../../application/view-models/step-attachments.viewmodel';
-import { StepRequestViewModel } from '../../../application/view-models/step-request.viewmodel';
-import { RequesterKind } from '../../../domain/entities/applicant';
-import { Correspondence } from '../../../domain/entities/correspondence.entity';
-import { CorrespondenceRequest } from '../../../domain/entities/correspondence-request';
+import { StepApplicantViewModel } from 'app/features/correspondence/entries/application/view-models/step-applicant.viewmodel';
+import { StepAttachmentsViewModel } from 'app/features/correspondence/entries/application/view-models/step-attachments.viewmodel';
+import { StepRequestViewModel } from 'app/features/correspondence/entries/application/view-models/step-request.viewmodel';
+import { RequesterKind } from 'app/features/correspondence/_shared/domain/entities/applicant';
+import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
+import { CorrespondenceRequest } from 'app/features/correspondence/_shared/domain/entities/correspondence-request';
 import { StepApplicantComponent } from './steps/step-applicant/step-applicant.component';
 import { StepAttachmentsComponent } from './steps/step-attachments/step-attachments.component';
 import { StepRequestComponent } from './steps/step-request/step-request.component';
-import { CorrespondenceModalViewModel } from '../../../application/view-models/correspondence-modal.viewmodel';
-import { CorrespondenceDetail } from '../../../domain/entities/correspondence-detail';
+import { CorrespondenceModalViewModel } from 'app/features/correspondence/entries/application/view-models/correspondence-modal.viewmodel';
+import { CorrespondenceDetail } from 'app/features/correspondence/_shared/domain/entities/correspondence-detail';
 
 export interface CorrespondenceModalData {
   mode?: 'create' | 'edit' | 'view';
