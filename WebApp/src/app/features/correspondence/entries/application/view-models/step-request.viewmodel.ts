@@ -51,6 +51,7 @@ export class StepRequestViewModel {
       [
         Validators.required,
         Validators.minLength(20),
+        Validators.maxLength(20000),
         Validators.pattern(/^(?!\s*$).+/),
       ],
     ],
