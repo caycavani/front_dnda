@@ -7,6 +7,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { DatePipe } from '@angular/common';
 import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
@@ -189,21 +190,31 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
     this.dialogRef.close({ markedAsRead: this.markedAsRead(), id: this.email.id });
   }
 
-  createRadicado(): void {
+  async createRadicado(): Promise<void> {
+    let emlFile: File | undefined;
+    try {
+      const blob = await this.facade.downloadEml(this.email.id);
+      const safeName = this.email.subject.replace(/[^a-z0-9\-_. ]/gi, '_').slice(0, 100);
+      emlFile = new File([blob], `${safeName}.eml`, { type: 'message/rfc822' });
+    } catch {
+      // Open modal anyway — EML will not be attached
+    }
+
     const childInjector = Injector.create({
       providers: CORRESPONDENCE_MODAL_PROVIDERS,
       parent: this.injector,
     });
 
     const emailPrefill: EmailPrefillData = {
-      subject:   this.email.subject,
-      body:      this.email.body,
-      fromName:  this.email.fromName,
-      from:      this.email.from,
-      emailId:   this.email.id,
+      subject:  this.email.subject,
+      body:     this.email.body,
+      fromName: this.email.fromName,
+      from:     this.email.from,
+      emailId:  this.email.id,
+      emlFile,
     };
 
-    this.matDialog.open<CorrespondenceModalComponent, CorrespondenceModalData>(
+    const ref = this.matDialog.open<CorrespondenceModalComponent, CorrespondenceModalData>(
       CorrespondenceModalComponent,
       {
         data: { mode: 'create', fromEmail: true, emailPrefill },
@@ -215,5 +226,10 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
         disableClose: true,
       },
     );
+
+    const result = await firstValueFrom(ref.afterClosed());
+    if (result) {
+      this.markedAsRead.set(true);
+    }
   }
 }
