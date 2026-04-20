@@ -188,15 +188,17 @@ export class CorrespondenceModalComponent implements OnInit {
   async submit(): Promise<void> {
     if (!this.stepRequestVm.isValid()) {
       this.notificationService.show({
-        type: 'warning',
+        type:    'warning',
         message: 'features.correspondence.create.step1Invalid',
+        detail:  this.stepRequestVm.getInvalidFieldNames(),
       });
       return;
     }
     if (!this.stepApplicantVm.isValid()) {
       this.notificationService.show({
-        type: 'warning',
+        type:    'warning',
         message: 'features.correspondence.create.step2Invalid',
+        detail:  this.stepApplicantVm.getInvalidFieldNames(),
       });
       return;
     }

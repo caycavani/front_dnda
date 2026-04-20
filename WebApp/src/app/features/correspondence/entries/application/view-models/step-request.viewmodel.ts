@@ -142,6 +142,23 @@ export class StepRequestViewModel {
     return true;
   }
 
+  getInvalidFieldNames(): string {
+    const labels: Record<string, string> = {
+      requesterType:         'Tipo de solicitante',
+      representativeQuality: 'Calidad del solicitante',
+      classificationType:    'Tipo de clasificación',
+      dependency:            'Dependencia',
+      receptionMedium:       'Medio de correspondencia',
+      subject:               'Asunto',
+      description:           'Descripción',
+      webPage:               'Página web',
+    };
+    return Object.entries(this.form.controls)
+      .filter(([, ctrl]) => ctrl.invalid)
+      .map(([key]) => labels[key] ?? key)
+      .join(', ');
+  }
+
   getRequestData(): RequestData {
     const v = this.form.getRawValue();
     return {

@@ -257,6 +257,46 @@ export class StepApplicantViewModel {
     return specificFormValid && contactValid;
   }
 
+  getInvalidFieldNames(): string {
+    const naturalLabels: Record<string, string> = {
+      documentType:   'Tipo de documento',
+      documentNumber: 'Número de documento',
+      firstName:      'Primer nombre',
+      firstLastName:  'Primer apellido',
+      secondLastName: 'Segundo apellido',
+    };
+    const legalLabels: Record<string, string> = {
+      nit:         'NIT',
+      companyName: 'Razón social',
+    };
+    const contactLabels: Record<string, string> = {
+      address: 'Dirección',
+      city:    'País',
+      phone:   'Teléfono',
+      email:   'Correo electrónico',
+    };
+
+    const kind = this.requesterKind();
+    const specificForm = kind === 'natural' ? this.naturalForm : kind === 'legal' ? this.legalForm : null;
+    const specificLabels = kind === 'natural' ? naturalLabels : legalLabels;
+
+    const invalid: string[] = [];
+
+    if (specificForm) {
+      Object.entries(specificForm.controls)
+        .filter(([, ctrl]) => ctrl.invalid)
+        .forEach(([key]) => invalid.push(specificLabels[key] ?? key));
+    }
+
+    if (kind !== 'anonymous') {
+      Object.entries(this.contactForm.controls)
+        .filter(([, ctrl]) => ctrl.invalid)
+        .forEach(([key]) => invalid.push(contactLabels[key] ?? key));
+    }
+
+    return invalid.join(', ');
+  }
+
   getApplicant(): Applicant {
     const kind = this.requesterKind()!;
     const contact = this.contactForm.getRawValue();
