@@ -25,6 +25,7 @@ export interface EmailPrefillData {
   fromName: string;
   from: string;
   emailId: string;
+  emlFile?: File;
 }
 
 export interface CorrespondenceModalData {
@@ -107,6 +108,9 @@ export class CorrespondenceModalComponent implements OnInit {
       this.stepRequestVm.prefillFromEmail(prefill);
       this.stepApplicantVm.setRequesterKind('natural');
       this.stepApplicantVm.prefillFromEmail(prefill);
+      if (prefill.emlFile) {
+        this.stepAttachmentsVm.addEmlAttachment(prefill.emlFile);
+      }
     }
   }
 

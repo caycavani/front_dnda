@@ -61,7 +61,7 @@
               <button type="button" class="action-btn view" (click)="viewFile(item.attachment)">
                 👁
               </button>
-              @if (!viewMode()) {
+              @if (!viewMode() && item.deletable) {
                 <button type="button" class="action-btn delete" (click)="vm.removeFile($index)">
                   🗑
                 </button>
