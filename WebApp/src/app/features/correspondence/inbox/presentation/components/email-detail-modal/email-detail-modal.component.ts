@@ -48,8 +48,9 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
   attachmentFailed   = signal<boolean>(false);
 
   /** true = marcado como leído, false = no leído */
-  markedAsRead = signal<boolean>(false);
-  toggling     = signal<boolean>(false);
+  markedAsRead    = signal<boolean>(false);
+  toggling        = signal<boolean>(false);
+  creatingRadicado = signal<boolean>(false);
 
   /** Bandera que detiene el bucle de reintentos cuando el modal se cierra. */
   private closed = false;
@@ -191,6 +192,9 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
   }
 
   async createRadicado(): Promise<void> {
+    if (this.creatingRadicado()) return;
+    this.creatingRadicado.set(true);
+
     let emlFile: File | undefined;
     try {
       const blob = await this.facade.downloadEml(this.email.id);
@@ -198,6 +202,8 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
       emlFile = new File([blob], `${safeName}.eml`, { type: 'message/rfc822' });
     } catch {
       // Open modal anyway — EML will not be attached
+    } finally {
+      this.creatingRadicado.set(false);
     }
 
     const childInjector = Injector.create({

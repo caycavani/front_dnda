@@ -62,8 +62,17 @@
       </label>
 
       <div class="email-modal__actions-btns">
-        <button class="email-modal__btn email-modal__btn--primary" (click)="createRadicado()">
-          Crear radicado
+        <button
+          class="email-modal__btn email-modal__btn--primary"
+          [disabled]="creatingRadicado()"
+          (click)="createRadicado()"
+        >
+          @if (creatingRadicado()) {
+            <span class="email-modal__btn-spinner"></span>
+            Preparando...
+          } @else {
+            Crear radicado
+          }
         </button>
         <button class="email-modal__btn email-modal__btn--ghost" (click)="close()">Cerrar</button>
       </div>
