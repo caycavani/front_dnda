@@ -41,6 +41,10 @@ export class StepRequestComponent implements OnInit {
   readonly vm = inject(StepRequestViewModel);
   readonly viewMode = input(false);
 
+  descriptionHasHtml(): boolean {
+    return /<[^>]+>/.test(this.vm.form.controls.description.value ?? '');
+  }
+
   requesterTypeChange = output<RequesterKind>();
 
   private readonly KIND_MAP: Record<string, RequesterKind> = {

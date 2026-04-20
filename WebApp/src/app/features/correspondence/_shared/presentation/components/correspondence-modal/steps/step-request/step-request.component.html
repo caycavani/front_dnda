@@ -147,8 +147,9 @@
         [class.is-invalid]="controls.description.invalid && controls.description.touched"
       >
         <label>Descripción *</label>
-        @if (viewMode()) {
+        @if (viewMode() || descriptionHasHtml()) {
           <div class="description-html" [innerHTML]="controls.description.value | safeHtml"></div>
+          <textarea [formControlName]="description" hidden></textarea>
         } @else {
           <textarea [formControlName]="description" rows="3"></textarea>
           <span
