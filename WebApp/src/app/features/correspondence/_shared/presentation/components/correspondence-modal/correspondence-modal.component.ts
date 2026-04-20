@@ -297,6 +297,9 @@ export class CorrespondenceModalComponent implements OnInit {
     }
 
     this.stepRequestVm.form.enable();
+    if (this.fromEmail) {
+      this.stepRequestVm.form.controls['description'].disable();
+    }
     this.stepApplicantVm.naturalForm.enable();
     this.stepApplicantVm.legalForm.enable();
     this.stepApplicantVm.anonymousForm.enable();

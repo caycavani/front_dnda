@@ -51,7 +51,6 @@ export class StepRequestViewModel {
       [
         Validators.required,
         Validators.minLength(20),
-        Validators.maxLength(10000),
         Validators.pattern(/^(?!\s*$).+/),
       ],
     ],
@@ -188,6 +187,7 @@ export class StepRequestViewModel {
       subject:               data.subject,
       description:           data.body,
     });
+    this.form.controls.description.disable();
   }
 
   private stripHtml(html: string): string {
