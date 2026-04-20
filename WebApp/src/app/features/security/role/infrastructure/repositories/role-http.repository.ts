@@ -18,7 +18,7 @@ import { HttpClient } from '@angular/common/http';
 export class RoleHttpRepository implements RoleRepository {
   private readonly http = inject(HttpClientService);
   private readonly url = `${environment.api.auth}`;
-  private readonly urlRole = `${this.url}/auth/api/v1/roles`;
+  private readonly urlRole = `${this.url}/api/v1/roles`;
   private readonly urlRolePermission = `${this.url}/roles-permission`;
   private readonly httpClient = inject(HttpClient);
 

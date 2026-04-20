@@ -1,10 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  inject,
-  Injector,
-  OnInit,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, Injector, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { firstValueFrom } from 'rxjs';
 import { INBOX_PROVIDERS } from '../../application/inbox.providers';
@@ -24,7 +18,7 @@ import { EmailDetailModalComponent } from '../components/email-detail-modal/emai
   providers: [INBOX_PROVIDERS],
 })
 export class EmailInboxPage implements OnInit {
-  private readonly injector  = inject(Injector);
+  private readonly injector = inject(Injector);
   private readonly matDialog = inject(MatDialog);
 
   protected readonly vm = inject(EmailInboxViewModel);
@@ -34,37 +28,37 @@ export class EmailInboxPage implements OnInit {
   readonly tableConfig: TableConfig<Email> = {
     columns: [
       {
-        key:        'receivedDateTime',
-        label:      'Fecha y hora',
-        type:       'date',
+        key: 'receivedDateTime',
+        label: 'Fecha y hora',
+        type: 'date',
         dateFormat: 'dd/MM/yyyy HH:mm',
       },
       { key: 'fromName', label: 'Remitente' },
-      { key: 'subject',  label: 'Asunto' },
+      { key: 'subject', label: 'Asunto' },
       {
-        key:      'hasAttachments',
-        label:    'Adjuntos',
+        key: 'hasAttachments',
+        label: 'Adjuntos',
         valueMap: { true: 'Sí', false: 'No' },
       },
     ],
-    actions:       [],
+    actions: [],
     headerActions: [
       {
-        label:   'Marcar como leídos',
-        icon:    '✉️',
-        type:    'primary',
+        label: 'Marcar como leídos',
+        icon: '✉️',
+        type: 'primary',
         handler: () => this.vm.markSelectedAsRead(),
         visible: () => this.vm.selectedIds().size > 0,
       },
       {
-        label:   'Exportar Excel',
-        icon:    'assets/svg/excel.svg',
-        type:    'success',
+        label: 'Exportar Excel',
+        icon: 'assets/svg/excel.svg',
+        type: 'success',
         handler: () => this.vm.exportExcel(),
       },
     ],
     showCheckbox: true,
-    showExpand:   false,
+    showExpand: false,
   };
 
   ngOnInit(): void {
@@ -100,12 +94,12 @@ export class EmailInboxPage implements OnInit {
 
   async onRowClick(email: Email): Promise<void> {
     const dialogRef = this.matDialog.open(EmailDetailModalComponent, {
-      data:         email,
-      injector:     this.injector,
-      width:        '90vw',
-      maxWidth:     '900px',
-      maxHeight:    '90vh',
-      panelClass:   'custom-dialog',
+      data: email,
+      injector: this.injector,
+      width: '70vw',
+      maxWidth: '80vw',
+      maxHeight: '90vh',
+      panelClass: 'custom-dialog',
       disableClose: true,
     });
 

@@ -1,0 +1,102 @@
+@let f = vm.searchForm;
+@let controls = f.controls;
+@let documentNumber = 'documentNumber';
+@let fullName = 'fullName';
+
+<div class="modal-container">
+  <!-- HEADER -->
+  <div class="modal-header">
+    <span class="modal-title">Seleccionar persona</span>
+    <button class="close-btn" type="button" (click)="cancel()">✕</button>
+  </div>
+
+  <!-- BODY -->
+  <div class="modal-body">
+    <form [formGroup]="vm.searchForm" class="step-form">
+      <div class="form-row">
+        <div class="field">
+          <label># Identificación</label>
+          <input type="text" [formControlName]="documentNumber" />
+          <span
+            class="error-slot"
+            [class.visible]="controls.documentNumber.invalid && controls.documentNumber.touched"
+          >
+            {{ controls.documentNumber | formError }}
+          </span>
+        </div>
+
+        <div class="field">
+          <label>Nombres</label>
+          <input type="text" [formControlName]="fullName" />
+          <span
+            class="error-slot"
+            [class.visible]="controls.fullName.invalid && controls.fullName.touched"
+          >
+            {{ controls.fullName | formError }}
+          </span>
+        </div>
+      </div>
+    </form>
+
+    <!-- ACTIONS -->
+    <div class="search-actions">
+      <button class="btn-primary" [disabled]="vm.searching()" (click)="vm.search()">
+        @if (vm.searching()) {
+          <mat-spinner diameter="16" />
+        } @else {
+          Buscar
+        }
+      </button>
+      <button class="btn-secondary" (click)="vm.clear()">Limpiar</button>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div class="search-results">
+      @if (vm.searchNotFound()) {
+        <p class="search-results__empty">No se encontraron resultados.</p>
+      }
+
+      @if (vm.searchResults().length > 0) {
+        <div class="search-results__table-wrapper">
+          <table class="search-results__table">
+            <thead>
+              <tr>
+                <th>Documento</th>
+                <th>Nombre</th>
+                <th>Correo</th>
+                <th>Teléfono</th>
+                <th>Tipo</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (row of vm.searchResults(); track row.id) {
+                <tr
+                  class="search-results__row"
+                  [class.search-results__row--selected]="vm.selected()?.id === row.id"
+                  (click)="vm.select(row)"
+                >
+                  <td>{{ row.kind === 'natural' ? row.documentNumber : row.nit }}</td>
+                  <td>{{ vm.getDisplayName(row) }}</td>
+                  <td>{{ row.email }}</td>
+                  <td>{{ row.phone }}</td>
+                  <td>
+                    <span class="applicant-badge" [class.applicant-badge--natural]="row.kind === 'natural'" [class.applicant-badge--legal]="row.kind === 'legal'">
+                      {{ row.kind === 'natural' ? 'Natural' : 'Jurídica' }}
+                    </span>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+    <!-- FOOTER -->
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="cancel()">Cancelar</button>
+      <button class="btn-primary" [disabled]="!vm.selected()" (click)="confirm()">
+        Seleccionar persona
+      </button>
+    </div>
+  </div>
+</div>

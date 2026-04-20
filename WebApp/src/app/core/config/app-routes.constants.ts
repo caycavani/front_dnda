@@ -6,12 +6,11 @@ export const APP_ROUTES = {
     PERMISSIONS: '/DNDA/Security/Permissions',
   },
   CORRESPONDENCE: {
-    ENTRY: '/DNDA/Correspondence/entries',
-    STATUS: '/DNDA/Correspondence/entries/status',
-    VALIDATION: '/DNDA/Correspondence/validation',
-    ASSIGNMENT: '/DNDA/Correspondence/assignment',
-    MY_MAILBOX: '/DNDA/Correspondence/my-mailbox',
-    INBOX:      '/DNDA/Correspondence/inbox',
+    ENTRY:             '/DNDA/Correspondence/entries',
+    STATUS:            '/DNDA/Correspondence/entries/status',
+    VALIDATION:        '/DNDA/Correspondence/validation',
+    MY_MAILBOX:        '/DNDA/Correspondence/mi-bandeja',
+    INBOX:             '/DNDA/Correspondence/inbox',
   },
   CATALOGS: {
     COUNTRIES:      '/DNDA/Catalogs/countries',

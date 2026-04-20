@@ -97,4 +97,17 @@ export class EmailHttpRepository implements EmailRepository {
       ),
     );
   }
+
+  async downloadEml(messageId: string): Promise<Blob> {
+    // ARCHITECTURAL EXCEPTION: rawHttp used for blob response. See handbook §4.3.
+    return firstValueFrom(
+      this.rawHttp.get(
+        `${this.url}/download-eml`,
+        {
+          params:       { messageId },
+          responseType: 'blob',
+        },
+      ),
+    );
+  }
 }

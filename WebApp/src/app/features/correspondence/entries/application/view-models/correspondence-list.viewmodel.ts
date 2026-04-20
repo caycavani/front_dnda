@@ -54,6 +54,17 @@ export class CorrespondenceListViewModel {
     this.isSearchMode.set(false);
     try {
       const result = await this.facade.getAll(this.page(), this.size());
+
+      if (!result) {
+        this.correspondences.set([]);
+        this.total.set(0);
+        this.notificationService.show({
+          type: 'info',
+          message: 'features.correspondence.load.empty',
+        });
+        return;
+      }
+
       this.correspondences.set(result.items);
       this.total.set(result.total);
     } catch (error: any) {

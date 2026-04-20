@@ -2,6 +2,7 @@ import { Provider } from '@angular/core';
 import { EmailRepository } from '../domain/repositories/email.repository';
 import { EmailHttpRepository } from '../infrastructure/repositories/email-http.repository';
 import { DownloadAttachmentUseCase } from './use-cases/download-attachment.usecase';
+import { DownloadEmlUseCase } from './use-cases/download-eml.usecase';
 import { GetAttachmentsUseCase } from './use-cases/get-attachments.usecase';
 import { GetUnreadEmailsUseCase } from './use-cases/get-unread-emails.usecase';
 import { MarkAsReadUseCase } from './use-cases/mark-as-read.usecase';
@@ -19,6 +20,7 @@ export const INBOX_PROVIDERS: Provider[] = [
   MarkAsReadUseCase,
   MarkAsUnreadUseCase,
   DownloadAttachmentUseCase,
+  DownloadEmlUseCase,
 
   // 3. Facade: public API for the feature
   EmailInboxFacade,

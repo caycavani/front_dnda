@@ -14,7 +14,7 @@ export class CorrespondenceFacade {
   private readonly getByStatusUseCase = inject(GetCorrespondenceByStatusUseCase);
   private readonly searchMailboxUseCase = inject(SearchMailboxUseCase);
 
-  async getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence>> {
+  async getAll(page?: number | null, size?: number | null): Promise<Page<Correspondence> | null> {
     return this.getAllUseCase.execute(page, size);
   }
 

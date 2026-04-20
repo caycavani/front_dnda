@@ -10,6 +10,7 @@ import { NotificationService } from 'app/core/ui/notifications/notification.serv
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { CountryRef } from '../../domain/references/country-ref';
 import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
+import { EmailPrefillData } from 'app/features/correspondence/_shared/presentation/components/correspondence-modal/correspondence-modal.component';
 
 @Injectable()
 export class StepApplicantViewModel {
@@ -256,6 +257,46 @@ export class StepApplicantViewModel {
     return specificFormValid && contactValid;
   }
 
+  getInvalidFieldNames(): string {
+    const naturalLabels: Record<string, string> = {
+      documentType:   'Tipo de documento',
+      documentNumber: 'Número de documento',
+      firstName:      'Primer nombre',
+      firstLastName:  'Primer apellido',
+      secondLastName: 'Segundo apellido',
+    };
+    const legalLabels: Record<string, string> = {
+      nit:         'NIT',
+      companyName: 'Razón social',
+    };
+    const contactLabels: Record<string, string> = {
+      address: 'Dirección',
+      city:    'País',
+      phone:   'Teléfono',
+      email:   'Correo electrónico',
+    };
+
+    const kind = this.requesterKind();
+    const specificForm = kind === 'natural' ? this.naturalForm : kind === 'legal' ? this.legalForm : null;
+    const specificLabels = kind === 'natural' ? naturalLabels : legalLabels;
+
+    const invalid: string[] = [];
+
+    if (specificForm) {
+      Object.entries(specificForm.controls)
+        .filter(([, ctrl]) => ctrl.invalid)
+        .forEach(([key]) => invalid.push(specificLabels[key] ?? key));
+    }
+
+    if (kind !== 'anonymous') {
+      Object.entries(this.contactForm.controls)
+        .filter(([, ctrl]) => ctrl.invalid)
+        .forEach(([key]) => invalid.push(contactLabels[key] ?? key));
+    }
+
+    return invalid.join(', ');
+  }
+
   getApplicant(): Applicant {
     const kind = this.requesterKind()!;
     const contact = this.contactForm.getRawValue();
@@ -281,5 +322,22 @@ export class StepApplicantViewModel {
     } finally {
       this.loading.set(false);
     }
+  }
+
+  prefillFromEmail(data: EmailPrefillData): void {
+    const firstDocType = this.documentTypes()[0];
+    const colombia     = this.countries().find(
+      (c) => c.name.toLowerCase().includes('colombia'),
+    );
+
+    this.naturalForm.patchValue({
+      documentType: firstDocType ? String(firstDocType.id) : '',
+      firstName:    data.fromName,
+    });
+
+    this.contactForm.patchValue({
+      city:  colombia ? String(colombia.id) : '',
+      email: data.from,
+    });
   }
 }

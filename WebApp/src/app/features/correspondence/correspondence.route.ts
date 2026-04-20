@@ -11,12 +11,7 @@ export const CorrespondenceRoutes: Routes = [
       import('./validation/validation.routes').then((m) => m.ValidationRoutes),
   },
   {
-    path: 'assignment',
-    loadChildren: () =>
-      import('./assignment/assignment.routes').then((m) => m.AssignmentRoutes),
-  },
-  {
-    path: 'my-mailbox',
+    path: 'mi-bandeja',
     loadChildren: () =>
       import('./my-mailbox/my-mailbox.routes').then((m) => m.MyMailboxRoutes),
   },

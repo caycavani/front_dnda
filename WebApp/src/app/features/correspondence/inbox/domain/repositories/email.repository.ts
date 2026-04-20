@@ -15,4 +15,5 @@ export abstract class EmailRepository {
   abstract markAsRead(messageId: string): Promise<boolean>;
   abstract markAsUnread(messageId: string): Promise<boolean>;
   abstract downloadAttachment(messageId: string, attachmentId: string): Promise<Blob>;
+  abstract downloadEml(messageId: string): Promise<Blob>;
 }

@@ -24,10 +24,10 @@ $bg-attachments: #fafbff;
 $font-family: 'Segoe UI', system-ui, sans-serif;
 
 $font-xs: 1rem;
-$font-sm: 1.2rem;
-$font-md: 1.3rem;
-$font-lg: 2rem;
-$font-xl: 1.5rem;
+$font-sm: 1.3rem;
+$font-md: 1.4rem;
+$font-lg: 1.8rem;
+$font-xl: 2.0rem;
 
 // Espaciados
 $space-xs: 6px;
@@ -101,12 +101,18 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
       background: #fee2e2;
       color: $danger;
     }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
   }
 
   // ───────────────── LAYOUT ─────────────────
   &__bento {
     display: grid;
-    grid-template-columns: 1fr 280px;
+    grid-template-columns: 2fr 1fr;
     flex: 1;
     min-height: 0;
   }
@@ -153,7 +159,7 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
   }
 
   &__meta-address {
-    font-size: $font-xs;
+    font-size: $font-sm;
     color: $text-secondary;
     margin-left: 6px;
   }
@@ -195,200 +201,6 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
     }
   }
 
-  // ───────────────── ATTACHMENTS ─────────────────
-  &__attachments {
-    border-top: 1px solid color.adjust($bg-actions, $lightness: -8%);
-    padding-top: $space-sm;
-  }
-
-  &__attachments-header {
-    display: flex;
-    align-items: center;
-    gap: $space-sm;
-    padding: $space-sm 0;
-    font-size: $font-xs;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: $text-secondary;
-  }
-
-  &__attachments-count {
-    background: $primary-light;
-    color: $primary;
-    border-radius: 20px;
-    padding: 2px 8px;
-    font-size: $font-xs;
-  }
-
-  &__attachments-list {
-    display: flex;
-    flex-direction: column;
-    gap: $space-xs;
-    padding: 0 0 $space-sm;
-    max-height: 200px;
-    overflow-y: auto;
-
-    scrollbar-width: thin;
-    scrollbar-color: $primary-light transparent;
-
-    &::-webkit-scrollbar {
-      width: 5px;
-    }
-    &::-webkit-scrollbar-thumb {
-      background: $primary-light;
-      border-radius: 4px;
-    }
-    &::-webkit-scrollbar-track {
-      background: transparent;
-    }
-  }
-
-  // ───────────────── ATTACHMENTS (NUEVO PRO) ─────────────────
-
-  &__attachment-item {
-    display: grid;
-    grid-template-columns: 28px 1fr auto auto;
-    align-items: center;
-    gap: $space-sm;
-
-    padding: $space-sm $space-md;
-    border-radius: 8px;
-    background: #fff;
-    border: 1px solid $border;
-
-    transition: all 0.2s;
-
-    &:hover {
-      box-shadow: $shadow-hover;
-      transform: translateY(-1px);
-    }
-  }
-
-  &__attachment-file-icon {
-    font-size: 1.2rem;
-    text-align: center;
-  }
-
-  &__attachment-info {
-    display: contents; // 👈 clave para grid limpio
-  }
-
-  &__attachment-name {
-    font-size: $font-sm;
-    font-weight: 600;
-    color: $text-main;
-
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  // ─── ACTION ICON BUTTONS ───
-
-  &__attachment-actions {
-    display: flex;
-    gap: 6px;
-  }
-
-  &__icon-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 1rem;
-    background: #f4f6fb;
-    color: $text-secondary;
-
-    transition: all 0.18s ease;
-
-    &:hover {
-      transform: translateY(-1px);
-    }
-
-    &--view {
-      &:hover {
-        background: $primary-light;
-        color: $primary;
-      }
-    }
-
-    &--download {
-      &:hover {
-        background: #e8f5e9;
-        color: $success;
-      }
-    }
-  }
-
-  &__attachment-file-icon {
-    font-size: 1.1rem;
-    flex-shrink: 0;
-  }
-
-  &__attachments-icon {
-    font-size: 1.1rem;
-  }
-
-  &__attachment-info {
-    display: flex;
-    align-items: center;
-    gap: $space-xs;
-    min-width: 0;
-  }
-
-  &__attachment-size {
-    font-size: 0.7rem;
-    color: $text-secondary;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  &__attachment-btns {
-    display: flex;
-    gap: $space-xs;
-  }
-
-  &__att-btn {
-    flex: 1;
-    padding: 5px 0;
-    font-size: 0.75rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: 600;
-    text-align: center;
-    transition:
-      background 0.15s,
-      color 0.15s;
-
-    &--open {
-      border: 1px solid $primary;
-      color: $primary;
-      background: #fff;
-
-      &:hover {
-        background: $primary;
-        color: #fff;
-      }
-    }
-
-    &--download {
-      border: 1px solid $success;
-      color: $success;
-      background: #fff;
-
-      &:hover {
-        background: $success;
-        color: #fff;
-      }
-    }
-  }
-
   // ───────────────── ACTIONS PANEL ─────────────────
   &__actions-panel {
     background: $bg-actions;
@@ -400,7 +212,7 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
   }
 
   &__actions-title {
-    font-size: $font-md;
+    font-size: $font-lg;
     text-transform: uppercase;
     font-weight: 700;
     color: $primary;
@@ -438,7 +250,7 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
   &__btn {
     padding: $space-sm;
     border-radius: $radius-sm;
-    font-size: $font-sm;
+    font-size: $font-md;
     font-weight: 600;
     cursor: pointer;
 
@@ -457,6 +269,187 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
 
       &:hover {
         background: $bg-meta;
+      }
+    }
+
+    &:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+  }
+
+  &__btn-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  // ───────────────── ADJUNTOS ─────────────────
+
+  // HEADER ADJUNTOS (tipo acciones pero más pequeño)
+  &__attachments-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-top: $space-lg;
+    padding-bottom: $space-xs;
+
+    border-bottom: 1px solid $border;
+  }
+
+  &__attachments-title {
+    font-size: $font-lg;
+    font-weight: 700;
+    color: $primary;
+    text-transform: uppercase;
+  }
+
+  &__attachments-count {
+    font-size: $font-xl;
+    font-weight: 600;
+    background: $primary-light;
+    color: $primary;
+    padding: 2px 8px;
+    border-radius: 20px;
+  }
+
+  // LISTA (IMPORTANTE → scroll controlado)
+  &__attachments-list {
+    display: flex;
+    flex-direction: column;
+    gap: $space-sm;
+    padding-bottom: $space-sm;
+
+    max-height: 320px;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: $primary-light transparent;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background: $primary-light;
+      border-radius: 4px;
+    }
+  }
+
+  // ITEM
+  &__attachment-item {
+    display: flex;
+    flex-direction: column;
+    gap: $space-xs;
+
+    padding: $space-md;
+    border-radius: $radius-sm;
+    background: #fff;
+    border: 1px solid $border;
+
+    transition: all 0.2s ease;
+
+    &:hover {
+      box-shadow: $shadow-hover;
+    }
+  }
+
+  // HEADER
+  &__attachment-header {
+    display: flex;
+    align-items: flex-start;
+    gap: $space-sm;
+    min-width: 0;
+  }
+
+  &__attachment-file-icon {
+    font-size: $font-xl; // ⬆ más grande
+    flex-shrink: 0;
+  }
+
+  // NOMBRE → máximo 2 líneas
+  &__attachment-name {
+    font-size: $font-lg;
+    font-weight: 600;
+    color: $text-main;
+    line-height: 1.2;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2; // 👈 máximo 2 líneas
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    word-break: break-word;
+  }
+
+  // META
+  &__attachment-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: $font-xs;
+    color: $text-secondary;
+  }
+
+  &__attachment-type {
+    font-size: $font-md;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__attachment-size {
+    font-size: $font-md;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+
+  // BOTONES (pequeños, alineados derecha)
+  &__attachment-actions {
+    display: flex;
+    justify-content: flex-end; // 👈 derecha
+    gap: $space-xs;
+    margin-top: $space-xs;
+  }
+
+  // BOTONES BONITOS (no full width)
+  &__att-btn {
+    padding: 4px 10px; 
+    font-size: $font-md;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    border: 1px solid transparent;
+
+    transition: all 0.15s ease;
+
+    &--open {
+      border-color: $primary;
+      color: $primary;
+      background: transparent;
+
+      &:hover {
+        background: $primary-light;
+      }
+    }
+
+    &--download {
+      border-color: $success;
+      color: $success;
+      background: transparent;
+
+      &:hover {
+        background: rgba(56, 142, 60, 0.08);
       }
     }
   }

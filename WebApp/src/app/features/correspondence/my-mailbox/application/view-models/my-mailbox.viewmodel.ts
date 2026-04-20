@@ -1,6 +1,8 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { Correspondence } from 'app/features/correspondence/_shared/domain/entities/correspondence.entity';
+import { Official } from 'app/features/correspondence/_shared/domain/entities/official';
+import { DependencyRef } from 'app/features/correspondence/_shared/domain/references/dependency-ref';
 import { MyMailboxFacade } from '../facades/my-mailbox.facade';
 
 @Injectable()
@@ -10,6 +12,8 @@ export class MyMailboxViewModel {
 
   readonly loading = signal(false);
   readonly correspondences = signal<Correspondence[]>([]);
+  readonly officials = signal<Official[]>([]);
+  readonly dependencies = signal<DependencyRef[]>([]);
   readonly selectedIds = signal<number[]>([]);
   readonly page = signal(0);
   readonly size = signal(10);
@@ -74,13 +78,49 @@ export class MyMailboxViewModel {
     }
   }
 
-  async transfer(correspondenceId: number): Promise<void> {
-    // TODO: ampliar cuando se defina el flujo completo de transferencia
-    const result = await this.facade.transfer(correspondenceId);
+  async transfer(
+    correspondenceIds: number[],
+    toUserId: number,
+    comments: string,
+    fromDependencyId: number,
+    toDependencyId: number,
+  ): Promise<void> {
+    this.loading.set(true);
+    try {
+      const result = await this.facade.transfer(
+        correspondenceIds,
+        toUserId,
+        comments,
+        fromDependencyId,
+        toDependencyId,
+      );
+
+      if (result.ok) {
+        this.selectedIds.set([]);
+        this.notificationService.show({ type: 'success', message: 'Correspondencias transferidas correctamente' });
+      } else {
+        this.notificationService.show({ type: 'error', message: 'Error al transferir la correspondencia', detail: result.error.message });
+      }
+    } finally {
+      await this.load();
+    }
+  }
+
+  async loadOfficials(dependencyId: number): Promise<void> {
+    const result = await this.facade.getOfficials(dependencyId);
 
     if (result.ok) {
-      this.correspondences.update((items) => items.filter((c) => c.id !== correspondenceId));
-      this.notificationService.show({ type: 'success', message: 'Correspondencia transferida' });
+      this.officials.set(result.value);
+    } else {
+      this.notificationService.show({ type: 'error', message: result.error.message });
+    }
+  }
+
+  async loadDependencies(): Promise<void> {
+    const result = await this.facade.getDependencies();
+
+    if (result.ok) {
+      this.dependencies.set(result.value);
     } else {
       this.notificationService.show({ type: 'error', message: result.error.message });
     }

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { Router, RouterLink } from '@angular/router';
 import { NavigationItem } from 'app/shell/navigation/navigation.model';
 import { NavigationService } from 'app/shell/navigation/navigation.service';
+import { LayoutUserViewModel } from 'app/features/identity/user-profile/application/view-models/layout-user.viewmodel';
 
 @Component({
   selector: 'app-nav-bar',
@@ -15,6 +16,7 @@ export class NavBar {
   navigation = inject(NavigationService);
   openModules = signal<Record<string, boolean>>({});
   private readonly router = inject(Router);
+  protected readonly vm = inject(LayoutUserViewModel);
 
   menu = this.navigation.menu;
 

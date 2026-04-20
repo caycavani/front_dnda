@@ -20,7 +20,7 @@ import { CorrespondenceTableComponent } from 'app/features/correspondence/_share
 import {
   CorrespondenceModalComponent,
   CorrespondenceModalData,
-} from '../components/correspondence-modal/correspondence-modal.component';
+} from 'app/features/correspondence/_shared/presentation/components/correspondence-modal/correspondence-modal.component';
 
 @Component({
   standalone: true,
@@ -48,7 +48,7 @@ export class CorrespondenceListPage implements OnInit {
         key: 'stateName',
         label: 'Estado',
         type: 'badge',
-        badgeClass: (item) => item.stateName.toLowerCase(),
+        badgeClass: (item) => item.stateName?.toLowerCase() ?? '',
       },
     ],
     actions: [

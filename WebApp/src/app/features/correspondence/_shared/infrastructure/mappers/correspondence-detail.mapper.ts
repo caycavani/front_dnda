@@ -2,10 +2,45 @@ import { Applicant, ApplicantContact } from '../../domain/entities/applicant';
 import { Attachment } from '../../domain/entities/attachment';
 import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
 import { PhysicalDocument } from '../../domain/entities/physical-document';
-import { CorrespondenceDetailDto } from '../dto/correspondence-detail.dto';
+import { CorrespondenceDetailApiDto, CorrespondenceDetailDto } from '../dto/correspondence-detail.dto';
 
 export class CorrespondenceDetailMapper {
+  /**
+   * Mapea la respuesta real de GET /api/v1/Correspondence/{id}.
+   * FileData no trae DocumentType objeto ni Size/Url.
+   * PhysicalDocuments trae DocumentType como string plano.
+   */
+  static fromApiDto(dto: CorrespondenceDetailApiDto): CorrespondenceDetail {
+    return CorrespondenceDetailMapper.buildDetail(
+      dto,
+      dto.FileData.map(
+        (f) => new Attachment(undefined, undefined, undefined, f.ContentType, f.DocumentName, undefined, undefined),
+      ),
+      dto.PhysicalDocuments.map(
+        (d) => new PhysicalDocument(d.DocumentType, d.Quantity, d.Description),
+      ),
+    );
+  }
+
+  /** Mapea el mock local (FileData con DocumentType objeto, Size y Url presentes). */
   static fromDto(dto: CorrespondenceDetailDto): CorrespondenceDetail {
+    return CorrespondenceDetailMapper.buildDetail(
+      dto,
+      dto.FileData.map(
+        (f) =>
+          new Attachment(undefined, undefined, f.DocumentType.Name, f.ContentType, f.DocumentName, f.Size, f.Url),
+      ),
+      dto.PhysicalDocuments.map(
+        (d) => new PhysicalDocument(d.DocumentType.Name, d.Quantity, d.Description),
+      ),
+    );
+  }
+
+  private static buildDetail(
+    dto: Pick<CorrespondenceDetailDto, 'Id' | 'Request' | 'Applicant' | 'Observations'>,
+    attachments: Attachment[],
+    physicalDocuments: PhysicalDocument[],
+  ): CorrespondenceDetail {
     const { NaturalPerson, LegalPerson, Anonymous, Contact } = dto.Applicant;
 
     const applicantContact: ApplicantContact | null = Contact
@@ -58,21 +93,8 @@ export class CorrespondenceDetailMapper {
         webPage: dto.Request.WebPage ?? '',
       },
       applicant,
-      dto.FileData.map(
-        (f) =>
-          new Attachment(
-            undefined,
-            undefined,
-            f.DocumentType.Name,
-            f.ContentType,
-            f.DocumentName,
-            f.Size,
-            f.Url,
-          ),
-      ),
-      dto.PhysicalDocuments.map(
-        (d) => new PhysicalDocument(d.DocumentType.Name, d.Quantity, d.Description),
-      ),
+      attachments,
+      physicalDocuments,
       dto.Observations,
       dto.Request.WebPage ?? '',
     );

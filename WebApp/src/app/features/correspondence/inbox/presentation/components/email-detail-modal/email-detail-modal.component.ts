@@ -2,15 +2,23 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  Injector,
   OnDestroy,
   OnInit,
   signal,
 } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
 import { DatePipe } from '@angular/common';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { SafeHtmlPipe } from 'app/shared/pipes/safe-html.pipe';
+import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/_shared/application/correspondence-modal.providers';
+import {
+  CorrespondenceModalComponent,
+  CorrespondenceModalData,
+  EmailPrefillData,
+} from 'app/features/correspondence/_shared/presentation/components/correspondence-modal/correspondence-modal.component';
 import { EmailAttachment } from '../../../domain/entities/email-attachment.entity';
 import { Email } from '../../../domain/entities/email.entity';
 import { EmailInboxFacade } from '../../../application/facades/email-inbox.facade';
@@ -31,6 +39,8 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
   private readonly dialogRef     = inject(MatDialogRef<EmailDetailModalComponent>);
   private readonly facade        = inject(EmailInboxFacade);
   private readonly notifications = inject(NotificationService);
+  private readonly matDialog     = inject(MatDialog);
+  private readonly injector      = inject(Injector);
 
   attachments        = signal<EmailAttachment[]>([]);
   loadingAttachments = signal<boolean>(false);
@@ -38,8 +48,9 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
   attachmentFailed   = signal<boolean>(false);
 
   /** true = marcado como leído, false = no leído */
-  markedAsRead = signal<boolean>(false);
-  toggling     = signal<boolean>(false);
+  markedAsRead    = signal<boolean>(false);
+  toggling        = signal<boolean>(false);
+  creatingRadicado = signal<boolean>(false);
 
   /** Bandera que detiene el bucle de reintentos cuando el modal se cierra. */
   private closed = false;
@@ -180,6 +191,56 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
     this.dialogRef.close({ markedAsRead: this.markedAsRead(), id: this.email.id });
   }
 
-  // TODO: implementar creación de radicado desde correo
-  createRadicado(): void {}
+  async createRadicado(): Promise<void> {
+    if (this.creatingRadicado()) return;
+    this.creatingRadicado.set(true);
+
+    let emlFile: File | undefined;
+    try {
+      const blob = await this.facade.downloadEml(this.email.id);
+      const safeName = this.email.subject.replace(/[^a-z0-9\-_. ]/gi, '_').slice(0, 100);
+      emlFile = new File([blob], `${safeName}.eml`, { type: 'message/rfc822' });
+    } catch {
+      // Open modal anyway — EML will not be attached
+    } finally {
+      this.creatingRadicado.set(false);
+    }
+
+    const childInjector = Injector.create({
+      providers: CORRESPONDENCE_MODAL_PROVIDERS,
+      parent: this.injector,
+    });
+
+    const emailPrefill: EmailPrefillData = {
+      subject:  this.email.subject,
+      body:     this.email.body,
+      fromName: this.email.fromName,
+      from:     this.email.from,
+      emailId:  this.email.id,
+      emlFile,
+    };
+
+    const ref = this.matDialog.open<CorrespondenceModalComponent, CorrespondenceModalData>(
+      CorrespondenceModalComponent,
+      {
+        data: { mode: 'create', fromEmail: true, emailPrefill },
+        injector: childInjector,
+        width: '90vw',
+        maxWidth: '900px',
+        maxHeight: '85vh',
+        panelClass: 'custom-dialog',
+        disableClose: true,
+      },
+    );
+
+    const result = await firstValueFrom(ref.afterClosed());
+    if (result) {
+      this.markedAsRead.set(true);
+      try {
+        await this.facade.markAsRead(this.email.id);
+      } catch {
+        // Silent — UI already reflects read state
+      }
+    }
+  }
 }

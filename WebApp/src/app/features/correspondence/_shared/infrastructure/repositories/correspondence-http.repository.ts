@@ -15,7 +15,8 @@ import {
   CorrespondenceFilterField,
   CorrespondenceRepository,
 } from '../../domain/repositories/correspondence.repository';
-import { CorrespondenceDetailDto } from '../dto/correspondence-detail.dto';
+// CorrespondenceDetailDto: usado por el mock comentado en getEditById — no eliminar.
+import { CorrespondenceDetailApiDto, CorrespondenceDetailDto as _CorrespondenceDetailDto } from '../dto/correspondence-detail.dto';
 import { CorrespondenceDto } from '../dto/correspondence.dto';
 import { CorrespondenceDetailMapper } from '../mappers/correspondence-detail.mapper';
 import { CorrespondenceEntryMapper } from '../mappers/correspondence-entry.mapper';
@@ -42,84 +43,57 @@ export class CorrespondenceHttpRepository implements CorrespondenceRepository {
     await firstValueFrom(this.http.put<ApiResult<void>>(`${this.url}/${id}`, formData));
   }
 
-  async getAll(page: number, size: number): Promise<Page<Correspondence>> {
+  async getAll(page: number, size: number): Promise<Page<Correspondence> | null> {
     const response = await firstValueFrom(
-      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>>>(`${this.url}`, {
+      this.http.get<ApiResult<PaginatedApiResult<CorrespondenceDto>> | null>(`${this.url}`, {
         params: { page, size },
       }),
     );
+
+    if (!response) return null;
 
     return PageMapper.fromApiResult(response, CorrespondenceMapper.toDomain);
   }
 
   async getEditById(id: number): Promise<CorrespondenceDetail> {
-    const mock: ApiResult<CorrespondenceDetailDto> = {
-      HasError: false,
-      Messages: '',
-      StatusCode: 200,
-      ExceptionMessage: null,
-      Data: {
-        Id: id,
-        Request: {
-          RequesterType: '2',
-          RepresentativeQuality: '2',
-          ProcessTypeId: '3',
-          CorrespondenceType: '0',
-          Dependency: '4',
-          ReceptionMedium: '2',
-          RadicationCode: 'RAD-2026-0001',
-          Subject: 'Solicitud de información institucional',
-          Description: 'La empresa solicita información sobre el proceso de contratación.',
-          WebPage: 'https://empresa.com',
-        },
-        Applicant: {
-          NaturalPerson: null,
-          LegalPerson: {
-            Nit: '900123456',
-            CompanyName: 'EMPRESA DEMO S.A.S',
-          },
-          Anonymous: null,
-          Contact: {
-            Address: 'Carrera 10 #20-30',
-            City: '2',
-            Phone: '6011234567',
-            Fax: '',
-            Email: 'contacto@empresa.com',
-          },
-        },
-        FileData: [
-          {
-            DocumentType: { Id: 1, Name: 'PDF' },
-            ContentType: 'application/pdf',
-            DocumentName: 'documento.pdf',
-            Size: '2000000',
-            Url: 'https://archiv.dnda',
-          },
-          {
-            DocumentType: { Id: 2, Name: 'Informe' },
-            ContentType: 'application/pdf',
-            DocumentName: 'documento.pdf',
-            Size: '3000000',
-            Url: 'https://archiv.dnda2',
-          },
-        ],
-        PhysicalDocuments: [
-          {
-            DocumentType: { Id: 1, Name: 'PDF' },
-            Quantity: 9,
-            Description: 'Carta requisitoria de finanzas',
-          },
-          {
-            DocumentType: { Id: 1, Name: 'PDF' },
-            Quantity: 1,
-            Description: 'Fotos del Proyecto',
-          },
-        ],
-        Observations: 'Documentación enviada por la empresa.',
-      },
-    };
+    // --- MOCK (referencia / fallback) ---
+    // const mock: ApiResult<CorrespondenceDetailDto> = {
+    //   HasError: false, Messages: '', StatusCode: 200, ExceptionMessage: null,
+    //   Data: {
+    //     Id: id,
+    //     Request: {
+    //       RequesterType: '2', RepresentativeQuality: '2', ProcessTypeId: '3',
+    //       CorrespondenceType: '0', Dependency: '4', ReceptionMedium: '2',
+    //       RadicationCode: 'RAD-2026-0001',
+    //       Subject: 'Solicitud de información institucional',
+    //       Description: 'La empresa solicita información sobre el proceso de contratación.',
+    //       WebPage: 'https://empresa.com',
+    //     },
+    //     Applicant: {
+    //       NaturalPerson: null,
+    //       LegalPerson: { Nit: '900123456', CompanyName: 'EMPRESA DEMO S.A.S' },
+    //       Anonymous: null,
+    //       Contact: { Address: 'Carrera 10 #20-30', City: '2', Phone: '6011234567', Fax: '', Email: 'contacto@empresa.com' },
+    //     },
+    //     FileData: [
+    //       { DocumentType: { Id: 1, Name: 'PDF' }, ContentType: 'application/pdf', DocumentName: 'documento.pdf', Size: '2000000', Url: 'https://archiv.dnda' },
+    //       { DocumentType: { Id: 2, Name: 'Informe' }, ContentType: 'application/pdf', DocumentName: 'documento.pdf', Size: '3000000', Url: 'https://archiv.dnda2' },
+    //     ],
+    //     PhysicalDocuments: [
+    //       { DocumentType: { Id: 1, Name: 'PDF' }, Quantity: 9, Description: 'Carta requisitoria de finanzas' },
+    //       { DocumentType: { Id: 1, Name: 'PDF' }, Quantity: 1, Description: 'Fotos del Proyecto' },
+    //     ],
+    //     Observations: 'Documentación enviada por la empresa.',
+    //   },
+    // };
+    // return ApiResultMapper.getData(mock, CorrespondenceDetailMapper.fromDto);
+    // ------------------------------------
 
-    return ApiResultMapper.getData(mock, CorrespondenceDetailMapper.fromDto);
+    const response = await firstValueFrom(
+      this.http.get<ApiResult<CorrespondenceDetailApiDto>>(`${this.url}/${id}`),
+    );
+
+    return ApiResultMapper.getData(response, CorrespondenceDetailMapper.fromApiDto);
   }
 
   async getById(id: number): Promise<Correspondence> {

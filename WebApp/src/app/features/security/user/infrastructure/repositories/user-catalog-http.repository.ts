@@ -23,7 +23,7 @@ import { RoleRefMapper } from '../mappers/role-ref.mapper';
 export class UserCatalogHttpRepository implements UserCatalogRepository {
   private readonly http        = inject(HttpClientService);
   private readonly catalogUrl  = `${environment.api.correspondenceManager}/api/v1`;
-  private readonly authUrl     = `${environment.api.auth}/auth/api/v1`;
+  private readonly authUrl     = `${environment.api.auth}/api/v1`;
 
   async getCountries(): Promise<CountryRef[]> {
     const response = await firstValueFrom(

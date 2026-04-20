@@ -19,7 +19,7 @@ export class StepAttachmentsViewModel {
 
   physicalDocuments = signal<PhysicalDocument[]>([]);
   loading = signal(false);
-  attachments = signal<{ attachment: Attachment; classification: string }[]>([]);
+  attachments = signal<{ attachment: Attachment; classification: string; deletable: boolean }[]>([]);
   rejectedFile = signal<{ name: string; reason: 'size' | 'mime' } | null>(null);
 
   form = this.fb.nonNullable.group({
@@ -77,7 +77,7 @@ export class StepAttachmentsViewModel {
 
     this.attachments.update((list) => [
       ...list,
-      { attachment: new Attachment(file, folios), classification: '—' },
+      { attachment: new Attachment(file, folios), classification: '—', deletable: true },
     ]);
   }
 
@@ -94,6 +94,7 @@ export class StepAttachmentsViewModel {
           d.url,
         ),
         classification: d.documentType ?? '',
+        deletable: true,
       })),
     );
 
@@ -110,11 +111,18 @@ export class StepAttachmentsViewModel {
   }
 
   addAttachment(attachment: Attachment, classification: string): void {
-    this.attachments.update((list) => [...list, { attachment, classification }]);
+    this.attachments.update((list) => [...list, { attachment, classification, deletable: true }]);
+  }
+
+  addEmlAttachment(file: File): void {
+    this.attachments.update((list) => [
+      { attachment: new Attachment(file, 1), classification: 'EML', deletable: false },
+      ...list,
+    ]);
   }
 
   removeFile(index: number): void {
-    this.attachments.update((list) => list.filter((_, i) => i !== index));
+    this.attachments.update((list) => list.filter((item, i) => i !== index || !item.deletable));
   }
 
   isValid(): boolean {
