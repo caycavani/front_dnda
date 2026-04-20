@@ -2,15 +2,21 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  Injector,
   OnDestroy,
   OnInit,
   signal,
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialog, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { NotificationService } from 'app/core/ui/notifications/notification.service';
 import { SafeHtmlPipe } from 'app/shared/pipes/safe-html.pipe';
+import { CORRESPONDENCE_MODAL_PROVIDERS } from 'app/features/correspondence/_shared/application/correspondence-modal.providers';
+import {
+  CorrespondenceModalComponent,
+  CorrespondenceModalData,
+} from 'app/features/correspondence/_shared/presentation/components/correspondence-modal/correspondence-modal.component';
 import { EmailAttachment } from '../../../domain/entities/email-attachment.entity';
 import { Email } from '../../../domain/entities/email.entity';
 import { EmailInboxFacade } from '../../../application/facades/email-inbox.facade';
@@ -31,6 +37,8 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
   private readonly dialogRef     = inject(MatDialogRef<EmailDetailModalComponent>);
   private readonly facade        = inject(EmailInboxFacade);
   private readonly notifications = inject(NotificationService);
+  private readonly matDialog     = inject(MatDialog);
+  private readonly injector      = inject(Injector);
 
   attachments        = signal<EmailAttachment[]>([]);
   loadingAttachments = signal<boolean>(false);
@@ -180,6 +188,23 @@ export class EmailDetailModalComponent implements OnInit, OnDestroy {
     this.dialogRef.close({ markedAsRead: this.markedAsRead(), id: this.email.id });
   }
 
-  // TODO: implementar creación de radicado desde correo
-  createRadicado(): void {}
+  createRadicado(): void {
+    const childInjector = Injector.create({
+      providers: CORRESPONDENCE_MODAL_PROVIDERS,
+      parent: this.injector,
+    });
+
+    this.matDialog.open<CorrespondenceModalComponent, CorrespondenceModalData>(
+      CorrespondenceModalComponent,
+      {
+        data: { mode: 'create', fromEmail: true },
+        injector: childInjector,
+        width: '90vw',
+        maxWidth: '900px',
+        maxHeight: '85vh',
+        panelClass: 'custom-dialog',
+        disableClose: true,
+      },
+    );
+  }
 }

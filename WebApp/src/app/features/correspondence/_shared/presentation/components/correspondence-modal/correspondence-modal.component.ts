@@ -22,6 +22,7 @@ import { CorrespondenceDetail } from 'app/features/correspondence/_shared/domain
 export interface CorrespondenceModalData {
   mode?: 'create' | 'edit' | 'view';
   correspondence?: Correspondence;
+  fromEmail?: boolean;
 }
 
 @Component({
@@ -57,6 +58,7 @@ export class CorrespondenceModalComponent implements OnInit {
   private readonly notificationService = inject(NotificationService);
   private readonly data = inject<CorrespondenceModalData>(MAT_DIALOG_DATA);
   readonly mode = this.data?.mode ?? 'create';
+  readonly fromEmail = this.data?.fromEmail ?? false;
 
   readonly stepRequestVm = inject(StepRequestViewModel);
   readonly stepApplicantVm = inject(StepApplicantViewModel);
@@ -76,7 +78,17 @@ export class CorrespondenceModalComponent implements OnInit {
       await this.loadForEdit(this.getRequiredCorrespondenceId());
     } else if (this.mode === 'view') {
       await this.loadForView(this.getRequiredCorrespondenceId());
+    } else if (this.fromEmail) {
+      await this.enableAllSteps();
     }
+  }
+
+  private async enableAllSteps(): Promise<void> {
+    this.step1Completed.set(true);
+    this.step2Completed.set(true);
+    this.stepApplicantVisible.set(true);
+    void this.stepApplicantVm.loadInitialData();
+    void this.stepApplicantVm.loadDocumentTypes();
   }
 
   private async loadForEdit(id: number): Promise<void> {
