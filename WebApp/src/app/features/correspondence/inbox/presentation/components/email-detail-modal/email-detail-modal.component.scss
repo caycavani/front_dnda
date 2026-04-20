@@ -101,6 +101,12 @@ $shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.12);
       background: #fee2e2;
       color: $danger;
     }
+
+    &:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
   }
 
   // ───────────────── LAYOUT ─────────────────
