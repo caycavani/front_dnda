@@ -10,6 +10,7 @@ import { NotificationService } from 'app/core/ui/notifications/notification.serv
 import { extractHttpError } from 'app/core/api/helpers/http-error.helper';
 import { CountryRef } from '../../domain/references/country-ref';
 import { CorrespondenceDetail } from '../../domain/entities/correspondence-detail';
+import { EmailPrefillData } from 'app/features/correspondence/_shared/presentation/components/correspondence-modal/correspondence-modal.component';
 
 @Injectable()
 export class StepApplicantViewModel {
@@ -281,5 +282,22 @@ export class StepApplicantViewModel {
     } finally {
       this.loading.set(false);
     }
+  }
+
+  prefillFromEmail(data: EmailPrefillData): void {
+    const firstDocType = this.documentTypes()[0];
+    const colombia     = this.countries().find(
+      (c) => c.name.toLowerCase().includes('colombia'),
+    );
+
+    this.naturalForm.patchValue({
+      documentType: firstDocType ? String(firstDocType.id) : '',
+      firstName:    data.fromName,
+    });
+
+    this.contactForm.patchValue({
+      city:  colombia ? String(colombia.id) : '',
+      email: data.from,
+    });
   }
 }

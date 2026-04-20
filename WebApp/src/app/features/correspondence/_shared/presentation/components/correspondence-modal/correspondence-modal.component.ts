@@ -96,13 +96,17 @@ export class CorrespondenceModalComponent implements OnInit {
     this.step1Completed.set(true);
     this.step2Completed.set(true);
     this.stepApplicantVisible.set(true);
-    void this.stepApplicantVm.loadInitialData();
-    void this.stepApplicantVm.loadDocumentTypes();
+
+    await Promise.all([
+      this.stepApplicantVm.loadInitialData(),
+      this.stepApplicantVm.loadDocumentTypes(),
+    ]);
 
     const prefill = this.data.emailPrefill;
     if (prefill) {
       this.stepRequestVm.prefillFromEmail(prefill);
       this.stepApplicantVm.setRequesterKind('natural');
+      this.stepApplicantVm.prefillFromEmail(prefill);
     }
   }
 
